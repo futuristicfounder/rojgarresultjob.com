@@ -1,0 +1,90 @@
+{
+  "title": "Jharkhand SSC JSSC ANM JANMCE Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **Jharkhand SSC JSSC ANM JANMCE**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-03-15",
+  "updateDate": "2026-03-15",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "ssc",
+    "jharkhand"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has issued the admit card / exam details for Jharkhand SSC JSSC ANM JANMCE. Download it from the official link below and carry a valid photo ID to…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **Jharkhand SSC JSSC ANM JANMCE**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://eadmitcard.threeapi.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam Notification",
+          "url": "https://jssc.jharkhand.gov.in/sites/default/files/JANMCE-%202025%20Notice%20for%20Examination%20Date%20and%20admit%20card.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download JANMCE Regular Notification",
+          "url": "https://examinationform.com/REG250809_JANMCE_2025/notification/JANMCE%20-2025%20Brochure%20Regular%20Vacancy_compressed.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download JANMCE Backlog Notification",
+          "url": "https://examinationform.com/REG250809_JANMCE_2025/notification/JANMCE%20-2025%20Brochure%20Backlog%20Vacancy_compressed.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://jssc.jharkhand.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Jharkhand SSC JSSC ANM JANMCE admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ]
+}

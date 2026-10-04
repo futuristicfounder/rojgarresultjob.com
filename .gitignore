@@ -35,3 +35,6 @@ sample screnshots/
 
 # private notes (never published)
 private/
+
+# local test secrets
+.dev.vars

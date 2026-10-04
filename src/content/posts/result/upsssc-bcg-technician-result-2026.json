@@ -1,0 +1,69 @@
+{
+  "title": "UPSSSC BCG Technician Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **UPSSSC BCG Technician** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-08",
+  "updateDate": "2026-06-08",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "upsssc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UPSSSC BCG Technician result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UPSSSC BCG Technician** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsssc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://upsssc.gov.in/Online_App/Results.aspx?ID=150&Result_Type=P&Exam_Code=5&Advt_Code=564&Dept_Code=552&Post_Code=1&OnlyIntview=No",
+          "style": "primary"
+        },
+        {
+          "label": "Download Document Upload Notice",
+          "url": "https://upsssc.gov.in/ViewPdf.aspx?DhWBI+4IjwLKXuDrwKylGpGpUkGlT9JPQUJzpmmdSu4=",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsssc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSSSC BCG Technician result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsssc.gov.in](https://upsssc.gov.in)."
+    }
+  ]
+}

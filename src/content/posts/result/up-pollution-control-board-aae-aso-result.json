@@ -1,0 +1,99 @@
+{
+  "title": "UP Pollution Control Board AAE ASO Result",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP Pollution Control Board AAE ASO** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-27",
+  "updateDate": "2026-06-27",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UP Pollution Control Board AAE ASO result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP Pollution Control Board AAE ASO** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "28/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "28/03/2026 (06:00 PM)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "28/03/2026 (06:00 PM)"
+        ],
+        [
+          "Admit Card Available",
+          "15/04/2026"
+        ],
+        [
+          "Exam Date",
+          "27/04/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (uppcb.up.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://uppcb.up.gov.in/downloadmedia/UploadNews/pdf/C_202606081954315636.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Exam Notice",
+          "url": "https://uppcb.up.gov.in/en/article/recruitment-alert",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://uppcb.up.gov.in/en",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP Pollution Control Board AAE ASO result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [uppcb.up.gov.in](https://uppcb.up.gov.in)."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "title": "Railway RRB Technician Grade III DV Admit Card 2026 for 6238 Post",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **Railway RRB Technician Grade III DV**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "6238 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-16",
+  "updateDate": "2026-06-16",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "rrb",
+    "railway"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has issued the admit card / exam details for Railway RRB Technician Grade III DV. Download it from the official link below and carry a valid photo…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **Railway RRB Technician Grade III DV**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download DV Admit Card",
+          "url": "https://rrb.digialm.com//EForms/configuredHtml/33128/98138/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Check Admit Card (Technician Grade I)",
+          "url": "https://rrb.digialm.com/EForms/configuredHtml/33128/98138/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Check Admit Card",
+          "url": "https://rrb.digialm.com/EForms/configuredHtml/33128/98139/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download Revised Exam Notice",
+          "url": "https://www.rrbjammu.nic.in/02-2025/CEN-02-2025_Revised_Tentative%20schedule_Hindi_250226.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://rrbpryj.gov.in/",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Application Notice",
+          "url": "https://rrbbhopal.gov.in/2025/Notice%20for%20application%20status_CEN%2002-2025(Technician)_English.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://www.rrbapply.gov.in/assets/forms/CEN_02_2025_Corrigendum_English.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://indianrailways.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Railway RRB Technician Grade III DV admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ]
+}

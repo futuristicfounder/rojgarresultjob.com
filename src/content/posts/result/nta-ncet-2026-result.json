@@ -1,0 +1,111 @@
+{
+  "title": "NTA NCET 2026 Result",
+  "category": "result",
+  "shortDesc": "The board has declared the **NTA NCET 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-04",
+  "updateDate": "2026-06-04",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the NTA NCET 2026 result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **NTA NCET 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "12/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10/03/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "11/03/2026"
+        ],
+        [
+          "Correction Window",
+          "12-14 March 2026"
+        ],
+        [
+          "Exam City Slip",
+          "09/04/2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "17-18 April 2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ],
+        [
+          "Answer Key",
+          "28/04/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (exams.nta.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://cnr.nic.in/Results26/ScoreV2/Login?apprefno=101642611",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/04/202604289997980.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://exams.nta.nic.in/ncet/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NTA NCET 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ]
+}

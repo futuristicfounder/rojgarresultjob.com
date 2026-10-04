@@ -50,6 +50,7 @@ const posts = defineCollection({
       salaryUnit: z.enum(['MONTH', 'YEAR', 'HOUR', 'DAY', 'WEEK']).default('MONTH'),
       employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'TEMPORARY', 'INTERN']).default('FULL_TIME'),
     }).prefault({}),
+    aiNote: z.string().default(''), // AI drafts: where it came from; empty once reviewed
     hinglish: z.string().default(''), // custom "Bhaiya-Didi ki Baat" note; empty = auto
     blocks: z.array(block).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),

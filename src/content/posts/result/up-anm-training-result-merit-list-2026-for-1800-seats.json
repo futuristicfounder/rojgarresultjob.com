@@ -1,0 +1,91 @@
+{
+  "title": "UP ANM Training Result / Merit List 2026 for 1800 Seats",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP ANM Training** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-18",
+  "updateDate": "2026-09-18",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UP ANM Training result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP ANM Training** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01/07/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "31/07/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "31/07/2026"
+        ],
+        [
+          "Merit List",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (training.dgmhup.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result / Merit List",
+          "url": "https://training.dgmhup.in/NotificationUpload/16776-2026-Sep-14-19-1-9.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Short Notice",
+          "url": "https://training.dgmhup.in/ANM/ANMAddds.jpg",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://training.dgmhup.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP ANM Training result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [training.dgmhup.in](https://training.dgmhup.in)."
+    }
+  ]
+}

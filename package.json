@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "seed": "node scripts/seed.mjs",
+    "import": "node scripts/import-starter.mjs",
     "icons": "node scripts/gen-icons.mjs",
     "deploy": "astro build && wrangler deploy"
   },

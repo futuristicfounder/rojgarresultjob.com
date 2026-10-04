@@ -1,0 +1,71 @@
+{
+  "title": "HPSC Haryana Civil Service Mains Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **HPSC Haryana Civil Service Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-17",
+  "updateDate": "2026-09-17",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "hpsc",
+    "haryana"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the HPSC Haryana Civil Service Mains result. Candidates can check it with their roll number / registration details using the official…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **HPSC Haryana Civil Service Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Mains Result",
+          "url": "https://hpsc.gov.in/Portals/0/Mains_Result_HCS_17_09_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://hpsc.gov.in/Portals/0/Result_Pre_HCS_04_05_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://hpsc.gov.in/en-us/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HPSC Haryana Civil Service Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ]
+}

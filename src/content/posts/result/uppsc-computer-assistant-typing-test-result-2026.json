@@ -1,0 +1,80 @@
+{
+  "title": "UPPSC Computer Assistant Typing Test Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **UPPSC Computer Assistant Typing Test** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-01",
+  "updateDate": "2026-09-01",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "uppsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UPPSC Computer Assistant Typing Test result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UPPSC Computer Assistant Typing Test** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Typing Test Result",
+          "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagnM8dHr1ViOntnYEIbsWebC",
+          "style": "primary"
+        },
+        {
+          "label": "Computer Typing Test Exam Date Notice",
+          "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBaglP18XMjN55aOcwfMGOQ4T+",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://uppsc.up.nic.in/Open_PDF.aspx?I4PnQ0tBagnHigxqsg5JA72oQYS2W/eM",
+          "style": "primary"
+        },
+        {
+          "label": "Exam Notice",
+          "url": "https://uppsc.up.nic.in/Open_PDF_DB.aspx?I4PnQ0tBagmIqec6cDg6BSqpbcmyY5tO",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://uppsc.up.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPPSC Computer Assistant Typing Test result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ]
+}

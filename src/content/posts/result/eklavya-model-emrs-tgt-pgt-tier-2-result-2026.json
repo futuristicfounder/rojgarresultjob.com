@@ -1,0 +1,109 @@
+{
+  "title": "EkLavya Model EMRS TGT PGT Tier 2 Result 2026 for 7267 Post",
+  "category": "result",
+  "shortDesc": "The board has declared the **EkLavya Model EMRS TGT PGT Tier 2** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "7267 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-17",
+  "updateDate": "2026-09-17",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the EkLavya Model EMRS TGT PGT Tier 2 result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **EkLavya Model EMRS TGT PGT Tier 2** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "19/09/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "28/10/2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "28/10/2025"
+        ],
+        [
+          "Correction Window",
+          "As Per Schedule"
+        ],
+        [
+          "Admit Card Available",
+          "19-03-2026"
+        ],
+        [
+          "Exam Date",
+          "13-14 & 21 December 2025"
+        ],
+        [
+          "Answer Key",
+          "05-01-2026"
+        ],
+        [
+          "Tier II Exam",
+          "22 to 25 March 2026"
+        ],
+        [
+          "Result Declared",
+          "03/09/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nests.tribal.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Tier 2 Result",
+          "url": "https://examinationservices.nic.in/recsys2025/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ5JDNNIP7I8JbNwGOl976uPeIvr9X7G7iVESmo7y1L6",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://nests.tribal.gov.in/WriteReadData/RTF1984/1760076918.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nests.tribal.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the EkLavya Model EMRS TGT PGT Tier 2 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nests.tribal.gov.in](https://nests.tribal.gov.in)."
+    }
+  ]
+}

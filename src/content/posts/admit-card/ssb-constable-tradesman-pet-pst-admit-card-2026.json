@@ -1,0 +1,114 @@
+{
+  "title": "SSB Constable Tradesman PET / PST Admit Card 2026 for 827 Post",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "827 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-08-08",
+  "updateDate": "2026-08-08",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has issued the admit card / exam details for SSB Constable Tradesman PET / PST. Download it from the official link below and carry a valid photo…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "21/03/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "04/05/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "04/05/2026"
+        ],
+        [
+          "Correction Window",
+          "06/05/2026 to 08/05/2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "As Per Schedule"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ],
+        [
+          "PET / PST Exam Date",
+          "3rd Week Aug 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (recruitment.ssb.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download PET / PST Admit Card",
+          "url": "https://applyssb.com/ssb_ct_si_pet_admitcards_26_v2/applicationAfterIndex",
+          "style": "primary"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://tinyurl.com/yc4jbra5",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://recruitment.ssb.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the SSB Constable Tradesman PET / PST admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [recruitment.ssb.gov.in](https://recruitment.ssb.gov.in)."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "title": "UP Police Home Guard Final Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP Police Home Guard Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-03",
+  "updateDate": "2026-10-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police",
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UP Police Home Guard Final result. Candidates can check it with their roll number / registration details using the official link…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP Police Home Guard Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "17/11/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "17/12/2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "17/12/2025"
+        ],
+        [
+          "Correction Window",
+          "18-21 December 2025"
+        ],
+        [
+          "OMR Sheet Date",
+          "05/02/2026"
+        ],
+        [
+          "Exam City Slip",
+          "18/04/2026"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Exam Date",
+          "25-27 April 2026"
+        ],
+        [
+          "DV Exam Date",
+          "13 July to 07 August 2026"
+        ],
+        [
+          "PET / PST Exam Date Start",
+          "15 September 2026"
+        ],
+        [
+          "Result Declared",
+          "Notified Soon"
+        ],
+        [
+          "Admit Card Available",
+          "13 September 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://www.hgupexam2025.com/hg25finalresults/loginpage.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Result Notice",
+          "url": "https://uppbpb.gov.in/FilesUploaded/Notice/HG_03-10-2026d59cc153-9562-47ee-a56a-a1eede0e6ef0.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download PET New Exam Notice",
+          "url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig1_1109202654e5f4ec-372d-40e6-8235-26f9fe33e93c.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download PET Exam Postponed Notice",
+          "url": "https://uppbpb.gov.in/FilesUploaded/Notice/img20260910_18171661ce805421-8a73-42d8-b67d-a6b908ba80fb.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download PET Re-Exam Notice",
+          "url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig1_0309269f58baac-9dc8-47e6-8130-9a425f55cf39.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download DV Exam Notice",
+          "url": "https://uppbpb.gov.in/FilesUploaded/Notice/Adobe%20Scan%2003%20Jul%2020261c2ecd3e-3cf7-422d-a444-03257954855b.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://uppbpb.gov.in/Home/Result",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://www.hgupexam2025.com/hg2025finalkey/Login.aspx",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP Police Home Guard Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ]
+}

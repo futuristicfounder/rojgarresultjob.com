@@ -1,0 +1,139 @@
+{
+  "title": "UPSC ISS, IES Result 2026 for 44 Post",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission** has declared the **UPSC ISS, IES** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission",
+  "vacancy": "44",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-08-04",
+  "updateDate": "2026-08-04",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Union Public Service Commission has declared the UPSC ISS, IES result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission** has declared the **UPSC ISS, IES** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Union Public Service Commission"
+        ],
+        [
+          "Post Name",
+          "Indian Economic Service (IES) & Indian Statistical Service (ISS)"
+        ],
+        [
+          "Total Vacancy",
+          "44"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "upsc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "03/03/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "03/03/2026"
+        ],
+        [
+          "Admit Card Available",
+          "13/06/2026"
+        ],
+        [
+          "Exam Date",
+          "19/06/2026"
+        ],
+        [
+          "Answer Key",
+          "24/06/2026"
+        ],
+        [
+          "Result Declared",
+          "04/08/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download ISS Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-RollList-ISS-Exam-26-Engl-040826.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download ISS Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-NameList-ISS-Exam-26-Engl-040826.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download IES Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-RollList-IES-Exam-26-Engl-040826.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download IES Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-NameList-IES-Exam-26-Engl-040826.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC ISS, IES result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ]
+}

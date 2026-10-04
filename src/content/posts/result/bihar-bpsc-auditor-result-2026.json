@@ -1,0 +1,105 @@
+{
+  "title": "Bihar BPSC Auditor Result 2026 for 102 Post",
+  "category": "result",
+  "shortDesc": "The board has declared the **Bihar BPSC Auditor** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "102 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-08-22",
+  "updateDate": "2026-08-22",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "bpsc",
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the Bihar BPSC Auditor result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **Bihar BPSC Auditor** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "05/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "26/02/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "26/02/2026"
+        ],
+        [
+          "Admit Card Available",
+          "28 June 2026"
+        ],
+        [
+          "Exam Date",
+          "05/07/2026"
+        ],
+        [
+          "Result Declared",
+          "22/08/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bpsc.bihar.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download OMR Sheet Notice",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-092026-Auditor-OMR-Upload_BPSC-20260805-3am5u2.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-092026-Auditor-Pre-Exam.-Invitation-of-Objection_BPSC-20260713-ta2rup.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Admit Card/Exam Date Notice",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-092026-Admit-Card_BPSC-20260624-1jd09r.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bpsc.bihar.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Bihar BPSC Auditor result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bpsc.bihar.gov.in](https://bpsc.bihar.gov.in)."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "title": "SSC Stenographer Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "The board has published the **SSC Stenographer** answer key. Match your responses and calculate your expected score.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-23",
+  "updateDate": "2026-09-23",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "ssc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has published the SSC Stenographer answer key. Match your responses and calculate your expected score.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "The board has published the **SSC Stenographer** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24/04/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "15/05/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16/05/2026"
+        ],
+        [
+          "Correction Window",
+          "20-21 May 2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "09-15 Sep 2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (ssc.gov.in) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Answer Key",
+          "url": "https://ssc.gov.in/login",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/AnswerKeys/Approved_WriteUp_23092026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Revised Exam Date Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Steno_2026_Dates_31082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam City Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_31082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Date Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_12082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ssc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the SSC Stenographer answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ssc.gov.in](https://ssc.gov.in)."
+    }
+  ]
+}

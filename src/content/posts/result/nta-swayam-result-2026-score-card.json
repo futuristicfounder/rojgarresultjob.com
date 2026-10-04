@@ -1,0 +1,108 @@
+{
+  "title": "NTA SWAYAM Result 2026 : Score Card",
+  "category": "result",
+  "shortDesc": "**National Testing Agency** has declared the **NTA SWAYAM** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "National Testing Agency",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-07-16",
+  "updateDate": "2026-07-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "National Testing Agency has declared the NTA SWAYAM result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**National Testing Agency** has declared the **NTA SWAYAM** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "National Testing Agency"
+        ],
+        [
+          "Job Location",
+          "All India"
+        ],
+        [
+          "Official Website",
+          "exams.nta.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Organization Name",
+          "National Testing Agency"
+        ],
+        [
+          "Name of the Examination",
+          "NTA Swayam Result"
+        ],
+        [
+          "Result Declared",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "https://exams.nta.nic.in/swayam/"
+        ],
+        [
+          "Location",
+          "All India"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (exams.nta.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result / Score Card",
+          "url": "https://cnr.nic.in/Results26/SWAYAM/Login?apprefno=101562612",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://exams.nta.nic.in/swayam/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NTA SWAYAM result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ]
+}

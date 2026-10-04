@@ -1,84 +1,73 @@
 {
   "title": "NEET PG Result 2026",
   "category": "result",
-  "org": "NBEMS",
+  "shortDesc": "The board has declared the **NEET PG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
   "vacancy": "",
-  "keyDate": "2026-09-28",
-  "expiryDate": "2026-11-27",
-  "publishDate": "2026-09-28",
-  "updateDate": "2026-09-28",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-24",
+  "updateDate": "2026-09-24",
   "status": "published",
   "featured": false,
   "ticker": false,
-  "tags": [
-    "neet"
-  ],
+  "tags": [],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "",
-  "shortDesc": "**NBEMS** — NEET PG Result 2026. Read the details, important dates and the direct link below.",
+  "seoDesc": "The board has declared the NEET PG result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Result Status",
-      "body": "NEET PG Result 2026 is now available. Check full details and the direct link below."
+      "body": "The board has declared the **NEET PG** result. Candidates can check it with their roll number / registration details using the official link below."
     },
     {
       "type": "table",
-      "title": "Overview",
+      "title": "Important Dates",
       "rows": [
         [
-          "Organization",
-          "NBEMS"
+          "Application Begin",
+          "01/07/2026"
         ],
         [
-          "Exam Name",
-          "NEET PG"
+          "Last Date for Apply Online",
+          "21/07/2026"
         ],
         [
-          "Official Website",
-          "https://example.gov.in"
-        ]
-      ]
-    },
-    {
-      "type": "table",
-      "title": "Cut-off Marks",
-      "rows": [
-        [
-          "#Category",
-          "#Cut-off"
+          "Last Date Pay Exam Fee",
+          "21/07/2026"
         ],
         [
-          "General",
-          "68.42"
+          "Correction Window",
+          "25/07/2026 to 28/07/2026"
         ],
         [
-          "OBC",
-          "64.10"
+          "Exam City Slip",
+          "11/08/2026"
         ],
         [
-          "EWS",
-          "62.75"
+          "Exam Date",
+          "30/08/2026"
         ],
         [
-          "SC",
-          "55.30"
+          "Admit Card Available",
+          "25/08/2026"
         ],
         [
-          "ST",
-          "49.80"
+          "Result Declared",
+          "30/09/2026"
         ]
       ]
     },
     {
       "type": "steps",
-      "title": "How to Check",
+      "title": "How to Check Result",
       "items": [
-        "Visit the official website.",
-        "Click on the **Check Result** link.",
-        "Enter your registration number and date of birth.",
-        "Download and save a copy."
+        "Open the official website (nbe.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
       ]
     },
     {
@@ -86,18 +75,8 @@
       "title": "Important Links",
       "items": [
         {
-          "label": "Check Result",
-          "url": "https://example.gov.in",
-          "style": "primary"
-        },
-        {
-          "label": "Official Notice",
-          "url": "https://example.gov.in",
-          "style": "pdf"
-        },
-        {
           "label": "Official Website",
-          "url": "https://example.gov.in",
+          "url": "https://nbe.edu.in/",
           "style": "secondary"
         }
       ]
@@ -105,12 +84,12 @@
   ],
   "faqs": [
     {
-      "q": "When was NEET PG Result 2026 released?",
-      "a": "It was released on **28/09/2026**."
+      "q": "How can I check the NEET PG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
     },
     {
-      "q": "Where can I check it?",
-      "a": "On the official website. The direct link is given in the Important Links section."
+      "q": "What is the official website?",
+      "a": "The official website is [nbe.edu.in](https://nbe.edu.in)."
     }
   ]
 }

@@ -1,0 +1,117 @@
+{
+  "title": "UP Polytechnic JEECUP 2026 Allotment Result",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP Polytechnic JEECUP 2026 Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-07-01",
+  "updateDate": "2026-07-01",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UP Polytechnic JEECUP 2026 Allotment result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP Polytechnic JEECUP 2026 Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "15/01/2026"
+        ],
+        [
+          "Last Date Extended",
+          "17/05/2026 Date Extended"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "17/05/2026 Date Extended"
+        ],
+        [
+          "Correction Window",
+          "All Ready Started"
+        ],
+        [
+          "Admit Card Available",
+          "27/05/2026"
+        ],
+        [
+          "Exam Date",
+          "02-09 June 2026"
+        ],
+        [
+          "Answer Key",
+          "11 June 2026"
+        ],
+        [
+          "Result Declared",
+          "19/06/2026"
+        ],
+        [
+          "Counseling Start",
+          "25/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Allotment Result Round 1",
+          "url": "https://admissions.nic.in/JEECUP/Applicant/root/Home.aspx?enc=89xw0ctRCXfaXHy3CACizC/iTtGlQ2gr3PqkYz7lYP3WNix3RnTHPpSWAVqmrvvIBdko3G7a8E156H8okrXF3g==",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result / Rank Card",
+          "url": "https://jeecup.admissions.nic.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Flow Guide Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s325db67c5657914454081c6a18e93d6dd/uploads/2026/06/20260611797062998.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Date Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s325db67c5657914454081c6a18e93d6dd/uploads/2026/05/20260512375048631.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s325db67c5657914454081c6a18e93d6dd/uploads/2026/04/202604301156108716.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP Polytechnic JEECUP 2026 Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ]
+}

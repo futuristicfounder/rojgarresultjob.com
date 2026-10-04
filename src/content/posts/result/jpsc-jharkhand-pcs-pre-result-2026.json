@@ -1,0 +1,108 @@
+{
+  "title": "JPSC Jharkhand PCS Pre Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **JPSC Jharkhand PCS Pre** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-07-03",
+  "updateDate": "2026-07-03",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "jharkhand"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the JPSC Jharkhand PCS Pre result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **JPSC Jharkhand PCS Pre** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "31/01/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "20/02/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "20/02/2026"
+        ],
+        [
+          "Exam City Slip",
+          "08/04/2026"
+        ],
+        [
+          "Admit Card Available",
+          "14/04/2026"
+        ],
+        [
+          "Exam Date",
+          "19/04/2026"
+        ],
+        [
+          "Result Declared",
+          "02/07/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (jpsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Pre Result",
+          "url": "https://jpsc.gov.in/data/Press_Release_and_P.T_Result_01_26_dated_02_07_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download New Exam Notice",
+          "url": "https://jpsc.gov.in/data/Notice_01_2026_dtd_07_04_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_and_Instructions_01_26_dated_28_03_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.jpsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the JPSC Jharkhand PCS Pre result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jpsc.gov.in](https://jpsc.gov.in)."
+    }
+  ]
+}

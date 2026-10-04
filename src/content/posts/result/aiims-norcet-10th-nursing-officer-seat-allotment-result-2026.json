@@ -1,0 +1,107 @@
+{
+  "title": "AIIMS NORCET 10th Nursing Officer Seat Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **AIIMS NORCET 10th Nursing Officer Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-15",
+  "updateDate": "2026-06-15",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "aiims"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the AIIMS NORCET 10th Nursing Officer Seat Allotment result. Candidates can check it with their roll number / registration details…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **AIIMS NORCET 10th Nursing Officer Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "16/03/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16/03/2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "11/04/2026"
+        ],
+        [
+          "Result Declared",
+          "16/04/2026"
+        ],
+        [
+          "Mains Exam Date",
+          "30/04/2026"
+        ],
+        [
+          "Mains Exam Result Declared Date",
+          "11/05/2026"
+        ],
+        [
+          "Seat Allotment Result Date",
+          "15/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Seat Allotment Result",
+          "url": "https://rrpdocuments.aiimsexams.ac.in/1781415596150-753635682.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20260615%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260615T042005Z&X-Amz-Expires=18000&X-Amz-Signature=a73c19d9b9bd33757073f5c79e4c3763145876d24615b761d9a9ac268d5034f8&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://rrpdocuments.aiimsexams.ac.in/1778587049459-277668582.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20260512%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260512T143345Z&X-Amz-Expires=18000&X-Amz-Signature=6151056793005c6f40ece0b90213a69c69f833b61253c5612b9dcdb1a7b8900d&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://rrpdocuments.aiimsexams.ac.in/1776342440863-355824347.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVRUVRLXWMSLVSAP7%2F20260416%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260416T140022Z&X-Amz-Expires=18000&X-Amz-Signature=ffd50f2d40f0f32f06d4ad987678b5236d0e6f761f172eaf7dd2389cfa29d8d3&X-Amz-SignedHeaders=host&response-content-type=application%2Fpdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AIIMS NORCET 10th Nursing Officer Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ]
+}

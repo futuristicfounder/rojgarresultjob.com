@@ -1,0 +1,102 @@
+{
+  "title": "UP GNM Entrance Exam UPGET Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP GNM Entrance Exam UPGET Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-29",
+  "updateDate": "2026-06-29",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UP GNM Entrance Exam UPGET Allotment result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP GNM Entrance Exam UPGET Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "29/04/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "26/05/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "26/05/2026"
+        ],
+        [
+          "Correction Window",
+          "19-26 May 2026"
+        ],
+        [
+          "Exam City Slip",
+          "09/06/2026"
+        ],
+        [
+          "Admit Card Available",
+          "13/06/2026"
+        ],
+        [
+          "Exam Date",
+          "16/06/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (abvmuup.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Round 1 Allotment Result",
+          "url": "https://www.abvmucet26.co.in/entrance2026/login?form=6",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://abvmuup.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP GNM Entrance Exam UPGET Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [abvmuup.edu.in](https://abvmuup.edu.in)."
+    }
+  ]
+}

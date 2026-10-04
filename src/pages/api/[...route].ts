@@ -6,6 +6,9 @@ import { commitChanges, buildStatus, type Change } from '../../lib/server/github
 import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
+import { getConfig, getState, runWatch, saveConfig } from '../../lib/server/ai/watch';
+import { draftFromUrl } from '../../lib/server/ai/draft';
+import { availableProviders, type AiBinding } from '../../lib/server/ai/llm';
 
 export const prerender = false;
 
@@ -20,6 +23,9 @@ const env = cfEnv as unknown as {
   MEDIA_BASE?: string;
   GOOGLE_SA_KEY?: string;
   ONESIGNAL_API_KEY?: string;
+  AI?: AiBinding;
+  GEMINI_API_KEY?: string;
+  OPENROUTER_API_KEY?: string;
 };
 
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -132,6 +138,26 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         if (!key?.startsWith('_contact/') || !env.MEDIA) return json({ error: 'Bad key' }, 400);
         await env.MEDIA.delete(key);
         return json({ ok: true });
+      }
+
+      /* ---------- AI automation ---------- */
+      case 'GET ai': {
+        const [config, state] = await Promise.all([getConfig(env), getState(env)]);
+        const { seen, retries, ...rest } = state;
+        return json({ config, state: { ...rest, seenCount: seen.length, retrying: Object.keys(retries).length }, providers: availableProviders(env) });
+      }
+      case 'POST ai/config':
+        return json({ config: await saveConfig(env, await request.json()) });
+      case 'POST ai/run': {
+        const { test } = (await request.json().catch(() => ({}))) as { test?: boolean };
+        return json(await runWatch(env, 'manual', { test }));
+      }
+      case 'POST ai/draft': {
+        // Paste any official link → filled draft returned to the editor (nothing is saved until you click Save)
+        const b = (await request.json()) as { url?: string; category?: string };
+        if (!b.url) return json({ error: 'Paste a link first' }, 400);
+        const cfg = await getConfig(env);
+        return json(await draftFromUrl(env, cfg.llm, { url: b.url.trim(), category: (b.category || '') as any }));
       }
 
       case 'POST cleanup':

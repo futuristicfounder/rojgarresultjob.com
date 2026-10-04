@@ -1,0 +1,101 @@
+{
+  "title": "BPSSC Bihar Police Havildar Clerk Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **BPSSC Bihar Police Havildar Clerk** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-25",
+  "updateDate": "2026-06-25",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "police",
+    "clerk",
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the BPSSC Bihar Police Havildar Clerk result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **BPSSC Bihar Police Havildar Clerk** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "02/01/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "02/02/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "02/02/2026"
+        ],
+        [
+          "Admit Card Available",
+          "25/05/2026"
+        ],
+        [
+          "Exam Date",
+          "10/06/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bpssc.bihar.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://bpssc.bihar.gov.in/Notices/Result_Written_24062026_Publish.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Date Notice",
+          "url": "https://bpssc.bihar.gov.in/Notices/Notice%20for%20E-Admit%20Card%20(Website).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bpssc.bihar.gov.in/A-HG.htm",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the BPSSC Bihar Police Havildar Clerk result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bpssc.bihar.gov.in](https://bpssc.bihar.gov.in)."
+    }
+  ]
+}

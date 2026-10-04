@@ -59,5 +59,9 @@ export const api = {
 
   messages: (): Promise<{ messages: any[] }> => (DEV ? Promise.resolve({ messages: [] }) : req('/api/messages')),
   deleteMessage: (key: string) => req(`/api/messages?key=${encodeURIComponent(key)}`, { method: 'DELETE' }),
+  ai: () => req('/api/ai'),
+  aiConfig: (cfg: unknown) => post('/api/ai/config', cfg),
+  aiRun: (test: boolean) => post('/api/ai/run', { test }),
+  aiDraft: (url: string, category: string) => post('/api/ai/draft', { url, category }),
   cleanup: () => (DEV ? Promise.reject(new Error('Cleanup runs only on the live site (daily cron).')) : post('/api/cleanup', {})),
 };

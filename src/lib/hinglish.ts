@@ -36,7 +36,7 @@ export const CAT_HG: Record<CategoryKey, { dateLabel: string; intro: string }> =
 
 /* ---------------- Site-wide strings ---------------- */
 export const HG = {
-  heroEyebrow: '🇮🇳 Sarkari naukri ka sabse fast adda',
+  heroEyebrow: '🇮🇳 Fast aur Free Sarkari Result portal',
   heroTitle: 'Ek bhi <span class="grad-text">Sarkari Job</span>, Admit Card ya Result ab miss nahi hoga.',
   tagline:
     'Last date kisi ka wait nahi karti dost! Har nayi vacancy, admit card, result aur answer key — aate hi sabse pehle yahin, direct official link ke saath. Bilkul free 😎',

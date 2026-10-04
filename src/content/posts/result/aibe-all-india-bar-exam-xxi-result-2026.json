@@ -1,0 +1,105 @@
+{
+  "title": "AIBE All India Bar Exam XXI Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **AIBE All India Bar Exam XXI** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-07-18",
+  "updateDate": "2026-07-18",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the AIBE All India Bar Exam XXI result. Candidates can check it with their roll number / registration details using the official link…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **AIBE All India Bar Exam XXI** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "30/04/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "01/05/2026"
+        ],
+        [
+          "Correction Window",
+          "03/05/2026"
+        ],
+        [
+          "Exam Date",
+          "07/06/2026"
+        ],
+        [
+          "Admit Card Available",
+          "22/05/2026"
+        ],
+        [
+          "Answer Key",
+          "10/07/2026"
+        ],
+        [
+          "Result Declared",
+          "18/07/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (allindiabarexamination.com) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://aibe.digivarsity.online/WebApp/Forms/UserAuthentication.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://www.allindiabarexamination.com/img/Final%20Answer%20Key_AIBE%20XXI.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.allindiabarexamination.com/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AIBE All India Bar Exam XXI result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [allindiabarexamination.com](https://allindiabarexamination.com)."
+    }
+  ]
+}

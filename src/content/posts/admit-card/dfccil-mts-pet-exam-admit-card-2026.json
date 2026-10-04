@@ -1,0 +1,98 @@
+{
+  "title": "DFCCIL MTS PET Exam Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **DFCCIL MTS PET Exam**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-03-11",
+  "updateDate": "2026-03-11",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "mts"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has issued the admit card / exam details for DFCCIL MTS PET Exam. Download it from the official link below and carry a valid photo ID to the centre.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **DFCCIL MTS PET Exam**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (dfccil.com) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download MTS PET Admit Card",
+          "url": "https://cdn.digialm.com/EForms/configuredHtml/1258/91218/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download MTS PET Exam Notice & Schedule",
+          "url": "https://dfccil.com/upload/PET-schedule-notice-with-annexures_XG8J.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Stage 2 Marks Notice",
+          "url": "https://dfccil.com/upload/Notice-for-Score-Card-all-posts_SBRX.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Stage 2 Exam Notification",
+          "url": "https://dfccil.com/upload/Final-Notice-for-Admin-card-stage-2-(1)_MLSL.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://dfccil.com/upload/Objection-Mgmt-Notice-(1)_YXQ4.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://dfccil.com/upload/Advertisement-2024-(09-01-2025-Final)-updated-Link_KFYD.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://dfccil.com/Carrer/index?Id=1",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the DFCCIL MTS PET Exam admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dfccil.com](https://dfccil.com)."
+    }
+  ]
+}

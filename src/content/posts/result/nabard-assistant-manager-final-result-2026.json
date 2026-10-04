@@ -1,0 +1,87 @@
+{
+  "title": "Nabard Assistant Manager Final Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **Nabard Assistant Manager Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-05-06",
+  "updateDate": "2026-05-06",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the Nabard Assistant Manager Final result. Candidates can check it with their roll number / registration details using the official…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **Nabard Assistant Manager Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nabard.org) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://tinyurl.com/y5sdpsnd",
+          "style": "primary"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/150251483Grade%20A%20(RDBS)%20-%202025%20-%20List%20of%20Roll%20Nos%20of%20Shortlisted%20Candidates.pdf?csrt=350253959644818011",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/1631465395Grade%20A%20(Legal)%20-%202025%20-%20List%20of%20Roll%20Nos%20of%20Shortlisted%20Candidates.pdf?csrt=350253959644818011",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/617420800Grade%20A%20(Protocol%20&%20Security)%20-%202025%20-%20List%20of%20Roll%20Nos%20of%20Shortlisted%20Candidates.pdf?csrt=350253959644818011",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/1401263324Grade%20A%20-%202025%20-%20Prelims%20Result%20(RDBS,Legal)%20(1).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/1401263354Grade%20A%20-%20PSS%20-%202025%20-%20Online%20Exam%20Result%20(1).pdf?csrt=1107367882441839351",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Nabard Assistant Manager Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nabard.org](https://nabard.org)."
+    }
+  ]
+}

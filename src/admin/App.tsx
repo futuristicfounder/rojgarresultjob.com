@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import { api, applyChanges, DEV, type Change, type FileRec } from './api';
 import { Btn, Ico } from './ui';
 import { Editor } from './Editor';
+import { AiPanel } from './AiPanel';
 import { Dashboard } from './Dashboard';
 import { PostList } from './PostList';
 import { HomeEditor, PagesEditor, SettingsEditor } from './SiteEditors';
@@ -18,10 +19,11 @@ const CAT_WORDS: Record<CategoryKey, string[]> = {
 };
 import type { CategoryKey } from '../lib/categories';
 
-export type View = 'dashboard' | 'posts' | 'home' | 'pages' | 'media' | 'messages' | 'settings';
+export type View = 'dashboard' | 'posts' | 'ai' | 'home' | 'pages' | 'media' | 'messages' | 'settings';
 const NAV: { v: View; label: string; icon: string }[] = [
   { v: 'dashboard', label: 'Dashboard', icon: 'gauge' },
   { v: 'posts', label: 'Posts', icon: 'list' },
+  { v: 'ai', label: 'AI Automation', icon: 'sparkles' },
   { v: 'home', label: 'Homepage', icon: 'layout-grid' },
   { v: 'pages', label: 'Pages', icon: 'file-text' },
   { v: 'media', label: 'Media / PDFs', icon: 'image' },
@@ -165,6 +167,10 @@ function Shell({ onLogout }: { onLogout: () => void }) {
               onEdit={(f) => setEditing({ path: f.path, data: f.data })}
               onDuplicate={duplicate}
               onStage={(ch) => { stage(...ch); flash(`Queued ${ch.length} change(s)`); }} />
+          ) : view === 'ai' ? (
+            <AiPanel posts={posts}
+              onOpenDraft={(data) => setEditing({ path: null, data })}
+              onEdit={(f) => setEditing({ path: f.path, data: f.data })} />
           ) : view === 'home' ? (
             <HomeEditor settings={settings} posts={posts} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Homepage saved to queue'); }} />
           ) : view === 'pages' ? (

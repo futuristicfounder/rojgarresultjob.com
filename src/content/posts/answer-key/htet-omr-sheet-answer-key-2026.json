@@ -1,0 +1,110 @@
+{
+  "title": "HTET OMR Sheet Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "The board has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-01",
+  "updateDate": "2026-09-01",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has published the HTET OMR Sheet answer key. Match your responses and calculate your expected score.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "The board has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24/12/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "04/01/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "04/01/2026"
+        ],
+        [
+          "Correction Window",
+          "04-05 January 2026"
+        ],
+        [
+          "Admit Card Available",
+          "01 July 2026"
+        ],
+        [
+          "Exam Date",
+          "04-05 July 2026"
+        ],
+        [
+          "Answer Key",
+          "06/07/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (bseh.org.in) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://htet.eapplynow.com/HTETApp25/Pages/Answer2Key1Login07.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key",
+          "url": "https://htet.eapplynow.com/HTETApp25/Pages/Answer1Key0Login07.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Download Admit Card Notice",
+          "url": "https://bseh.org.in/uploads/files/378893c2b465f38477b4d0684dc8b229.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bseh.org.in/home",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the HTET OMR Sheet answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bseh.org.in](https://bseh.org.in)."
+    }
+  ]
+}

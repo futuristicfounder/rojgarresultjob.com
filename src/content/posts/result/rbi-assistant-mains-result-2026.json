@@ -1,0 +1,115 @@
+{
+  "title": "RBI Assistant Mains Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **RBI Assistant Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-24",
+  "updateDate": "2026-09-24",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the RBI Assistant Mains result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **RBI Assistant Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10/03/2026 (Extended)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "10/03/2026"
+        ],
+        [
+          "Correction Window",
+          "14-15 March 2026"
+        ],
+        [
+          "Admit Card Available",
+          "02/04/2026"
+        ],
+        [
+          "Exam Date",
+          "11/04/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ],
+        [
+          "Mains Admit Card",
+          "27/05/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (opportunities.rbi.org.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Mains Result",
+          "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/03ASSISTANT2025_24092026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Marks",
+          "url": "https://ibpsreg.ibps.in/rbiafeb26/scda_jul26/login.php?appid=f19af99ea9ac5529cb603f7e8eadcba9",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://rbidocs.rbi.org.in/rdocs/content/pdfs/DISPLAY_PRT25052026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4930",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RBI Assistant Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [opportunities.rbi.org.in](https://opportunities.rbi.org.in)."
+    }
+  ]
+}

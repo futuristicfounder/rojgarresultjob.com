@@ -1,0 +1,105 @@
+{
+  "title": "MPESB Group 5 Various Post Result 2026 for 291 Post",
+  "category": "result",
+  "shortDesc": "The board has declared the **MPESB Group 5 Various Post** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "291 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-10",
+  "updateDate": "2026-06-10",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the MPESB Group 5 Various Post result. Candidates can check it with their roll number / registration details using the official link…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **MPESB Group 5 Various Post** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16/03/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "30/03/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "27/03/2026"
+        ],
+        [
+          "Correction Window",
+          "04/04/2026"
+        ],
+        [
+          "Admit Card Available",
+          "10-04-2026"
+        ],
+        [
+          "Exam Date",
+          "15/04/2026"
+        ],
+        [
+          "Answer Key",
+          "24/04/2026"
+        ],
+        [
+          "Result Declared",
+          "10/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (esb.mp.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://esb.mp.gov.in/results/RESULT_26/Group5_StaffNurse_RES26/default_Results.htm",
+          "style": "primary"
+        },
+        {
+          "label": "Download New Notice",
+          "url": "https://esb.mp.gov.in/Advertisement/ADV_2026/Group5_2026_Notice_13032026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://esb.mp.gov.in/e_default.html",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the MPESB Group 5 Various Post result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [esb.mp.gov.in](https://esb.mp.gov.in)."
+    }
+  ]
+}

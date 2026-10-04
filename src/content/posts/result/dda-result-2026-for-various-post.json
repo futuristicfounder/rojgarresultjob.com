@@ -1,0 +1,101 @@
+{
+  "title": "DDA Result 2026 for Various Post",
+  "category": "result",
+  "shortDesc": "**Delhi Development Authority** has declared the **DDA** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Delhi Development Authority",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-07",
+  "updateDate": "2026-09-07",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Delhi Development Authority has declared the DDA result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Delhi Development Authority** has declared the **DDA** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Delhi Development Authority"
+        ],
+        [
+          "Official Website",
+          "dda.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Organization Name",
+          "Delhi Development Authority"
+        ],
+        [
+          "Name of the Examination",
+          "DDA"
+        ],
+        [
+          "Year",
+          "2026"
+        ],
+        [
+          "Category",
+          "Result"
+        ],
+        [
+          "Status",
+          "Link Activate"
+        ],
+        [
+          "Official Website",
+          "https://dda.gov.in/"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (dda.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://dda.gov.in/latest-jobs",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DDA result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dda.gov.in](https://dda.gov.in)."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "HSSC Haryana Police Constable PMT PST Result for 5500 Post",
+  "category": "result",
+  "shortDesc": "The board has declared the **HSSC Haryana Police Constable PMT PST** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "5500 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-11",
+  "updateDate": "2026-06-11",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "police",
+    "haryana"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the HSSC Haryana Police Constable PMT PST result. Candidates can check it with their roll number / registration details using the…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **HSSC Haryana Police Constable PMT PST** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16/03/2026 (Re-Open)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "19/03/2026 (Re-Open)"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "As Per Schedule"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (hssc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result PMT PST",
+          "url": "https://hssc.gov.in/file/ac1f23cd-9d9c-1328-819e-b4bc1527004d/publicNotice",
+          "style": "primary"
+        },
+        {
+          "label": "Result List for Physical Measurement Test (PMT)",
+          "url": "https://hssc.gov.in/file/ac1f23cd-9d97-1006-819d-97f0b7070003/result",
+          "style": "primary"
+        },
+        {
+          "label": "Physical Measurement Test (PMT) Notice",
+          "url": "https://hssc.gov.in/file/ac1f23cd-9cf7-1335-819d-5748ab090003/publicNotice",
+          "style": "pdf"
+        },
+        {
+          "label": "Re Open Notice",
+          "url": "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819c-f737d99a0068/advertisements",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Age Relaxation & Date Extended Notice",
+          "url": "https://hssc.gov.in/file/ac1f23cd-99c4-13a6-819b-e6254b9a0044/publicNotice",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://hssc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HSSC Haryana Police Constable PMT PST result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hssc.gov.in](https://hssc.gov.in)."
+    }
+  ]
+}

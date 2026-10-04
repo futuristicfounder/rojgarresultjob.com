@@ -1,0 +1,129 @@
+{
+  "title": "NSP National Scholarship Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**National Scholarship Portal** has invited online applications for **NSP National Scholarship**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "National Scholarship Portal",
+  "vacancy": "",
+  "keyDate": "2026-10-31",
+  "expiryDate": "2026-10-31",
+  "publishDate": "2026-10-04",
+  "updateDate": "2026-10-04",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "National Scholarship Portal has invited online applications for NSP National Scholarship. Interested candidates can apply till 31/10/2026. Check…",
+  "job": {
+    "orgUrl": "https://scholarships.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**National Scholarship Portal** has invited online applications for **NSP National Scholarship**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "National Scholarship Portal"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Job Location",
+          "All India"
+        ],
+        [
+          "Official Website",
+          "scholarships.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01 June 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31 October 2026!!"
+        ],
+        [
+          "Last Date Send Hard Copy",
+          "15 November 2026"
+        ],
+        [
+          "Scholarship Released Date",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "₹0/-"
+        ],
+        [
+          "SC / ST / PH",
+          "₹0/-"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (scholarships.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://scholarships.gov.in/otrapplication/#/login-page",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://scholarships.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NSP National Scholarship?",
+      "a": "The last date to apply online is **31/10/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **₹0/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [scholarships.gov.in](https://scholarships.gov.in)."
+    }
+  ]
+}

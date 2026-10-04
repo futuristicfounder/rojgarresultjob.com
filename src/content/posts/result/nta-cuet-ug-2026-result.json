@@ -1,0 +1,136 @@
+{
+  "title": "NTA CUET UG 2026 Result",
+  "category": "result",
+  "shortDesc": "The board has declared the **NTA CUET UG 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-06-23",
+  "updateDate": "2026-06-23",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the NTA CUET UG 2026 result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **NTA CUET UG 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03/01/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "04/02/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "07/02/2026"
+        ],
+        [
+          "Correction Window",
+          "09-11 February 2026"
+        ],
+        [
+          "Subject Update",
+          "17-19 April 2026"
+        ],
+        [
+          "Exam Date",
+          "11-31 May 2026"
+        ],
+        [
+          "Re-Schedule Exam Date",
+          "06-07 June 2026"
+        ],
+        [
+          "Answer Key",
+          "09/06/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (cuet.nta.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://examinationservices.nic.in/ResultoService26/CUET2026/Login",
+          "style": "primary"
+        },
+        {
+          "label": "Exam Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/06/20260601958335840.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Exam City Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/04/202604291825114087.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Subject Update Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/04/202604171043356395.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Re-Open Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/02/202602231004635159.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Correction Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/02/202602091678087825.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Last Date Extended Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3d1a21da7bca4abff8b0b61b87597de73/uploads/2026/01/202601301542882180.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cuet.nta.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NTA CUET UG 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cuet.nta.nic.in](https://cuet.nta.nic.in)."
+    }
+  ]
+}

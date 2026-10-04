@@ -1,0 +1,108 @@
+{
+  "title": "NTA NCHM JEE Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **NTA NCHM JEE** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-05-23",
+  "updateDate": "2026-05-23",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the NTA NCHM JEE result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **NTA NCHM JEE** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "26/12/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "25/03/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "25/03/2026"
+        ],
+        [
+          "Admit Card Available",
+          "22/04/2026"
+        ],
+        [
+          "Exam Date",
+          "25/04/2026"
+        ],
+        [
+          "Answer Key",
+          "07/05/2026"
+        ],
+        [
+          "Result Declared",
+          "23/05/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (exams.nta.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://cnr.nic.in/Results26/Score/Login?apprefno=101062611",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/05/20260522645873782.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/01/202601151398381080.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://exams.nta.nic.in/nchm-jee/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NTA NCHM JEE result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ]
+}

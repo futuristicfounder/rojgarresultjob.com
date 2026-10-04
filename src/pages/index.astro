@@ -48,19 +48,7 @@ const jsonld = [
 ];
 ---
 <Base title="RojgarResultJob 2026: Sarkari Result, Jobs & Admit Card Live" description="Super-fast Sarkari Result portal. Live updates for SSC, Bank PO, Railway & State Police forms, admit cards and results with direct official links — free!"jsonld={jsonld}>
-  <!-- HERO strip -->
-  <section class="relative overflow-hidden">
-    <div class="mesh" aria-hidden="true"></div>
-    <div class="wrap relative py-8 text-center sm:py-12">
-      <p class="eyebrow" data-anim="down"><T en="🇮🇳 India’s fast & clean Sarkari update portal" hg={HG.heroEyebrow} /></p>
-      <h1 class="mx-auto mt-3 max-w-3xl text-[28px] leading-[1.1] tracking-[-.045em] sm:text-5xl" data-split>
-        <T html en='Never miss a <span class="grad-text">Sarkari Job</span>, Admit Card or Result again.' hg={HG.heroTitle} />
-      </h1>
-      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base" data-anim="blur" style="--d:300ms"><T en={settings.tagline} hg={HG.tagline} /></p>
-    </div>
-  </section>
-
-  <div class="wrap space-y-5">
+  <div class="wrap mt-4 space-y-5">
     {settings.alertBanner.show && (
       <a href={settings.alertBanner.url} data-anim="zoom"
         class="shine block rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-center text-base font-semibold text-primary-deep underline-offset-4 hover:underline sm:text-xl">
@@ -68,7 +56,6 @@ const jsonld = [
       </a>
     )}
 
-    <EligCTA />
     <Ticker items={ticker} />
     <Social variant="big" />
     <HotLinks items={hot} />
@@ -117,6 +104,21 @@ const jsonld = [
         <Social />
       </section>
     </div>
+
+    <EligCTA />
+
+    <!-- Floating shortcut to the eligibility card (hides once the card is on screen) -->
+    <a href="#elig" id="elig-fab" class="elig-fab" aria-label="Check which Sarkari jobs you can apply for">
+      <span class="text-lg" aria-hidden="true">🎯</span>
+      <span class="leading-tight"><b class="block text-[13px]"><T en="Am I eligible?" hg="Kya main eligible hoon?" /></b><span class="text-[11px] text-mute"><T en="Check in 10 sec" hg="10 sec me check" /></span></span>
+    </a>
+    <script>
+      const fab = document.getElementById('elig-fab');
+      const card = document.getElementById('elig');
+      if (fab && card && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => fab.classList.toggle('is-hidden', e.isIntersecting)).observe(card);
+      }
+    </script>
 
     <!-- Exam photo & signature tools (fixed list, links to 108pdf.com) -->
     <section class="force-light card overflow-hidden" data-anim="up">
