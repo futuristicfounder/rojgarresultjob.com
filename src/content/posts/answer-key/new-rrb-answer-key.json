@@ -1,0 +1,162 @@
+{
+  "title": "new rrb answer key",
+  "category": "answer-key",
+  "shortDesc": "today release soon!!!!",
+  "org": "rrb",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-04",
+  "updateDate": "2026-10-04",
+  "status": "published",
+  "featured": true,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "",
+      "hint": "e.g. \"Provisional answer key out. Raise objections till 12/10/2026.\""
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          ""
+        ],
+        [
+          "Post Name",
+          ""
+        ],
+        [
+          "Advt. No.",
+          ""
+        ],
+        [
+          "Exam Name",
+          ""
+        ],
+        [
+          "Exam Date",
+          ""
+        ],
+        [
+          "Official Website",
+          ""
+        ]
+      ],
+      "hints": [
+        "Full name of the recruiting body, e.g. Railway Recruitment Board (RRB)",
+        "Exact post names from the notification",
+        "Advertisement number, e.g. CEN 02/2026",
+        "Exam + stage",
+        "DD/MM/YYYY",
+        "e.g. https://indianrailways.gov.in"
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Answer Key Release",
+          ""
+        ],
+        [
+          "Objection Start",
+          ""
+        ],
+        [
+          "Objection Last Date",
+          ""
+        ],
+        [
+          "Final Answer Key",
+          ""
+        ]
+      ],
+      "hints": [
+        "DD/MM/YYYY",
+        "DD/MM/YYYY",
+        "DD/MM/YYYY",
+        "As per schedule"
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Objection Fee",
+      "rows": [
+        [
+          "Per Question",
+          ""
+        ],
+        [
+          "Refund",
+          ""
+        ]
+      ],
+      "hints": [
+        "₹ amount",
+        "Refunded if objection accepted / Not refundable"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "",
+        "",
+        ""
+      ],
+      "hint": "Short steps + how to calculate score (marking scheme)."
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "hint": "Paste the official URLs. Upload PDFs from the Media tab and paste their link here.",
+      "items": [
+        {
+          "label": "Download Answer Key",
+          "url": "",
+          "style": "primary"
+        },
+        {
+          "label": "Raise Objection",
+          "url": "",
+          "style": "secondary"
+        },
+        {
+          "label": "Official Notice",
+          "url": "",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "",
+      "a": ""
+    },
+    {
+      "q": "",
+      "a": ""
+    },
+    {
+      "q": "",
+      "a": ""
+    }
+  ]
+}
