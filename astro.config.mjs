@@ -34,7 +34,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const p = new URL(page).pathname.replace(/\/$/, '');
-        return !p.startsWith('/admin') && p !== '/500' && p !== '/404' && !hidden.has(p);
+        return !p.startsWith('/admin') && p !== '/500' && p !== '/404' && p !== '/offline' && !hidden.has(p);
       },
     }),
     devContent(),

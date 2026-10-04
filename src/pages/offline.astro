@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import ErrorView from '../components/ErrorView.astro';
+---
+<Base title="You are offline" noindex>
+  <ErrorView code="Offline" emoji="📶" title="No internet right now." text="Pages you opened before still work offline. Reconnect to see the latest jobs, results and admit cards." />
+</Base>

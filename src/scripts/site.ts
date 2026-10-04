@@ -253,3 +253,8 @@ if (dlg) {
     if (e.key === '/' && !(e.target as Element).closest('input,textarea')) { e.preventDefault(); open(); }
   });
 }
+
+/* ---------- Offline app (service worker) ---------- */
+if ('serviceWorker' in navigator && !import.meta.env.DEV) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+}
