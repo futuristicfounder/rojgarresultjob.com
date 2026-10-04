@@ -1,6 +1,9 @@
 // Rojgar Result Job service worker: offline support (+ push notifications).
 // Pages: network first (always fresh), cached copy when offline.
 // Build files (/_astro/*): cache first (file names change on every build).
+// OneSignal push handling (alerts for new jobs/results). Ignored if their CDN is unreachable.
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch {}
+
 const V = 'rrj-v1';
 const PAGES = `${V}-pages`;
 const ASSETS = `${V}-assets`;

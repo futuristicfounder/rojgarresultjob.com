@@ -2,6 +2,7 @@
 import { handle } from '@astrojs/cloudflare/handler';
 import { isAuthed } from './lib/server/auth';
 import { runDailyCleanup } from './lib/server/cron';
+import { flushPush } from './lib/server/push';
 
 interface Env {
   ASSETS: Fetcher;
@@ -12,6 +13,8 @@ interface Env {
   GITHUB_BRANCH?: string;
   GOOGLE_SA_KEY?: string;
   MEDIA_BASE?: string;
+  ONESIGNAL_API_KEY?: string;
+  SITE_URL?: string;
 }
 
 export default {
@@ -25,7 +28,8 @@ export default {
     }
     return handle(request, env as any, ctx);
   },
-  async scheduled(_event, env, ctx) {
-    ctx.waitUntil(runDailyCleanup(env).then((r) => console.log('cleanup', JSON.stringify(r))));
+  async scheduled(event, env, ctx) {
+    if (event.cron === '*/5 * * * *') ctx.waitUntil(flushPush(env).then((r) => r.sent && console.log('push', JSON.stringify(r))));
+    else ctx.waitUntil(runDailyCleanup(env).then((r) => console.log('cleanup', JSON.stringify(r))));
   },
 } satisfies ExportedHandler<Env>;

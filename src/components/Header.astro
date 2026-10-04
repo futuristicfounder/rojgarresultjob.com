@@ -5,6 +5,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { CATEGORIES } from '../lib/categories';
 import settings from '../content/site/settings.json';
+import { ONESIGNAL_APP_ID } from '../lib/push';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 type NavItem = { key: string; href: string; label: string; emoji: string; special?: boolean; badge?: string };
@@ -49,6 +50,12 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
           </button>
         ))}
       </div>
+      {ONESIGNAL_APP_ID && (
+        <button type="button" data-push-btn data-app={ONESIGNAL_APP_ID} hidden class="btn-ghost relative h-9 w-9 !px-0 sm:w-auto sm:!px-3" aria-label="Get job alerts" title="Get job alerts on your phone">
+          <Icon name="bell-ring" /><span class="hidden sm:inline" data-push-label><T en="Alerts" hg="Alerts" /></span>
+          <span data-push-dot class="absolute right-1 top-1 h-2 w-2 rounded-full bg-danger"></span>
+        </button>
+      )}
       <button type="button" data-theme-toggle class="btn-ghost relative h-9 w-9 !px-0" aria-label="Toggle dark mode">
         <span class="theme-icon sun absolute"><Icon name="sun" /></span>
         <span class="theme-icon moon absolute"><Icon name="moon" /></span>

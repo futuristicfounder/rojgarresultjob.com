@@ -258,3 +258,55 @@ if (dlg) {
 if ('serviceWorker' in navigator && !import.meta.env.DEV) {
   addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 }
+
+/* ---------- Phone alerts (OneSignal) ---------- */
+// SDK is loaded only when the visitor taps the bell, or if they already subscribed (keeps pages fast).
+{
+  const btn = document.querySelector<HTMLButtonElement>('[data-push-btn]');
+  const supported = 'Notification' in window && 'serviceWorker' in navigator && 'PushManager' in window;
+  if (btn && supported && !import.meta.env.DEV) {
+    type OS = { Notifications: { permission: boolean; requestPermission(): Promise<void> }; User: { PushSubscription: { optedIn?: boolean; optIn(): Promise<void> } } };
+    const w = window as unknown as { OneSignalDeferred?: ((os: OS) => void)[] };
+    let loading: Promise<OS> | null = null;
+    const sdk = () =>
+      (loading ??= new Promise<OS>((resolve) => {
+        w.OneSignalDeferred = w.OneSignalDeferred || [];
+        w.OneSignalDeferred.push(async (os: any) => {
+          await os.init({ appId: btn.dataset.app, serviceWorkerPath: 'sw.js', serviceWorkerParam: { scope: '/' }, notifyButton: { enable: false }, promptOptions: { slidedown: { prompts: [] } } });
+          resolve(os);
+        });
+        const s = document.createElement('script');
+        s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        s.defer = true;
+        document.head.append(s);
+      }));
+    const mark = (on: boolean) => {
+      btn.querySelector('[data-push-dot]')?.toggleAttribute('hidden', on);
+      btn.title = on ? 'Alerts are ON for this device' : 'Get job alerts on your phone';
+      btn.classList.toggle('text-success', on);
+    };
+    btn.hidden = false;
+    let saved = false; try { saved = localStorage.getItem('rrj-push') === '1'; } catch {}
+    const on = Notification.permission === 'granted' && saved;
+    mark(on);
+    if (on) sdk(); // keep subscription in sync
+    btn.addEventListener('click', async () => {
+      if (Notification.permission === 'denied') {
+        alert('Alerts are blocked in your browser. Tap the 🔒 lock icon next to the address bar → Notifications → Allow, then tap the bell again.');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const os = await sdk();
+        await os.Notifications.requestPermission();
+        if (Notification.permission === 'granted') {
+          await os.User.PushSubscription.optIn();
+          try { localStorage.setItem('rrj-push', '1'); } catch {}
+          mark(true);
+          alert('✅ Alerts ON! You will get a notification for every new job, admit card, result and answer key.');
+        }
+      } catch { alert('Could not turn on alerts. Please try again.'); }
+      btn.disabled = false;
+    });
+  }
+}

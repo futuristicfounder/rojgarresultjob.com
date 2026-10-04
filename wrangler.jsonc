@@ -20,7 +20,8 @@
 	// Daily 00:30 IST (19:00 UTC): archive/delete expired posts + rebuild
 	"triggers": {
 		"crons": [
-			"0 19 * * *"
+			"0 19 * * *",
+			"*/5 * * * *" // send queued phone alerts once a new post is live
 		]
 	},
 	"r2_buckets": [
@@ -32,8 +33,9 @@
 	"vars": {
 		"GITHUB_REPO": "futuristicfounder/rojgarresultjob.com",
 		"GITHUB_BRANCH": "main",
+		"SITE_URL": "https://rojgarresultjob.futuristicfounder.workers.dev", // switch to https://rojgarresultjob.com once domain is live
 		"MEDIA_BASE": "https://pub-98c0ac7164ee47c1ba02898a009aa6f1.r2.dev" // switch to https://media.rojgarresultjob.com once domain is on Cloudflare
 	}
 	// Secrets (set with `npx wrangler secret put NAME`):
-	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
+	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
 }
