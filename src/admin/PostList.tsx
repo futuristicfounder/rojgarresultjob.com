@@ -3,13 +3,14 @@ import type { Change, FileRec } from './api';
 import { CATEGORIES, CATEGORY_MAP, type CategoryKey } from '../lib/categories';
 import { Btn, Ico, IconBtn, inputCls, today } from './ui';
 
-export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStage }: {
+export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStage, initialStatus = '' }: {
   posts: FileRec[]; pending: Record<string, Change>; onCreate: (c: CategoryKey) => void;
   onEdit: (f: FileRec) => void; onDuplicate: (f: FileRec, c: CategoryKey) => void; onStage: (ch: Change[]) => void;
+  initialStatus?: string;
 }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string>('');
-  const [st, setSt] = useState<string>('');
+  const [st, setSt] = useState<string>(initialStatus);
   const [sel, setSel] = useState<Set<string>>(new Set());
   const [newCat, setNewCat] = useState<CategoryKey>('latest-jobs');
   const t = today();
@@ -18,9 +19,9 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
   const list = useMemo(
     () =>
       posts
-        .filter((f) => (!cat || f.data.category === cat) && (!st || statusOf(f) === st) && (!q || f.data.title.toLowerCase().includes(q.toLowerCase())))
+        .filter((f) => (!cat || f.data.category === cat) && (!st || (st === 'pending' ? !!pending[f.path] : statusOf(f) === st)) && (!q || f.data.title.toLowerCase().includes(q.toLowerCase())))
         .sort((a, b) => (b.data.updateDate || b.data.publishDate || '').localeCompare(a.data.updateDate || a.data.publishDate || '')),
-    [posts, q, cat, st],
+    [posts, pending, q, cat, st],
   );
   const toggle = (p: string) => setSel((s) => { const n = new Set(s); n.has(p) ? n.delete(p) : n.add(p); return n; });
   const bulk = (fn: (f: FileRec) => Change) => { onStage(list.filter((f) => sel.has(f.path)).map(fn)); setSel(new Set()); };
@@ -42,7 +43,7 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
           {CATEGORIES.map((c) => <option value={c.key}>{c.emoji} {c.label}</option>)}
         </select>
         <select class={`${inputCls} h-9 w-auto`} value={st} onChange={(e) => setSt((e.target as HTMLSelectElement).value)}>
-          <option value="">Any status</option><option value="live">🟢 Live</option><option value="draft">✏️ Draft</option><option value="expired">⏳ Expired</option>
+          <option value="">Any status</option><option value="live">🟢 Live</option><option value="draft">✏️ Draft</option><option value="expired">⏳ Expired</option><option value="pending">📦 Unpublished</option>
         </select>
       </div>
 

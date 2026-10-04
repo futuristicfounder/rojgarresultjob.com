@@ -45,6 +45,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const [builtAt, setBuiltAt] = useState<string>();
   const [pending, setPending] = useState<Record<string, Change>>(() => { try { return JSON.parse(localStorage.getItem(PENDING) || '{}'); } catch { return {}; } });
   const [view, setView] = useState<View>('dashboard');
+  const [postFilter, setPostFilter] = useState(''); // status filter when Posts is opened from a dashboard card
   const [editing, setEditing] = useState<{ path: string | null; data: PostData; copiedFrom?: string } | null>(null);
   const [picker, setPicker] = useState<((url: string) => void) | null>(null);
   const [busy, setBusy] = useState(false);
@@ -116,7 +117,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
           </div>
           <nav class="flex-1 space-y-0.5 p-2">
             {NAV.map((n) => (
-              <button type="button" onClick={() => { setView(n.v); setEditing(null); setMenu(false); }}
+              <button type="button" onClick={() => { setView(n.v); setPostFilter(''); setEditing(null); setMenu(false); }}
                 class={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${view === n.v && !editing ? 'bg-primary text-on-primary' : 'text-body hover:bg-sunk'}`}>
                 <Ico n={n.icon} /> {n.label}
               </button>
@@ -161,9 +162,9 @@ function Shell({ onLogout }: { onLogout: () => void }) {
               onPickMedia={(cb) => setPicker(() => cb)}
             />
           ) : view === 'dashboard' ? (
-            <Dashboard posts={posts} settings={settings} pending={pending} onCreate={create} onOpen={(f) => setEditing({ path: f.path, data: f.data })} onGo={setView} />
+            <Dashboard posts={posts} settings={settings} pending={pending} onCreate={create} onOpen={(f) => setEditing({ path: f.path, data: f.data })} onGo={setView} onFilter={(s) => { setPostFilter(s); setView('posts'); }} />
           ) : view === 'posts' ? (
-            <PostList posts={posts} pending={pending} onCreate={create}
+            <PostList key={postFilter} initialStatus={postFilter} posts={posts} pending={pending} onCreate={create}
               onEdit={(f) => setEditing({ path: f.path, data: f.data })}
               onDuplicate={duplicate}
               onStage={(ch) => { stage(...ch); flash(`Queued ${ch.length} change(s)`); }} />

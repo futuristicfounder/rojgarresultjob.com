@@ -6,8 +6,9 @@ import type { View } from './App';
 
 const DAY = 864e5;
 
-export function Dashboard({ posts, settings, pending, onCreate, onOpen, onGo }: {
+export function Dashboard({ posts, settings, pending, onCreate, onOpen, onGo, onFilter }: {
   posts: FileRec[]; settings: any; pending: Record<string, Change>; onCreate: (c: CategoryKey) => void; onOpen: (f: FileRec) => void; onGo: (v: View) => void;
+  onFilter: (status: string) => void; // open Posts list filtered by status
 }) {
   const t = today();
   const live = posts.filter((p) => p.data.status === 'published' && (!p.data.expiryDate || p.data.expiryDate >= t));
@@ -47,12 +48,18 @@ export function Dashboard({ posts, settings, pending, onCreate, onOpen, onGo }: 
 
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
         {[
-          ['Live posts', live.length, '🟢'],
-          ['Drafts', drafts.length, '✏️'],
-          ['Expired (hidden)', expired.length, '⏳'],
-          ['Unpublished changes', Object.keys(pending).length, '📦'],
-          ['Build', DEV ? 'dev' : status?.state ?? '…', status?.state === 'success' || DEV ? '✅' : status?.state === 'failure' ? '❌' : '🔄'],
-        ].map(([l, v, e]) => (
+          ['Live posts', live.length, '🟢', 'live'],
+          ['Drafts', drafts.length, '✏️', 'draft'],
+          ['Expired (hidden)', expired.length, '⏳', 'expired'],
+          ['Unpublished changes', Object.keys(pending).length, '📦', 'pending'],
+          ['Build', DEV ? 'dev' : status?.state ?? '…', status?.state === 'success' || DEV ? '✅' : status?.state === 'failure' ? '❌' : '🔄', ''],
+        ].map(([l, v, e, f]) => f ? (
+          <button type="button" class="card lift p-4 text-left hover:border-primary" title={`Show ${String(l).toLowerCase()}`} onClick={() => onFilter(String(f))}>
+            <p class="text-xl">{e}</p>
+            <p class="text-2xl font-semibold tracking-[-.04em] text-ink">{v}</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-mute">{l} →</p>
+          </button>
+        ) : (
           <div class="card p-4">
             <p class="text-xl">{e}</p>
             <p class="text-2xl font-semibold tracking-[-.04em] text-ink">{v}</p>
