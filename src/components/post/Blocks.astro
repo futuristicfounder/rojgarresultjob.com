@@ -2,8 +2,9 @@
 import Icon from '../Icon.astro';
 import { fmt } from '../../lib/format';
 import { hasContent as has, type Block } from '../../lib/templates';
-interface Props { blocks: Block[] }
-const { blocks } = Astro.props;
+import { ageLimitOf } from '../../lib/eligibility';
+interface Props { blocks: Block[]; url?: string }
+const { blocks, url = '' } = Astro.props;
 const linkIcon: Record<string, string> = { primary: 'external-link', secondary: 'link', pdf: 'download', video: 'eye' };
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
@@ -50,6 +51,15 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
                   })}
                 </tbody>
               </table>
+              {/age/i.test(b.title) && (() => {
+                const a = ageLimitOf(b.rows);
+                const q = new URLSearchParams(url ? { job: url } : {});
+                return (
+                  <a href={`/age-calculator?${q}`} class="no-print flex items-center gap-2 bg-accent/40 px-4 py-2.5 text-sm font-semibold text-primary-deep hover:underline">
+                    🎂 Check my age{a.asOn ? ` as on ${a.asOn.split('-').reverse().join('/')}` : ''}{a.maxAge ? ` (limit ${a.minAge ? `${a.minAge}–` : 'max '}${a.maxAge})` : ''} →
+                  </a>
+                );
+              })()}
             </div>
           );
         })()}

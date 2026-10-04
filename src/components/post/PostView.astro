@@ -3,6 +3,7 @@
 import Icon from '../Icon.astro';
 import Blocks from './Blocks.astro';
 import Faq from './Faq.astro';
+import PostElig from '../elig/PostElig.astro';
 import Social from '../Social.astro';
 import { CATEGORY_MAP } from '../../lib/categories';
 import { fmtDate } from '../../lib/posts';
@@ -53,6 +54,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     </div>
   </header>
 
+  {d.category === 'latest-jobs' && !expired && <PostElig data={d} />}
+
   {bhaiya.length > 0 && (
     <section class="l-hg notranslate" translate="no" aria-label={HG.bhaiyaTitle}>
       <div class="force-light tint-orange card overflow-hidden" data-anim="up">
@@ -70,7 +73,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     </nav>
   )}
 
-  <Blocks blocks={d.blocks} />
+  <Blocks blocks={d.blocks} url={url} />
 
   <section class="no-print card flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:justify-between sm:text-left" data-anim="up">
     <p class="text-sm"><T html en='<b class="text-ink">📲 Get the next update first.</b> Join free alerts.' hg={HG.nextUpdate} /></p>

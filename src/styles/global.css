@@ -112,7 +112,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; } /* slide-in anims never cause sideways scroll */
   body {
     @apply bg-canvas text-body font-sans antialiased;
     transition: background-color .4s ease, color .4s ease;
@@ -236,6 +236,10 @@
 /* Card lift + cursor spotlight (set by JS --mx/--my) */
 .lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
 .lift:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in oklab, var(--primary) 35%, var(--hairline)); }
+/* Animated rainbow border: eligibility boxes (home + job posts) */
+.elig-cta { padding: 2px; border-radius: 16px; background: linear-gradient(110deg, #007cf0, #00dfd8, #7928ca, #ff0080, #007cf0); background-size: 300% 100%; animation: elig-pan 6s linear infinite alternate; box-shadow: 0 10px 30px -12px color-mix(in srgb, #7928ca 55%, transparent); }
+@keyframes elig-pan { to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .elig-cta { animation: none; } }
 .spot { background-image: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), color-mix(in oklab, var(--accent) 35%, transparent), transparent 45%); }
 
 /* Scroll progress bar */
@@ -265,3 +269,9 @@
   header, footer, nav, aside, .no-print, #progress { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* Small blinking "For Sale" pill under the header tagline */
+.for-sale { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #ef4444; color: #fff; font: 700 9px/1.4 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 0 0 0 rgba(239,68,68,.6); animation: for-sale-blink 1.2s ease-in-out infinite; }
+@keyframes for-sale-blink { 50% { opacity: .35; box-shadow: 0 0 0 4px rgba(239,68,68,0); } }
+@media (prefers-reduced-motion: reduce) { .for-sale { animation: none; } }
+@media print { .for-sale { display: none; } }

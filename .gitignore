@@ -32,3 +32,6 @@ public/uploads/
 .claude/skills/
 skills-lock.json
 sample screnshots/
+
+# private notes (never published)
+private/

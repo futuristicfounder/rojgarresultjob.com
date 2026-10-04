@@ -1,0 +1,53 @@
+---
+// Eligibility form. full = checker page (all fields); compact = home / post page (3 fields).
+// `go` = page to open on submit (home → checker page); empty = render results in place.
+import T from '../T.astro';
+import { QUALS, CATS, STATES } from '../../lib/eligibility';
+interface Props { compact?: boolean; go?: string; cta?: string; ctaHg?: string }
+const { compact = false, go = '', cta = 'Check my jobs', ctaHg = 'Meri naukri dikhao' } = Astro.props;
+const year = new Date().getFullYear();
+const field = 'mt-1 h-11 w-full rounded-lg border border-hairline bg-canvas px-3 text-[15px] text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
+const lbl = 'block text-[13px] font-semibold text-ink';
+---
+<form data-elig-form data-go={go || undefined} class:list={['grid gap-3', compact ? 'sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end' : 'sm:grid-cols-2']}>
+  <label class={lbl}><T en="Date of birth" hg="Janam tithi (DOB)" />
+    <input name="dob" type="date" required min="1960-01-01" max={`${year - 14}-12-31`} class={field} />
+  </label>
+  <label class={lbl}><T en="Highest qualification" hg="Sabse badi padhai" />
+    <select name="qual" required class={field}>
+      {QUALS.map((q) => <option value={q.v} selected={q.v === 2}>{q.label}</option>)}
+    </select>
+  </label>
+  {compact ? (
+    <label class={lbl}><T en="Category" hg="Category" />
+      <select name="cat" class={field}>{CATS.map((c) => <option value={c.v}>{c.label}</option>)}</select>
+    </label>
+  ) : (
+    <>
+      <fieldset class="sm:col-span-2">
+        <legend class={lbl}><T en="Category (for age relaxation)" hg="Category (age me chhoot ke liye)" /></legend>
+        <div class="mt-1 flex flex-wrap gap-2">
+          {CATS.map((c, i) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="cat" value={c.v} checked={i === 0} class="peer sr-only" />
+              <span class="flex h-10 items-center rounded-pill border border-hairline bg-canvas px-4 text-sm font-semibold text-ink transition-colors peer-checked:border-primary peer-checked:bg-primary peer-checked:text-on-primary peer-focus-visible:ring-2 peer-focus-visible:ring-primary">{c.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class={lbl}><T en="Your state" hg="Aapka state" />
+        <select name="state" class={field}>
+          <option value="">All India</option>
+          {STATES.map((s) => <option>{s}</option>)}
+        </select>
+      </label>
+      <div class="flex flex-col justify-end gap-2 text-sm text-ink">
+        <label class="flex items-center gap-2"><input type="checkbox" name="pwd" class="h-4 w-4 accent-[var(--primary)]" /> <T en="PwD (disability)" hg="PwD (divyang)" /></label>
+        <label class="flex items-center gap-2"><input type="checkbox" name="teacher" class="h-4 w-4 accent-[var(--primary)]" /> <T en="I have B.Ed / D.El.Ed" hg="Mere paas B.Ed / D.El.Ed hai" /></label>
+      </div>
+    </>
+  )}
+  <button type="submit" class:list={['btn-primary shine h-11 justify-center', !compact && 'sm:col-span-2']}>
+    🎯 <T en={cta} hg={ctaHg} /> →
+  </button>
+</form>

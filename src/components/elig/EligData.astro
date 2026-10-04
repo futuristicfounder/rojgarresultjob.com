@@ -1,0 +1,8 @@
+---
+// Open job forms + their parsed age/qualification limits, for the browser checker.
+import { livePosts, urlOf } from '../../lib/posts';
+import { eligOf } from '../../lib/eligibility';
+const jobs = (await livePosts('latest-jobs')).map((p) => ({ t: p.data.title, u: urlOf(p), last: p.data.keyDate, e: eligOf(p.data) }));
+---
+<script type="application/json" id="elig-data" set:html={JSON.stringify(jobs).replace(/</g, '\\u003c')} />
+<script>import '../../scripts/eligibility';</script>

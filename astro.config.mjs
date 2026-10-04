@@ -15,7 +15,7 @@ const hidden = new Set(
     .filter((f) => String(f).endsWith('.json'))
     .flatMap((f) => {
       const d = JSON.parse(fs.readFileSync(`./src/content/posts/${f}`, 'utf8'));
-      const slug = String(f).replaceAll('\\', '/').split('/').pop().replace(/\.json$/, '');
+      const slug = String(f).replaceAll('\\', '/').split('/').pop()?.replace(/\.json$/, '') ?? '';
       return d.status === 'draft' || (d.expiryDate && d.expiryDate < today) ? [`/${d.category}/${slug}`] : [];
     }),
 );
@@ -26,6 +26,8 @@ export default defineConfig({
   site: 'https://rojgarresultjob.com',
   output: 'static',
   trailingSlash: 'ignore',
+  // Dev toolbar pulls deps late → Vite re-bundles → two Preact copies → admin crash in dev.
+  devToolbar: { enabled: false },
   adapter: cloudflare({ prerenderEnvironment: 'node', imageService: 'passthrough' }),
   integrations: [
     preact(),
@@ -37,5 +39,11 @@ export default defineConfig({
     }),
     devContent(),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Pre-bundle Preact together so dev never loads two copies (hooks crash).
+    optimizeDeps: {
+      include: ['preact', 'preact/hooks', 'preact/jsx-runtime', 'preact/jsx-dev-runtime', 'preact/compat', 'preact/debug', 'preact/devtools'],
+    },
+  },
 });

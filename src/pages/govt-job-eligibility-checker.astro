@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import T from '../components/T.astro';
+import Faq from '../components/post/Faq.astro';
+import EligForm from '../components/elig/EligForm.astro';
+import EligData from '../components/elig/EligData.astro';
+import { faqHtml } from '../lib/format';
+import { settings } from '../lib/posts';
+
+const site = 'https://' + settings.domain;
+const url = `${site}/govt-job-eligibility-checker`;
+const faqs = [
+  { q: 'Which government jobs can I apply for after 12th?', a: 'After 12th you can apply for **SSC CHSL, SSC GD Constable, Railway Group D & NTPC (Undergraduate), State Police Constable, Indian Army Agniveer** and many state-level posts. Enter your DOB above to see which of these forms are open for you right now.' },
+  { q: 'Which govt jobs can a 10th pass apply for in 2026?', a: '**10th pass** candidates can apply for **SSC GD, SSC MTS, Railway Group D, India Post GDS, Army Agniveer** and some State Police posts. ITI holders also qualify for many Railway technical posts.' },
+  { q: 'Which government jobs can a graduate apply for?', a: 'Graduates can apply for **SSC CGL, IBPS PO, IBPS Clerk, SBI PO, UPSC Civil Services, State PSC** exams and every job open to 10th/12th pass, as long as the age limit fits.' },
+  { q: 'What is the age relaxation for OBC, SC and ST in govt jobs?', a: 'For central govt jobs the upper age limit is relaxed by **3 years for OBC**, **5 years for SC/ST** and **10 years for PwD** (13 for OBC-PwD, 15 for SC/ST-PwD). EWS gets no age relaxation. State governments can have different rules.' },
+  { q: 'How is age calculated for a government job form?', a: 'Every notification gives an **“age as on”** cut-off date (for example 01/01/2027). Your age is counted in completed years on that date, not on the day you apply. This checker uses each job’s own cut-off date.' },
+  { q: 'Can I apply for a government job in another state?', a: 'Usually yes, under the **General / Unreserved** category. Caste reservation and some posts are only for domicile holders of that state, so always read the official notification.' },
+  { q: 'Is my date of birth saved or shared?', a: 'Your details stay **only on your own phone or computer**. Nothing is sent to our server, so you can check as many times as you like.' },
+];
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Govt Job Eligibility Checker',
+    url,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'All',
+    inLanguage: ['en', 'hi'],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description: 'Find every Sarkari job you can apply for by date of birth, qualification and category, with OBC/SC/ST/PwD age relaxation.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqHtml(f.a, site) } })),
+  },
+];
+---
+<Base
+  title="Govt Job Eligibility Checker 2026: Which Sarkari Naukri Can I Apply?"
+  description="Check in 10 seconds which Sarkari jobs you can apply for. Enter DOB, qualification & category: 10th, 12th, ITI, Graduate. OBC/SC/ST age relaxation included. Free."
+  jsonld={jsonld}
+>
+  <div class="wrap max-w-4xl space-y-5 pt-6">
+    <Breadcrumbs items={[{ label: 'Eligibility Checker' }]} />
+
+    <header class="card relative overflow-hidden p-6 sm:p-8">
+      <div class="mesh opacity-40" aria-hidden="true"></div>
+      <div class="relative">
+        <span class="float inline-block text-4xl">🎯</span>
+        <h1 class="mt-2 text-[28px] leading-[1.1] tracking-[-.045em] sm:text-4xl" data-split>
+          <T html en='Govt Job <span class="grad-text">Eligibility Checker</span> 2026' hg='Kaun si <span class="grad-text">Sarkari Naukri</span> aapke liye?' />
+        </h1>
+        <p class="mt-2 max-w-xl" data-anim="blur">
+          <T en="Which Sarkari Naukri can I apply for? Enter your date of birth, qualification and category to see every open form you are eligible for, with age relaxation applied." hg="DOB, padhai aur category daalo: turant dikhega kin-kin open forms ke liye aap eligible ho, age chhoot ke saath." />
+        </p>
+        <p class="mt-3 flex flex-wrap gap-2 text-[12px] font-semibold text-ink">
+          <span class="chip bg-sunk">⚡ <T en="10-second check" hg="10 second me" /></span>
+          <span class="chip bg-sunk">🔒 <T en="Stays on your phone" hg="Data sirf aapke phone me" /></span>
+          <span class="chip bg-sunk">🆓 <T en="Free, no signup" hg="Free, koi signup nahi" /></span>
+          <a href="/age-calculator" class="chip bg-primary text-on-primary">🎂 <T en="Age Calculator" hg="Age Calculator" /> →</a>
+        </p>
+      </div>
+    </header>
+
+    <section id="elig-form" class="card scroll-mt-4 p-5 sm:p-6" data-anim="up">
+      <EligForm />
+    </section>
+
+    <div data-elig-results hidden class="scroll-mt-4 space-y-4" aria-live="polite"></div>
+
+    <Faq faqs={faqs} title="Govt Job Eligibility – FAQs" />
+  </div>
+  <EligData />
+</Base>

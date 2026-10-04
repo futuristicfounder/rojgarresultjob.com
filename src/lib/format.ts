@@ -17,4 +17,16 @@ export function fmt(s: string) {
     .replace(/\n/g, '<br>');
 }
 
-export const plain = (s: string) => (s || '').replace(/\*\*|==|!!|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+/** FAQ answer for JSON-LD: <p> + only Google-allowed tags (a, strong, em, br); links made absolute. */
+export function faqHtml(s: string, site: string) {
+  const body = esc(plain(s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '\u0001$1\u0002$2\u0003').replace(/\*\*(.+?)\*\*/g, '\u0004$1\u0005')))
+    .replace(/\u0001(.+?)\u0002(.+?)\u0003/g, (_, t, u) => {
+      const href = safeUrl(u.replace(/&amp;/g, '&'));
+      return href === '#' ? t : `<a href="${esc(href.startsWith('/') ? site + href : href)}">${t}</a>`;
+    })
+    .replace(/\u0004(.+?)\u0005/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+  return `<p>${body}</p>`;
+}
+
+export const plain =(s: string) => (s || '').replace(/\*\*|==|!!|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');

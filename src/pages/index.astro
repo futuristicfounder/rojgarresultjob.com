@@ -8,9 +8,12 @@ import CategoryBox from '../components/home/CategoryBox.astro';
 import Social from '../components/Social.astro';
 import PostRow from '../components/PostRow.astro';
 import Icon from '../components/Icon.astro';
+import EligCTA from '../components/elig/EligCTA.astro';
+import { EXAM_TOOLS, toolUrl } from '../lib/tools';
 import { livePosts, urlOf, settings, daysLeft } from '../lib/posts';
 import type { CategoryKey } from '../lib/categories';
 
+const VIBGYOR = ['#6d28d9', '#4338ca', '#1d4ed8', '#0e7490', '#047857', '#15803d', '#a16207', '#c2410c', '#b91c1c', '#be123c', '#a21caf', '#7e22ce'];
 const live = await livePosts();
 const byCat = (c: CategoryKey) => live.filter((p) => p.data.category === c);
 
@@ -44,7 +47,7 @@ const jsonld = [
   },
 ];
 ---
-<Base title="Sarkari Result 2026: New Jobs, Admit Card & Result Today | Rojgar Result Job" description={settings.tagline} jsonld={jsonld}>
+<Base title="RojgarResultJob 2026: Sarkari Result, Jobs & Admit Card Live" description="Super-fast Sarkari Result portal. Live updates for SSC, Bank PO, Railway & State Police forms, admit cards and results with direct official links — free!"jsonld={jsonld}>
   <!-- HERO strip -->
   <section class="relative overflow-hidden">
     <div class="mesh" aria-hidden="true"></div>
@@ -65,6 +68,7 @@ const jsonld = [
       </a>
     )}
 
+    <EligCTA />
     <Ticker items={ticker} />
     <Social variant="big" />
     <HotLinks items={hot} />
@@ -78,7 +82,7 @@ const jsonld = [
 
     <!-- Second row: remaining boxes + smart boxes -->
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {rest.map((b, i) => (
+      {rest.map((b) => (
         <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} />
       ))}
 
@@ -113,6 +117,51 @@ const jsonld = [
         <Social />
       </section>
     </div>
+
+    <!-- Exam photo & signature tools (fixed list, links to 108pdf.com) -->
+    <section class="force-light card overflow-hidden" data-anim="up">
+      <header class="xt-head shine relative flex items-center gap-2 overflow-hidden px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+        <span class="float text-lg">📸</span>Exam Photo &amp; Signature Resize Tools
+        <a href="/tools" class="ml-auto rounded-md bg-white/15 px-2 py-1 text-[11px] font-semibold text-white hover:bg-white/25">All tools →</a>
+      </header>
+      <ul id="xt-grid" class="grid gap-2.5 p-3 sm:grid-cols-2 lg:grid-cols-5">
+        {EXAM_TOOLS.map((e, i) => {
+          const c = VIBGYOR[i % VIBGYOR.length];
+          return (
+            <li class="xt-card relative overflow-hidden rounded-xl border p-3" style={`--c:${c};animation-delay:${i * 70}ms`}>
+              <span class="xt-mark" aria-hidden="true">{e.mark}</span>
+              <p class="relative text-sm font-bold text-white">{e.exam}</p>
+              <div class="relative mt-2 flex flex-wrap gap-1.5">
+                {e.links.map((l) => (
+                  <a href={toolUrl(l.path)} target="_blank" rel="noopener" class="xt-btn rounded-md px-2 py-1 text-xs font-semibold">{l.label} ↗</a>
+                ))}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+    <style>
+      .xt-head { background: linear-gradient(110deg,#0b0b1a,#2a1250 35%,#0f2a4a 65%,#0b0b1a); background-size: 250% 100%; animation: xt-pan 8s ease-in-out infinite alternate; }
+      .xt-head::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%); transform:translateX(-100%); animation: xt-sweep 3.5s ease-in-out infinite; pointer-events:none; }
+      .xt-card { background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #000), color-mix(in srgb, var(--c) 40%, #000)); border-color: color-mix(in srgb, var(--c) 55%, #000); animation: xt-in .6s cubic-bezier(.2,.8,.2,1) both; transition: transform .25s, box-shadow .25s; }
+      .xt-card:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 12px 26px -8px var(--c); }
+      .xt-mark { position:absolute; right:-6px; bottom:-14px; font-size:64px; line-height:1; opacity:.22; filter: grayscale(1) brightness(1.8) drop-shadow(0 4px 10px rgba(0,0,0,.6)); transform: rotate(-12deg); transition: transform .4s, opacity .4s; pointer-events:none; }
+      .xt-card:hover .xt-mark { transform: rotate(0) scale(1.12); opacity:.35; }
+      .xt-btn { background: rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); transition: background .2s, color .2s, transform .2s; }
+      .xt-btn:hover { background:#fff; color: color-mix(in srgb, var(--c) 70%, #000); transform: scale(1.06); }
+      @keyframes xt-pan { to { background-position: 100% 0; } }
+      @keyframes xt-sweep { 60%,100% { transform: translateX(100%); } }
+      @keyframes xt-in { from { opacity:0; transform: translateY(14px) scale(.96); } }
+      @media (prefers-reduced-motion: reduce) { .xt-head,.xt-head::after,.xt-card { animation: none; } }
+    </style>
+    <script is:inline data-c={JSON.stringify(VIBGYOR)}>
+      (() => {
+        const s = document.currentScript, cols = JSON.parse(s.dataset.c);
+        for (let i = cols.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cols[i], cols[j]] = [cols[j], cols[i]]; }
+        document.querySelectorAll('#xt-grid .xt-card').forEach((el, i) => el.style.setProperty('--c', cols[i % cols.length]));
+      })();
+    </script>
 
     <!-- SEO intro + latest across all categories -->
     <section class="card p-5 sm:p-7" data-anim="up">

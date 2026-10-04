@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import T from '../components/T.astro';
+import Faq from '../components/post/Faq.astro';
+import { faqHtml } from '../lib/format';
+import { livePosts, urlOf, settings } from '../lib/posts';
+import { eligOf, CATS } from '../lib/eligibility';
+
+const site = 'https://' + settings.domain;
+const year = new Date().getFullYear();
+
+// Every open job form with its own cut-off date + age limits (read from the post's Age Limit table)
+const jobs = (await livePosts('latest-jobs'))
+  .map((p) => {
+    const e = eligOf(p.data);
+    return { t: p.data.title, u: urlOf(p), last: p.data.keyDate, on: e.asOn, min: e.minAge, max: e.maxAge };
+  })
+  .filter((j) => j.on && (j.min !== undefined || j.max !== undefined));
+
+const field = 'mt-1 h-11 w-full rounded-lg border border-hairline bg-canvas px-3 text-[15px] text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
+const lbl = 'block text-[13px] font-semibold text-ink';
+
+const faqs = [
+  { q: 'How do I calculate my age for a govt exam form?', a: 'Just enter your **date of birth**. The calculator automatically checks every open Sarkari form on this site, using each notification’s own **“age as on”** cut-off date and age limit, and shows whether you are in the limit.' },
+  { q: 'What does “age as on 01/01/2027” mean?', a: 'It is the **cut-off date** for the age limit. Your age is counted on that date, not on the day you fill the form. If you are 32 years and 1 day on that date and the limit is 32, you are still eligible; at 33 you are over age.' },
+  { q: 'What is the age relaxation for OBC, SC, ST and PwD?', a: 'In central govt jobs the upper age limit goes up by **3 years for OBC**, **5 years for SC/ST** and **10 years for PwD** (13 for OBC-PwD, 15 for SC/ST-PwD). EWS gets no relaxation. Choose your category above and it is applied to every job.' },
+  { q: 'Is my age counted in completed years?', a: 'Yes. Govt forms count **completed years** on the cut-off date. 25 years 11 months is still 25 years.' },
+  { q: 'Why does each job show a different age for me?', a: 'Each recruitment has its **own cut-off date**. Your age on 01/01/2027 can differ from your age on 01/08/2026, so the calculator checks every form separately.' },
+  { q: 'Is my date of birth saved?', a: 'Only on **your own device**, so you don’t have to type it again. Nothing is sent to our server.' },
+];
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Age Calculator for Govt Exams',
+    url: `${site}/age-calculator`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    description: 'Enter your date of birth to get your exact age and an automatic age-limit check for every open Sarkari form, with OBC/SC/ST/PwD relaxation.',
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqHtml(f.a, site) } })) },
+];
+---
+<Base
+  title="Age Calculator 2026: Check Age Limit for All Govt Exam Forms"
+  description="Enter your DOB once: get exact age in years, months & days and an instant age-limit check for every open SSC, Railway, Bank & Police form. OBC/SC/ST relaxation included."
+  jsonld={jsonld}
+>
+  <div class="wrap max-w-4xl space-y-5 pt-6">
+    <Breadcrumbs items={[{ label: 'Age Calculator' }]} />
+
+    <header class="card relative overflow-hidden p-6 sm:p-8">
+      <div class="mesh opacity-40" aria-hidden="true"></div>
+      <div class="relative">
+        <span class="float inline-block text-4xl">🎂</span>
+        <h1 class="mt-2 text-[28px] leading-[1.1] tracking-[-.045em] sm:text-4xl" data-split>
+          <T html en='<span class="grad-text">Age Calculator</span> for Govt Exams' hg='Govt exam ke liye <span class="grad-text">Age Calculator</span>' />
+        </h1>
+        <p class="mt-2 max-w-xl" data-anim="blur">
+          <T en="Enter your date of birth once. We check your age against the cut-off date and age limit of every open Sarkari form automatically, with OBC, SC, ST and PwD relaxation." hg="Bas DOB daalo. Har open sarkari form ki cut-off date aur age limit se aapki umar apne aap check hogi, OBC, SC, ST, PwD chhoot ke saath." />
+        </p>
+      </div>
+    </header>
+
+    <section class="card p-5 sm:p-6" data-anim="up">
+      <form id="age-form" class="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <label class={lbl}><T en="Date of birth" hg="Janam tithi (DOB)" />
+          <input name="dob" type="date" required min="1950-01-01" max={`${year}-12-31`} class={field} />
+        </label>
+        <label class={lbl}><T en="Category" hg="Category" />
+          <select name="cat" class={field}>{CATS.map((c) => <option value={c.v}>{c.label}</option>)}</select>
+        </label>
+        <label class="flex h-11 items-center gap-2 text-sm text-ink"><input type="checkbox" name="pwd" class="h-4 w-4 accent-[var(--primary)]" /> PwD</label>
+        <button type="submit" class="btn-primary shine h-11 justify-center sm:col-span-3">🎂 <T en="Calculate & check all forms" hg="Umar nikalo, sab forms check karo" /> →</button>
+      </form>
+    </section>
+
+    <div id="age-out" hidden class="scroll-mt-4 space-y-4" aria-live="polite"></div>
+
+    <a href="/govt-job-eligibility-checker" class="elig-cta block" data-anim="up">
+      <span class="flex items-center gap-3 rounded-[14px] bg-elevated p-4 text-ink">
+        <span class="text-2xl">🎯</span>
+        <span class="flex-1 text-sm"><b class="text-base"><T en="Check qualification too" hg="Padhai bhi check karo" /></b><br />
+          <T en="Eligibility Checker matches age + qualification + state for every open form." hg="Eligibility Checker: age + padhai + state, sab open forms ke liye." /></span>
+        <span class="font-semibold text-primary">→</span>
+      </span>
+    </a>
+
+    <Faq faqs={faqs} title="Age Calculator – FAQs" />
+  </div>
+  <script type="application/json" id="age-jobs" set:html={JSON.stringify(jobs).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  import { relaxFor, type Cat } from '../lib/eligibility';
+
+  type Job = { t: string; u: string; last: string; on: string; min?: number; max?: number };
+  const jobs: Job[] = JSON.parse(document.getElementById('age-jobs')!.textContent || '[]');
+  const f = document.getElementById('age-form') as HTMLFormElement;
+  const out = document.getElementById('age-out')!;
+  const today = () => new Date().toISOString().slice(0, 10);
+  const t = (en: string, hg: string) => `<span class="l-en">${en}</span><span class="l-hg notranslate" translate="no">${hg}</span>`;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const dmy = (iso: string) => iso.split('-').reverse().join('/');
+  const parse = (iso: string) => iso.split('-').map(Number) as [number, number, number];
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const utc = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
+  const DAY = 86_400_000;
+
+  /** Exact years / months / days between two dates. Month-ends clamp (31 Jan + 1 month = 28/29 Feb). */
+  function diff(from: string, to: string) {
+    const [y1, m1, d1] = parse(from), [y2, m2, d2] = parse(to);
+    const end = utc(y2, m2, d2).getTime();
+    const plusMonths = (n: number) => {
+      const yy = y1 + Math.floor((m1 - 1 + n) / 12), mm = ((m1 - 1 + n) % 12) + 1;
+      return utc(yy, mm, Math.min(d1, new Date(Date.UTC(yy, mm, 0)).getUTCDate())).getTime();
+    };
+    let months = (y2 - y1) * 12 + (m2 - m1);
+    if (plusMonths(months) > end) months--;
+    return { y: Math.floor(months / 12), m: months % 12, d: Math.round((end - plusMonths(months)) / DAY), days: Math.round((end - utc(y1, m1, d1).getTime()) / DAY) };
+  }
+  const ymd = (a: { y: number; m: number; d: number }) => `${a.y}y ${a.m}m ${a.d}d`;
+
+  // Prefill from link (?dob=&c=&job=) or the user's saved profile
+  const q = new URLSearchParams(location.search);
+  const focusJob = q.get('job') || '';
+  let saved: { dob?: string; cat?: Cat; pwd?: boolean } = {};
+  try { saved = JSON.parse(localStorage.getItem('rrj-profile') || localStorage.getItem('rrj-age') || '{}'); } catch {}
+  const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement;
+  el('dob').value = q.get('dob') || saved.dob || '';
+  el('cat').value = q.get('c') || saved.cat || 'gen';
+  el('pwd').checked = q.get('pwd') === '1' || !!saved.pwd;
+
+  function render() {
+    const dob = el('dob').value;
+    if (!dob) return;
+    const now = today();
+    const a = diff(dob, now < dob ? dob : now);
+    const relax = relaxFor({ cat: el('cat').value as Cat, pwd: el('pwd').checked });
+
+    // Next birthday
+    const [, bm, bd] = parse(dob), [ty] = parse(now);
+    let nb = utc(ty, bm, bd); if (iso(nb) <= now) nb = utc(ty + 1, bm, bd);
+    const toBday = diff(now, iso(nb)).days;
+
+    // Automatic check against every open form
+    const rows = jobs.map((j) => {
+      const age = diff(dob, j.on < dob ? dob : j.on);
+      const max = j.max !== undefined ? j.max + relax : undefined;
+      const status = j.min !== undefined && age.y < j.min ? 'young' : max !== undefined && age.y > max ? 'old' : 'ok';
+      return { j, age, max, status };
+    }).sort((x, y) => Number(y.j.u === focusJob) - Number(x.j.u === focusJob) || Number(y.status === 'ok') - Number(x.status === 'ok') || (x.j.last || '9').localeCompare(y.j.last || '9'));
+    const okN = rows.filter((r) => r.status === 'ok').length;
+
+    const row = ({ j, age, max, status }: (typeof rows)[number]) => {
+      const left = j.last ? Math.round((utc(...parse(j.last)).getTime() - utc(...parse(now)).getTime()) / DAY) : null;
+      const badge = status === 'ok'
+        ? `<span class="chip bg-success/15 text-success">✅ ${t('In age limit', 'Age limit me')}</span>`
+        : `<span class="chip bg-danger/10 text-danger">❌ ${status === 'young' ? t(`Under ${j.min}`, `${j.min} se kam`) : t(`Over ${max}`, `${max} se zyada`)}</span>`;
+      return `
+      <li class="card p-4 ${j.u === focusJob ? 'ring-2 ring-primary' : ''}">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <a href="${esc(j.u)}" class="min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink hover:text-primary">${esc(j.t)}</a>
+          ${badge}
+        </div>
+        <div class="mt-2 grid grid-cols-3 gap-2 text-[12px]">
+          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t(`Age on ${dmy(j.on)}`, `${dmy(j.on)} ko umar`)}</p><p class="font-semibold text-ink">${ymd(age)}</p></div>
+          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Age limit', 'Age limit')}</p><p class="font-semibold text-ink">${j.min ?? '–'} – ${max ?? '–'}${relax && j.max !== undefined ? ` <span class="font-normal text-mute">(+${relax})</span>` : ''}</p></div>
+          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Last date', 'Last date')}</p><p class="font-semibold ${left !== null && left <= 7 ? 'text-danger' : 'text-ink'}">${j.last ? dmy(j.last) : '–'}${left !== null && left >= 0 ? ` <span class="font-normal">(${left}${t('d', 'd')})</span>` : ''}</p></div>
+        </div>
+      </li>`;
+    };
+
+    const stat = (n: number | string, en: string, hg: string) =>
+      `<div class="rounded-xl bg-sunk p-3 text-center"><p class="text-xl font-semibold text-ink">${n}</p><p class="text-[11px] uppercase tracking-wide text-mute">${t(en, hg)}</p></div>`;
+    out.innerHTML = `
+      <div class="card relative overflow-hidden p-5 text-center sm:p-7">
+        <div class="mesh opacity-40" aria-hidden="true"></div>
+        <p class="relative text-sm text-mute">${t('Your age today', 'Aaj aapki umar')}</p>
+        <p class="relative mt-1 text-3xl font-semibold tracking-[-.04em] text-ink sm:text-5xl">
+          <span class="grad-text">${a.y}</span> ${t(a.y === 1 ? 'Year' : 'Years', 'Saal')} <span class="grad-text">${a.m}</span> ${t(a.m === 1 ? 'Month' : 'Months', a.m === 1 ? 'Mahina' : 'Mahine')} <span class="grad-text">${a.d}</span> ${t(a.d === 1 ? 'Day' : 'Days', 'Din')}
+        </p>
+        <div class="relative mt-5 grid grid-cols-3 gap-2">
+          ${stat(okN + '/' + rows.length, 'Forms in age limit', 'Forms age limit me')}
+          ${stat(a.days.toLocaleString('en-IN'), 'Total days', 'Kul din')}
+          ${stat(toBday === 0 ? '🎉' : toBday, 'Days to birthday', 'Birthday me din')}
+        </div>
+      </div>
+      ${rows.length ? `
+        <h2 class="text-xl tracking-[-.03em]">${t(`Age limit check: all ${rows.length} open forms`, `Age limit check: sab ${rows.length} open forms`)}</h2>
+        <ul class="grid gap-3">${rows.map(row).join('')}</ul>` : ''}
+      <p class="text-xs leading-5 text-mute">${t(
+        `Age is counted on each form’s own cut-off date${relax ? `, with +${relax} years relaxation for your category` : ''}. State rules can differ: confirm in the official notification.`,
+        `Har form ki apni cut-off date pe umar gini gayi hai${relax ? `, aapki category ki +${relax} saal chhoot ke saath` : ''}. State ke rule alag ho sakte hain: notification check karo.`)}</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <a target="_blank" rel="noopener" class="btn-ghost h-9" href="https://wa.me/?text=${encodeURIComponent(`Sab sarkari forms ki age limit 1 click me check karo 🎂 👉 ${location.origin}/age-calculator`)}">💬 ${t('Share on WhatsApp', 'WhatsApp pe bhejo')}</a>
+      </div>`;
+    out.hidden = false;
+  }
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    render();
+    // Remember DOB/category for next time (merged into the eligibility profile if it exists)
+    try {
+      const k = localStorage.getItem('rrj-profile') ? 'rrj-profile' : 'rrj-age';
+      const cur = JSON.parse(localStorage.getItem(k) || '{}');
+      localStorage.setItem(k, JSON.stringify({ ...cur, dob: el('dob').value, cat: el('cat').value, pwd: el('pwd').checked }));
+    } catch {}
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // Category / PwD changes re-check instantly
+  ['cat', 'pwd'].forEach((n) => el(n).addEventListener('change', render));
+  if (el('dob').value) render();
+</script>

@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from 'preact';
+import type { ButtonHTMLAttributes, ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact';
 import { icon } from '../lib/icons';
 
 export const Ico = ({ n, class: c = '' }: { n: string; class?: string }) => (
@@ -18,12 +18,12 @@ export function Field({ label, hint, children, class: c = '' }: { label: string;
   );
 }
 
-type InputProps = Omit<JSX.HTMLAttributes<HTMLInputElement>, 'onInput' | 'value'> & { value: string; onValue: (v: string) => void };
+type InputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onInput' | 'value'> & { value: string; onValue: (v: string) => void };
 export const Input = ({ value, onValue, class: c = '', ...rest }: InputProps) => (
   <input {...(rest as any)} class={`${inputCls} h-10 ${c}`} value={value} onInput={(e) => onValue((e.target as HTMLInputElement).value)} />
 );
 
-type AreaProps = Omit<JSX.HTMLAttributes<HTMLTextAreaElement>, 'onInput' | 'value'> & { value: string; onValue: (v: string) => void; rows?: number };
+type AreaProps = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'onInput' | 'value'> & { value: string; onValue: (v: string) => void; rows?: number };
 export const Area = ({ value, onValue, class: c = '', rows = 3, ...rest }: AreaProps) => (
   <textarea {...(rest as any)} rows={rows} class={`${inputCls} leading-6 ${c}`} value={value} onInput={(e) => onValue((e.target as HTMLTextAreaElement).value)} />
 );
@@ -31,15 +31,15 @@ export const Area = ({ value, onValue, class: c = '', rows = 3, ...rest }: AreaP
 export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
     <button type="button" onClick={() => onChange(!on)} class="flex items-center gap-2 text-sm text-ink" aria-pressed={on}>
-      <span class={`relative h-6 w-11 rounded-full transition-colors ${on ? 'bg-primary' : 'bg-hairline'}`}>
-        <span class={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${on ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+      <span aria-hidden="true" style={{ position: 'relative', display: 'inline-block', flex: 'none', width: '44px', height: '24px', borderRadius: '999px', overflow: 'hidden', transition: 'background .2s', background: on ? '#16a34a' : '#9ca3af' }}>
+        <span style={{ position: 'absolute', top: '2px', left: on ? '22px' : '2px', width: '20px', height: '20px', borderRadius: '999px', background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,.3)', transition: 'left .2s' }} />
       </span>
       {label}
     </button>
   );
 }
 
-export const Btn = ({ kind = 'ghost', class: c = '', ...p }: JSX.HTMLAttributes<HTMLButtonElement> & { kind?: 'primary' | 'ghost' | 'danger'; disabled?: boolean; type?: string }) => (
+export const Btn = ({ kind = 'ghost', class: c = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: 'primary' | 'ghost' | 'danger' }) => (
   <button
     type="button"
     {...(p as any)}

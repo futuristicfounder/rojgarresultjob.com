@@ -5,7 +5,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostView from '../../components/post/PostView.astro';
 import { allPosts, slugOf, urlOf, isExpired, isPurgeable, type Post } from '../../lib/posts';
 import { CATEGORY_MAP } from '../../lib/categories';
-import { plain } from '../../lib/format';
+import { plain, faqHtml } from '../../lib/format';
 import { jobPosting } from '../../lib/jobposting';
 import settings from '../../content/site/settings.json';
 
@@ -29,10 +29,10 @@ const related = posts
   .slice(0, 8)
   .map(({ p }) => ({ title: p.data.title, url: urlOf(p), cat: CATEGORY_MAP[p.data.category].short }));
 
-// Without a custom SEO title, add the category's call-to-action if it still fits in Google's ~70 chars
+// Without a custom SEO title, add the category's call-to-action if it still fits in Google's ~62 chars
 const withHook = `${d.title} – ${cat.hook}`;
-const pageTitle = d.seoTitle || (withHook.length <= 70 ? withHook : d.title);
-const description = d.seoDesc || plain(d.shortDesc).slice(0, 158) || `${d.title} – ${cat.hook}. Dates, eligibility, direct official links and FAQ — don’t miss the deadline.`;
+const pageTitle = d.seoTitle || (withHook.length <= 62 ? withHook : d.title);
+const description = d.seoDesc || plain(d.shortDesc) || `${d.title} – ${cat.hook}. Dates, eligibility, direct official links and FAQ — don’t miss the deadline.`;
 const site = `https://${settings.domain}`;
 const jsonld: object[] = [
   {
@@ -51,7 +51,7 @@ if (faqs.length)
   jsonld.push({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqHtml(f.a, site) } })),
   });
 // 1:1 rule — JobPosting only on a single, still-open job page
 if (d.category === 'latest-jobs' && d.org && !expired) jsonld.push(jobPosting(post, site));

@@ -7,7 +7,14 @@ import { CATEGORIES } from '../lib/categories';
 import settings from '../content/site/settings.json';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const nav = [{ key: '', label: 'Home', emoji: '🏠' }, ...CATEGORIES.map((c) => ({ key: c.key, label: c.label, emoji: c.emoji }))];
+type NavItem = { key: string; href: string; label: string; emoji: string; special?: boolean; badge?: string };
+const nav: NavItem[] = [
+  { key: '', href: '/', label: 'Home', emoji: '🏠' },
+  // Highlighted tools sit right after Home so phones see them without scrolling the menu
+  { key: 'govt-job-eligibility-checker', href: '/govt-job-eligibility-checker', label: 'Am I Eligible?', emoji: '🎯', special: true, badge: 'NEW' },
+  ...CATEGORIES.map((c) => ({ key: c.key, href: `/${c.key}`, label: c.label, emoji: c.emoji })),
+  { key: 'tools', href: '/tools', label: 'Free Tools', emoji: '🧰', special: true },
+];
 const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || path.startsWith(`/${k}/`));
 ---
 <div id="progress" aria-hidden="true"></div>
@@ -17,10 +24,12 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
     <a href="/" class="group flex min-w-0 items-center gap-3" aria-label={`${settings.siteName} home`}>
       <span class="transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"><Logo size={46} /></span>
       <span class="min-w-0">
-        <span class="notranslate block truncate text-lg font-semibold tracking-[-.04em] text-ink sm:text-2xl" translate="no">
-          Rojgar <span class="grad-text">Result</span> Job
+        <!-- Phones: two-line lockup so the name never gets cut ("Rojgar Resu…") -->
+        <span class="notranslate block text-lg font-semibold leading-[1.05] tracking-[-.04em] text-ink sm:truncate sm:text-2xl sm:leading-normal" translate="no">
+          Rojgar <br class="sm:hidden" /><span class="whitespace-nowrap"><span class="grad-text">Result</span> Job</span>
         </span>
         <span class="eyebrow hidden sm:block">Sarkari Naukri · Admit Card · Result · Answer Key</span>
+        <span class="for-sale">🏷️ For Sale</span>
       </span>
     </a>
     <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
@@ -52,14 +61,18 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
       {nav.map((n, i) => (
         <li class="snap-start" data-anim="down" style={`--d:${i * 50}ms`}>
           <a
-            href={n.key ? `/${n.key}` : '/'}
+            href={n.href}
             class:list={[
               'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-semibold uppercase tracking-wide transition-colors',
-              isActive(n.key) ? 'bg-primary text-on-primary shadow-soft' : 'text-ink hover:bg-elevated/80',
+              n.special && 'border',
+              isActive(n.key)
+                ? ['bg-primary text-on-primary shadow-soft', n.special && 'border-primary']
+                : n.special ? 'border-primary/40 text-primary hover:bg-elevated/80' : 'text-ink hover:bg-elevated/80',
             ]}
             aria-current={isActive(n.key) ? 'page' : undefined}
           >
             <span aria-hidden="true">{n.emoji}</span>{n.label}
+            {n.badge && <span class="rounded bg-danger px-1 text-[9px] leading-4 text-white">{n.badge}</span>}
           </a>
         </li>
       ))}

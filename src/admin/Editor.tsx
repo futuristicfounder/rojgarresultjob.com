@@ -221,6 +221,15 @@ function Preview({ data, url }: { data: PostData; url: string }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const [w, setW] = useState<'mobile' | 'desktop'>('desktop');
+  const box = useRef<HTMLDivElement>(null);
+  const [bw, setBw] = useState(800);
+  useEffect(() => {
+    const ro = new ResizeObserver(([e]) => setBw(e.contentRect.width));
+    if (box.current) ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
+  const vw = w === 'mobile' ? 390 : 1280;
+  const k = Math.min(1, bw / vw);
   useEffect(() => {
     const t = setTimeout(() => form.current?.submit(), 500);
     return () => clearTimeout(t);
@@ -239,8 +248,9 @@ function Preview({ data, url }: { data: PostData; url: string }) {
         <input type="hidden" name="data" value={JSON.stringify(data)} />
         <input type="hidden" name="url" value={url} />
       </form>
-      <div class="grid h-[calc(100%-30px)] place-items-start justify-center overflow-auto bg-sunk">
-        <iframe ref={ref} name="rrj-preview" title="Preview" class={`h-full bg-canvas ${w === 'mobile' ? 'w-[390px]' : 'w-full min-w-[720px]'}`} />
+      <div ref={box} class="relative h-[calc(100%-30px)] overflow-hidden bg-sunk">
+        <iframe ref={ref} name="rrj-preview" title="Preview" class="absolute top-0 bg-canvas"
+          style={{ width: vw + 'px', height: (100 / k) + '%', left: Math.max(0, (bw - vw * k) / 2) + 'px', transform: `scale(${k})`, transformOrigin: 'top left' }} />
       </div>
     </div>
   );

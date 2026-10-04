@@ -75,7 +75,12 @@ $$('[data-theme-toggle]').forEach((b) =>
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch {}
     };
-    (document as any).startViewTransition && !reduce ? (document as any).startViewTransition(apply) : apply();
+    if (!(document as any).startViewTransition || reduce) return apply();
+    // Rapid double-tap aborts the previous transition; swallow that rejection
+    const t = (document as any).startViewTransition(apply);
+    t.ready.catch(() => {});
+    t.finished.catch(() => {});
+    t.updateCallbackDone.catch(() => {});
   }),
 );
 

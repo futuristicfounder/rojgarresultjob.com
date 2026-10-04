@@ -1,0 +1,27 @@
+---
+// Home-page hook: quick eligibility form + "N jobs match you" for returning visitors.
+import T from '../T.astro';
+import EligForm from './EligForm.astro';
+import EligData from './EligData.astro';
+const page = '/govt-job-eligibility-checker';
+---
+<section class="elig-cta" data-anim="zoom" aria-labelledby="elig-cta-h">
+  <div class="relative overflow-hidden rounded-[14px] bg-elevated p-4 sm:p-5">
+    <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="float text-3xl" aria-hidden="true">🎯</span>
+      <div class="min-w-0 flex-1">
+        <h2 id="elig-cta-h" class="text-lg leading-tight tracking-[-.03em] sm:text-xl">
+          <T html en='Which <span class="grad-text">Sarkari Naukri</span> can you apply for?' hg='Kaun si <span class="grad-text">Sarkari Naukri</span> aapke liye hai?' />
+        </h2>
+        <p class="text-[13px] text-mute"><T en="Check your eligibility for all open forms in 10 seconds. Age relaxation included." hg="10 second me sab open forms ki eligibility check karo. Age chhoot bhi lagegi." /></p>
+      </div>
+      <span class="chip bg-danger text-white">NEW</span>
+    </div>
+    <p data-elig-count={page} hidden class="mb-3 rounded-lg bg-success/10 px-3 py-2 text-sm font-medium text-ink"></p>
+    <EligForm compact go={page} />
+    <a href="/age-calculator" class="mt-2.5 inline-block text-[13px] font-semibold text-primary hover:underline">
+      🎂 <T en="Just need your exact age as on a cut-off date? Age Calculator →" hg="Bas cut-off date pe exact umar chahiye? Age Calculator →" />
+    </a>
+  </div>
+</section>
+<EligData />
