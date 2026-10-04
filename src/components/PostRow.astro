@@ -1,4 +1,6 @@
 ---
+import T from './T.astro';
+import { HG, CAT_HG } from '../lib/hinglish';
 import { urlOf, fmtDate, isNew, type Post } from '../lib/posts';
 import { CATEGORY_MAP } from '../lib/categories';
 interface Props { post: Post; compact?: boolean; showCat?: boolean; class?: string; [k: `data-${string}`]: string }
@@ -12,11 +14,11 @@ const keyIsDate = /^\d{4}-\d{2}-\d{2}$/.test(d.keyDate);
     <span class:list={['text-ink', compact ? 'text-[13px] leading-snug' : 'text-[15px] font-medium']}>
       {showCat && <span class="mr-1">{cat.emoji}</span>}
       {d.title}
-      {isNew(post) && <span class="chip ml-1 bg-danger/10 align-middle !text-[9px] font-bold uppercase text-danger"><span class="pulse-dot !h-1.5 !w-1.5"></span>New</span>}
+      {isNew(post) && <span class="chip ml-1 bg-danger/10 align-middle !text-[9px] font-bold uppercase text-danger"><span class="pulse-dot !h-1.5 !w-1.5"></span><T en="New" hg={HG.isNew} /></span>}
     </span>
-    {d.keyDate && (
+    {d.keyDate && cat.showDate && (
       <span class:list={['chip w-fit shrink-0 bg-accent/60 text-primary-deep', compact && '!px-1.5 !text-[10px]']}>
-        {cat.dateLabel}: {fmtDate(d.keyDate)}
+        <T en={cat.dateLabel} hg={CAT_HG[d.category].dateLabel} />: {fmtDate(d.keyDate)}
         {keyIsDate && d.category === 'latest-jobs' && <span data-days={d.keyDate} class="ml-1 font-semibold text-danger"></span>}
       </span>
     )}

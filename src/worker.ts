@@ -10,6 +10,7 @@ interface Env {
   GITHUB_TOKEN?: string;
   GITHUB_REPO?: string;
   GITHUB_BRANCH?: string;
+  GOOGLE_SA_KEY?: string;
   MEDIA_BASE?: string;
 }
 

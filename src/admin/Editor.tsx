@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { CATEGORIES, CATEGORY_MAP, type CategoryKey } from '../lib/categories';
 import { TEMPLATES, type PostData } from '../lib/templates';
+import { bhaiyaLines } from '../lib/hinglish';
 import { BlockEditor } from './BlockEditor';
 import { Area, Btn, Card, Field, Ico, IconBtn, Input, Toggle, inputCls, slugify, today } from './ui';
 
@@ -105,6 +106,34 @@ export function Editor({
               </Field>
               <Field label="Organisation" hint="e.g. Railway Recruitment Board (RRB)"><Input value={d.org} onValue={(v) => up({ org: v })} /></Field>
               <Field label="Vacancy" hint="e.g. 32438 Posts (leave empty if not relevant)"><Input value={d.vacancy} onValue={(v) => up({ vacancy: v })} /></Field>
+              {d.category === 'latest-jobs' && (() => {
+                const j = d.job ?? {};
+                const uj = (p: Partial<NonNullable<PostData['job']>>) => up({ job: { ...j, ...p } });
+                const num = (v: string) => (v.trim() ? Number(v.replace(/\D/g, '')) || undefined : undefined);
+                return (
+                  <details class="sm:col-span-2 rounded-lg border border-hairline p-3">
+                    <summary class="cursor-pointer text-sm font-medium">🔎 Google for Jobs (optional — better ranking & salary badge)</summary>
+                    <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                      <Field label="Official website" hint="e.g. https://rrbcdg.gov.in"><Input value={j.orgUrl ?? ''} onValue={(v) => uj({ orgUrl: v })} /></Field>
+                      <Field label="Organisation logo URL" hint="Upload in Media, paste link"><Input value={j.orgLogo ?? ''} onValue={(v) => uj({ orgLogo: v })} /></Field>
+                      <Field label="State" hint="Empty = All India"><Input value={j.state ?? ''} onValue={(v) => uj({ state: v })} /></Field>
+                      <Field label="City (optional)"><Input value={j.city ?? ''} onValue={(v) => uj({ city: v })} /></Field>
+                      <Field label="Salary from (₹)" hint="e.g. 18000"><Input value={j.salaryMin?.toString() ?? ''} onValue={(v) => uj({ salaryMin: num(v) })} /></Field>
+                      <Field label="Salary to (₹)" hint="e.g. 56900 (optional)"><Input value={j.salaryMax?.toString() ?? ''} onValue={(v) => uj({ salaryMax: num(v) })} /></Field>
+                      <Field label="Salary per">
+                        <select class={`${inputCls} h-10`} value={j.salaryUnit ?? 'MONTH'} onChange={(e) => uj({ salaryUnit: (e.target as HTMLSelectElement).value })}>
+                          <option value="MONTH">Month</option><option value="YEAR">Year</option><option value="DAY">Day</option>
+                        </select>
+                      </Field>
+                      <Field label="Job type">
+                        <select class={`${inputCls} h-10`} value={j.employmentType ?? 'FULL_TIME'} onChange={(e) => uj({ employmentType: (e.target as HTMLSelectElement).value })}>
+                          <option value="FULL_TIME">Permanent / Full time</option><option value="CONTRACTOR">Contract</option><option value="TEMPORARY">Temporary</option><option value="PART_TIME">Part time</option><option value="INTERN">Apprentice / Intern</option>
+                        </select>
+                      </Field>
+                    </div>
+                  </details>
+                );
+              })()}
               <Field label={`${cat.dateLabel} (shown in lists)`} hint="Pick a date — shows countdown “🔥 3 days left” for jobs">
                 <Input type="date" value={/^\d{4}-\d{2}-\d{2}$/.test(d.keyDate) ? d.keyDate : ''} onValue={(v) => up({ keyDate: v, ...(d.category !== 'syllabus' && (!d.expiryDate || d.expiryDate === d.keyDate) ? { expiryDate: v } : {}) })} />
               </Field>
@@ -167,6 +196,9 @@ export function Editor({
                 </Field>
                 <Field label={`SEO description (${d.seoDesc.length}/160)`} hint="Leave empty to use the short description.">
                   <Area rows={2} value={d.seoDesc} onValue={(v) => up({ seoDesc: v })} />
+                </Field>
+                <Field label="💬 Hinglish note (Bhaiya-Didi ki Baat)" hint="Shown when visitors pick Hinglish. Leave empty to auto-write it from fees, age, vacancy & dates (preview below). Blank line = new paragraph.">
+                  <Area rows={5} value={d.hinglish || ''} onValue={(v) => up({ hinglish: v })} placeholder={bhaiyaLines({ ...d, hinglish: '' }, slug || d.title).join('\n\n')} />
                 </Field>
                 <div class="rounded-lg border border-hairline bg-elevated p-3">
                   <p class="font-mono text-[11px] text-mute">Google preview</p>

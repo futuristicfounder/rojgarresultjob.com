@@ -1,0 +1,13 @@
+---
+// Bilingual text: English normally, Hinglish when <html data-lang="hg">. Both are in the
+// static HTML; CSS (.l-en / .l-hg in global.css) shows one. Hindi mode = Google Translate
+// on the English copy, so the Hinglish copy is marked notranslate.
+// `html` renders trusted strings from lib/hinglish.ts (e.g. <b>, grad-text span).
+interface Props { en: string; hg: string; html?: boolean }
+const { en, hg, html = false } = Astro.props;
+---
+{html ? (
+  <><span class="l-en" set:html={en} /><span class="l-hg notranslate" translate="no" set:html={hg} /></>
+) : (
+  <><span class="l-en">{en}</span><span class="l-hg notranslate" translate="no">{hg}</span></>
+)}

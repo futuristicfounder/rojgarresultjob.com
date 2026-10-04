@@ -17,6 +17,7 @@ export interface PostData {
   shortDesc: string;
   org: string;
   vacancy: string;
+  job?: { orgUrl?: string; orgLogo?: string; state?: string; city?: string; salaryMin?: number; salaryMax?: number; salaryUnit?: string; employmentType?: string };
   keyDate: string;
   expiryDate: string;
   publishDate: string;
@@ -28,6 +29,7 @@ export interface PostData {
   banner: string;
   seoTitle: string;
   seoDesc: string;
+  hinglish?: string; // optional custom Hinglish note; empty = auto-generated (lib/hinglish.ts)
   blocks: Block[];
   faqs: { q: string; a: string }[];
 }
@@ -266,6 +268,7 @@ export function newPost(category: CategoryKey): PostData {
     banner: '',
     seoTitle: '',
     seoDesc: '',
+    hinglish: '',
     blocks: structuredClone(t.blocks),
     faqs: t.faqs.map((f) => ({ q: '', a: '', hintQ: f.q, hintA: f.a }) as any),
   };

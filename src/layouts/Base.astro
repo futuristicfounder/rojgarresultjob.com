@@ -28,7 +28,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title={settings.siteName} href="/rss.xml" />
     <meta property="og:type" content="website" />
@@ -38,12 +39,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Theme before paint (no flash) -->
+    <!-- Theme + Hinglish before paint (no flash) -->
     <script is:inline>
       (function () {
         try {
           var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.dataset.theme = t;
+          if (localStorage.getItem('lang') === 'hg' && !/googtrans=\/en\/hi/.test(document.cookie)) {
+            document.documentElement.dataset.lang = 'hg';
+            document.documentElement.lang = 'hi-Latn';
+          }
         } catch (e) {}
       })();
     </script>

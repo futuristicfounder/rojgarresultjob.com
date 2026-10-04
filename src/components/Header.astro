@@ -1,4 +1,6 @@
 ---
+import T from './T.astro';
+import { HG } from '../lib/hinglish';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { CATEGORIES } from '../lib/categories';
@@ -23,12 +25,22 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
     </a>
     <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
       <button type="button" data-search-open class="btn-ghost h-9 w-9 !px-0 sm:w-auto sm:!px-3" aria-label="Search">
-        <Icon name="search" /><span class="hidden text-mute sm:inline">Search</span>
+        <Icon name="search" /><span class="hidden text-mute sm:inline"><T en="Search" hg={HG.search} /></span>
         <kbd class="hidden rounded border border-hairline px-1 font-mono text-[10px] text-mute lg:inline">Ctrl K</kbd>
       </button>
-      <button type="button" data-lang-toggle class="btn-ghost notranslate h-9 !px-2.5 text-xs" aria-label="Switch language Hindi / English" translate="no">
-        <Icon name="languages" /><span data-lang-label>हिंदी</span>
-      </button>
+      <!-- Phones: compact dropdown. sm+: segmented switch -->
+      <select data-lang-select aria-label="Language" translate="no"
+        class="notranslate h-9 rounded-pill border border-hairline bg-elevated px-2 text-[11px] font-semibold text-ink sm:hidden">
+        <option value="en">EN</option><option value="hi">हिंदी</option><option value="hg">Hinglish</option>
+      </select>
+      <div class="notranslate hidden h-9 items-center rounded-pill border border-hairline bg-elevated p-0.5 text-[11px] font-semibold sm:flex" role="group" aria-label="Language" translate="no">
+        {[['en', 'EN', 'English'], ['hi', 'हिं', 'हिंदी'], ['hg', 'Hinglish', 'Hinglish']].map(([k, short, full]) => (
+          <button type="button" data-lang-set={k} aria-label={full} title={full}
+            class="h-full rounded-pill px-2 text-mute transition-colors hover:text-ink aria-pressed:bg-primary aria-pressed:text-on-primary sm:px-2.5">
+            {short}
+          </button>
+        ))}
+      </div>
       <button type="button" data-theme-toggle class="btn-ghost relative h-9 w-9 !px-0" aria-label="Toggle dark mode">
         <span class="theme-icon sun absolute"><Icon name="sun" /></span>
         <span class="theme-icon moon absolute"><Icon name="moon" /></span>

@@ -4,6 +4,7 @@ import { env as cfEnv } from 'cloudflare:workers';
 import { createSession, clearSession, isAuthed, safeEqual } from '../../lib/server/auth';
 import { commitChanges, buildStatus, type Change } from '../../lib/server/github';
 import { runDailyCleanup } from '../../lib/server/cron';
+import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 
 export const prerender = false;
 
@@ -16,6 +17,7 @@ const env = cfEnv as unknown as {
   GITHUB_REPO?: string;
   GITHUB_BRANCH?: string;
   MEDIA_BASE?: string;
+  GOOGLE_SA_KEY?: string;
 };
 
 const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
@@ -76,7 +78,14 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         const { changes, message } = (await request.json()) as { changes: Change[]; message?: string };
         if (!Array.isArray(changes) || !changes.length) return json({ error: 'No changes' }, 400);
         const r = await commitChanges(env, changes, message || `content: update ${changes.length} file(s) via admin`);
-        return json({ ok: true, ...r });
+        // Google for Jobs: new/edited job → URL_UPDATED, deleted/unpublished → URL_DELETED
+        const indexed = await notifyGoogle(env, changes.flatMap((c) => {
+          const u = jobUrl(c.path, url.origin);
+          if (!u) return [];
+          const gone = c.delete || (c.data as { status?: string })?.status === 'draft';
+          return [{ url: u, type: gone ? ('URL_DELETED' as const) : ('URL_UPDATED' as const) }];
+        }));
+        return json({ ok: true, ...r, indexed });
       }
       case 'GET status':
         return json(await buildStatus(env));

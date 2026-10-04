@@ -39,6 +39,18 @@ const posts = defineCollection({
     banner: z.string().default(''),
     seoTitle: z.string().default(''),
     seoDesc: z.string().default(''),
+    // Google for Jobs extras (only used on Latest Jobs posts)
+    job: z.object({
+      orgUrl: z.string().default(''), // official website → hiringOrganization.sameAs
+      orgLogo: z.string().default(''), // absolute logo URL
+      state: z.string().default(''), // e.g. Uttar Pradesh; empty = All India
+      city: z.string().default(''),
+      salaryMin: z.number().optional(),
+      salaryMax: z.number().optional(),
+      salaryUnit: z.enum(['MONTH', 'YEAR', 'HOUR', 'DAY', 'WEEK']).default('MONTH'),
+      employmentType: z.enum(['FULL_TIME', 'PART_TIME', 'CONTRACTOR', 'TEMPORARY', 'INTERN']).default('FULL_TIME'),
+    }).default({}),
+    hinglish: z.string().default(''), // custom "Bhaiya-Didi ki Baat" note; empty = auto
     blocks: z.array(block).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
   }),

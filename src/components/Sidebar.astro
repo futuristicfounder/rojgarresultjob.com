@@ -1,23 +1,24 @@
 ---
+import T from './T.astro';
+import { HG } from '../lib/hinglish';
 import Icon from './Icon.astro';
 import Social from './Social.astro';
 import { CATEGORIES } from '../lib/categories';
-import { livePosts, urlOf, fmtDate } from '../lib/posts';
+import { livePosts, urlOf } from '../lib/posts';
 const latest = (await livePosts()).slice(0, 10);
 ---
 <aside class="space-y-5 lg:sticky lg:top-4 lg:self-start">
   <button type="button" data-search-open class="card flex h-12 w-full items-center gap-2 px-4 text-sm text-mute hover:border-primary" data-anim="right">
-    <Icon name="search" /> Search all posts…
+    <Icon name="search" /> <T en="Search all posts…" hg={HG.searchAll} />
   </button>
 
-  <section class="card overflow-hidden" data-anim="right" style="--d:100ms">
-    <h2 class="flex items-center gap-2 bg-primary px-4 py-2.5 text-[15px] !text-on-primary"><span class="wiggle">⚡</span> Today’s Highlights</h2>
+  <section class="force-light tint-indigo card overflow-hidden" data-anim="right" style="--d:100ms">
+    <h2 class="box-head"><span class="wiggle">⚡</span> <T en="Today’s Highlights" hg={HG.highlights} /></h2>
     <ul class="divide-y divide-hairline-soft p-1.5">
       {latest.map((p) => (
         <li>
           <a href={urlOf(p)} class="row-link block rounded-md px-2.5 py-2">
             <span class="block text-[13px] leading-snug text-ink">{p.data.title}</span>
-            <span class="font-mono text-[10px] text-mute">{fmtDate(p.data.updateDate || p.data.publishDate)}</span>
           </a>
         </li>
       ))}
@@ -25,7 +26,7 @@ const latest = (await livePosts()).slice(0, 10);
   </section>
 
   <section class="card p-4" data-anim="right" style="--d:200ms">
-    <h2 class="eyebrow mb-3">Important Links</h2>
+    <h2 class="eyebrow mb-3"><T en="Important Links" hg={HG.importantLinks} /></h2>
     <div class="grid grid-cols-2 gap-2">
       {CATEGORIES.map((c) => (
         <a href={`/${c.key}`} class="lift flex items-center gap-1.5 rounded-lg border border-hairline bg-sunk px-2.5 py-2 text-xs font-semibold text-ink">
@@ -36,7 +37,7 @@ const latest = (await livePosts()).slice(0, 10);
   </section>
 
   <section class="card p-4" data-anim="right" style="--d:300ms">
-    <h2 class="eyebrow mb-3">Follow Us</h2>
+    <h2 class="eyebrow mb-3"><T en="Follow Us" hg={HG.followUs} /></h2>
     <Social />
   </section>
 </aside>

@@ -1,4 +1,6 @@
 ---
+import T from '../components/T.astro';
+import { HG } from '../lib/hinglish';
 import Base from '../layouts/Base.astro';
 import Ticker from '../components/home/Ticker.astro';
 import HotLinks from '../components/home/HotLinks.astro';
@@ -31,16 +33,6 @@ const closingSoon = live
   .sort((a, b) => a.data.keyDate.localeCompare(b.data.keyDate))
   .slice(0, 10);
 
-const stats = [
-  { n: byCat('latest-jobs').length, l: 'Active Jobs', e: '💼' },
-  { n: byCat('admit-card').length, l: 'Admit Cards', e: '🎫' },
-  { n: byCat('result').length, l: 'Results', e: '🏆' },
-  {
-    n: byCat('latest-jobs').reduce((s, p) => s + (parseInt(p.data.vacancy.replace(/\D/g, '')) || 0), 0),
-    l: 'Total Vacancies',
-    e: '🎯',
-  },
-];
 
 const jsonld = [
   {
@@ -52,32 +44,16 @@ const jsonld = [
   },
 ];
 ---
-<Base title="Rojgar Result Job – Sarkari Result, Latest Jobs, Admit Card, Answer Key" description={settings.tagline} jsonld={jsonld}>
+<Base title="Sarkari Result 2026: New Jobs, Admit Card & Result Today | Rojgar Result Job" description={settings.tagline} jsonld={jsonld}>
   <!-- HERO strip -->
   <section class="relative overflow-hidden">
     <div class="mesh" aria-hidden="true"></div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden select-none text-3xl md:block">
-      <span class="float absolute left-[6%] top-[22%]" style="--d:0s">💼</span>
-      <span class="float absolute left-[16%] top-[64%]" style="--d:1.2s">🎫</span>
-      <span class="float absolute right-[8%] top-[18%]" style="--d:.6s">🏆</span>
-      <span class="float absolute right-[17%] top-[62%]" style="--d:1.8s">📚</span>
-      <span class="float absolute left-[46%] top-[8%] text-2xl" style="--d:2.4s">🔑</span>
-    </div>
     <div class="wrap relative py-8 text-center sm:py-12">
-      <p class="eyebrow" data-anim="down">🇮🇳 India’s fast & clean Sarkari update portal</p>
+      <p class="eyebrow" data-anim="down"><T en="🇮🇳 India’s fast & clean Sarkari update portal" hg={HG.heroEyebrow} /></p>
       <h1 class="mx-auto mt-3 max-w-3xl text-[28px] leading-[1.1] tracking-[-.045em] sm:text-5xl" data-split>
-        Every <span class="grad-text">Sarkari Job</span>, Admit Card & Result — in one place.
+        <T html en='Never miss a <span class="grad-text">Sarkari Job</span>, Admit Card or Result again.' hg={HG.heroTitle} />
       </h1>
-      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base" data-anim="blur" style="--d:300ms">{settings.tagline}</p>
-      <div class="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
-        {stats.map((s, i) => (
-          <div class="card px-3 py-3" data-anim="zoom" style={`--d:${400 + i * 90}ms`}>
-            <div class="text-xl">{s.e}</div>
-            <div class="text-2xl font-semibold tracking-[-.04em] text-ink" data-count={s.n}>0</div>
-            <div class="font-mono text-[10px] uppercase tracking-wider text-mute">{s.l}</div>
-          </div>
-        ))}
-      </div>
+      <p class="mx-auto mt-3 max-w-xl text-sm sm:text-base" data-anim="blur" style="--d:300ms"><T en={settings.tagline} hg={HG.tagline} /></p>
     </div>
   </section>
 
@@ -96,43 +72,43 @@ const jsonld = [
     <!-- Main 4-column grid, same physical structure as classic sarkari portals -->
     <div class="grid gap-4 pt-2 sm:grid-cols-2 xl:grid-cols-4">
       {top4.map((b, i) => (
-        <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} tone={i % 2 ? 'accent' : 'primary'} delay={i * 90} />
+        <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} delay={i * 90} />
       ))}
     </div>
 
     <!-- Second row: remaining boxes + smart boxes -->
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {rest.map((b, i) => (
-        <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} tone={i % 2 ? 'accent' : 'primary'} />
+        <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} />
       ))}
 
-      <section class="card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:90ms">
-        <header class="flex items-center gap-2 bg-accent px-3.5 py-2.5 text-[15px] font-semibold text-on-accent">
-          <span class="float text-lg">🔥</span>Closing Soon
-          <span class="ml-auto font-mono text-[10px] opacity-70">next 10 days</span>
+      <section class="force-light tint-rose card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:90ms">
+        <header class="box-head">
+          <span class="float text-lg">🔥</span><T en="Closing Soon" hg={HG.closingSoon} />
+          <span class="ml-auto font-mono text-[10px] opacity-70"><T en="next 10 days" hg={HG.next10} /></span>
         </header>
         <ul class="flex-1 divide-y divide-hairline-soft p-1.5" data-stagger="left">
           {closingSoon.map((p) => <PostRow post={p} compact />)}
-          {closingSoon.length === 0 && <li class="px-3 py-8 text-center text-sm text-mute">🎉 No deadlines in the next 10 days.</li>}
+          {closingSoon.length === 0 && <li class="px-3 py-8 text-center text-sm text-mute"><T en="🎉 No deadlines in the next 10 days." hg={HG.closingEmpty} /></li>}
         </ul>
       </section>
 
-      <section class="card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:180ms">
-        <header class="flex items-center gap-2 bg-primary px-3.5 py-2.5 text-[15px] font-semibold text-on-primary">
-          <span class="float text-lg">⭐</span>My Saved Jobs
+      <section class="force-light tint-green card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:180ms">
+        <header class="box-head">
+          <span class="float text-lg">⭐</span><T en="My Saved Jobs" hg={HG.savedTitle} />
         </header>
         <div class="flex-1 p-1.5">
           <ul id="saved-list" class="divide-y divide-hairline-soft">
-            <li class="px-3 py-6 text-center text-sm text-mute">Tap <Icon name="bookmark" /> <b>Save</b> on any post to keep it here. Stored only on your device.</li>
+            <li class="px-3 py-6 text-center text-sm text-mute"><Icon name="bookmark" /> <T html en="Tap <b>Save</b> on any post to keep it here. Stored only on your device." hg={HG.savedHint} /></li>
           </ul>
         </div>
       </section>
 
       <section class="card spot lift flex flex-col justify-between gap-3 overflow-hidden p-5" data-anim="up" style="--d:270ms">
         <div>
-          <p class="eyebrow">Never miss an update</p>
-          <h2 class="mt-2 text-xl tracking-[-.03em]">Get alerts on your phone 📲</h2>
-          <p class="mt-2 text-sm">New jobs, admit cards and results — straight to Telegram & WhatsApp. Free forever.</p>
+          <p class="eyebrow"><T en="Never miss an update" hg={HG.alertsEyebrow} /></p>
+          <h2 class="mt-2 text-xl tracking-[-.03em]"><T en="Get alerts on your phone 📲" hg={HG.alertsTitle} /></h2>
+          <p class="mt-2 text-sm"><T en="New jobs, admit cards and results — straight to Telegram & WhatsApp. Free forever." hg={HG.alertsText} /></p>
         </div>
         <Social />
       </section>
@@ -140,8 +116,8 @@ const jsonld = [
 
     <!-- SEO intro + latest across all categories -->
     <section class="card p-5 sm:p-7" data-anim="up">
-      <p class="eyebrow">Latest updates</p>
-      <h2 class="mt-2 text-2xl tracking-[-.04em]" data-split>Today’s newest posts</h2>
+      <p class="eyebrow"><T en="Latest updates" hg={HG.latestEyebrow} /></p>
+      <h2 class="mt-2 text-2xl tracking-[-.04em]" data-split><T en="Today’s newest posts" hg={HG.latestTitle} /></h2>
       <ul class="mt-4 divide-y divide-hairline-soft" data-stagger="up">
         {live.slice(0, 10).map((p) => <PostRow post={p} showCat />)}
       </ul>

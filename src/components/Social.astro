@@ -1,4 +1,6 @@
 ---
+import T from './T.astro';
+import { HG } from '../lib/hinglish';
 import Icon from './Icon.astro';
 import settings from '../content/site/settings.json';
 interface Props { variant?: 'big' | 'icons' }
@@ -20,7 +22,7 @@ const all = [
         class="shine group inline-flex h-12 items-center gap-2.5 rounded-pill px-6 text-[15px] font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
         style={`background:${x.bg};--d:${i * 120}ms`}>
         <span class="grid h-7 w-7 place-items-center rounded-full bg-white/20 transition-transform duration-500 group-hover:rotate-[360deg]"><Icon name={x.k} brand /></span>
-        Join {x.label} Channel
+        <T en={`Join ${x.label} Channel`} hg={HG.joinChannel(x.label)} />
         <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
       </a>
     ))}

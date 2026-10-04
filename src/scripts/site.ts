@@ -42,24 +42,10 @@ const io = new IntersectionObserver(
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
       io.unobserve(e.target);
-      const n = e.target as HTMLElement;
-      if (n.dataset.count) countUp(n);
     }),
   { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
 );
-$$('[data-anim],[data-split],[data-count]').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
-
-function countUp(el: HTMLElement) {
-  const end = Number(el.dataset.count);
-  if (reduce || !end) return void (el.textContent = end.toLocaleString('en-IN'));
-  const t0 = performance.now();
-  const tick = (t: number) => {
-    const p = Math.min(1, (t - t0) / 1400);
-    el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-IN');
-    if (p < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
+$$('[data-anim],[data-split]').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
 // Cursor spotlight on .spot cards
 document.addEventListener('pointermove', (e) => {
@@ -110,27 +96,54 @@ function loadTranslate() {
   s.async = true;
   document.head.append(s);
 }
-$$('[data-lang-label]').forEach((l) => (l.textContent = isHindi() ? 'English' : 'हिंदी'));
+// Three options: en | hi (Google Translate, needs reload) | hg (Hinglish copy baked into the page, instant)
+type Lang = 'en' | 'hi' | 'hg';
+const getLang = (): Lang => (isHindi() ? 'hi' : document.documentElement.dataset.lang === 'hg' ? 'hg' : 'en');
+const isHg = () => getLang() === 'hg';
+// Attributes can't hold two spans, so placeholders / <option> text swap here
+function applyAttrLang() {
+  $$<HTMLElement>('[data-hg-ph]').forEach((el) => {
+    el.dataset.enPh ??= el.getAttribute('placeholder') || '';
+    el.setAttribute('placeholder', isHg() ? el.dataset.hgPh! : el.dataset.enPh);
+  });
+  $$<HTMLElement>('[data-hg-txt]').forEach((el) => {
+    el.dataset.enTxt ??= el.textContent || '';
+    el.textContent = isHg() ? el.dataset.hgTxt! : el.dataset.enTxt;
+  });
+  $$('[data-lang-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.langSet === getLang())));
+  $$<HTMLSelectElement>('[data-lang-select]').forEach((s) => (s.value = getLang()));
+}
+function setLang(next: Lang) {
+  const was = getLang();
+  try { localStorage.setItem('lang', next); } catch {}
+  if (next === 'hi') { setTransCookie('/en/hi'); return location.reload(); }
+  if (was === 'hi') { setTransCookie(null); return location.reload(); }
+  const root = document.documentElement;
+  if (next === 'hg') { root.dataset.lang = 'hg'; root.lang = 'hi-Latn'; } else { delete root.dataset.lang; root.lang = 'en'; }
+  applyAttrLang();
+  renderDays();
+}
 if (isHindi()) { document.documentElement.lang = 'hi'; loadTranslate(); }
-$$('[data-lang-toggle]').forEach((b) =>
-  b.addEventListener('click', () => {
-    setTransCookie(isHindi() ? null : '/en/hi');
-    location.reload();
-  }),
-);
+$$('[data-lang-set]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.langSet as Lang)));
+$$<HTMLSelectElement>('[data-lang-select]').forEach((s) => s.addEventListener('change', () => setLang(s.value as Lang)));
+applyAttrLang();
 
 /* ---------- 4. Expiry: hide expired rows instantly (even before the nightly rebuild) ---------- */
 const todayStr = new Date().toISOString().slice(0, 10);
 $$('[data-exp]').forEach((el) => {
   if (el.dataset.exp && el.dataset.exp < todayStr) el.remove();
 });
-$$('[data-days]').forEach((el) => {
-  const d = Math.round((new Date(el.dataset.days!).getTime() - new Date(todayStr).getTime()) / 864e5);
-  if (isNaN(d)) return;
-  if (d < 0) { el.textContent = 'Closed'; el.classList.add('opacity-60'); }
-  else if (d === 0) { el.textContent = '⏰ Last day today'; el.classList.add('blink'); }
-  else if (d <= 7) el.textContent = `🔥 ${d} day${d > 1 ? 's' : ''} left`;
-});
+function renderDays() {
+  const hg = isHg();
+  $$('[data-days]').forEach((el) => {
+    const d = Math.round((new Date(el.dataset.days!).getTime() - new Date(todayStr).getTime()) / 864e5);
+    if (isNaN(d)) return;
+    if (d < 0) { el.textContent = hg ? 'Band ho gaya' : 'Closed'; el.classList.add('opacity-60'); }
+    else if (d === 0) { el.textContent = hg ? '⏰ Aaj aakhri din!' : '⏰ Last day today'; el.classList.add('blink'); }
+    else if (d <= 7) el.textContent = hg ? `🔥 Sirf ${d} din bache` : `🔥 ${d} day${d > 1 ? 's' : ''} left`;
+  });
+}
+renderDays();
 
 /* ---------- 5. Bookmarks (saved jobs, per device) ---------- */
 const BK = 'rrj-saved';

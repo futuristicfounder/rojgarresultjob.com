@@ -1,18 +1,38 @@
 ---
-// Placeholder logo – replace /public/logo.svg later, or swap this markup for <img src="/logo.png">.
+// Animated brand mark: "R" monogram + tick that draws in, rotating maroon/blue sheen ring.
 interface Props { size?: number }
 const { size = 44 } = Astro.props;
 ---
-<span class="relative inline-grid place-items-center shrink-0" style={`width:${size}px;height:${size}px`}>
+<span class="rrj-logo relative inline-grid place-items-center shrink-0" style={`width:${size}px;height:${size}px`}>
   <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true">
     <defs>
-      <linearGradient id="lg-rrj" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="var(--primary)" />
-        <stop offset="1" stop-color="var(--primary-deep)" />
+      <linearGradient id="rrj-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1f1f1f" />
+        <stop offset="1" stop-color="#000" />
+      </linearGradient>
+      <linearGradient id="rrj-ring" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9b4a55" />
+        <stop offset=".5" stop-color="#0070f3" />
+        <stop offset="1" stop-color="#9b4a55" />
       </linearGradient>
     </defs>
-    <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg-rrj)" />
-    <circle cx="38" cy="10" r="5" fill="var(--accent-deep)" class="origin-center animate-pulse" />
-    <text x="24" y="31" text-anchor="middle" font-family="Geist Variable, Arial" font-weight="700" font-size="17" fill="var(--on-primary)" letter-spacing="-1">RRJ</text>
+    <g class="rrj-ring"><rect x="1" y="1" width="46" height="46" rx="13" fill="url(#rrj-ring)" /></g>
+    <rect x="3" y="3" width="42" height="42" rx="11" fill="url(#rrj-bg)" />
+    <path d="M15 35V13h9.5a6.5 6.5 0 0 1 0 13H15m9.5 0L31 35" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="rrj-tick" d="M27 19.5l3 3 6-7" fill="none" stroke="#3ddc97" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+    <circle class="rrj-dot" cx="38" cy="36" r="2.4" fill="#9b4a55" />
   </svg>
 </span>
+
+<style>
+  .rrj-ring { transform-origin: 24px 24px; animation: rrj-spin 6s linear infinite; }
+  .rrj-tick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rrj-draw 3.2s ease-in-out infinite; }
+  .rrj-dot { transform-origin: 38px 36px; animation: rrj-pulse 1.6s ease-in-out infinite; }
+  @keyframes rrj-spin { to { transform: rotate(360deg); } }
+  @keyframes rrj-draw { 0%, 10% { stroke-dashoffset: 1; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+  @keyframes rrj-pulse { 50% { transform: scale(1.45); opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rrj-ring, .rrj-dot { animation: none; }
+    .rrj-tick { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

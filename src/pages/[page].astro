@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { fmt } from '../lib/format';
-import { fmtDate } from '../lib/posts';
 import settings from '../content/site/settings.json';
 
 export async function getStaticPaths() {
@@ -20,7 +19,6 @@ const fill = (s: string) => s.replaceAll('{domain}', settings.domain).replaceAll
       <div class="relative">
         <span class="float inline-block text-4xl">{p.data.emoji}</span>
         <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl" data-split>{p.data.title}</h1>
-        {p.data.updated && <p class="mt-2 font-mono text-[11px] text-mute">Last updated {fmtDate(p.data.updated)}</p>}
       </div>
     </header>
     {p.data.sections.map((s, i) => (

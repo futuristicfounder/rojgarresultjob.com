@@ -1,4 +1,6 @@
 ---
+import T from './T.astro';
+import { HG } from '../lib/hinglish';
 import Logo from './Logo.astro';
 import Social from './Social.astro';
 import Icon from './Icon.astro';
@@ -17,7 +19,7 @@ const legal = [
   <div class="wrap relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
     <div data-anim="up" class="lg:col-span-1">
       <a href="/" class="flex items-center gap-3"><Logo size={40} /><span class="notranslate text-lg font-semibold tracking-[-.03em] text-ink" translate="no">Rojgar Result Job</span></a>
-      <p class="mt-3 text-sm leading-6">{settings.tagline}</p>
+      <p class="mt-3 text-sm leading-6"><T en={settings.tagline} hg={HG.tagline} /></p>
       <div class="mt-4"><Social /></div>
     </div>
     <div data-anim="up" style="--d:100ms">
@@ -27,22 +29,27 @@ const legal = [
       </ul>
     </div>
     <div data-anim="up" style="--d:200ms">
-      <p class="eyebrow mb-3">Connect With Us</p>
+      <p class="eyebrow mb-3"><T en="Connect With Us" hg={HG.footConnect} /></p>
       <ul class="space-y-2 text-sm">
         {legal.map(([l, h]) => <li><a class="link-u hover:text-primary" href={h}>{l}</a></li>)}
         <li><a class="link-u hover:text-primary" href="/sitemap-index.xml">Sitemap</a></li>
       </ul>
     </div>
     <div data-anim="up" style="--d:300ms">
-      <p class="eyebrow mb-3">Get Alerts Free</p>
-      <p class="text-sm leading-6">Join our channels to get every new job, admit card and result the moment it’s out.</p>
-      <a href={settings.social.telegram} target="_blank" rel="noopener" class="btn-primary shine mt-4"><Icon name="bell-ring" class="wiggle" /> Get Instant Alerts</a>
+      <p class="eyebrow mb-3"><T en="Get Alerts Free" hg={HG.footAlerts} /></p>
+      <p class="text-sm leading-6"><T en="Join our channels to get every new job, admit card and result the moment it’s out." hg={HG.footAlertsText} /></p>
+      <a href={settings.social.telegram} target="_blank" rel="noopener" class="btn-primary shine mt-4"><Icon name="bell-ring" class="wiggle" /> <T en="Get Instant Alerts" hg={HG.footAlertsBtn} /></a>
     </div>
   </div>
   <div class="relative border-t border-hairline">
     <div class="wrap flex flex-col gap-2 py-5 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
-      <p>© {new Date().getFullYear()} {settings.domain} · All rights reserved.</p>
-      <p class="max-w-xl">Disclaimer: We are not a government website. Always verify details from the official notification before applying.</p>
+      <div>
+        <p>© {new Date().getFullYear()} {settings.domain} · All rights reserved.</p>
+        <p class="notranslate mt-0.5 text-[10px] tracking-wide text-mute/80" translate="no">
+          by <span class="font-script text-[13px] text-ink">Siddharth Ojha</span>
+        </p>
+      </div>
+      <p class="max-w-xl"><T en="Disclaimer: We are not a government website. Always verify details from the official notification before applying." hg={HG.footDisclaimer} /></p>
     </div>
   </div>
 </footer>

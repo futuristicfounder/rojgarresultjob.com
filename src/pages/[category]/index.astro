@@ -1,4 +1,6 @@
 ---
+import T from '../../components/T.astro';
+import { HG, CAT_HG } from '../../lib/hinglish';
 import Base from '../../layouts/Base.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -15,30 +17,29 @@ const ld = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: `${cat.label} ${new Date().getFullYear()}`,
-  description: cat.intro,
+  description: cat.seoDesc,
 };
 ---
-<Base title={`${cat.label} ${new Date().getFullYear()} – Latest ${cat.label} Updates`} description={cat.intro} jsonld={[ld]}>
+<Base title={cat.seoTitle} description={cat.seoDesc} jsonld={[ld]}>
   <div class="wrap grid gap-6 pt-6 lg:grid-cols-[1fr_320px]">
     <div class="min-w-0 space-y-5">
       <Breadcrumbs items={[{ label: cat.label }]} />
       <section class="card relative overflow-hidden p-5 sm:p-7">
         <div class="mesh opacity-30" aria-hidden="true"></div>
         <div class="relative">
-          <p class="eyebrow" data-anim="down">{posts.length} active updates</p>
-          <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl" data-split><span class="float inline-block">{cat.emoji}</span> {cat.label}</h1>
-          <p class="mt-3 max-w-2xl leading-7" data-anim="blur" style="--d:200ms">{cat.intro}</p>
+          <h1 class="text-3xl tracking-[-.045em] sm:text-4xl" data-split><span class="float inline-block">{cat.emoji}</span> {cat.label}</h1>
+          <p class="mt-3 max-w-2xl leading-7" data-anim="blur" style="--d:200ms"><T en={cat.intro} hg={CAT_HG[cat.key].intro} /></p>
         </div>
       </section>
 
       <div class="flex flex-wrap items-center gap-2" data-anim="up">
         <label class="sr-only" for="filter">Filter</label>
-        <input id="filter" type="search" placeholder={`Filter ${cat.label.toLowerCase()}… (e.g. SSC, Railway, UP)`}
+        <input id="filter" type="search" placeholder={`Filter ${cat.label.toLowerCase()}… (e.g. SSC, Railway, UP)`} data-hg-ph={HG.filterPlaceholder}
           class="h-11 min-w-0 flex-1 rounded-lg border border-hairline bg-elevated px-3 text-sm text-ink outline-none focus:border-primary" />
         {cat.key === 'latest-jobs' && (
           <select id="sort" class="h-11 rounded-lg border border-hairline bg-elevated px-3 text-sm text-ink">
-            <option value="new">Newest first</option>
-            <option value="deadline">Closing soon first</option>
+            <option value="new" data-hg-txt={HG.sortNew}>Newest first</option>
+            <option value="deadline" data-hg-txt={HG.sortDeadline}>Closing soon first</option>
           </select>
         )}
       </div>
@@ -48,8 +49,8 @@ const ld = {
           <PostRow post={p} class="card lift" data-title={p.data.title.toLowerCase()} data-key={p.data.keyDate} />
         ))}
       </ul>
-      {posts.length === 0 && <p class="card p-10 text-center text-mute">No active {cat.label.toLowerCase()} right now. 🙏 Check back soon.</p>}
-      <p id="empty" hidden class="card p-8 text-center text-mute">😕 Nothing matches your filter.</p>
+      {posts.length === 0 && <p class="card p-10 text-center text-mute"><T en={`No active ${cat.label.toLowerCase()} right now. 🙏 Check back soon.`} hg={HG.listEmpty(cat.label.toLowerCase())} /></p>}
+      <p id="empty" hidden class="card p-8 text-center text-mute"><T en="😕 Nothing matches your filter." hg={HG.filterEmpty} /></p>
     </div>
     <Sidebar />
   </div>

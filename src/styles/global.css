@@ -1,11 +1,21 @@
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/dancing-script";
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* ---------- Palette: Vercel / Geist (DESIGN.md). Monochrome ink on near-white; color only for links, status, hero mesh, brands ---------- */
+/* Box header defaults (dark override below) + pale maroon hot links (fixed in both modes) */
 :root {
+  --box-head: #f2f2f2;
+  --on-box-head: #171717;
+  --hot: #9b4a55;             /* pale maroon */
+  --hot-deep: #843944;
+  --on-hot: #ffffff;
+}
+
+:root, .force-light {
   --canvas: #fafafa;
   --elevated: #ffffff;
   --sunk: #f2f2f2;
@@ -25,6 +35,29 @@
   --danger: #ee0000;
   --shadow: 0 1px 1px rgb(0 0 0 / .02), 0 2px 2px rgb(0 0 0 / .04), 0 8px 24px -8px rgb(0 0 0 / .1);
   color-scheme: light;
+}
+/* .force-light: white list boxes in light mode; soft charcoal (not pure black) in dark mode */
+.force-light { color: var(--body); }
+[data-theme="dark"] .force-light {
+  --canvas: #000000;
+  --elevated: #161616;
+  --sunk: #222222;
+  --ink: #f2f2f2;
+  --body: #c7c7c7;
+  --mute: #9a9a9a;
+  --hairline: #2e2e2e;
+  --hairline-soft: #262626;
+  --primary: #ededed;
+  --primary-deep: #cccccc;
+  --primary-soft: #222222;
+  --on-primary: #0a0a0a;
+  --accent: #262626;
+  --accent-deep: #3291ff;
+  --on-accent: #ededed;
+  --success: #62c073;
+  --danger: #ff6166;
+  --shadow: 0 0 0 1px rgb(255 255 255 / .06), 0 10px 30px -10px rgb(0 0 0 / .8);
+  color-scheme: dark;
 }
 [data-theme="dark"] {
   --canvas: #000000;
@@ -51,6 +84,7 @@
 @theme inline {
   --font-sans: "Geist Variable", Inter, "Noto Sans Devanagari", Arial, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+  --font-script: "Dancing Script Variable", "Segoe Script", cursive;
   --color-canvas: var(--canvas);
   --color-elevated: var(--elevated);
   --color-sunk: var(--sunk);
@@ -66,6 +100,11 @@
   --color-accent-deep: var(--accent-deep);
   --color-on-primary: var(--on-primary);
   --color-on-accent: var(--on-accent);
+  --color-box-head: var(--th, var(--box-head));
+  --color-on-box-head: var(--th-ink, var(--on-box-head));
+  --color-hot: var(--hot);
+  --color-hot-deep: var(--hot-deep);
+  --color-on-hot: var(--on-hot);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --shadow-soft: var(--shadow);
@@ -88,12 +127,36 @@
   #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 }
 
+/* Language: Hinglish copy is hidden unless <html data-lang="hg"> (set by the head script) */
+.l-hg { display: none; }
+[data-lang="hg"] .l-hg { display: revert; }
+[data-lang="hg"] .l-en { display: none; }
+
 @utility wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
 @utility eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[.08em] text-mute; }
 @utility card { @apply rounded-xl border border-hairline bg-elevated; box-shadow: 0 1px 1px rgb(0 0 0 / .03); }
 @utility btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-pill px-4 text-sm font-medium transition-[transform,background-color,box-shadow,border-color] duration-200 active:scale-[.97] disabled:opacity-50; }
 @utility btn-primary { @apply btn bg-primary text-on-primary hover:bg-primary-deep; }
 @utility btn-ghost { @apply btn border border-hairline bg-elevated text-ink hover:bg-sunk hover:border-mute/40; }
+[data-theme="dark"] { --box-head: #222222; --on-box-head: #ededed; }
+/* Pale header tints for list boxes; dark mode swaps to deep tinted grey + light tinted text */
+.tint-violet { --th: #ede9fe; --th-ink: #5b21b6; }
+.tint-sky { --th: #e0f2fe; --th-ink: #075985; }
+.tint-orange { --th: #ffedd5; --th-ink: #9a3412; }
+.tint-teal { --th: #ccfbf1; --th-ink: #115e59; }
+.tint-pink { --th: #fce7f3; --th-ink: #9d174d; }
+.tint-rose { --th: #ffe4e6; --th-ink: #9f1239; }
+.tint-green { --th: #dcfce7; --th-ink: #166534; }
+.tint-indigo { --th: #e0e7ff; --th-ink: #3730a3; }
+[data-theme="dark"] .tint-violet { --th: #262033; --th-ink: #c4b5fd; }
+[data-theme="dark"] .tint-sky { --th: #1a2833; --th-ink: #7dd3fc; }
+[data-theme="dark"] .tint-orange { --th: #2f251c; --th-ink: #fdba74; }
+[data-theme="dark"] .tint-teal { --th: #182d2a; --th-ink: #5eead4; }
+[data-theme="dark"] .tint-pink { --th: #2f1f29; --th-ink: #f9a8d4; }
+[data-theme="dark"] .tint-rose { --th: #301f23; --th-ink: #fda4af; }
+[data-theme="dark"] .tint-green { --th: #1a2d21; --th-ink: #86efac; }
+[data-theme="dark"] .tint-indigo { --th: #20223a; --th-ink: #a5b4fc; }
+@utility box-head { @apply flex items-center gap-2 bg-box-head px-3.5 py-2.5 text-[15px] font-semibold text-on-box-head; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium; }
 @utility link-u {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;

@@ -1,8 +1,9 @@
 // Daily housekeeping: hard-delete posts past (expiry + retention days), remove their R2 files,
 // and touch a heartbeat file so the static site rebuilds (expired posts drop out of lists/sitemap).
 import { commitChanges, type Change, type GhEnv } from './github';
+import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 
-interface Env extends GhEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; MEDIA_BASE?: string }
+interface Env extends GhEnv, IndexEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; MEDIA_BASE?: string }
 type File = { path: string; data: any };
 
 const DAY = 86_400_000;
@@ -40,5 +41,14 @@ export async function runDailyCleanup(env: Env, origin = 'https://rojgarresultjo
     { path: 'site/heartbeat.json', data: { lastRun: new Date().toISOString(), purged: purge.length, mediaDeleted } },
   ];
   await commitChanges(env, changes, `chore: daily cleanup — removed ${purge.length} expired post(s)`);
+
+  // Google for Jobs: jobs that closed yesterday → recrawl (page is now "closed" + noindex, schema removed);
+  // purged jobs → URL_DELETED (page now 404s)
+  const yesterday = new Date(today - DAY).toISOString().slice(0, 10);
+  const closed = files.filter((f) => f.data?.expiryDate === yesterday && !purge.includes(f));
+  await notifyGoogle(env, [
+    ...closed.flatMap((f) => (jobUrl(f.path, origin) ? [{ url: jobUrl(f.path, origin)!, type: 'URL_UPDATED' as const }] : [])),
+    ...purge.flatMap((f) => (jobUrl(f.path, origin) ? [{ url: jobUrl(f.path, origin)!, type: 'URL_DELETED' as const }] : [])),
+  ]);
   return { purged: purge.map((f) => f.path), mediaDeleted };
 }
