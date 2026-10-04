@@ -8,6 +8,14 @@ import { HomeEditor, PagesEditor, SettingsEditor } from './SiteEditors';
 import { MediaLibrary, MediaPicker } from './Media';
 import { Messages } from './Messages';
 import { newPost, type PostData } from '../lib/templates';
+
+const CAT_WORDS: Record<CategoryKey, string[]> = {
+  'latest-jobs': ['Online Form', 'Recruitment', 'Notification', 'Vacancy'],
+  'admit-card': ['Admit Card', 'Hall Ticket', 'Call Letter'],
+  result: ['Result', 'Merit List', 'Scorecard', 'Score Card'],
+  'answer-key': ['Answer Key', 'Response Sheet'],
+  syllabus: ['Syllabus', 'Exam Pattern'],
+};
 import type { CategoryKey } from '../lib/categories';
 
 export type View = 'dashboard' | 'posts' | 'home' | 'pages' | 'media' | 'messages' | 'settings';
@@ -35,7 +43,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const [builtAt, setBuiltAt] = useState<string>();
   const [pending, setPending] = useState<Record<string, Change>>(() => { try { return JSON.parse(localStorage.getItem(PENDING) || '{}'); } catch { return {}; } });
   const [view, setView] = useState<View>('dashboard');
-  const [editing, setEditing] = useState<{ path: string | null; data: PostData } | null>(null);
+  const [editing, setEditing] = useState<{ path: string | null; data: PostData; copiedFrom?: string } | null>(null);
   const [picker, setPicker] = useState<((url: string) => void) | null>(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -79,6 +87,17 @@ function Shell({ onLogout }: { onLogout: () => void }) {
     }
   }
 
+  // Copy a post into any category: keeps every box, swaps the category word in the title (e.g. "Answer Key" → "Result").
+  const duplicate = (f: { data: PostData }, c: CategoryKey) => {
+    const from = f.data.category as CategoryKey;
+    let title = f.data.title;
+    if (from !== c) {
+      const hit = CAT_WORDS[from].find((w) => new RegExp(w, 'i').test(title));
+      title = hit ? title.replace(new RegExp(hit, 'i'), CAT_WORDS[c][0]) : `${title} ${CAT_WORDS[c][0]}`;
+    } else title += ' (copy)';
+    setEditing({ path: null, data: { ...structuredClone(f.data), category: c, title, status: 'draft' }, copiedFrom: f.data.title });
+    setView('posts');
+  };
   const create = (c: CategoryKey) => { setEditing({ path: null, data: newPost(c) }); setView('posts'); };
 
   if (err) return <div class="grid min-h-dvh place-items-center p-6 text-center"><div><p class="text-4xl">⚠️</p><p class="mt-2 text-ink">{err}</p><Btn class="mt-4" onClick={() => location.reload()}>Retry</Btn></div></div>;
@@ -132,6 +151,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
               key={editing.path || 'new'}
               initial={editing.data}
               path={editing.path}
+              copiedFrom={editing.copiedFrom}
               existingPaths={new Set(posts.map((p) => p.path))}
               retention={settings.retention || {}}
               onSave={savePost}
@@ -143,7 +163,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
           ) : view === 'posts' ? (
             <PostList posts={posts} pending={pending} onCreate={create}
               onEdit={(f) => setEditing({ path: f.path, data: f.data })}
-              onDuplicate={(f) => setEditing({ path: null, data: { ...structuredClone(f.data), title: f.data.title + ' (copy)', status: 'draft' } })}
+              onDuplicate={duplicate}
               onStage={(ch) => { stage(...ch); flash(`Queued ${ch.length} change(s)`); }} />
           ) : view === 'home' ? (
             <HomeEditor settings={settings} posts={posts} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Homepage saved to queue'); }} />

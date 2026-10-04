@@ -9,9 +9,9 @@ import { Area, Btn, Card, Field, Ico, IconBtn, Input, Toggle, inputCls, slugify,
 type Faq = { q: string; a: string; hintQ?: string; hintA?: string };
 
 export function Editor({
-  initial, path, existingPaths, retention, onSave, onClose, onPickMedia,
+  initial, path, copiedFrom, existingPaths, retention, onSave, onClose, onPickMedia,
 }: {
-  initial: PostData; path: string | null; existingPaths: Set<string>; retention: Record<string, number>;
+  initial: PostData; path: string | null; copiedFrom?: string; existingPaths: Set<string>; retention: Record<string, number>;
   onSave: (path: string, data: PostData, oldPath: string | null) => void; onClose: () => void; onPickMedia: (cb: (url: string) => void) => void;
 }) {
   const [d, setD] = useState<PostData>(initial);
@@ -60,7 +60,7 @@ export function Editor({
   const switchCategory = (c: CategoryKey) => {
     if (c === d.category) return;
     const empty = !d.blocks.some((b) => JSON.stringify(b).replace(/"(hint|hints|title|type|style)":("[^"]*"|\[[^\]]*\])/g, '').match(/"[^"]{2,}"/));
-    if (empty || confirm('Switch template? Boxes will be replaced by the new category template.'))
+    if (empty || (!copiedFrom && confirm('Replace your boxes with the empty ' + CATEGORY_MAP[c].label + ' template?\n\nOK = start fresh · Cancel = keep current boxes')))
       up({ category: c, blocks: structuredClone(TEMPLATES[c].blocks) });
     else up({ category: c });
   };
@@ -76,6 +76,12 @@ export function Editor({
         <Btn onClick={() => save('draft')}><Ico n="pencil" /> Save draft</Btn>
         <Btn kind="primary" onClick={() => save('published')}><Ico n="check" /> Save & queue publish</Btn>
       </div>
+
+      {copiedFrom && (
+        <div class="rounded-xl border border-success/40 bg-success/10 p-3 text-sm text-ink">
+          <b>📋 Copied from “{copiedFrom}”</b> — all boxes are kept. Change the category below if needed, then edit only what's different (title, dates, links, table rows) and save.
+        </div>
+      )}
 
       {errors.length > 0 && d.title && <p class="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">⚠️ {errors.join(' · ')}</p>}
 

@@ -5,7 +5,7 @@ import { Btn, Ico, IconBtn, inputCls, today } from './ui';
 
 export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStage }: {
   posts: FileRec[]; pending: Record<string, Change>; onCreate: (c: CategoryKey) => void;
-  onEdit: (f: FileRec) => void; onDuplicate: (f: FileRec) => void; onStage: (ch: Change[]) => void;
+  onEdit: (f: FileRec) => void; onDuplicate: (f: FileRec, c: CategoryKey) => void; onStage: (ch: Change[]) => void;
 }) {
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string>('');
@@ -86,7 +86,12 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
                   <td class="whitespace-nowrap p-3 text-right">
                     <span class="inline-flex">
                       <IconBtn n="pencil" title="Edit" onClick={() => onEdit(f)} />
-                      <IconBtn n="copy" title="Duplicate as new" onClick={() => onDuplicate(f)} />
+                      <select title="Copy this post into a category" aria-label="Copy to category"
+                        class="mx-1 h-8 cursor-pointer rounded-md border border-hairline bg-elevated px-1.5 text-xs font-medium text-ink hover:border-primary"
+                        value="" onChange={(e) => { const v = (e.target as HTMLSelectElement).value as CategoryKey; (e.target as HTMLSelectElement).value = ''; if (v) onDuplicate(f, v); }}>
+                        <option value="">📋 Copy to…</option>
+                        {CATEGORIES.map((c) => <option value={c.key}>{c.emoji} {c.label}</option>)}
+                      </select>
                       {s !== 'draft' && <a class="grid h-8 w-8 place-items-center rounded-md text-mute hover:bg-sunk hover:text-primary" title="View" target="_blank" href={`/${f.path.replace(/^posts\//, '').replace(/\.json$/, '')}`}><Ico n="external-link" /></a>}
                       <IconBtn n="trash" title="Delete" danger onClick={() => confirm(`Delete “${f.data.title}”?`) && onStage([{ path: f.path, delete: true }])} />
                     </span>
