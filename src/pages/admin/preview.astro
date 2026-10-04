@@ -1,0 +1,25 @@
+---
+// Live preview for the admin editor — renders the exact same PostView as the public page.
+import { env } from 'cloudflare:workers';
+import Base from '../../layouts/Base.astro';
+import PostView from '../../components/post/PostView.astro';
+import { isAuthed } from '../../lib/server/auth';
+
+export const prerender = false;
+
+if (!import.meta.env.DEV && !(await isAuthed(Astro.request, (env as any).SESSION_SECRET))) {
+  return new Response('Unauthorized', { status: 401 });
+}
+let data: any = null;
+let url = '/';
+if (Astro.request.method === 'POST') {
+  const f = await Astro.request.formData();
+  try { data = JSON.parse(String(f.get('data'))); } catch {}
+  url = String(f.get('url') || '/');
+}
+---
+<Base title="Preview" noindex bare>
+  <div class="wrap max-w-4xl py-6">
+    {data ? <PostView data={data} url={url} /> : <p class="p-10 text-center text-mute">Start typing to see the preview…</p>}
+  </div>
+</Base>

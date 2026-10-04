@@ -22,3 +22,13 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# admin uploads in dev (production uses R2)
+public/uploads/
+.wrangler/
+
+# local agent tooling / reference images (not part of the site)
+.agents/
+.claude/skills/
+skills-lock.json
+sample screnshots/

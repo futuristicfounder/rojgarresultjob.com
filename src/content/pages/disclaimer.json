@@ -1,0 +1,11 @@
+{
+  "title": "Disclaimer",
+  "emoji": "⚠️",
+  "description": "Disclaimer for Rojgar Result Job.",
+  "updated": "2026-10-04",
+  "sections": [
+    { "heading": "Not a government website", "body": "{domain} is **not** a government website. We collect information from official notifications and newspapers and present it in an easy format." },
+    { "heading": "Verify before you apply", "body": "Dates, fees, vacancies and eligibility can change. Please always confirm on the **official website** before applying or making any payment." },
+    { "heading": "No fees, no jobs promised", "body": "We never ask for money for jobs. If anyone asks you for money in our name, it is a fraud — please report it to us." }
+  ]
+}

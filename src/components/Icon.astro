@@ -1,0 +1,6 @@
+---
+import { icon, brand } from '../lib/icons';
+interface Props { name: string; brand?: boolean; class?: string; sw?: number }
+const { name, brand: isBrand = false, class: cls = '', sw = 2 } = Astro.props;
+---
+<span class:list={['icon', cls]} set:html={isBrand ? brand(name) : icon(name, sw)} />

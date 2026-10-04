@@ -1,0 +1,117 @@
+{
+  "title": "BPSC 70th Final Result 2026",
+  "category": "result",
+  "org": "Bihar Public Service Commission",
+  "vacancy": "",
+  "keyDate": "2026-09-30",
+  "expiryDate": "2026-11-29",
+  "publishDate": "2026-09-30",
+  "updateDate": "2026-09-30",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "bpsc",
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "shortDesc": "**Bihar Public Service Commission** — BPSC 70th Final Result 2026. Read the details, important dates and the direct link below.",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "BPSC 70th Final Result 2026 is now available. Check full details and the direct link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bihar Public Service Commission"
+        ],
+        [
+          "Exam Name",
+          "BPSC 70th Final"
+        ],
+        [
+          "Official Website",
+          "https://example.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Cut-off"
+        ],
+        [
+          "General",
+          "68.42"
+        ],
+        [
+          "OBC",
+          "64.10"
+        ],
+        [
+          "EWS",
+          "62.75"
+        ],
+        [
+          "SC",
+          "55.30"
+        ],
+        [
+          "ST",
+          "49.80"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check",
+      "items": [
+        "Visit the official website.",
+        "Click on the **Check Result** link.",
+        "Enter your registration number and date of birth.",
+        "Download and save a copy."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Result",
+          "url": "https://example.gov.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notice",
+          "url": "https://example.gov.in",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://example.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When was BPSC 70th Final Result 2026 released?",
+      "a": "It was released on **30/09/2026**."
+    },
+    {
+      "q": "Where can I check it?",
+      "a": "On the official website. The direct link is given in the Important Links section."
+    }
+  ]
+}

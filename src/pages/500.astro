@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import ErrorView from '../components/ErrorView.astro';
+---
+<Base title="Server Error" noindex>
+  <ErrorView code="500" emoji="🛠️" title="Something went wrong on our side." text="We are fixing it. Please refresh in a moment, or continue browsing the latest updates." />
+</Base>

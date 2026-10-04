@@ -1,0 +1,16 @@
+{
+  "title": "Privacy Policy",
+  "emoji": "🔒",
+  "description": "How Rojgar Result Job collects, uses and protects your information.",
+  "updated": "2026-10-04",
+  "sections": [
+    { "heading": "Overview", "body": "This Privacy Policy explains what information {domain} collects when you visit the website and how it is used. By using this website you agree to this policy." },
+    { "heading": "Information we collect", "body": "• **No account needed** — you can use the whole website without signing up.\n• **Contact form** — if you contact us, we receive the name, email and message you submit.\n• **Analytics** — we use privacy-friendly, cookie-less analytics (Cloudflare Web Analytics) to count page views. It does not track you across websites.\n• **Saved jobs & theme** — stored only in your own browser (localStorage) and never sent to us." },
+    { "heading": "Cookies", "body": "We do not use advertising cookies. If you switch to Hindi, a `googtrans` cookie is set so Google Translate can translate the page. Google’s own privacy policy applies to the translation service." },
+    { "heading": "Third-party links", "body": "Posts link to official government websites and other third-party sites. We are not responsible for their content or privacy practices." },
+    { "heading": "Data security & retention", "body": "Contact messages are stored securely and deleted when no longer needed. We never sell or share your personal data." },
+    { "heading": "Children", "body": "This website is meant for general audiences and does not knowingly collect personal data from children under 13." },
+    { "heading": "Changes", "body": "We may update this policy from time to time. The latest version will always be on this page." },
+    { "heading": "Contact", "body": "Questions? Email us at {email} or use the [Contact Us](/contact-us) page." }
+  ]
+}

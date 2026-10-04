@@ -1,0 +1,131 @@
+// Admin + public API (runs on the Worker). Public: POST /api/contact. Everything else needs login.
+import type { APIRoute } from 'astro';
+import { env as cfEnv } from 'cloudflare:workers';
+import { createSession, clearSession, isAuthed, safeEqual } from '../../lib/server/auth';
+import { commitChanges, buildStatus, type Change } from '../../lib/server/github';
+import { runDailyCleanup } from '../../lib/server/cron';
+
+export const prerender = false;
+
+const env = cfEnv as unknown as {
+  ASSETS: Fetcher;
+  MEDIA?: R2Bucket;
+  ADMIN_PASSWORD?: string;
+  SESSION_SECRET?: string;
+  GITHUB_TOKEN?: string;
+  GITHUB_REPO?: string;
+  GITHUB_BRANCH?: string;
+  MEDIA_BASE?: string;
+};
+
+const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...headers } });
+
+const ALLOWED_UPLOAD = /^(image\/(png|jpe?g|webp|gif|svg\+xml)|application\/pdf)$/;
+const MAX_UPLOAD = 15 * 1024 * 1024;
+
+// naive in-memory login throttle (per isolate)
+const tries = new Map<string, { n: number; t: number }>();
+
+export const ALL: APIRoute = async ({ request, params, url }) => {
+  const route = params.route || '';
+  const method = request.method;
+
+  /* ---------- public ---------- */
+  if (route === 'contact' && method === 'POST') {
+    const b = (await request.json().catch(() => ({}))) as Record<string, string>;
+    if (b.website) return json({ ok: true }); // honeypot
+    if (!b.name || !b.email || !b.message || String(b.message).length > 2000) return json({ error: 'Invalid' }, 400);
+    if (!env.MEDIA) return json({ error: 'Storage not configured' }, 503);
+    const msg = { name: String(b.name).slice(0, 80), email: String(b.email).slice(0, 120), subject: String(b.subject || '').slice(0, 60), message: String(b.message), at: new Date().toISOString(), ip: request.headers.get('cf-connecting-ip') || '' };
+    await env.MEDIA.put(`_contact/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.json`, JSON.stringify(msg), { httpMetadata: { contentType: 'application/json' } });
+    return json({ ok: true });
+  }
+
+  if (route === 'login' && method === 'POST') {
+    const ip = request.headers.get('cf-connecting-ip') || 'x';
+    const t = tries.get(ip);
+    if (t && t.n >= 5 && Date.now() - t.t < 15 * 60_000) return json({ error: 'Too many attempts. Try again in 15 minutes.' }, 429);
+    const { password } = (await request.json().catch(() => ({}))) as { password?: string };
+    if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({ error: 'Admin is not configured (ADMIN_PASSWORD / SESSION_SECRET).' }, 503);
+    if (!password || !safeEqual(password, env.ADMIN_PASSWORD)) {
+      tries.set(ip, { n: (t?.n || 0) + 1, t: Date.now() });
+      return json({ error: 'Wrong password' }, 401);
+    }
+    tries.delete(ip);
+    return json({ ok: true }, 200, { 'set-cookie': await createSession(env.SESSION_SECRET) });
+  }
+
+  /* ---------- admin only ---------- */
+  if (!(await isAuthed(request, env.SESSION_SECRET))) return json({ error: 'Unauthorized' }, 401);
+
+  // CSRF guard: admin requests must come from our own origin
+  if (method !== 'GET') {
+    const origin = request.headers.get('origin');
+    if (origin && origin !== url.origin) return json({ error: 'Bad origin' }, 403);
+  }
+
+  try {
+    switch (`${method} ${route}`) {
+      case 'GET me':
+        return json({ ok: true, repo: env.GITHUB_REPO, mediaBase: env.MEDIA_BASE });
+      case 'POST logout':
+        return json({ ok: true }, 200, { 'set-cookie': clearSession() });
+
+      case 'POST commit': {
+        const { changes, message } = (await request.json()) as { changes: Change[]; message?: string };
+        if (!Array.isArray(changes) || !changes.length) return json({ error: 'No changes' }, 400);
+        const r = await commitChanges(env, changes, message || `content: update ${changes.length} file(s) via admin`);
+        return json({ ok: true, ...r });
+      }
+      case 'GET status':
+        return json(await buildStatus(env));
+
+      case 'POST upload': {
+        if (!env.MEDIA) return json({ error: 'R2 not configured' }, 503);
+        const type = request.headers.get('content-type') || '';
+        if (!ALLOWED_UPLOAD.test(type)) return json({ error: 'Only images and PDF allowed' }, 415);
+        const size = Number(request.headers.get('content-length') || 0);
+        if (size > MAX_UPLOAD) return json({ error: 'Max 15 MB' }, 413);
+        const name = (url.searchParams.get('name') || 'file').replace(/[^a-z0-9._-]/gi, '-').toLowerCase().slice(-80);
+        const key = `${new Date().toISOString().slice(0, 7)}/${Date.now().toString(36)}-${name}`;
+        await env.MEDIA.put(key, request.body, { httpMetadata: { contentType: type, cacheControl: 'public, max-age=31536000, immutable' } });
+        return json({ key, url: `${env.MEDIA_BASE?.replace(/\/$/, '')}/${key}` });
+      }
+      case 'GET media': {
+        if (!env.MEDIA) return json({ files: [] });
+        const list = await env.MEDIA.list({ limit: 500, cursor: url.searchParams.get('cursor') || undefined });
+        return json({
+          files: list.objects.filter((o) => !o.key.startsWith('_')).map((o) => ({ key: o.key, size: o.size, url: `${env.MEDIA_BASE?.replace(/\/$/, '')}/${o.key}`, at: o.uploaded })),
+          cursor: list.truncated ? list.cursor : null,
+        });
+      }
+      case 'DELETE media': {
+        const key = url.searchParams.get('key');
+        if (!key || key.startsWith('_') || !env.MEDIA) return json({ error: 'Bad key' }, 400);
+        await env.MEDIA.delete(key);
+        return json({ ok: true });
+      }
+
+      case 'GET messages': {
+        if (!env.MEDIA) return json({ messages: [] });
+        const list = await env.MEDIA.list({ prefix: '_contact/', limit: 100 });
+        const keys = list.objects.sort((a, b) => b.key.localeCompare(a.key)).slice(0, 40);
+        const messages = await Promise.all(keys.map(async (o) => ({ key: o.key, ...((await (await env.MEDIA!.get(o.key))?.json()) as object) })));
+        return json({ messages });
+      }
+      case 'DELETE messages': {
+        const key = url.searchParams.get('key');
+        if (!key?.startsWith('_contact/') || !env.MEDIA) return json({ error: 'Bad key' }, 400);
+        await env.MEDIA.delete(key);
+        return json({ ok: true });
+      }
+
+      case 'POST cleanup':
+        return json(await runDailyCleanup(env, url.origin));
+    }
+    return json({ error: 'Not found' }, 404);
+  } catch (e) {
+    return json({ error: (e as Error).message }, 500);
+  }
+};

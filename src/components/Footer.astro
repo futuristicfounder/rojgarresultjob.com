@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import Social from './Social.astro';
+import Icon from './Icon.astro';
+import { CATEGORIES } from '../lib/categories';
+import settings from '../content/site/settings.json';
+const legal = [
+  ['About Us', '/about-us'],
+  ['Contact Us', '/contact-us'],
+  ['Privacy Policy', '/privacy-policy'],
+  ['Terms & Conditions', '/terms-and-conditions'],
+  ['Disclaimer', '/disclaimer'],
+];
+---
+<footer class="relative mt-16 overflow-hidden border-t border-hairline bg-elevated">
+  <div class="mesh opacity-25" aria-hidden="true"></div>
+  <div class="wrap relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+    <div data-anim="up" class="lg:col-span-1">
+      <a href="/" class="flex items-center gap-3"><Logo size={40} /><span class="notranslate text-lg font-semibold tracking-[-.03em] text-ink" translate="no">Rojgar Result Job</span></a>
+      <p class="mt-3 text-sm leading-6">{settings.tagline}</p>
+      <div class="mt-4"><Social /></div>
+    </div>
+    <div data-anim="up" style="--d:100ms">
+      <p class="eyebrow mb-3">Categories</p>
+      <ul class="space-y-2 text-sm">
+        {CATEGORIES.map((c) => <li><a class="link-u hover:text-primary" href={`/${c.key}`}>{c.emoji} {c.label}</a></li>)}
+      </ul>
+    </div>
+    <div data-anim="up" style="--d:200ms">
+      <p class="eyebrow mb-3">Connect With Us</p>
+      <ul class="space-y-2 text-sm">
+        {legal.map(([l, h]) => <li><a class="link-u hover:text-primary" href={h}>{l}</a></li>)}
+        <li><a class="link-u hover:text-primary" href="/sitemap-index.xml">Sitemap</a></li>
+      </ul>
+    </div>
+    <div data-anim="up" style="--d:300ms">
+      <p class="eyebrow mb-3">Get Alerts Free</p>
+      <p class="text-sm leading-6">Join our channels to get every new job, admit card and result the moment it’s out.</p>
+      <a href={settings.social.telegram} target="_blank" rel="noopener" class="btn-primary shine mt-4"><Icon name="bell-ring" class="wiggle" /> Get Instant Alerts</a>
+    </div>
+  </div>
+  <div class="relative border-t border-hairline">
+    <div class="wrap flex flex-col gap-2 py-5 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
+      <p>© {new Date().getFullYear()} {settings.domain} · All rights reserved.</p>
+      <p class="max-w-xl">Disclaimer: We are not a government website. Always verify details from the official notification before applying.</p>
+    </div>
+  </div>
+</footer>

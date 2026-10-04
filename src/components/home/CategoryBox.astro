@@ -1,0 +1,27 @@
+---
+import PostRow from '../PostRow.astro';
+import Icon from '../Icon.astro';
+import { CATEGORY_MAP, type CategoryKey } from '../../lib/categories';
+import type { Post } from '../../lib/posts';
+interface Props { category: CategoryKey; title?: string; posts: Post[]; tone?: 'primary' | 'accent'; delay?: number }
+const { category, title, posts, tone = 'primary', delay = 0 } = Astro.props;
+const cat = CATEGORY_MAP[category];
+---
+<section class="card spot lift flex flex-col overflow-hidden" data-anim="up" style={`--d:${delay}ms`} aria-labelledby={`box-${category}`}>
+  <header class:list={['flex items-center justify-between gap-2 px-3.5 py-2.5', tone === 'primary' ? 'bg-primary text-on-primary' : 'bg-accent text-on-accent']}>
+    <h2 id={`box-${category}`} class="flex items-center gap-2 text-[15px] font-semibold !text-inherit">
+      <span class="float text-lg" style={`--d:${delay / 300}s`}>{cat.emoji}</span>{title || cat.label}
+      <span class="font-mono text-[10px] opacity-70">({posts.length})</span>
+    </h2>
+    <a href={`/${category}`} class:list={['chip h-7 gap-1 !px-3 text-[11px] font-semibold transition-transform hover:scale-105', tone === 'primary' ? 'bg-on-primary/15 text-on-primary ring-1 ring-on-primary/30' : 'bg-on-accent/10 text-on-accent ring-1 ring-on-accent/20']}>
+      View All <Icon name="arrow-right" />
+    </a>
+  </header>
+  <ul class="flex-1 divide-y divide-hairline-soft p-1.5" data-stagger="left">
+    {posts.map((p) => <PostRow post={p} compact />)}
+    {posts.length === 0 && <li class="px-3 py-8 text-center text-sm text-mute">No updates yet — check back soon.</li>}
+  </ul>
+  <a href={`/${category}`} class="block border-t border-hairline bg-sunk py-2 text-center text-xs font-semibold text-primary hover:bg-accent/50">
+    See all {cat.label} →
+  </a>
+</section>

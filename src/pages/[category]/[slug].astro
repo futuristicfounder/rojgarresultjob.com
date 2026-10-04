@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostView from '../../components/post/PostView.astro';
+import { allPosts, slugOf, urlOf, isExpired, isPurgeable, type Post } from '../../lib/posts';
+import { CATEGORY_MAP } from '../../lib/categories';
+import { plain } from '../../lib/format';
+import settings from '../../content/site/settings.json';
+
+export async function getStaticPaths() {
+  const posts = (await allPosts()).filter((p) => !isPurgeable(p));
+  return posts.map((p) => ({ params: { category: p.data.category, slug: slugOf(p) }, props: { post: p, posts } }));
+}
+const { post, posts } = Astro.props as { post: Post; posts: Post[] };
+const d = post.data;
+const url = urlOf(post);
+const expired = isExpired(post);
+const cat = CATEGORY_MAP[d.category];
+
+// Related: shared tags first (auto cross-links Job ↔ Admit Card ↔ Result ↔ Syllabus), then same category
+const score = (p: Post) => p.data.tags.filter((t) => d.tags.includes(t)).length * 10 + (p.data.category === d.category ? 1 : 0);
+const related = posts
+  .filter((p) => p.id !== post.id && !isExpired(p))
+  .map((p) => ({ p, s: score(p) }))
+  .filter((x) => x.s > 0)
+  .sort((a, b) => b.s - a.s)
+  .slice(0, 8)
+  .map(({ p }) => ({ title: p.data.title, url: urlOf(p), cat: CATEGORY_MAP[p.data.category].short }));
+
+const description = d.seoDesc || plain(d.shortDesc).slice(0, 158) || `${d.title} – ${cat.label} details, dates, links and FAQ.`;
+const site = `https://${settings.domain}`;
+const jsonld: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    datePublished: d.publishDate,
+    dateModified: d.updateDate || d.publishDate,
+    author: { '@type': 'Organization', name: settings.siteName, url: site },
+    publisher: { '@type': 'Organization', name: settings.siteName },
+    mainEntityOfPage: site + url,
+  },
+];
+const faqs = d.faqs.filter((f) => f.q && f.a);
+if (faqs.length)
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  });
+if (d.category === 'latest-jobs' && d.org && !expired)
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: d.title,
+    description: plain(d.shortDesc) || d.title,
+    datePosted: d.publishDate,
+    ...(d.expiryDate && { validThrough: d.expiryDate }),
+    employmentType: 'FULL_TIME',
+    hiringOrganization: { '@type': 'Organization', name: d.org },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'IN' } },
+    ...(d.vacancy && { totalJobOpenings: parseInt(d.vacancy.replace(/\D/g, '')) || undefined }),
+  });
+---
+<Base title={d.seoTitle || d.title} description={description} image={d.banner || undefined} noindex={expired} jsonld={jsonld}>
+  <div class="wrap grid gap-6 pt-6 lg:grid-cols-[1fr_320px]">
+    <div class="min-w-0 space-y-4">
+      <Breadcrumbs items={[{ label: cat.label, href: `/${d.category}` }, { label: d.title }]} />
+      <PostView data={d as any} url={url} expired={expired} related={related} />
+    </div>
+    <Sidebar />
+  </div>
+</Base>

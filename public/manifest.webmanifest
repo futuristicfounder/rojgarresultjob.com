@@ -1,0 +1,10 @@
+{
+  "name": "Rojgar Result Job",
+  "short_name": "RojgarResult",
+  "description": "Sarkari Jobs, Admit Card, Result, Answer Key & Syllabus",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#171717",
+  "icons": [{ "src": "/favicon.png", "sizes": "any", "type": "image/png" }]
+}

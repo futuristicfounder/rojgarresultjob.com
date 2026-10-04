@@ -1,0 +1,12 @@
+{
+  "title": "About Us",
+  "emoji": "👋",
+  "description": "Rojgar Result Job is a fast, clean portal for Sarkari jobs, admit cards, results, answer keys and syllabus across India.",
+  "updated": "2026-10-04",
+  "sections": [
+    { "heading": "Who we are", "body": "**Rojgar Result Job** ({domain}) is an independent information portal that helps students and job seekers across India find government job notifications, admit cards, results, answer keys and syllabus — quickly and without clutter." },
+    { "heading": "What we do", "body": "Our team reads official notifications every day and publishes the important details in a simple, structured format: overview, important dates, fees, age limit, eligibility, direct links and FAQs." },
+    { "heading": "Why we are different", "body": "• Super-fast pages that work on any phone and slow networks\n• No confusing pop-ups — just the information you need\n• Countdown badges for closing-soon forms\n• Hindi & English with one tap\n• Free alerts on Telegram and WhatsApp" },
+    { "heading": "Important", "body": "We are **not** a government website and are not affiliated with any government body. Always verify details from the official notification before applying." }
+  ]
+}

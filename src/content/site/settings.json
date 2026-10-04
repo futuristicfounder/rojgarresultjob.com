@@ -1,0 +1,49 @@
+{
+  "siteName": "Rojgar Result Job",
+  "tagline": "Sarkari Naukri, Admit Card, Result & Answer Key — fast, verified, free.",
+  "domain": "rojgarresultjob.com",
+  "contactEmail": "contact@rojgarresultjob.com",
+  "mediaBase": "https://media.rojgarresultjob.com",
+  "analyticsToken": "",
+  "alertBanner": {
+    "show": true,
+    "text": "📢 Railway RRB Group D Online Form 2026 — Apply Before 15 Nov",
+    "url": "/latest-jobs/rrb-group-d-online-form-2026"
+  },
+  "ticker": [
+    { "text": "SSC GD Constable 2026 exam city slip released", "url": "/admit-card/ssc-gd-constable-admit-card-2026" },
+    { "text": "UP Police Constable result declared — check merit list", "url": "/result/up-police-constable-result-2026" }
+  ],
+  "social": {
+    "telegram": "https://t.me/",
+    "whatsapp": "https://whatsapp.com/channel/",
+    "youtube": "https://youtube.com/",
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/",
+    "x": "https://x.com/"
+  },
+  "hotLinks": [
+    { "label": "RRB Group D Online Form 2026", "url": "/latest-jobs/rrb-group-d-online-form-2026" },
+    { "label": "SSC CGL 2026 Notification", "url": "/latest-jobs/ssc-cgl-online-form-2026" },
+    { "label": "UP Police Constable Result", "url": "/result/up-police-constable-result-2026" },
+    { "label": "SSC GD Admit Card 2026", "url": "/admit-card/ssc-gd-constable-admit-card-2026" },
+    { "label": "IBPS PO Answer Key 2026", "url": "/answer-key/ibps-po-prelims-answer-key-2026" },
+    { "label": "SSC CGL Syllabus 2026", "url": "/syllabus/ssc-cgl-syllabus-2026" },
+    { "label": "Bihar Police Constable Form", "url": "/latest-jobs/bihar-police-constable-online-form-2026" },
+    { "label": "CTET December 2026", "url": "/latest-jobs/ctet-december-2026-online-form" }
+  ],
+  "homeBoxes": [
+    { "category": "result", "title": "Result", "limit": 20, "show": true },
+    { "category": "admit-card", "title": "Admit Card", "limit": 20, "show": true },
+    { "category": "answer-key", "title": "Answer Key", "limit": 20, "show": true },
+    { "category": "latest-jobs", "title": "Latest Jobs", "limit": 20, "show": true },
+    { "category": "syllabus", "title": "Syllabus", "limit": 12, "show": true }
+  ],
+  "retention": {
+    "latest-jobs": 7,
+    "admit-card": 14,
+    "result": 60,
+    "answer-key": 60,
+    "syllabus": -1
+  }
+}

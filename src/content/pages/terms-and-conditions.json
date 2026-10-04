@@ -1,0 +1,16 @@
+{
+  "title": "Terms & Conditions",
+  "emoji": "📜",
+  "description": "Terms and conditions for using Rojgar Result Job.",
+  "updated": "2026-10-04",
+  "sections": [
+    { "heading": "Acceptance", "body": "By accessing {domain} you agree to these Terms & Conditions. If you do not agree, please do not use the website." },
+    { "heading": "Information only", "body": "All content is provided for **general information** only. While we try our best to be accurate and up to date, we make no guarantee about completeness or accuracy. The **official notification is always final**." },
+    { "heading": "No affiliation", "body": "Rojgar Result Job is a private website and is **not** connected to any government department, recruitment board or commission." },
+    { "heading": "Use of content", "body": "You may read and share links to our pages. Copying our content in bulk or republishing it without permission is not allowed." },
+    { "heading": "External links", "body": "We link to official and third-party websites for your convenience. We are not responsible for their content, availability or policies." },
+    { "heading": "Limitation of liability", "body": "We are not liable for any loss arising from the use of this website, including missed deadlines or errors in information." },
+    { "heading": "Changes", "body": "We may change these terms at any time. Continued use of the website means you accept the updated terms." },
+    { "heading": "Governing law", "body": "These terms are governed by the laws of India." }
+  ]
+}

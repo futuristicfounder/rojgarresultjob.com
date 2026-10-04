@@ -1,0 +1,195 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { api, applyChanges, DEV, type Change, type FileRec } from './api';
+import { Btn, Ico } from './ui';
+import { Editor } from './Editor';
+import { Dashboard } from './Dashboard';
+import { PostList } from './PostList';
+import { HomeEditor, PagesEditor, SettingsEditor } from './SiteEditors';
+import { MediaLibrary, MediaPicker } from './Media';
+import { Messages } from './Messages';
+import { newPost, type PostData } from '../lib/templates';
+import type { CategoryKey } from '../lib/categories';
+
+export type View = 'dashboard' | 'posts' | 'home' | 'pages' | 'media' | 'messages' | 'settings';
+const NAV: { v: View; label: string; icon: string }[] = [
+  { v: 'dashboard', label: 'Dashboard', icon: 'gauge' },
+  { v: 'posts', label: 'Posts', icon: 'list' },
+  { v: 'home', label: 'Homepage', icon: 'layout-grid' },
+  { v: 'pages', label: 'Pages', icon: 'file-text' },
+  { v: 'media', label: 'Media / PDFs', icon: 'image' },
+  { v: 'messages', label: 'Messages', icon: 'mail' },
+  { v: 'settings', label: 'Settings', icon: 'settings' },
+];
+const PENDING = 'rrj-admin-pending';
+
+export default function App() {
+  const [auth, setAuth] = useState<'loading' | 'in' | 'out'>('loading');
+  useEffect(() => { api.me().then(() => setAuth('in')).catch(() => setAuth('out')); }, []);
+  if (auth === 'loading') return <Splash />;
+  if (auth === 'out') return <Login onIn={() => setAuth('in')} />;
+  return <Shell onLogout={() => api.logout().finally(() => setAuth('out'))} />;
+}
+
+function Shell({ onLogout }: { onLogout: () => void }) {
+  const [base, setBase] = useState<FileRec[] | null>(null);
+  const [builtAt, setBuiltAt] = useState<string>();
+  const [pending, setPending] = useState<Record<string, Change>>(() => { try { return JSON.parse(localStorage.getItem(PENDING) || '{}'); } catch { return {}; } });
+  const [view, setView] = useState<View>('dashboard');
+  const [editing, setEditing] = useState<{ path: string | null; data: PostData } | null>(null);
+  const [picker, setPicker] = useState<((url: string) => void) | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  const load = () => api.files().then((r) => { setBase(r.files); setBuiltAt(r.builtAt); }).catch((e) => setErr(e.message));
+  useEffect(() => { load(); }, []);
+  useEffect(() => { try { localStorage.setItem(PENDING, JSON.stringify(pending)); } catch {} }, [pending]);
+
+  const files = useMemo(() => (base ? applyChanges(base, Object.values(pending)) : []), [base, pending]);
+  const settings = files.find((f) => f.path === 'site/settings.json')?.data ?? {};
+  const posts = files.filter((f) => f.path.startsWith('posts/'));
+  const pendingCount = Object.keys(pending).length;
+
+  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2600); };
+  const stage = (...ch: Change[]) => setPending((p) => { const n = { ...p }; ch.forEach((c) => (n[c.path] = c)); return n; });
+
+  const savePost = (path: string, data: PostData, oldPath: string | null) => {
+    const ch: Change[] = [{ path, data }];
+    if (oldPath && oldPath !== path) ch.push({ path: oldPath, delete: true });
+    stage(...ch);
+    setEditing({ path, data });
+    flash(data.status === 'draft' ? '✏️ Draft saved to queue' : '✅ Saved — click “Publish” to make it live');
+  };
+
+  async function publish() {
+    if (!pendingCount) return;
+    setBusy(true);
+    try {
+      const changes = Object.values(pending);
+      const titles = changes.filter((c) => c.data?.title).map((c) => c.data.title).slice(0, 3).join(', ');
+      await api.commit(changes, `content: ${changes.length} change(s)${titles ? ` — ${titles}` : ''}`);
+      setBase(files);
+      setPending({});
+      flash(DEV ? '🚀 Saved to files (dev). Page reloads automatically.' : '🚀 Published! Site rebuilds in ~1 minute.');
+    } catch (e: any) {
+      alert('Publish failed: ' + e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const create = (c: CategoryKey) => { setEditing({ path: null, data: newPost(c) }); setView('posts'); };
+
+  if (err) return <div class="grid min-h-dvh place-items-center p-6 text-center"><div><p class="text-4xl">⚠️</p><p class="mt-2 text-ink">{err}</p><Btn class="mt-4" onClick={() => location.reload()}>Retry</Btn></div></div>;
+  if (!base) return <Splash />;
+
+  return (
+    <div class="min-h-dvh lg:grid lg:grid-cols-[230px_1fr]">
+      {/* sidebar */}
+      <aside class={`fixed inset-y-0 left-0 z-40 w-[230px] border-r border-hairline bg-elevated transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div class="flex h-full flex-col">
+          <div class="flex items-center gap-2 border-b border-hairline px-4 py-4">
+            <span class="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-bold text-on-primary">RRJ</span>
+            <div><p class="text-sm font-semibold text-ink">Admin Panel</p><p class="font-mono text-[10px] text-mute">{DEV ? 'DEV · local files' : 'LIVE'}</p></div>
+          </div>
+          <nav class="flex-1 space-y-0.5 p-2">
+            {NAV.map((n) => (
+              <button type="button" onClick={() => { setView(n.v); setEditing(null); setMenu(false); }}
+                class={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${view === n.v && !editing ? 'bg-primary text-on-primary' : 'text-body hover:bg-sunk'}`}>
+                <Ico n={n.icon} /> {n.label}
+              </button>
+            ))}
+          </nav>
+          <div class="space-y-1 border-t border-hairline p-2">
+            <a href="/" target="_blank" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="external-link" /> View website</a>
+            <button type="button" onClick={() => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch {} }}
+              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="moon" /> Dark / Light</button>
+            {!DEV && <button type="button" onClick={onLogout} class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="log-out" /> Logout</button>}
+          </div>
+        </div>
+      </aside>
+      {menu && <div class="fixed inset-0 z-30 bg-black/30 lg:hidden" onClick={() => setMenu(false)} />}
+
+      <div class="min-w-0">
+        {/* publish bar */}
+        <div class="sticky top-0 z-30 flex items-center gap-2 border-b border-hairline bg-elevated/95 px-4 py-2.5 backdrop-blur">
+          <button type="button" class="lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Ico n="menu" /></button>
+          <div class="mr-auto flex items-center gap-2 text-sm">
+            {pendingCount > 0 ? (
+              <><span class="pulse-dot !bg-accent-deep" /><b class="text-ink">{pendingCount}</b> change{pendingCount > 1 ? 's' : ''} waiting to publish
+                <button type="button" class="text-xs text-mute underline" onClick={() => confirm('Discard all unpublished changes?') && setPending({})}>discard</button></>
+            ) : <span class="text-mute">✓ Everything is published{builtAt && <span class="hidden sm:inline"> · last build {new Date(builtAt).toLocaleString()}</span>}</span>}
+          </div>
+          <Btn kind="primary" disabled={!pendingCount || busy} onClick={publish} class="shine">
+            {busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="send" />} Publish{pendingCount ? ` (${pendingCount})` : ''}
+          </Btn>
+        </div>
+
+        <main class="p-4 sm:p-6">
+          {editing ? (
+            <Editor
+              key={editing.path || 'new'}
+              initial={editing.data}
+              path={editing.path}
+              existingPaths={new Set(posts.map((p) => p.path))}
+              retention={settings.retention || {}}
+              onSave={savePost}
+              onClose={() => setEditing(null)}
+              onPickMedia={(cb) => setPicker(() => cb)}
+            />
+          ) : view === 'dashboard' ? (
+            <Dashboard posts={posts} settings={settings} pending={pending} onCreate={create} onOpen={(f) => setEditing({ path: f.path, data: f.data })} onGo={setView} />
+          ) : view === 'posts' ? (
+            <PostList posts={posts} pending={pending} onCreate={create}
+              onEdit={(f) => setEditing({ path: f.path, data: f.data })}
+              onDuplicate={(f) => setEditing({ path: null, data: { ...structuredClone(f.data), title: f.data.title + ' (copy)', status: 'draft' } })}
+              onStage={(ch) => { stage(...ch); flash(`Queued ${ch.length} change(s)`); }} />
+          ) : view === 'home' ? (
+            <HomeEditor settings={settings} posts={posts} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Homepage saved to queue'); }} />
+          ) : view === 'pages' ? (
+            <PagesEditor files={files.filter((f) => f.path.startsWith('pages/'))} onSave={(ch) => { stage(...ch); flash('✅ Page saved to queue'); }} />
+          ) : view === 'media' ? (
+            <MediaLibrary />
+          ) : view === 'messages' ? (
+            <Messages />
+          ) : (
+            <SettingsEditor settings={settings} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Settings saved to queue'); }} />
+          )}
+        </main>
+      </div>
+
+      {picker && <MediaPicker onPick={(u) => { picker(u); setPicker(null); }} onClose={() => setPicker(null)} />}
+      {toast && <div class="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 animate-[vt-in_.3s_ease] rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas shadow-soft">{toast}</div>}
+    </div>
+  );
+}
+
+function Splash() {
+  return <div class="grid min-h-dvh place-items-center"><div class="h-10 w-10 animate-spin rounded-full border-4 border-primary-soft border-t-primary" /></div>;
+}
+
+function Login({ onIn }: { onIn: () => void }) {
+  const [pw, setPw] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  return (
+    <div class="relative grid min-h-dvh place-items-center overflow-hidden p-4">
+      <div class="mesh" />
+      <form class="card relative w-full max-w-sm space-y-4 p-6 shadow-soft" onSubmit={async (e) => {
+        e.preventDefault(); setBusy(true); setMsg('');
+        try { await api.login(pw); onIn(); } catch (er: any) { setMsg(er.message); } finally { setBusy(false); }
+      }}>
+        <div class="text-center">
+          <span class="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-primary font-bold text-on-primary">RRJ</span>
+          <h1 class="mt-3 text-xl tracking-[-.03em]">Admin Login</h1>
+          <p class="text-xs text-mute">Rojgar Result Job</p>
+        </div>
+        <input type="password" autoFocus required placeholder="Admin password" value={pw} onInput={(e) => setPw((e.target as HTMLInputElement).value)}
+          class="h-11 w-full rounded-lg border border-hairline bg-canvas px-3 text-ink outline-none focus:border-primary" />
+        {msg && <p class="text-sm text-danger">{msg}</p>}
+        <button class="btn-primary w-full" disabled={busy}><Ico n="lock" /> {busy ? 'Checking…' : 'Login'}</button>
+      </form>
+    </div>
+  );
+}

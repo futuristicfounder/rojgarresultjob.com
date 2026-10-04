@@ -1,0 +1,24 @@
+{
+  // Rojgar Result Job – Cloudflare Worker (static assets + small admin API + daily cron)
+  "name": "rojgarresultjob",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only these paths wake the Worker; every other page is served free from the CDN.
+    "run_worker_first": ["/api/*", "/admin-data/*", "/admin/preview"]
+  },
+  // Daily 00:30 IST (19:00 UTC): archive/delete expired posts + rebuild
+  "triggers": { "crons": ["0 19 * * *"] },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "rojgarresultjob-media" }],
+  "vars": {
+    "GITHUB_REPO": "futuristicfounder/rojgarresultjob.com",
+    "GITHUB_BRANCH": "main",
+    "MEDIA_BASE": "https://media.rojgarresultjob.com"
+  }
+  // Secrets (set with `npx wrangler secret put NAME`):
+  //   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN
+}

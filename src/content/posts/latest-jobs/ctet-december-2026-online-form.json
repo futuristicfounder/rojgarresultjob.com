@@ -1,0 +1,193 @@
+{
+  "title": "CTET December 2026 Online Form",
+  "category": "latest-jobs",
+  "org": "Central Board of Secondary Education (CBSE)",
+  "vacancy": "Eligibility Test",
+  "keyDate": "2026-10-24",
+  "expiryDate": "2026-10-24",
+  "publishDate": "2026-10-02",
+  "updateDate": "2026-10-02",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [
+    "ctet",
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "shortDesc": "**Central Board of Secondary Education (CBSE)** has released the notification for **CTET December 2026**. A total of **Eligibility Test** vacancies are available. Eligible candidates can apply online till ==24/10/2026==.",
+  "blocks": [
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Central Board of Secondary Education (CBSE)"
+        ],
+        [
+          "Post Name",
+          "Various Posts"
+        ],
+        [
+          "Total Vacancy",
+          "Eligibility Test"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Job Location",
+          "All India"
+        ],
+        [
+          "Official Website",
+          "https://example.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "29/09/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!24/10/2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "24/10/2026"
+        ],
+        [
+          "Exam Date",
+          "As per schedule"
+        ],
+        [
+          "Admit Card Available",
+          "Before exam"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "₹500/-"
+        ],
+        [
+          "SC / ST / PH",
+          "₹250/-"
+        ],
+        [
+          "All Category Female",
+          "₹250/-"
+        ],
+        [
+          "Payment Mode",
+          "Debit Card / Credit Card / UPI / Net Banking"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "01/01/2027"
+        ],
+        [
+          "Minimum Age",
+          "18 Years"
+        ],
+        [
+          "Maximum Age",
+          "33 Years"
+        ],
+        [
+          "Age Relaxation",
+          "As per rules"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Various Posts",
+          "Eligibility Test",
+          "D.El.Ed / B.Ed"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification carefully before applying.",
+        "Click on **Apply Online** below and complete registration.",
+        "Fill the form, upload photo & signature, and pay the fee.",
+        "Take a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Selection Process",
+      "items": [
+        "Written Exam (CBT)",
+        "Document Verification",
+        "Medical Examination"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://example.gov.in",
+          "style": "primary"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://example.gov.in",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://example.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date for CTET December 2026?",
+      "a": "The last date to apply online is **24/10/2026**."
+    },
+    {
+      "q": "How many vacancies are there?",
+      "a": "There are **Eligibility Test** vacancies in total."
+    },
+    {
+      "q": "What is the selection process?",
+      "a": "Written exam (CBT), document verification and medical examination."
+    }
+  ]
+}

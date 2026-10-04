@@ -1,0 +1,96 @@
+---
+// Renders a full post. Used by the static post page AND the admin live preview.
+import Icon from '../Icon.astro';
+import Blocks from './Blocks.astro';
+import Faq from './Faq.astro';
+import Social from '../Social.astro';
+import { CATEGORY_MAP } from '../../lib/categories';
+import { fmtDate } from '../../lib/posts';
+import { fmt } from '../../lib/format';
+import { hasContent, type PostData } from '../../lib/templates';
+
+interface Props { data: PostData; url: string; expired?: boolean; related?: { title: string; url: string; cat: string }[] }
+const { data: d, url, expired = false, related = [] } = Astro.props;
+const cat = CATEGORY_MAP[d.category];
+const toc = d.blocks.filter((b) => b.title && b.type !== 'notice' && hasContent(b)).map((b) => b.title);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<article class="min-w-0 space-y-5">
+  {expired && (
+    <div class="rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-ink" data-anim="zoom">
+      ⏳ <b>This update has expired.</b> The last date has passed and this page will be removed soon.
+      <a href={`/${d.category}`} class="font-semibold text-primary underline">See latest {cat.label} →</a>
+    </div>
+  )}
+
+  <header class="card relative overflow-hidden p-5 sm:p-7">
+    <div class="mesh opacity-30" aria-hidden="true"></div>
+    <div class="relative">
+      <a href={`/${d.category}`} class="chip bg-primary text-on-primary" data-anim="down">{cat.emoji} {cat.label}</a>
+      <h1 class="mt-3 text-[26px] leading-[1.15] tracking-[-.04em] sm:text-4xl" data-split>{d.title || 'Untitled post'}</h1>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-mute" data-anim="up" style="--d:200ms">
+        <span class="flex items-center gap-1"><Icon name="calendar-days" /> Posted {fmtDate(d.publishDate)}</span>
+        {d.updateDate && d.updateDate !== d.publishDate && <span class="flex items-center gap-1"><Icon name="rotate-ccw" /> Updated {fmtDate(d.updateDate)}</span>}
+        {d.keyDate && <span class="flex items-center gap-1 font-semibold text-danger"><Icon name="clock" /> {cat.dateLabel}: {fmtDate(d.keyDate)}</span>}
+      </div>
+      {d.shortDesc && <p class="mt-4 leading-7" data-anim="blur" style="--d:300ms" set:html={fmt(d.shortDesc)} />}
+
+      {(d.org || d.vacancy) && (
+        <div class="mt-5 grid gap-2 sm:grid-cols-3" data-stagger="zoom">
+          {d.org && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute">Organisation</p><p class="text-sm font-semibold text-ink">{d.org}</p></div>}
+          {d.vacancy && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute">Vacancy</p><p class="text-sm font-semibold text-ink">🎯 {d.vacancy}</p></div>}
+          {d.keyDate && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute">{cat.dateLabel}</p><p class="text-sm font-semibold text-ink">{fmtDate(d.keyDate)} <span data-days={d.keyDate} class="text-danger"></span></p></div>}
+        </div>
+      )}
+
+      <div class="no-print mt-5 flex flex-wrap gap-2" data-anim="up" style="--d:400ms">
+        <button type="button" class="btn-ghost h-9 aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-deep" data-save={url} data-title={d.title}><Icon name="bookmark" /> Save</button>
+        <button type="button" class="btn-ghost h-9 data-copied:text-success" data-share><Icon name="share-2" /> Share</button>
+        <button type="button" class="btn-ghost h-9" data-print><Icon name="printer" /> Print</button>
+        {d.faqs.some((f) => f.q) && <a href="#faq" class="btn-ghost h-9"><Icon name="circle-question-mark" /> FAQ</a>}
+      </div>
+    </div>
+  </header>
+
+  {toc.length > 2 && (
+    <nav class="no-print card flex gap-2 overflow-x-auto p-2 text-xs [scrollbar-width:none]" aria-label="On this page" data-anim="up">
+      {toc.map((t) => <a href={`#${slug(t)}`} class="whitespace-nowrap rounded-full bg-sunk px-3 py-1.5 font-medium text-ink hover:bg-accent">{t}</a>)}
+    </nav>
+  )}
+
+  <Blocks blocks={d.blocks} />
+
+  <section class="no-print card flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:justify-between sm:text-left" data-anim="up">
+    <p class="text-sm"><b class="text-ink">📲 Get the next update first.</b> Join free alerts.</p>
+    <Social />
+  </section>
+
+  <Faq faqs={d.faqs} title={`${d.title.split(/[–\-|]/)[0].trim()} – FAQs`} />
+
+  {d.banner && (
+    <figure class="card overflow-hidden" data-anim="zoom">
+      <img src={d.banner} alt={d.title} loading="lazy" decoding="async" class="w-full" />
+    </figure>
+  )}
+
+  {d.tags.length > 0 && (
+    <div class="flex flex-wrap gap-1.5" data-stagger="zoom">
+      {d.tags.map((t) => <span class="chip border border-hairline bg-elevated text-mute">#{t}</span>)}
+    </div>
+  )}
+
+  {related.length > 0 && (
+    <section class="card p-5" data-anim="up">
+      <h2 class="eyebrow mb-3">Related posts</h2>
+      <ul class="divide-y divide-hairline-soft" data-stagger="left">
+        {related.map((r) => (
+          <li><a href={r.url} class="row-link flex items-center justify-between gap-3 rounded-md px-2 py-2.5 text-sm text-ink"><span>{r.title}</span><span class="font-mono text-[10px] uppercase text-mute">{r.cat}</span></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <p class="text-xs leading-5 text-mute">
+    ⚠️ Information is collected from official notifications. Please verify all details on the official website before applying. Spotted an error? <a href="/contact-us" class="underline">Tell us</a>.
+  </p>
+</article>

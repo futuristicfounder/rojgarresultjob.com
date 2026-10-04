@@ -1,0 +1,44 @@
+// Daily housekeeping: hard-delete posts past (expiry + retention days), remove their R2 files,
+// and touch a heartbeat file so the static site rebuilds (expired posts drop out of lists/sitemap).
+import { commitChanges, type Change, type GhEnv } from './github';
+
+interface Env extends GhEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; MEDIA_BASE?: string }
+type File = { path: string; data: any };
+
+const DAY = 86_400_000;
+
+export async function runDailyCleanup(env: Env, origin = 'https://rojgarresultjob.com') {
+  const res = await env.ASSETS.fetch(new Request(`${origin}/admin-data/content.json`));
+  const { files } = (await res.json()) as { files: File[] };
+  const settings = files.find((f) => f.path === 'site/settings.json')?.data ?? {};
+  const retention: Record<string, number> = settings.retention ?? {};
+  const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
+
+  const purge = files.filter((f) => {
+    if (!f.path.startsWith('posts/')) return false;
+    const d = f.data;
+    const days = retention[d.category] ?? 7;
+    return days >= 0 && d.expiryDate && new Date(d.expiryDate).getTime() + days * DAY < today;
+  });
+
+  // Delete media that belongs to purged posts (only files hosted on our own R2 bucket)
+  let mediaDeleted = 0;
+  if (env.MEDIA && env.MEDIA_BASE) {
+    const base = env.MEDIA_BASE.replace(/\/$/, '') + '/';
+    const keys = new Set<string>();
+    for (const f of purge) {
+      JSON.stringify(f.data).replace(new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^"\\s)]+)', 'g'), (_, k) => (keys.add(k), ''));
+    }
+    // Keep files still referenced by surviving content
+    const alive = JSON.stringify(files.filter((f) => !purge.includes(f)).map((f) => f.data));
+    const dead = [...keys].filter((k) => !alive.includes(k));
+    if (dead.length) { await env.MEDIA.delete(dead); mediaDeleted = dead.length; }
+  }
+
+  const changes: Change[] = [
+    ...purge.map((f) => ({ path: f.path, delete: true })),
+    { path: 'site/heartbeat.json', data: { lastRun: new Date().toISOString(), purged: purge.length, mediaDeleted } },
+  ];
+  await commitChanges(env, changes, `chore: daily cleanup — removed ${purge.length} expired post(s)`);
+  return { purged: purge.map((f) => f.path), mediaDeleted };
+}

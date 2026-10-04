@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { CATEGORIES } from '../lib/categories';
+import settings from '../content/site/settings.json';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [{ key: '', label: 'Home', emoji: '🏠' }, ...CATEGORIES.map((c) => ({ key: c.key, label: c.label, emoji: c.emoji }))];
+const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || path.startsWith(`/${k}/`));
+---
+<div id="progress" aria-hidden="true"></div>
+<header class="relative overflow-hidden border-b border-hairline bg-elevated">
+  <div class="mesh opacity-40" aria-hidden="true"></div>
+  <div class="wrap relative flex items-center gap-3 py-3 sm:py-4">
+    <a href="/" class="group flex min-w-0 items-center gap-3" aria-label={`${settings.siteName} home`}>
+      <span class="transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"><Logo size={46} /></span>
+      <span class="min-w-0">
+        <span class="notranslate block truncate text-lg font-semibold tracking-[-.04em] text-ink sm:text-2xl" translate="no">
+          Rojgar <span class="grad-text">Result</span> Job
+        </span>
+        <span class="eyebrow hidden sm:block">Sarkari Naukri · Admit Card · Result · Answer Key</span>
+      </span>
+    </a>
+    <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+      <button type="button" data-search-open class="btn-ghost h-9 w-9 !px-0 sm:w-auto sm:!px-3" aria-label="Search">
+        <Icon name="search" /><span class="hidden text-mute sm:inline">Search</span>
+        <kbd class="hidden rounded border border-hairline px-1 font-mono text-[10px] text-mute lg:inline">Ctrl K</kbd>
+      </button>
+      <button type="button" data-lang-toggle class="btn-ghost notranslate h-9 !px-2.5 text-xs" aria-label="Switch language Hindi / English" translate="no">
+        <Icon name="languages" /><span data-lang-label>हिंदी</span>
+      </button>
+      <button type="button" data-theme-toggle class="btn-ghost relative h-9 w-9 !px-0" aria-label="Toggle dark mode">
+        <span class="theme-icon sun absolute"><Icon name="sun" /></span>
+        <span class="theme-icon moon absolute"><Icon name="moon" /></span>
+      </button>
+    </div>
+  </div>
+  <nav class="relative border-t border-hairline bg-canvas/80 backdrop-blur" aria-label="Main">
+    <ul class="wrap flex snap-x gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">
+      {nav.map((n, i) => (
+        <li class="snap-start" data-anim="down" style={`--d:${i * 50}ms`}>
+          <a
+            href={n.key ? `/${n.key}` : '/'}
+            class:list={[
+              'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-semibold uppercase tracking-wide transition-colors',
+              isActive(n.key) ? 'bg-primary text-on-primary shadow-soft' : 'text-ink hover:bg-elevated/80',
+            ]}
+            aria-current={isActive(n.key) ? 'page' : undefined}
+          >
+            <span aria-hidden="true">{n.emoji}</span>{n.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

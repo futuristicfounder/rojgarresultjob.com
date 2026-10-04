@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="search" class="m-auto w-[min(640px,calc(100vw-32px))] rounded-2xl border border-hairline bg-elevated p-0 text-body shadow-soft backdrop:bg-black/50 backdrop:backdrop-blur-sm open:animate-[vt-in_.25s_ease]">
+  <div class="flex items-center gap-2 border-b border-hairline px-4">
+    <Icon name="search" class="text-mute" />
+    <input id="search-input" type="search" placeholder="Search jobs, admit cards, results…" autocomplete="off"
+      class="h-14 w-full bg-transparent text-base text-ink outline-none placeholder:text-mute" />
+    <button type="button" data-search-close class="rounded-md p-1 text-mute hover:text-ink" aria-label="Close"><Icon name="x" /></button>
+  </div>
+  <div class="flex gap-1.5 overflow-x-auto border-b border-hairline px-4 py-2 text-xs" id="search-filters"></div>
+  <ul id="search-results" class="max-h-[60vh] overflow-y-auto p-2"></ul>
+  <p class="border-t border-hairline px-4 py-2 font-mono text-[11px] text-mute">↑↓ to move · Enter to open · Esc to close</p>
+</dialog>

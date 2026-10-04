@@ -1,0 +1,28 @@
+---
+import Icon from '../Icon.astro';
+import { fmt } from '../../lib/format';
+interface Props { faqs: { q: string; a: string }[]; title?: string }
+const { faqs, title = 'Frequently Asked Questions' } = Astro.props;
+const list = faqs.filter((f) => f.q.trim() && f.a.trim());
+---
+{list.length > 0 && (
+  <section id="faq" class="card overflow-hidden" data-anim="up">
+    <h2 class="flex items-center gap-2 border-b border-hairline bg-primary-soft px-4 py-3 text-[17px] tracking-[-.02em] !text-primary-deep">
+      <Icon name="circle-question-mark" /> {title}
+    </h2>
+    <div class="divide-y divide-hairline-soft" data-stagger="up">
+      {list.map((f, i) => (
+        <details class="group" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-start gap-3 px-4 py-3.5 font-medium text-ink transition-colors hover:bg-hairline-soft [&::-webkit-details-marker]:hidden">
+            <span class="font-mono text-xs text-primary pt-0.5">Q{i + 1}</span>
+            <span class="flex-1">{f.q}</span>
+            <span class="transition-transform duration-300 group-open:rotate-180"><Icon name="chevron-down" /></span>
+          </summary>
+          <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-open:grid-rows-[1fr]">
+            <p class="overflow-hidden px-4 pb-4 pl-11 leading-7" set:html={fmt(f.a)} />
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
