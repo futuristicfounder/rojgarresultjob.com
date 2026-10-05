@@ -69,5 +69,7 @@ export const api = {
   aiConfig: (cfg: unknown) => post('/api/ai/config', cfg),
   aiRun: (test: boolean) => post('/api/ai/run', { test }),
   aiDraft: (url: string, category: string) => post('/api/ai/draft', { url, category }),
+  share: (): Promise<{ bot: boolean }> => (DEV ? Promise.resolve({ bot: false }) : req('/api/share')),
+  shareTelegram: (chat: string, html: string) => post('/api/share/telegram', { chat, html }),
   cleanup: () => (DEV ? Promise.reject(new Error('Cleanup runs only on the live site (daily cron).')) : post('/api/cleanup', {})),
 };

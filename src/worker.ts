@@ -14,6 +14,7 @@ interface Env {
   GOOGLE_SA_KEY?: string;
   MEDIA_BASE?: string;
   ONESIGNAL_API_KEY?: string;
+  TELEGRAM_BOT_TOKEN?: string;
   SITE_URL?: string;
   AI?: AiBinding;
   GEMINI_API_KEY?: string;

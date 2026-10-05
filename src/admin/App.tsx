@@ -8,6 +8,7 @@ import { PostList } from './PostList';
 import { HomeEditor, PagesEditor, SettingsEditor } from './SiteEditors';
 import { MediaLibrary, MediaPicker } from './Media';
 import { Messages } from './Messages';
+import { SharePanel } from './Share';
 import { newPost, type PostData } from '../lib/templates';
 
 const CAT_WORDS: Record<CategoryKey, string[]> = {
@@ -19,7 +20,7 @@ const CAT_WORDS: Record<CategoryKey, string[]> = {
 };
 import type { CategoryKey } from '../lib/categories';
 
-export type View = 'dashboard' | 'posts' | 'ai' | 'home' | 'pages' | 'media' | 'messages' | 'settings';
+export type View = 'dashboard' | 'posts' | 'ai' | 'home' | 'pages' | 'media' | 'share' | 'messages' | 'settings';
 const NAV: { v: View; label: string; icon: string }[] = [
   { v: 'dashboard', label: 'Dashboard', icon: 'gauge' },
   { v: 'posts', label: 'Posts', icon: 'list' },
@@ -27,6 +28,7 @@ const NAV: { v: View; label: string; icon: string }[] = [
   { v: 'home', label: 'Homepage', icon: 'layout-grid' },
   { v: 'pages', label: 'Pages', icon: 'file-text' },
   { v: 'media', label: 'Media / PDFs', icon: 'image' },
+  { v: 'share', label: 'Social Share', icon: 'megaphone' },
   { v: 'messages', label: 'Messages', icon: 'mail' },
   { v: 'settings', label: 'Settings', icon: 'settings' },
 ];
@@ -193,6 +195,9 @@ function Shell({ onLogout }: { onLogout: () => void }) {
             <PagesEditor files={files.filter((f) => f.path.startsWith('pages/'))} onSave={(ch) => { stage(...ch); flash('✅ Page saved to queue'); }} />
           ) : view === 'media' ? (
             <MediaLibrary />
+          ) : view === 'share' ? (
+            // only posts already published (a queued post has no live page yet)
+            <SharePanel posts={posts.filter((f) => live.has(f.path) && !pending[f.path]?.delete)} settings={settings} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Share settings saved to queue — click Publish'); }} />
           ) : view === 'messages' ? (
             <Messages />
           ) : (

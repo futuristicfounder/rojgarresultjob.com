@@ -6,6 +6,7 @@ import { commitChanges, buildStatus, checkGitHub, type Change } from '../../lib/
 import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
+import { sendTelegram, validChat } from '../../lib/server/telegram';
 import { getImportState, runImport, setImportEnabled } from '../../lib/server/importer';
 import { getConfig, getState, runWatch, saveConfig } from '../../lib/server/ai/watch';
 import { draftFromUrl } from '../../lib/server/ai/draft';
@@ -25,6 +26,7 @@ const env = cfEnv as unknown as {
   GOOGLE_SA_KEY?: string;
   SITE_URL?: string;
   ONESIGNAL_API_KEY?: string;
+  TELEGRAM_BOT_TOKEN?: string;
   AI?: AiBinding;
   GEMINI_API_KEY?: string;
   OPENROUTER_API_KEY?: string;
@@ -103,6 +105,15 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         // Phone alerts for brand-new posts (sent by the 5-min cron once the page is live)
         const alerts = await queuePush(env, url.origin, changes).catch(() => 0);
         return json({ ok: true, ...r, indexed, alerts });
+      }
+      case 'GET share':
+        return json({ bot: !!env.TELEGRAM_BOT_TOKEN });
+      case 'POST share/telegram': {
+        const { chat, html } = (await request.json()) as { chat?: string; html?: string };
+        if (!env.TELEGRAM_BOT_TOKEN) return json({ error: 'Telegram bot not connected (secret TELEGRAM_BOT_TOKEN).' }, 503);
+        if (!validChat(chat) || !html) return json({ error: 'Add your Telegram channel (@name) in Social Share settings.' }, 400);
+        await sendTelegram(env.TELEGRAM_BOT_TOKEN, chat!, html);
+        return json({ ok: true });
       }
       case 'GET status':
         return json(await buildStatus(env));

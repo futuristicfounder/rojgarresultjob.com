@@ -44,5 +44,5 @@
 		"MEDIA_BASE": "https://pub-98c0ac7164ee47c1ba02898a009aa6f1.r2.dev" // switch to https://media.rojgarresultjob.com once domain is on Cloudflare
 	}
 	// Secrets (set with `npx wrangler secret put NAME`):
-	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), GEMINI_API_KEY / OPENROUTER_API_KEY (optional free AI keys), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
+	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), TELEGRAM_BOT_TOKEN (optional: auto-post to Telegram channel), GEMINI_API_KEY / OPENROUTER_API_KEY (optional free AI keys), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
 }
