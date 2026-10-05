@@ -20,8 +20,13 @@ const hidden = new Set(
       const d = JSON.parse(fs.readFileSync(`./src/content/posts/${f}`, 'utf8'));
       const slug = String(f).replaceAll('\\', '/').split('/').pop()?.replace(/\.json$/, '') ?? '';
       const changed = d.updateDate || d.publishDate;
-      if (changed) lastmod.set(`/${d.category}/${slug}`, changed);
-      return d.status === 'draft' || (d.expiryDate && d.expiryDate < today) ? [`/${d.category}/${slug}`] : [];
+      const off = d.status === 'draft' || (d.expiryDate && d.expiryDate < today);
+      if (changed) {
+        lastmod.set(`/${d.category}/${slug}`, changed);
+        // Home, category and HTML-sitemap pages change whenever a live post in them does.
+        if (!off) for (const p of [`/${d.category}`, '', '/sitemap']) if (changed > (lastmod.get(p) ?? '')) lastmod.set(p, changed);
+      }
+      return off ? [`/${d.category}/${slug}`] : [];
     }),
 );
 

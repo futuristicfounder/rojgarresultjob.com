@@ -36,6 +36,26 @@ export default function slashLinks() {
         };
         walk(root);
         logger.info(`added trailing slash to ${links} internal link(s) in ${files} page(s)`);
+
+        // Outside links to "/path" (no slash) get Cloudflare's built-in 307 (temporary) hop, which
+        // can't be changed. Add 301 (permanent) rules to _redirects so Google passes full ranking credit.
+        // Categories get one wildcard rule each, so new posts are covered without a rebuild of this list.
+        const rules = [];
+        const wild = []; // placeholder rules go last (Cloudflare checks exact rules faster)
+        for (const e of fs.readdirSync(root, { withFileTypes: true })) {
+          const d = path.join(root, e.name);
+          if (!e.isDirectory() || SKIP.test(`/${e.name}`) || e.name === 'admin-data' || e.name === 'offline') continue;
+          if (!fs.existsSync(path.join(d, 'index.html'))) continue;
+          rules.push(`/${e.name} /${e.name}/ 301`);
+          const posts = fs.readdirSync(d, { withFileTypes: true })
+            .some((s) => s.isDirectory() && fs.existsSync(path.join(d, s.name, 'index.html')));
+          if (posts) wild.push(`/${e.name}/:slug /${e.name}/:slug/ 301`);
+        }
+        rules.push(...wild);
+        const file = path.join(root, '_redirects');
+        const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trimEnd() + '\n\n' : '';
+        fs.writeFileSync(file, `${old}# Auto-added by slash-links: "/path" → "/path/" as a permanent redirect\n${rules.join('\n')}\n`);
+        logger.info(`added ${rules.length} trailing-slash 301 rule(s) to _redirects`);
       },
     },
   };
