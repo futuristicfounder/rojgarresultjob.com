@@ -1,5 +1,17 @@
 import type { ButtonHTMLAttributes, ComponentChildren, InputHTMLAttributes, TextareaHTMLAttributes } from 'preact';
+import { useEffect } from 'preact/hooks';
 import { icon } from '../lib/icons';
+
+/** Stops the page behind an open window / phone menu from scrolling (several can be open at once). */
+let locks = 0;
+export function useLockScroll(on: boolean) {
+  useEffect(() => {
+    if (!on) return;
+    const el = document.documentElement;
+    if (locks++ === 0) { el.style.setProperty('--sbw', `${innerWidth - el.clientWidth}px`); el.classList.add('scroll-lock'); }
+    return () => { if (--locks === 0) el.classList.remove('scroll-lock'); };
+  }, [on]);
+}
 
 export const Ico = ({ n, class: c = '' }: { n: string; class?: string }) => (
   <span class={`icon ${c}`} dangerouslySetInnerHTML={{ __html: icon(n) }} />
@@ -28,9 +40,9 @@ export const Area = ({ value, onValue, class: c = '', rows = 3, ...rest }: AreaP
   <textarea {...(rest as any)} rows={rows} class={`${inputCls} leading-6 ${c}`} value={value} onInput={(e) => onValue((e.target as HTMLTextAreaElement).value)} />
 );
 
-export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+export function Toggle({ on, onChange, label, disabled, title }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean; title?: string }) {
   return (
-    <button type="button" onClick={() => onChange(!on)} class="flex items-center gap-2 text-sm text-ink" aria-pressed={on}>
+    <button type="button" onClick={() => onChange(!on)} disabled={disabled} title={title} aria-label={label ? undefined : title} class="flex items-center gap-2 text-sm text-ink disabled:cursor-wait disabled:opacity-60" aria-pressed={on}>
       <span aria-hidden="true" style={{ position: 'relative', display: 'inline-block', flex: 'none', width: '44px', height: '24px', borderRadius: '999px', overflow: 'hidden', transition: 'background .2s', background: on ? '#16a34a' : '#9ca3af' }}>
         <span style={{ position: 'absolute', top: '2px', left: on ? '22px' : '2px', width: '20px', height: '20px', borderRadius: '999px', background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,.3)', transition: 'left .2s' }} />
       </span>

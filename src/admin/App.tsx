@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { api, applyChanges, DEV, type Change, type FileRec } from './api';
-import { Btn, Ico } from './ui';
+import { Btn, Ico, useLockScroll } from './ui';
 import { Editor } from './Editor';
 import { AutoImport } from './AutoImport';
 import { Dashboard } from './Dashboard';
@@ -33,6 +33,7 @@ const NAV: { v: View; label: string; icon: string }[] = [
   { v: 'settings', label: 'Settings', icon: 'settings' },
 ];
 const PENDING = 'rrj-admin-pending';
+const RAIL = 'rrj-admin-rail'; // sidebar was left as an icon rail → open it that way next time (no jump 3s after load)
 
 export default function App() {
   const [auth, setAuth] = useState<'loading' | 'in' | 'out'>('loading');
@@ -54,7 +55,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const [toast, setToast] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   // Desktop sidebar: shrinks to an icon rail by itself after 3s without the mouse on it, or with the toggle button
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem(RAIL) === '1'; } catch { return false; } });
   const [hover, setHover] = useState(false);
   const [held, setHeld] = useState(false); // just collapsed by button while mouse still on it → stay a rail until mouse leaves
   const rail = collapsed && !(hover && !held); // icon-only (a hovered rail "peeks" open on top of the page without moving it)
@@ -63,6 +64,8 @@ function Shell({ onLogout }: { onLogout: () => void }) {
     const t = setTimeout(() => setCollapsed(true), 3000);
     return () => clearTimeout(t);
   }, [collapsed, hover]);
+  useEffect(() => { try { localStorage.setItem(RAIL, collapsed ? '1' : '0'); } catch {} }, [collapsed]);
+  useLockScroll(menu);
   const [err, setErr] = useState<string | null>(null);
   const [pubErr, setPubErr] = useState<string | null>(null); // why publishing can't / didn't work
 
@@ -83,7 +86,20 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const posts = files.filter((f) => f.path.startsWith('posts/'));
   const pendingCount = Object.keys(pending).length;
 
-  const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2600); };
+  const toastT = useRef<ReturnType<typeof setTimeout>>();
+  const flash = (m: string) => { setToast(m); clearTimeout(toastT.current); toastT.current = setTimeout(() => setToast(null), 2600); };
+
+  // Scroll: a new screen or an opened post starts at the top; closing the editor goes back to where you were in the list
+  const listY = useRef(0);
+  const editKey = editing ? editing.path || 'new' : '';
+  const prevEdit = useRef('');
+  useLayoutEffect(() => {
+    const was = prevEdit.current;
+    prevEdit.current = editKey;
+    if (editKey && editKey !== was) { if (!was) listY.current = scrollY; scrollTo({ top: 0, behavior: 'instant' }); }
+    else if (!editKey && was) scrollTo({ top: listY.current, behavior: 'instant' });
+  }, [editKey]);
+  useLayoutEffect(() => { scrollTo({ top: 0, behavior: 'instant' }); }, [view]);
   const live = useMemo(() => new Set((base ?? []).map((f) => f.path)), [base]);
   // Deleting something that was never published just drops it from the queue (no delete is sent to GitHub)
   const stage = (...ch: Change[]) => setPending((p) => { const n = { ...p }; ch.forEach((c) => { if (c.delete && !live.has(c.path)) delete n[c.path]; else n[c.path] = c; }); return n; });
@@ -133,7 +149,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   if (!base) return <Splash />;
 
   return (
-    <div class={`min-h-dvh lg:grid lg:transition-[grid-template-columns] lg:duration-200 ${collapsed ? 'lg:grid-cols-[64px_1fr]' : 'lg:grid-cols-[230px_1fr]'}`}>
+    <div class={`min-h-dvh lg:grid ${collapsed ? 'lg:grid-cols-[64px_1fr]' : 'lg:grid-cols-[230px_1fr]'}`}>
       {/* sidebar */}
       <aside onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setHeld(false); }}
         class={`fixed inset-y-0 left-0 z-40 w-[230px] overflow-hidden border-r border-hairline bg-elevated transition-[transform,width] duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 ${rail ? 'lg:w-[64px]' : 'lg:w-[230px]'} ${collapsed && !rail ? 'lg:shadow-soft' : ''} ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
@@ -167,15 +183,16 @@ function Shell({ onLogout }: { onLogout: () => void }) {
 
       <div class="min-w-0">
         {/* publish bar */}
-        <div class="sticky top-0 z-30 flex items-center gap-2 border-b border-hairline bg-elevated/95 px-4 py-2.5 backdrop-blur">
-          <button type="button" class="lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Ico n="menu" /></button>
-          <div class="mr-auto flex items-center gap-2 text-sm">
+        {/* fixed height (h-14): the editor's own sticky bar sits right under it */}
+        <div class="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-hairline bg-elevated/95 px-3 backdrop-blur sm:px-4">
+          <button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-lg hover:bg-sunk lg:hidden" onClick={() => setMenu(true)} aria-label="Menu"><Ico n="menu" /></button>
+          <div class="mr-auto flex min-w-0 items-center gap-2 text-sm">
             {pendingCount > 0 ? (
-              <><span class="pulse-dot !bg-accent-deep" /><b class="text-ink">{pendingCount}</b> change{pendingCount > 1 ? 's' : ''} waiting to publish
-                <button type="button" class="text-xs text-mute underline" onClick={() => confirm('Discard all unpublished changes?') && setPending({})}>discard</button></>
-            ) : <span class="text-mute">✓ Everything is published{builtAt && <span class="hidden sm:inline"> · last build {new Date(builtAt).toLocaleString()}</span>}</span>}
+              <><span class="pulse-dot shrink-0 !bg-accent-deep" /><span class="truncate"><b class="text-ink">{pendingCount}</b> <span class="hidden sm:inline">change{pendingCount > 1 ? 's' : ''} </span>waiting<span class="hidden sm:inline"> to publish</span></span>
+                <button type="button" class="shrink-0 text-xs text-mute underline" onClick={() => confirm('Discard all unpublished changes?') && setPending({})}>discard</button></>
+            ) : <span class="truncate text-mute">✓ <span class="hidden min-[400px]:inline">Everything is </span>published{builtAt && <span class="hidden md:inline"> · last build {new Date(builtAt).toLocaleString()}</span>}</span>}
           </div>
-          <Btn kind="primary" disabled={!pendingCount || busy} onClick={publish} class="shine">
+          <Btn kind="primary" disabled={!pendingCount || busy} onClick={publish} class="shine shrink-0">
             {busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="send" />} Publish{pendingCount ? ` (${pendingCount})` : ''}
           </Btn>
         </div>
@@ -192,7 +209,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
           </div>
         )}
 
-        <main class="p-4 sm:p-6">
+        <div class="p-3 pb-[60vh] sm:p-6">{/* phones: lots of empty room below so the last items can be scrolled up to the middle */}
           {editing ? (
             <Editor
               key={editing.path || 'new'}
@@ -228,11 +245,11 @@ function Shell({ onLogout }: { onLogout: () => void }) {
           ) : (
             <SettingsEditor settings={settings} onSave={(s) => { stage({ path: 'site/settings.json', data: s }); flash('✅ Settings saved to queue'); }} />
           )}
-        </main>
+        </div>
       </div>
 
       {picker && <MediaPicker onPick={(u) => { picker(u); setPicker(null); }} onClose={() => setPicker(null)} />}
-      {toast && <div class="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 animate-[vt-in_.3s_ease] rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-canvas shadow-soft">{toast}</div>}
+      {toast && <div role="status" class="fixed bottom-5 left-1/2 z-[60] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 animate-[vt-in_.3s_ease] rounded-2xl text-center bg-ink px-5 py-2.5 text-sm font-medium text-canvas shadow-soft">{toast}</div>}
     </div>
   );
 }

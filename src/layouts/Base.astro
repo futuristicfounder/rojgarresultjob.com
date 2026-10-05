@@ -12,8 +12,9 @@ interface Props {
   noindex?: boolean;
   jsonld?: object[];
   bare?: boolean; // no header/footer (admin)
+  admin?: boolean; // admin app: none of the public-site scripts (Google Translate, Hinglish, scroll effects)
 }
-const { title, description: rawDesc = settings.tagline, image = '/og.png', noindex = false, jsonld = [], bare = false } = Astro.props;
+const { title, description: rawDesc = settings.tagline, image = '/og.png', noindex = false, jsonld = [], bare = false, admin = false } = Astro.props;
 // Google cuts titles ~60 chars: add the brand only when it still fits
 const fullTitle = title.includes(settings.siteName) || title.length + settings.siteName.length + 3 > 62 ? title : `${title} | ${settings.siteName}`;
 // Keep descriptions ≤160 chars, cut on a word boundary (never mid-word)
@@ -21,7 +22,7 @@ const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).repl
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" class={admin ? 'admin notranslate' : undefined} translate={admin ? 'no' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -51,7 +52,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         try {
           var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
           document.documentElement.dataset.theme = t;
-          if (localStorage.getItem('lang') === 'hg' && !/googtrans=\/en\/hi/.test(document.cookie)) {
+          if (localStorage.getItem('lang') === 'hg' && !document.documentElement.classList.contains('admin') && !/googtrans=\/en\/hi/.test(document.cookie)) {
             document.documentElement.dataset.lang = 'hg';
             document.documentElement.lang = 'hi-Latn';
           }
@@ -70,9 +71,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {!bare && <Footer />}
     {!bare && <SearchModal />}
     <div id="google_translate_element" aria-hidden="true"></div>
-    <script>
-      import '../scripts/site';
-    </script>
+    {!admin && (
+      <script>
+        import '../scripts/site';
+      </script>
+    )}
   </body>
 </html>
 <style is:global>

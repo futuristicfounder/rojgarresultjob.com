@@ -9,7 +9,7 @@ interface Props { category: CategoryKey; title?: string; posts: Post[]; delay?: 
 const { category, title, posts, delay = 0 } = Astro.props;
 const cat = CATEGORY_MAP[category];
 ---
-<section class:list={['force-light card spot lift flex flex-col overflow-hidden', cat.tint]} data-anim="up" style={`--d:${delay}ms`} aria-labelledby={`box-${category}`}>
+<section class:list={['force-light card spot lift flex flex-col overflow-hidden', cat.tint, category === 'latest-jobs' && 'max-sm:order-first' /* phones: jobs box on top */]} data-anim="up" style={`--d:${delay}ms`} aria-labelledby={`box-${category}`}>
   <header class="box-head justify-between">
     <h2 id={`box-${category}`} class="flex items-center gap-2 text-[15px] font-semibold !text-inherit">
       <span class="float text-lg" style={`--d:${delay / 300}s`}>{cat.emoji}</span>{title || cat.label}

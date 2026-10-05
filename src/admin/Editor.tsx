@@ -4,7 +4,7 @@ import { CATEGORIES, CATEGORY_MAP, type CategoryKey } from '../lib/categories';
 import { TEMPLATES, type PostData } from '../lib/templates';
 import { bhaiyaLines } from '../lib/hinglish';
 import { BlockEditor } from './BlockEditor';
-import { Area, Btn, Card, Field, Ico, IconBtn, Input, Toggle, inputCls, slugify, today } from './ui';
+import { Area, Btn, Card, Field, Ico, IconBtn, Input, Toggle, inputCls, slugify, today, useLockScroll } from './ui';
 
 type Faq = { q: string; a: string; hintQ?: string; hintA?: string };
 
@@ -68,13 +68,13 @@ export function Editor({
   return (
     <div class="space-y-4">
       {/* top bar */}
-      <div class="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b border-hairline bg-canvas/90 px-4 py-2.5 backdrop-blur">
+      <div class="sticky top-14 z-20 -mx-3 flex flex-wrap items-center gap-2 border-b border-hairline bg-canvas/90 px-3 py-2.5 backdrop-blur sm:-mx-6 sm:px-6">
         <span class="rotate-180"><IconBtn n="arrow-right" title="Back" onClick={() => (!dirty || confirm('Discard unsaved changes?')) && onClose()} /></span>
         <h2 class="mr-auto truncate text-lg tracking-[-.03em]">{path ? 'Edit' : 'New'} {cat.emoji} {cat.label}</h2>
         {dirty && <span class="chip bg-accent text-on-accent">● unsaved</span>}
         <Btn onClick={() => setPreview((p) => !p)}><Ico n="eye" /> {preview ? 'Hide preview' : 'Preview'}</Btn>
         <Btn onClick={() => save('draft')}><Ico n="pencil" /> Save draft</Btn>
-        <Btn kind="primary" onClick={() => save('published')}><Ico n="check" /> Save & queue publish</Btn>
+        <Btn kind="primary" onClick={() => save('published')}><Ico n="check" /> Save<span class="hidden sm:inline">&nbsp;& queue publish</span></Btn>
       </div>
 
       {copiedFrom && (
@@ -217,16 +217,26 @@ export function Editor({
           )}
         </div>
 
-        {preview && <Preview data={d} url={`/${d.category}/${slug}`} />}
+        {preview && <Preview data={d} url={`/${d.category}/${slug}`} onClose={() => setPreview(false)} />}
       </div>
     </div>
   );
 }
 
-function Preview({ data, url }: { data: PostData; url: string }) {
+// Wide screens: sticky panel beside the form. Phones / tablets: full-screen window with a Close button.
+const WIDE = '(min-width: 1280px)';
+function Preview({ data, url, onClose }: { data: PostData; url: string; onClose: () => void }) {
+  const [wide, setWide] = useState(() => matchMedia(WIDE).matches);
+  useEffect(() => {
+    const m = matchMedia(WIDE);
+    const on = () => setWide(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  useLockScroll(!wide);
   const ref = useRef<HTMLIFrameElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [w, setW] = useState<'mobile' | 'desktop'>('desktop');
+  const [w, setW] = useState<'mobile' | 'desktop'>(() => (matchMedia('(max-width: 767px)').matches ? 'mobile' : 'desktop'));
   const box = useRef<HTMLDivElement>(null);
   const [bw, setBw] = useState(800);
   useEffect(() => {
@@ -241,20 +251,21 @@ function Preview({ data, url }: { data: PostData; url: string }) {
     return () => clearTimeout(t);
   }, [data]);
   return (
-    <div class="sticky top-16 h-[calc(100vh-5rem)] min-w-0 overflow-hidden rounded-xl border border-hairline bg-elevated">
-      <div class="flex items-center justify-between border-b border-hairline px-3 py-1.5 text-xs">
-        <span class="font-mono text-mute">Live preview · {url}</span>
-        <div class="flex gap-1">
+    <div class="fixed inset-0 z-50 flex min-w-0 flex-col overflow-hidden bg-elevated xl:sticky xl:inset-auto xl:top-[8rem] xl:z-auto xl:h-[calc(100dvh-9rem)] xl:rounded-xl xl:border xl:border-hairline">
+      <div class="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-hairline px-3 text-xs xl:h-[30px]">
+        <span class="min-w-0 truncate font-mono text-mute">Live preview · {url}</span>
+        <div class="flex shrink-0 items-center gap-1">
           {(['mobile', 'desktop'] as const).map((m) => (
             <button type="button" onClick={() => setW(m)} class={`rounded px-2 py-0.5 ${w === m ? 'bg-primary text-on-primary' : 'text-mute'}`}>{m}</button>
           ))}
+          <button type="button" onClick={onClose} class="ml-1 flex items-center gap-1 rounded-md border border-hairline px-2 py-1 font-medium text-ink xl:hidden"><Ico n="x" /> Close</button>
         </div>
       </div>
       <form ref={form} method="post" action="/admin/preview" target="rrj-preview" class="hidden">
         <input type="hidden" name="data" value={JSON.stringify(data)} />
         <input type="hidden" name="url" value={url} />
       </form>
-      <div ref={box} class="relative h-[calc(100%-30px)] overflow-hidden bg-sunk">
+      <div ref={box} class="relative min-h-0 flex-1 overflow-hidden bg-sunk">
         <iframe ref={ref} name="rrj-preview" title="Preview" class="absolute top-0 bg-canvas"
           style={{ width: vw + 'px', height: (100 / k) + '%', left: Math.max(0, (bw - vw * k) / 2) + 'px', transform: `scale(${k})`, transformOrigin: 'top left' }} />
       </div>

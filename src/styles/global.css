@@ -125,6 +125,12 @@
   .skiptranslate iframe, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
   .goog-text-highlight { background: none !important; box-shadow: none !important; }
   #google_translate_element { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+  /* Admin panel: jumps between screens are instant (no smooth-scroll drift); phones never zoom into a
+     focused field (iOS zooms when text < 16px); an open window / menu freezes the page behind it */
+  html.admin { scroll-behavior: auto; }
+  @media (max-width: 639px) { html.admin :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 16px; } }
+  html.scroll-lock { overflow: hidden; }
+  html.scroll-lock body { padding-right: var(--sbw, 0px); }
 }
 
 /* Language: Hinglish copy is hidden unless <html data-lang="hg"> (set by the head script) */
