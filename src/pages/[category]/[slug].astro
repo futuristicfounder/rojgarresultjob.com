@@ -6,7 +6,7 @@ import PostView from '../../components/post/PostView.astro';
 import { allPosts, slugOf, urlOf, isExpired, isPurgeable, type Post } from '../../lib/posts';
 import { CATEGORY_MAP } from '../../lib/categories';
 import { plain, faqHtml, fitTitle } from '../../lib/format';
-import { jobPosting } from '../../lib/jobposting';
+import { jobPosting, orgOf } from '../../lib/jobposting';
 import settings from '../../content/site/settings.json';
 
 export async function getStaticPaths() {
@@ -54,7 +54,7 @@ if (faqs.length)
     mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: faqHtml(f.a, site) } })),
   });
 // 1:1 rule — JobPosting only on a single, still-open job page
-if (d.category === 'latest-jobs' && d.org && !expired) jsonld.push(jobPosting(post, site));
+if (d.category === 'latest-jobs' && orgOf(d) && !expired) jsonld.push(jobPosting(post, site));
 ---
 <Base title={pageTitle} description={description} image={d.banner || `/card${url}.png`} noindex={expired} jsonld={jsonld}>
   <div class="wrap grid gap-6 pt-6 lg:grid-cols-[1fr_320px]">

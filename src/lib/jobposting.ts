@@ -2,6 +2,10 @@
 // Spec: https://developers.google.com/search/docs/appearance/structured-data/job-posting
 import type { Post } from './posts';
 import { plain } from './format';
+import { orgFromTitle } from './server/import/build';
+
+/** Hiring body for the schema: the post's own field, else the board named in the title ('' = no JobPosting). */
+export const orgOf = (d: Post['data']) => d.org || orgFromTitle(d.title);
 
 const esc = (s: string) => plain(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -23,6 +27,7 @@ function descriptionHtml(d: Post['data']) {
 
 export function jobPosting(post: Post, site: string) {
   const d = post.data;
+  const org = orgOf(d);
   const j = d.job ?? ({} as NonNullable<typeof d.job>);
   const abs = (u: string) => (u && u.startsWith('/') ? site + u : u);
   const openings = parseInt(d.vacancy.replace(/\D/g, '')) || undefined;
@@ -37,7 +42,7 @@ export function jobPosting(post: Post, site: string) {
     employmentType: j.employmentType || 'FULL_TIME',
     hiringOrganization: {
       '@type': 'Organization',
-      name: d.org,
+      name: org,
       ...(j.orgUrl && { sameAs: j.orgUrl }),
       ...(j.orgLogo && { logo: abs(j.orgLogo) }),
     },
@@ -65,6 +70,6 @@ export function jobPosting(post: Post, site: string) {
     // Candidates apply on the official portal, not on our site — claiming true would violate Google's policy
     directApply: false,
     ...(openings && { totalJobOpenings: openings }),
-    identifier: { '@type': 'PropertyValue', name: d.org, value: post.id },
+    identifier: { '@type': 'PropertyValue', name: org, value: post.id },
   };
 }

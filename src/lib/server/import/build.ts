@@ -239,6 +239,22 @@ function officialLinks(p: Parsed, cat: Cat) {
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const ORG = /board|commission|department|bank|railway|university|council|authority|corporation|ministry|service|police|army|navy|air force|institute|agency|committee|limited|\bltd\b|directorate|court|society|organi[sz]ation|vidyalaya|sangathan|office|nigam|mandal|parishad|aayog|bureau/i;
 
+/**
+ * No "Organization" row on the source → the board named at the start of the title
+ * ("HPSC FSO Recruitment" → "HPSC", "Gujarat High Court Librarian …" → "Gujarat High Court"). '' when unsure.
+ * Entrance / eligibility exams (GATE, AIBE, JAM, TET …) get '' — they are not jobs of one employer.
+ */
+const ORG_WORD = /^(board|commission|department|bank|railways?|university|council|authority|corporation|ministry|police|army|navy|institute|agency|committee|limited|ltd|directorate|court|society|organi[sz]ation|vidyalaya|sangathan|nigam|mandal|parishad|aayog|bureau|rifles|dockyard)$/i;
+export function orgFromTitle(title: string) {
+  if (/\b(GATE|AIBE|JAM|CTET|TET|NET|SET|CUET|NEET|JEE|entrance|aptitude test|bar exam|eligibility test)\b/i.test(title)) return '';
+  const w = title.split(/\b(?:recruitment|online form|notification|apprentice|vacancy|exam|admit|result|answer key|syllabus)\b|\b\d{4}\b|[–—|:(]/i)[0].trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return '';
+  if (/^[A-Z][A-Z&]{2,9}$/.test(w[0])) return w[0];
+  let end = -1;
+  w.forEach((x, i) => { if (ORG_WORD.test(x) || (i > 0 && /^[A-Z]{2,6}$/.test(x))) end = i; });
+  return end >= 0 ? w.slice(0, end + 1).join(' ') : '';
+}
+
 function tagsOf(title: string) {
   const KNOWN = ['ssc', 'rrb', 'railway', 'ibps', 'sbi', 'upsc', 'uppsc', 'upsssc', 'bpsc', 'rpsc', 'mppsc', 'hpsc', 'dsssb', 'ctet', 'army', 'navy', 'air force', 'police', 'bank', 'teacher', 'aiims', 'isro', 'drdo', 'nta', 'cgl', 'chsl', 'mts', 'gd', 'ntpc', 'je', 'po', 'clerk', 'apprentice', 'bihar', 'up', 'rajasthan', 'mp', 'haryana', 'delhi', 'jharkhand', 'uttarakhand', 'cg'];
   const words = ' ' + title.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
@@ -260,7 +276,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const ages = ageT ? relabel(kv(ageT), AGE) : [];
   const asOn = ageT?.head.match(/as\s+on\s*:?\s*([0-9][^|]{5,30}?\d{4})/i)?.[1];
   if (asOn && !ages.some(([k]) => k === 'Age as on')) ages.unshift(['Age as on', asOn.trim()]);
-  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib/i.test(h)) || '').replace(/\n/g, ' ');
+  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
   const links = officialLinks(p, cat);
   const site = get(ov, 'Official Website') || links.find((l) => /official website/i.test(l.label))?.url || '';
   const siteHost = host(site.startsWith('http') ? site : 'https://' + site);
