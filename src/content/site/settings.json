@@ -58,5 +58,10 @@
     "result": 60,
     "answer-key": 60,
     "syllabus": -1
+  },
+  "share": {
+    "utm": true,
+    "telegramChat": "@rojgarresultjob",
+    "telegramAuto": true
   }
 }
