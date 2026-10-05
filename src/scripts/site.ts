@@ -237,6 +237,9 @@ if (dlg) {
   $$('[data-search-close]').forEach((b) => b.addEventListener('click', () => dlg.close()));
   dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
   input.addEventListener('input', render);
+  // "/?q=ssc cgl" (Google sitelinks search box) → open search with the words filled in
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) { input.value = q.slice(0, 80); open(); }
   input.addEventListener('keydown', (e) => {
     const links = $$<HTMLAnchorElement>('a', out);
     if (!links.length) return;

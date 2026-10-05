@@ -5,6 +5,7 @@ import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import devContent from './integrations/dev-content.mjs';
+import slashLinks from './integrations/slash-links.mjs';
 import fs from 'node:fs';
 
 // Expired / draft posts are kept out of the sitemap.
@@ -38,6 +39,7 @@ export default defineConfig({
       },
     }),
     devContent(),
+    slashLinks(),
   ],
   vite: {
     plugins: [tailwindcss()],
