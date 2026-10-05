@@ -69,6 +69,8 @@ const GH_BUSY = 80; // backlog size that counts as big
 const GH_KEEP = 300; // backlog cap (was 150 and cut the NEWEST items)
 const GH_BATCH = 40; // ~1 min of GitHub time
 const GH_TIMEOUT = 40 * 60_000; // a run that never reported back
+const GH_GAP_RETRY = 15 * 60_000; // next try after such a run (a run GitHub never starts costs no minutes)
+const GH_MAX_MISS = 8; // ~8 h of GitHub outage before a post is given up
 const MAX_PER_COMMIT = 10;
 export const GAP_CHOICES = [20, 40, 60, 120];
 const JSON_META = { httpMetadata: { contentType: 'application/json' } };
@@ -298,7 +300,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
 }
 
 /* ---------------- GitHub lane ---------------- */
-const slim = ({ src, id, url, title, modified, cat, title2, tries }: Item): Item => ({ src, id, url, title, modified, cat, title2, ...(tries ? { tries } : {}) });
+const slim = ({ src, id, url, title, modified, cat, title2, tries, miss }: Item): Item => ({ src, id, url, title, modified, cat, title2, ...(tries ? { tries } : {}), ...(miss ? { miss } : {}) });
 
 async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pending: Pending[], force: boolean) {
   // sources whose list the Worker could not read (blocked / down for Cloudflare) → GitHub tries them itself
@@ -356,9 +358,10 @@ async function readInbox(env: ImportEnv, s: ImportState) {
     }
   }
   // a run that never came back (GitHub down, workflow off)
+  // Nothing was read, so this is not a failed try: keep the items (GitHub outages can last hours) and retry sooner.
   if (s.gh && Date.now() - s.gh.at > GH_TIMEOUT) {
-    for (const it of s.gh.items) if (!it.tries) s.ghQueue.push({ ...it, tries: 1 });
-    s.ghLast = { at: new Date().toISOString(), ok: false, msg: 'GitHub run did not report back — items queued once more', next: Date.now() + GH_GAP };
+    for (const it of s.gh.items) if ((it.miss || 0) < GH_MAX_MISS) s.ghQueue.unshift({ ...it, miss: (it.miss || 0) + 1 });
+    s.ghLast = { at: new Date().toISOString(), ok: false, msg: 'GitHub run did not report back (GitHub busy/down) — posts kept, retrying soon', next: Date.now() + GH_GAP_RETRY };
     log(s, 'error', s.ghLast.msg);
     s.gh = undefined;
   }

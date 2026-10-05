@@ -5,7 +5,7 @@ import { apiBody, postHtml, srcOf, type Listed } from './sources';
 import { articleOnly, parseFacts, type Parsed } from './parse';
 import { buildPost, sameItem, type Cat } from './build';
 
-export type Item = Listed & { cat: Cat; title2: string; tries?: number };
+export type Item = Listed & { cat: Cat; title2: string; tries?: number; miss?: number }; // miss = GitHub runs that never reported (outage)
 export type Built = { slug: string; data: Record<string, unknown> };
 export type Outcome = { post: Built } | { reason: string; retry?: boolean; big?: boolean };
 
