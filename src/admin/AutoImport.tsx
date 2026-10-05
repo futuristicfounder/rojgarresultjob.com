@@ -5,7 +5,7 @@ import { api, DEV } from './api';
 import { Btn, Card, Ico, Toggle, inputCls, useLockScroll } from './ui';
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
-type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number };
+type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number };
 type St = {
   enabled: boolean; lastRun?: string; lastCommit?: string; gapMin: number; gapChoices: number[];
   queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number };
@@ -129,6 +129,7 @@ export function AutoImport() {
                     : `⚠️ not answering · next try in ${inMin(x.next)} min`}
                 </span>
                 {x.on && x.ok === false && x.error && <span class="w-full text-xs text-mute">{x.error}</span>}
+                {x.on && (x.unread || 0) >= 6 && <span class="w-full text-xs text-red-600">⚠️ Last {x.unread} posts from this site had no readable facts/official links — their page layout may have changed. Other sites keep importing.</span>}
               </li>
             ))}
           </ul>

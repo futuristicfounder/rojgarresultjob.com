@@ -16,12 +16,11 @@ export type SourceDef = {
   /** titles carry SEO junk ("… 2026 Out – Apply Online 2536 Posts", "[Out]") → trimmed by tidyTitle */
   messy?: boolean;
 };
-// Only the 4 sites that import cleanly (tested 2026-10-05: 6-8 of 8 newest posts built, the rest correctly
+// Only the sites that import cleanly (tested 2026-10-05: 6-8 of 8 newest posts built, the rest correctly
 // skipped as closed / over). Mirror sites and page-only sites were dropped: few usable posts, big queues.
 export const SOURCES: SourceDef[] = [
   { id: 'rr', name: 'rojgarresult.com', base: 'https://rojgarresult.com', feed: 'api', body: 'api' },
   { id: 'sr', name: 'sarkariresult.com', base: 'https://www.sarkariresult.com', feed: 'api', body: 'page' },
-  { id: 'sd', name: 'sarkaridisha.com', base: 'https://www.sarkaridisha.com', feed: 'api', body: 'api', messy: true },
   // data feed blocks some servers (not Cloudflare) → falls back to RSS + the post page on GitHub by itself
   { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'api', body: 'api', messy: true },
 ];

@@ -29,7 +29,8 @@ import { isDup, keyOf, pathOf, processShort, type Built, type Item } from './imp
 export interface ImportEnv extends GhEnv, IndexEnv, PushEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; SITE_URL?: string }
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
-type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number };
+// unread = posts in a row whose page gave no facts/links (their layout changed?) → admin alarm
+type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number };
 type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[] }; // lists = sources the Worker could not read → GitHub reads them
 export interface ImportState {
   v: 3;
@@ -72,6 +73,24 @@ const GH_TIMEOUT = 40 * 60_000; // a run that never reported back
 const GH_GAP_RETRY = 15 * 60_000; // next try after such a run (a run GitHub never starts costs no minutes)
 const GH_MAX_MISS = 8; // ~8 h of GitHub outage before a post is given up
 const MAX_PER_COMMIT = 10;
+// skip reasons that mean "their page could not be read" (not "nothing to publish")
+const UNREAD = new Set(['no official link', 'page layout not recognised']);
+const UNREAD_ALARM = 6; // posts in a row
+
+/** Every finished post counts for its site: a run of unreadable posts = their page layout changed. */
+function noteRead(s: ImportState, srcId: string, ok: boolean) {
+  const h = s.sources[srcId];
+  const src = srcOf(srcId);
+  if (!h || !src) return;
+  if (ok) {
+    if ((h.unread || 0) >= UNREAD_ALARM) log(s, 'info', `${src.name}: posts are read fine again`);
+    h.unread = 0;
+    return;
+  }
+  h.unread = (h.unread || 0) + 1;
+  if (h.unread === UNREAD_ALARM) log(s, 'error', `${src.name}: the last ${UNREAD_ALARM} posts had no readable facts/official links — their page layout may have changed. Other sites keep importing.`);
+}
+const readOk = (reason: string) => (UNREAD.has(reason) ? false : reason === 'already on your site' || reason === 'exam over' ? true : null);
 export const GAP_CHOICES = [20, 40, 60, 120];
 const JSON_META = { httpMetadata: { contentType: 'application/json' } };
 
@@ -342,6 +361,8 @@ async function readInbox(env: ImportEnv, s: ImportState) {
     const mine = s.gh?.nonce === rep.nonce;
     for (const x of rep.results) {
       if (mine) s.gh!.items = s.gh!.items.filter((i) => keyOf(i) !== x.key);
+      const ok = x.added || x.dup ? true : x.reason ? readOk(x.reason) : null;
+      if (ok !== null) noteRead(s, x.key.split(' ')[0], ok);
       if (x.added || x.dup) s.seen.push(hash(x.key));
       if (x.added) log(s, 'added', `${x.title} (long post, via GitHub)`);
       else if (x.retry && mine) {
@@ -371,7 +392,7 @@ async function readInbox(env: ImportEnv, s: ImportState) {
 type InboxReport = {
   nonce: string;
   items?: Item[];
-  results: { key: string; title?: string; added?: boolean; dup?: boolean; retry?: boolean }[];
+  results: { key: string; title?: string; added?: boolean; dup?: boolean; retry?: boolean; reason?: string }[];
   done?: boolean;
   added?: number;
   reasons?: Record<string, number>;
@@ -422,7 +443,7 @@ export async function importHook(env: ImportEnv, body: HookBody) {
     results.push({ key, title, added: true });
     added++;
   }
-  for (const r of (body.results || []).slice(0, 60)) if (byKey.has(r.key) || fromList(s.gh, r.key)) results.push({ key: r.key, retry: !!r.retry });
+  for (const r of (body.results || []).slice(0, 60)) if (byKey.has(r.key) || fromList(s.gh, r.key)) results.push({ key: r.key, retry: !!r.retry, reason: String(r.reason || '').slice(0, 40) });
   const rep: InboxReport = { nonce: body.nonce, results, done: !!body.done, ...(body.done ? { items: s.gh.items, added: body.added, reasons: body.reasons, error: body.error?.slice(0, 200) } : {}) };
   await env.MEDIA.put(`${INBOX}${Date.now()}-${crypto.randomUUID().slice(0, 6)}.json`, JSON.stringify(rep), JSON_META);
   return { status: 200, ok: true, added };
@@ -489,7 +510,8 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
         bytes += r.bytes || 0;
         s.inflight = s.inflight.filter((x) => x !== item);
         if ('big' in r && r.big) { s.ghQueue.push(item); continue; }
-        if ('reason' in r) { why(r.reason); continue; } // looked at again only if the source edits it
+        if ('reason' in r) { why(r.reason); const ok = readOk(r.reason); if (ok !== null) noteRead(s, item.src, ok); continue; } // looked at again only if the source edits it
+        noteRead(s, item.src, true);
         const { slug, data } = r.post;
         const title = data.title as string;
         const path = pathOf(item.cat, slug);

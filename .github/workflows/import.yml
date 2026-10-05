@@ -10,7 +10,7 @@ on:
   workflow_dispatch: # manual test: reads one source, prints what it would publish, sends nothing
     inputs:
       src:
-        description: 'Source id (rr, sr, sd, se)'
+        description: 'Source id (rr, sr, se)'
         required: true
         default: rr
 
