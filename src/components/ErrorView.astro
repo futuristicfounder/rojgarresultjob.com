@@ -15,8 +15,45 @@ const { code, title, text, emoji } = Astro.props;
       <a href="/" class="btn-primary shine"><Icon name="house" /> Go Home</a>
       <button type="button" data-search-open class="btn-ghost"><Icon name="search" /> Search</button>
     </div>
+    {code === '404' && (
+      <div id="nf-hits" hidden class="mt-8 w-full max-w-lg text-left">
+        <p class="mb-2 text-sm font-semibold text-ink">🔎 Maybe you were looking for:</p>
+        <ul class="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-elevated"></ul>
+      </div>
+    )}
     <div class="mt-8 flex flex-wrap justify-center gap-2" data-stagger="zoom">
       {CATEGORIES.map((c) => <a href={`/${c.key}`} class="chip lift border border-hairline bg-elevated !px-3 !py-1.5 text-xs text-ink">{c.emoji} {c.label}</a>)}
     </div>
   </div>
 </section>
+{code === '404' && (
+  <script>
+    // Dead/old link? Turn the URL words into a search and show live posts that match.
+    const box = document.getElementById('nf-hits');
+    const words = decodeURIComponent(location.pathname).toLowerCase().split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 1 && !['latest', 'jobs', 'admit', 'card', 'result', 'answer', 'key', 'syllabus', 'online', 'form', 'post', 'html'].includes(w));
+    if (box && words.length) {
+      const today = new Date().toISOString().slice(0, 10);
+      fetch('/search.json').then((r) => r.json()).then((data: { t: string; u: string; e: string }[]) => {
+        const hits = data
+          .filter((h) => !h.e || h.e >= today)
+          .map((h) => ({ h, n: words.filter((w) => h.t.toLowerCase().includes(w)).length }))
+          .filter((x) => x.n > 0)
+          .sort((a, b) => b.n - a.n)
+          .slice(0, 6);
+        if (!hits.length) return;
+        const ul = box.querySelector('ul')!;
+        for (const { h } of hits) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = h.u;
+          a.textContent = h.t;
+          a.className = 'row-link block px-4 py-3 text-sm text-ink';
+          li.append(a);
+          ul.append(li);
+        }
+        box.hidden = false;
+      }).catch(() => {});
+    }
+  </script>
+)}
