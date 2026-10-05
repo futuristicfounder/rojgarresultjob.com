@@ -53,6 +53,16 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
+  // Desktop sidebar: shrinks to an icon rail by itself after 3s without the mouse on it, or with the toggle button
+  const [collapsed, setCollapsed] = useState(false);
+  const [hover, setHover] = useState(false);
+  const [held, setHeld] = useState(false); // just collapsed by button while mouse still on it → stay a rail until mouse leaves
+  const rail = collapsed && !(hover && !held); // icon-only (a hovered rail "peeks" open on top of the page without moving it)
+  useEffect(() => {
+    if (collapsed || hover) return;
+    const t = setTimeout(() => setCollapsed(true), 3000);
+    return () => clearTimeout(t);
+  }, [collapsed, hover]);
   const [err, setErr] = useState<string | null>(null);
   const [pubErr, setPubErr] = useState<string | null>(null); // why publishing can't / didn't work
 
@@ -123,27 +133,33 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   if (!base) return <Splash />;
 
   return (
-    <div class="min-h-dvh lg:grid lg:grid-cols-[230px_1fr]">
+    <div class={`min-h-dvh lg:grid lg:transition-[grid-template-columns] lg:duration-200 ${collapsed ? 'lg:grid-cols-[64px_1fr]' : 'lg:grid-cols-[230px_1fr]'}`}>
       {/* sidebar */}
-      <aside class={`fixed inset-y-0 left-0 z-40 w-[230px] border-r border-hairline bg-elevated transition-transform lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div class="flex h-full flex-col">
-          <div class="flex items-center gap-2 border-b border-hairline px-4 py-4">
-            <span class="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-bold text-on-primary">RRJ</span>
-            <div><p class="text-sm font-semibold text-ink">Admin Panel</p><p class="font-mono text-[10px] text-mute">{DEV ? 'DEV · local files' : 'LIVE'}</p></div>
+      <aside onMouseEnter={() => setHover(true)} onMouseLeave={() => { setHover(false); setHeld(false); }}
+        class={`fixed inset-y-0 left-0 z-40 w-[230px] overflow-hidden border-r border-hairline bg-elevated transition-[transform,width] duration-200 lg:sticky lg:top-0 lg:h-dvh lg:translate-x-0 ${rail ? 'lg:w-[64px]' : 'lg:w-[230px]'} ${collapsed && !rail ? 'lg:shadow-soft' : ''} ${menu ? 'translate-x-0' : '-translate-x-full'}`}>
+        <div class="flex h-full w-[230px] flex-col lg:w-full">
+          <div class={`flex items-center gap-2 border-b border-hairline py-4 ${rail ? 'lg:justify-center lg:px-0' : 'px-4'}`}>
+            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary text-sm font-bold text-on-primary">RRJ</span>
+            <div class={rail ? 'lg:hidden' : ''}><p class="text-sm font-semibold text-ink">Admin Panel</p><p class="font-mono text-[10px] text-mute">{DEV ? 'DEV · local files' : 'LIVE'}</p></div>
           </div>
           <nav class="flex-1 space-y-0.5 p-2">
             {NAV.map((n) => (
-              <button type="button" onClick={() => { setView(n.v); setPostFilter(''); setEditing(null); setMenu(false); }}
-                class={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${view === n.v && !editing ? 'bg-primary text-on-primary' : 'text-body hover:bg-sunk'}`}>
-                <Ico n={n.icon} /> {n.label}
+              <button type="button" title={rail ? n.label : undefined} aria-label={n.label} onClick={() => { setView(n.v); setPostFilter(''); setEditing(null); setMenu(false); }}
+                class={`flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition ${rail ? 'lg:justify-center' : ''} ${view === n.v && !editing ? 'bg-primary text-on-primary' : 'text-body hover:bg-sunk'}`}>
+                <Ico n={n.icon} class="shrink-0" /> <span class={rail ? 'lg:hidden' : ''}>{n.label}</span>
               </button>
             ))}
           </nav>
           <div class="space-y-1 border-t border-hairline p-2">
-            <a href="/" target="_blank" class="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="external-link" /> View website</a>
-            <button type="button" onClick={() => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch {} }}
-              class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="moon" /> Dark / Light</button>
-            {!DEV && <button type="button" onClick={onLogout} class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk"><Ico n="log-out" /> Logout</button>}
+            <a href="/" target="_blank" title={rail ? 'View website' : undefined} aria-label="View website" class={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk ${rail ? 'lg:justify-center' : ''}`}><Ico n="external-link" class="shrink-0" /> <span class={rail ? 'lg:hidden' : ''}>View website</span></a>
+            <button type="button" title={rail ? 'Dark / Light' : undefined} aria-label="Dark / Light" onClick={() => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('theme', t); } catch {} }}
+              class={`flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk ${rail ? 'lg:justify-center' : ''}`}><Ico n="moon" class="shrink-0" /> <span class={rail ? 'lg:hidden' : ''}>Dark / Light</span></button>
+            {!DEV && <button type="button" title={rail ? 'Logout' : undefined} aria-label="Logout" onClick={onLogout} class={`flex w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-body hover:bg-sunk ${rail ? 'lg:justify-center' : ''}`}><Ico n="log-out" class="shrink-0" /> <span class={rail ? 'lg:hidden' : ''}>Logout</span></button>}
+            <button type="button" aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => { if (collapsed) { setCollapsed(false); setHeld(false); } else { setCollapsed(true); setHeld(true); } }}
+              class={`hidden w-full items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm text-mute hover:bg-sunk hover:text-ink lg:flex ${rail ? 'lg:justify-center' : ''}`}>
+              <Ico n={collapsed ? 'panel-left-open' : 'panel-left-close'} class="shrink-0" /> <span class={rail ? 'lg:hidden' : ''}>{collapsed ? 'Expand' : 'Collapse'}</span>
+            </button>
           </div>
         </div>
       </aside>

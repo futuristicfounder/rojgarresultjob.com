@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import * as si from 'simple-icons';
 const nodes = JSON.parse(fs.readFileSync('node_modules/lucide-static/icon-nodes.json', 'utf8'));
-const names = 'briefcase ticket trophy key-round book-open search sun moon languages bell-ring calendar-days download external-link arrow-right house mail shield-check file-text menu x clock sparkles chevron-down share-2 printer bookmark lock upload trash pencil plus eye chart-column settings layout-grid image log-out copy check triangle-alert circle-question-mark info link send users zap layers megaphone flame list archive funnel arrow-up gauge file-up rotate-ccw grip-vertical scale phone map-pin heart'.split(' ');
+const names = 'briefcase ticket trophy key-round book-open search sun moon languages bell-ring calendar-days download external-link arrow-right house mail shield-check file-text menu x clock sparkles chevron-down share-2 printer bookmark lock upload trash pencil plus eye chart-column settings layout-grid image log-out copy check triangle-alert circle-question-mark info link send users zap layers megaphone flame list archive funnel arrow-up gauge file-up rotate-ccw grip-vertical scale phone map-pin heart panel-left-close panel-left-open'.split(' ');
 const out = {};
 for (const n of names) {
   const node = nodes[n];
