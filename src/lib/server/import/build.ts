@@ -83,7 +83,13 @@ export function cleanTitle(t: string, cat: Cat) {
   if (!HAS[cat].test(s)) s = /\b20\d\d\b/.test(s) ? s.replace(/\s*\b(20\d\d)\b/, ` ${TITLE_WORD[cat]} $1`) : `${s} ${TITLE_WORD[cat]}`;
   return s;
 }
-export const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, '');
+// ≤70 chars, cut at a whole word (no "...hall-ticke" endings)
+export const slugify = (s: string) => {
+  const full = s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  if (full.length <= 70) return full;
+  const cut = full.slice(0, 71).replace(/-[^-]*$/, '');
+  return (cut.length >= 30 ? cut : full.slice(0, 70)).replace(/-+$/, '');
+};
 export const slugOf = (title: string) => slugify(title.replace(/\s+for\s+[\d,]+\s+posts?/i, ''));
 
 /* ---------------- same exam? (so three sources never make three posts) ---------------- */

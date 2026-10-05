@@ -9,7 +9,7 @@ const SKIP = /^\/(admin|api|card|_astro|_server-islands)(\/|$)/;
 
 export const fixHref = (href) =>
   href.replace(/^(\/[^"'?#\s]*?)([?#][^"'\s]*)?$/, (all, p, rest = '') =>
-    p === '/' || p.endsWith('/') || SKIP.test(p) || /\.[a-z0-9]{2,5}$/i.test(p) ? all : `${p}/${rest}`);
+    p === '/' || p.endsWith('/') || SKIP.test(p) || /\.[a-z0-9]{1,12}$/i.test(p) ? all : `${p}/${rest}`);
 
 export default function slashLinks() {
   return {
