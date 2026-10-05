@@ -10,6 +10,8 @@ import fs from 'node:fs';
 
 // Expired / draft posts are kept out of the sitemap.
 const today = new Date().toISOString().slice(0, 10);
+// Post last-changed dates → sitemap <lastmod> (helps Google recrawl updated posts first).
+const lastmod = new Map();
 const hidden = new Set(
   fs
     .readdirSync('./src/content/posts', { recursive: true })
@@ -17,6 +19,8 @@ const hidden = new Set(
     .flatMap((f) => {
       const d = JSON.parse(fs.readFileSync(`./src/content/posts/${f}`, 'utf8'));
       const slug = String(f).replaceAll('\\', '/').split('/').pop()?.replace(/\.json$/, '') ?? '';
+      const changed = d.updateDate || d.publishDate;
+      if (changed) lastmod.set(`/${d.category}/${slug}`, changed);
       return d.status === 'draft' || (d.expiryDate && d.expiryDate < today) ? [`/${d.category}/${slug}`] : [];
     }),
 );
@@ -36,6 +40,10 @@ export default defineConfig({
       filter: (page) => {
         const p = new URL(page).pathname.replace(/\/$/, '');
         return !p.startsWith('/admin') && p !== '/500' && p !== '/404' && p !== '/offline' && !hidden.has(p);
+      },
+      serialize: (item) => {
+        const d = lastmod.get(new URL(item.url).pathname.replace(/\/$/, ''));
+        return d ? { ...item, lastmod: d } : item;
       },
     }),
     devContent(),
