@@ -20,7 +20,8 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
 ---
 <div id="progress" aria-hidden="true"></div>
 <header class="relative overflow-hidden border-b border-hairline bg-elevated">
-  <div class="mesh opacity-40" aria-hidden="true"></div>
+  <!-- Top bar: pale maroon (same as home hot-link buttons), fixed in light + dark -->
+  <div class="hdr-hot relative">
   <div class="wrap relative flex items-center gap-3 py-3 sm:py-4">
     <a href="/" class="group flex min-w-0 items-center gap-3" aria-label={`${settings.siteName} home`}>
       <span class="transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"><Logo size={46} /></span>
@@ -61,6 +62,7 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
         <span class="theme-icon moon absolute"><Icon name="moon" /></span>
       </button>
     </div>
+  </div>
   </div>
   <nav class="relative border-t border-hairline bg-canvas/80 backdrop-blur" aria-label="Main">
     <ul class="wrap flex snap-x gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">

@@ -301,3 +301,18 @@
 @keyframes hero-draw { to { stroke-dashoffset: 0; } }
 @keyframes hero-pop { from { opacity: 0; transform: translateY(14px) scale(.6) rotate(-6deg); } }
 @keyframes hero-shine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+/* Header top bar — pale maroon like the home hot-link buttons, same in light + dark */
+.hdr-hot { background: radial-gradient(120% 140% at 85% -20%, #b4626d 0%, transparent 55%), linear-gradient(100deg, var(--hot-deep) 0%, var(--hot) 55%, #a85662 100%); color: #fff; }
+.hdr-hot .text-ink { color: #fff; }
+.hdr-hot .text-mute { color: rgb(255 255 255 / .8); }
+.hdr-hot .grad-text { background-image: linear-gradient(100deg, #ffe08a 0%, #fff 30%, #ffc2cb 60%, #ffe08a 90%); }
+.hdr-hot .blink-red { color: #ffe08a; font-weight: 600; }
+.hdr-hot .btn-ghost { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .3); color: #fff; }
+.hdr-hot .btn-ghost:hover { background: rgb(255 255 255 / .22); }
+.hdr-hot kbd { border-color: rgb(255 255 255 / .35); color: rgb(255 255 255 / .8); }
+.hdr-hot [role=group], .hdr-hot select { background: rgb(255 255 255 / .12); border-color: rgb(255 255 255 / .3); color: #fff; }
+.hdr-hot [role=group] button { color: rgb(255 255 255 / .8); }
+.hdr-hot [role=group] button:hover { color: #fff; }
+.hdr-hot [role=group] button[aria-pressed=true] { background: #fff; color: var(--hot-deep); }
+.hdr-hot select option { color: #111; }
