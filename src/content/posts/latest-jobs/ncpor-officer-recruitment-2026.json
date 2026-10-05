@@ -1,0 +1,158 @@
+{
+  "title": "NCPOR Officer Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **NCPOR Officer**. Interested candidates can apply till ==30/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-10-30",
+  "expiryDate": "2026-10-30",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has invited online applications for NCPOR Officer. Interested candidates can apply till 30/10/2026. Check eligibility, fee and age limit below…",
+  "job": {
+    "orgUrl": "https://ncpor.res.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **NCPOR Officer**. Interested candidates can apply till ==30/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "Available Now"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!30 October 2026 (upto 05:00 PM)!!"
+        ],
+        [
+          "Interview Date",
+          "To be notified later"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "Nil"
+        ],
+        [
+          "SC / ST / Women",
+          "Nil"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "30.10.2026"
+        ],
+        [
+          "Maximum Age",
+          "50 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Officer (Finance & Accounts)\nPost Code: O(F&A)",
+          "02",
+          "Master’s Degree from a recognized University.\nExperience: Three (03) years’ experience preferably in Government Department / Autonomous Bodies / PSU"
+        ],
+        [
+          "Officer (Procurement and Stores)\nPost Code: O(P&S)",
+          "02",
+          "Master’s Degree from a recognized University.\nExperience: Three (03) years’ experience preferably in Government Department / Autonomous Bodies / PSU"
+        ],
+        [
+          "Officer (Administration / General Administration / Services)\nPost Code: O(A)",
+          "01",
+          "Master’s Degree from a recognized University.\nExperience: Three (03) years’ experience preferably in Government Department / Autonomous Bodies / PSU"
+        ],
+        [
+          "Total Vacancies",
+          "05",
+          "(UR – 04, OBC – 01)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (ncpor.res.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online Link",
+          "url": "https://onlineform.ncpor.res.in/officers_2026/login.php",
+          "style": "primary"
+        },
+        {
+          "label": "Download Notification PDF",
+          "url": "https://ncpor.res.in/upload/recruitments/adv_ncpor_2026_08_011026.PDF",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ncpor.res.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NCPOR Officer?",
+      "a": "The last date to apply online is **30/10/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **Nil**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "maximum **50 Years** as on 30.10.2026. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ncpor.res.in](https://ncpor.res.in)."
+    }
+  ],
+  "liveAt": "2026-10-05T16:15:34.315Z"
+}
