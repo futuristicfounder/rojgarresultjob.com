@@ -1,0 +1,179 @@
+{
+  "title": "CDAC Recruitment 2026 for 951 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **CDAC** — **951 Posts** in total. Interested candidates can apply till ==26/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "951 Posts",
+  "keyDate": "2026-10-26",
+  "expiryDate": "2026-10-26",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has invited online applications for CDAC — 951 Posts in total. Interested candidates can apply till 26/10/2026. Check eligibility, fee and age…",
+  "job": {
+    "orgUrl": "https://cdac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **CDAC** — **951 Posts** in total. Interested candidates can apply till ==26/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Release Date",
+          "05 October 2026"
+        ],
+        [
+          "Application Begin",
+          "05 October 2026 (12:00 AM)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!26 October 2026 (11:59 PM)!!"
+        ],
+        [
+          "Written Test / Interview Date",
+          "To be notified"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "Nil"
+        ],
+        [
+          "SC / ST / PwBD / Ex-Servicemen / Female",
+          "Nil"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "26.10.2026"
+        ],
+        [
+          "Project Associate / Technician",
+          "Max 30 Years"
+        ],
+        [
+          "Project Support Staff",
+          "Max 35 Years"
+        ],
+        [
+          "Project Engineer / PS&O Exec",
+          "Max 30 Yrs (Fresher), 45 Yrs (Exp)"
+        ],
+        [
+          "Senior Project Engineer",
+          "Max 40 Years"
+        ],
+        [
+          "Project Manager / Officer",
+          "Max 50 – 56 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Project Associate",
+          "BE / B.Tech, ME / M.Tech or PG in the relevant domain.\nExperience: Fresher eligible"
+        ],
+        [
+          "Project Technician",
+          "ITI / Diploma / Graduate in CS / IT / Electronics.\nMust have relevant experience as per notification"
+        ],
+        [
+          "Project Engineer / PS&O Executive",
+          "BE / B.Tech or PG with minimum 60% marks, OR ME / M.Tech / Ph.D"
+        ],
+        [
+          "Senior Project Engineer / Module Lead",
+          "BE / B.Tech or PG with minimum 60% marks, OR ME / M.Tech / Ph.D.\nExperience: Minimum 4 years’ relevant experience"
+        ],
+        [
+          "Project Manager / Program Manager",
+          "BE / B.Tech or PG with minimum 60% marks, OR ME / M.Tech / Ph.D.\nMust have requisite relevant experience as detailed in the official notification"
+        ],
+        [
+          "Project Officer",
+          "CA / CS / CMA / LLB / LLM OR 2-year full-time MBA.\nExperience: Minimum 3 years’ relevant experience"
+        ],
+        [
+          "Project Support Staff",
+          "Graduation with at least 50% marks.\nExperience: Minimum 3 years’ experience"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (cdac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online Link",
+          "url": "https://careers.cdac.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.cdac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CDAC?",
+      "a": "The last date to apply online is **26/10/2026**."
+    },
+    {
+      "q": "How many vacancies are there in CDAC?",
+      "a": "There are **951 Posts** in total."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **Nil**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cdac.in](https://cdac.in)."
+    }
+  ]
+}
