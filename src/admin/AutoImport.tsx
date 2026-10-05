@@ -23,7 +23,16 @@ export function AutoImport() {
     setBusy(true); setMsg('');
     try {
       const r = await api.importRun();
-      setMsg(r.skipped ? `Skipped: ${r.skipped}` : `${r.added} new post(s) found${r.pending ? ` · ${r.pending} waiting` : ' and sent live — site updates in ~2 minutes'}${r.queued ? ` · ${r.queued} more to check` : ''}`);
+      if (r.skipped) setMsg(`Skipped: ${r.skipped}`);
+      else {
+        const why = Object.entries((r.reasons || {}) as Record<string, number>).map(([k, n]) => `${n} ${k}`).join(', ');
+        setMsg([
+          r.published ? `🚀 ${r.published} new post(s) sent live — site updates in ~2 minutes.` : r.added ? `${r.added} new post(s) found.` : 'No new posts in this batch.',
+          !r.published && r.pending ? `⚠️ ${r.pending} post(s) still waiting — publishing failed, see the list below.` : '',
+          why && `Skipped: ${why}.`,
+          r.queued ? `${r.queued} more pages to check — they are checked automatically every 20 min (or click again).` : '',
+        ].filter(Boolean).join(' '));
+      }
       await load();
     } catch (e) { setMsg(`⚠️ ${(e as Error).message}`); }
     setBusy(false);

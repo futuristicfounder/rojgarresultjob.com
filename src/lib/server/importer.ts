@@ -419,6 +419,9 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
   const seen = new Set(s.seen);
   const origin = (env.SITE_URL || 'https://rojgarresultjob.com').replace(/\/$/, '');
   let added = 0;
+  let published = 0;
+  const reasons: Record<string, number> = {}; // why checked pages did not become posts
+  const why = (r: string) => (reasons[r] = (reasons[r] || 0) + 1);
   try {
     // 1) nothing queued → read the next category list (one request)
     if (!s.queue.length) {
@@ -437,17 +440,18 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       catch (e) {
         s.fails[key] = (s.fails[key] || 0) + 1; // site hiccup → try again later, give up after 3
         if (s.fails[key] < 3) s.queue.push(item); else { seen.add(key); delete s.fails[key]; }
+        why('site did not answer (will retry)');
         continue;
       }
       delete s.fails[key];
       seen.add(key); // never fetched again, even if you later delete or rename the post
       const post = parsed ? build(parsed, item.cat, item.title) : 'page layout not recognised';
-      if (typeof post === 'string') continue;
+      if (typeof post === 'string') { why(post); continue; }
       const path = `posts/${item.cat}/${post.slug}.json`;
-      if (pendingPaths.has(path)) continue;
+      if (pendingPaths.has(path)) { why('already waiting'); continue; }
       // already on the site (maybe edited by you) → never touched
       const live = await env.ASSETS.fetch(new Request(`${origin}/${item.cat}/${post.slug}/`));
-      if (live.status === 200) continue;
+      if (live.status === 200) { why('already on your site'); continue; }
       s.pending.push({ path, title: post.data.title as string, data: post.data });
       pendingPaths.add(path);
       added++;
@@ -462,6 +466,7 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       const titles = batch.slice(0, 3).map((p) => p.title).join(', ');
       try {
         await commitChanges(env, changes, `content: auto-import ${batch.length} new post(s) — ${titles}`);
+        published = batch.length;
         s.pending = [];
         s.lastCommit = new Date().toISOString();
         log(s, 'published', `${batch.length} post(s) sent live: ${titles}${batch.length > 3 ? '…' : ''}`);
@@ -478,5 +483,5 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
     s.lock = undefined;
     await saveState(env, s);
   }
-  return { ok: true, added, pending: s.pending.length, queued: s.queue.length };
+  return { ok: true, added, published, reasons, pending: s.pending.length, queued: s.queue.length };
 }
