@@ -5,9 +5,11 @@ export type FileRec = { path: string; data: any };
 export type Change = { path: string; data?: any; delete?: boolean };
 
 async function req<T = any>(url: string, init: RequestInit = {}): Promise<T> {
-  const r = await fetch(url, { credentials: 'same-origin', ...init });
+  let r: Response;
+  try { r = await fetch(url, { credentials: 'same-origin', ...init }); }
+  catch { throw Object.assign(new Error('No internet connection (or the site is unreachable). Your changes are kept — try again.'), { status: 0 }); }
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(data.error || `HTTP ${r.status}`), { status: r.status });
+  if (!r.ok) throw Object.assign(new Error(data.error || `Server error (HTTP ${r.status}). Your changes are kept — try again in a minute.`), { status: r.status });
   return data as T;
 }
 const post = (url: string, body: unknown) => req(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -48,6 +50,7 @@ export const api = {
     return r;
   },
 
+  health: (): Promise<{ github: { ok: boolean; error?: string } }> => (DEV ? Promise.resolve({ github: { ok: true } }) : req('/api/health')),
   status: () => (DEV ? Promise.resolve({ state: 'dev' }) : req('/api/status')),
 
   async upload(file: File): Promise<{ url: string; key: string }> {

@@ -2,7 +2,7 @@
 import type { APIRoute } from 'astro';
 import { env as cfEnv } from 'cloudflare:workers';
 import { createSession, clearSession, isAuthed, safeEqual } from '../../lib/server/auth';
-import { commitChanges, buildStatus, type Change } from '../../lib/server/github';
+import { commitChanges, buildStatus, checkGitHub, type Change } from '../../lib/server/github';
 import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
@@ -67,12 +67,16 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
   }
 
   /* ---------- admin only ---------- */
-  if (!(await isAuthed(request, env.SESSION_SECRET))) return json({ error: 'Unauthorized' }, 401);
+  if (!(await isAuthed(request, env.SESSION_SECRET))) return json({ error: 'Login expired. Please log in again — your unpublished changes are kept.' }, 401);
 
   // CSRF guard: admin requests must come from our own origin
   if (method !== 'GET') {
     const origin = request.headers.get('origin');
-    if (origin && origin !== url.origin) return json({ error: 'Bad origin' }, 403);
+    // compare host only (scheme can differ behind proxies / custom domains)
+    if (origin && origin !== 'null' && new URL(origin).host !== url.host) {
+      console.error('api bad origin', origin, url.host);
+      return json({ error: `Blocked: request came from ${origin}, not ${url.host}. Open the admin on ${url.host}.` }, 403);
+    }
   }
 
   try {
@@ -86,6 +90,7 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         const { changes, message } = (await request.json()) as { changes: Change[]; message?: string };
         if (!Array.isArray(changes) || !changes.length) return json({ error: 'No changes' }, 400);
         const r = await commitChanges(env, changes, message || `content: update ${changes.length} file(s) via admin`);
+        console.log('publish ok', r.sha, changes.length);
         // Google for Jobs: new/edited job → URL_UPDATED, deleted/unpublished → URL_DELETED
         const indexed = await notifyGoogle(env, changes.flatMap((c) => {
           const u = jobUrl(c.path, url.origin);
@@ -99,6 +104,8 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
       }
       case 'GET status':
         return json(await buildStatus(env));
+      case 'GET health':
+        return json({ github: await checkGitHub(env) });
 
       case 'POST upload': {
         if (!env.MEDIA) return json({ error: 'R2 not configured' }, 503);
@@ -165,6 +172,8 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
     }
     return json({ error: 'Not found' }, 404);
   } catch (e) {
+    // Logged so the reason shows in Cloudflare → Workers → rojgarresultjob → Logs
+    console.error('api error', method, route, (e as Error).message);
     return json({ error: (e as Error).message }, 500);
   }
 };

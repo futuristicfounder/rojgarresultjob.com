@@ -52,9 +52,12 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const [toast, setToast] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [pubErr, setPubErr] = useState<string | null>(null); // why publishing can't / didn't work
 
   const load = () => api.files().then((r) => { setBase(r.files); setBuiltAt(r.builtAt); }).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
+  // Check the GitHub connection up front so a broken token is visible before you click Publish
+  useEffect(() => { api.health().then((h) => setPubErr(h.github.ok ? null : h.github.error || 'GitHub connection failed')).catch(() => {}); }, []);
   useEffect(() => { try { localStorage.setItem(PENDING, JSON.stringify(pending)); } catch {} }, [pending]);
 
   const files = useMemo(() => (base ? applyChanges(base, Object.values(pending)) : []), [base, pending]);
@@ -82,9 +85,12 @@ function Shell({ onLogout }: { onLogout: () => void }) {
       await api.commit(changes, `content: ${changes.length} change(s)${titles ? ` — ${titles}` : ''}`);
       setBase(files);
       setPending({});
+      setPubErr(null);
       flash(DEV ? '🚀 Saved to files (dev). Page reloads automatically.' : '🚀 Published! Site rebuilds in ~1 minute.');
     } catch (e: any) {
+      setPubErr(e.message);
       alert('Publish failed: ' + e.message);
+      if (e.status === 401) onLogout(); // changes stay saved in this browser → log in and publish again
     } finally {
       setBusy(false);
     }
@@ -147,6 +153,13 @@ function Shell({ onLogout }: { onLogout: () => void }) {
             {busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="send" />} Publish{pendingCount ? ` (${pendingCount})` : ''}
           </Btn>
         </div>
+
+        {pubErr && (
+          <div role="alert" class="flex items-start gap-2 border-b border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-ink">
+            <span>⚠️</span><span class="mr-auto"><b>Publishing problem:</b> {pubErr}</span>
+            <button type="button" class="text-xs text-mute underline" onClick={() => api.health().then((h) => setPubErr(h.github.ok ? null : h.github.error || 'GitHub connection failed')).catch((e) => setPubErr(e.message))}>check again</button>
+          </div>
+        )}
 
         <main class="p-4 sm:p-6">
           {editing ? (

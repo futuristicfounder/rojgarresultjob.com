@@ -25,6 +25,10 @@
 			"20 */3 * * *" // AI automation: check official sites for new notices every 3 hours
 		]
 	},
+	// Keep Worker logs (free) so publish errors can be read later in the dashboard → Logs
+	"observability": {
+		"enabled": true
+	},
 	// Cloudflare Workers AI (free 10,000 neurons/day, no API key needed)
 	"ai": {
 		"binding": "AI"
