@@ -19,17 +19,13 @@
 	},
 	// ONE trigger on purpose: Cloudflare can drop crons that share a minute. Every 5 min the scheduler
 	// (src/lib/server/scheduler.ts) sends phone alerts + runs whichever job is due:
-	// auto import every 20 min, AI check every 3 h, daily cleanup after 00:30 IST.
+	// auto import every 5 min, daily cleanup after 05:30 IST.
 	"triggers": {
 		"crons": ["*/5 * * * *"]
 	},
 	// Keep Worker logs (free) so publish errors can be read later in the dashboard → Logs
 	"observability": {
 		"enabled": true
-	},
-	// Cloudflare Workers AI (free 10,000 neurons/day, no API key needed)
-	"ai": {
-		"binding": "AI"
 	},
 	"r2_buckets": [
 		{
@@ -44,5 +40,5 @@
 		"MEDIA_BASE": "https://pub-98c0ac7164ee47c1ba02898a009aa6f1.r2.dev" // switch to https://media.rojgarresultjob.com once domain is on Cloudflare
 	}
 	// Secrets (set with `npx wrangler secret put NAME`):
-	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), TELEGRAM_BOT_TOKEN (optional: auto-post to Telegram channel), GEMINI_API_KEY / OPENROUTER_API_KEY (optional free AI keys), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
+	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), TELEGRAM_BOT_TOKEN (optional: auto-post to Telegram channel), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
 }

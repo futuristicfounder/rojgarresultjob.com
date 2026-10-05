@@ -29,7 +29,6 @@ export interface PostData {
   banner: string;
   seoTitle: string;
   seoDesc: string;
-  aiNote?: string; // set on AI-made drafts; cleared when you publish
   hinglish?: string; // optional custom Hinglish note; empty = auto-generated (lib/hinglish.ts)
   blocks: Block[];
   faqs: { q: string; a: string }[];

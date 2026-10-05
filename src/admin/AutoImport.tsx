@@ -10,7 +10,10 @@ type St = {
   enabled: boolean; lastRun?: string; lastCommit?: string; gapMin: number; gapChoices: number[];
   queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number };
   pending: string[]; log: Log[]; sources: Src[];
+  lists?: { pending: Row[]; queue: Row[]; gh: Row[]; published: Row[] };
 };
+type Row = { t: string; c: string; s?: string; u?: string; at?: string };
+const CAT: Record<string, string> = { 'latest-jobs': 'Job', 'admit-card': 'Admit card', result: 'Result', 'answer-key': 'Answer key', syllabus: 'Syllabus' };
 const ICON: Record<Log['type'], string> = { added: '➕', published: '🚀', error: '⚠️', info: 'ℹ️' };
 const ago = (iso?: string) => {
   if (!iso) return 'never';
@@ -23,6 +26,7 @@ export function AutoImport() {
   const [s, setS] = useState<St | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [full, setFull] = useState(false);
   const load = () => api.importState().then(setS).catch((e) => setMsg(`⚠️ ${e.message}`));
   useEffect(() => { if (!DEV) load(); }, []);
 
@@ -110,6 +114,8 @@ export function AutoImport() {
             <span class="text-xs text-mute">Only facts + official links, own wording. Schemes / admissions skipped. Same exam on two sites = one post. Posts already on the site (or deleted by you) are never touched.</span>
           </div>
           {msg && <p class="rounded-lg bg-sunk p-3 text-sm text-ink">{msg}</p>}
+          <Btn onClick={() => { load(); setFull(true); }}><Ico n="list" /> See full list ({(s.lists?.pending.length || 0) + (s.lists?.queue.length || 0) + (s.lists?.gh.length || 0)} waiting · {s.lists?.published.length || 0} published)</Btn>
+          {full && <FullList s={s} onClose={() => setFull(false)} />}
           {s.pending.length > 0 && <p class="text-xs text-mute">Waiting to go live: {s.pending.slice(0, 5).join(' · ')}{s.pending.length > 5 ? ' …' : ''}</p>}
           {s.log.length > 0 && (
             <ul class="max-h-56 space-y-1 overflow-auto text-sm">
@@ -121,5 +127,68 @@ export function AutoImport() {
         </div>
       )}
     </Card>
+  );
+}
+
+/** Big window with every list: going live next, still to check (Cloudflare / GitHub), published, full log. */
+function FullList({ s, onClose }: { s: St; onClose: () => void }) {
+  const L = s.lists || { pending: [], queue: [], gh: [], published: [] };
+  const tabs = [
+    { k: 'pending', label: '⏳ Going live next', rows: L.pending, note: 'Ready posts. They go live together with the next publish.' },
+    { k: 'queue', label: '⚡ Checking (short)', rows: L.queue, note: 'Results, admit cards, answer keys — Cloudflare checks a few every 5 min.' },
+    { k: 'gh', label: '🐙 Checking (long)', rows: L.gh, note: 'Job forms and syllabus — GitHub reads up to 40 per run. Closed forms / old exams are skipped by themselves.' },
+    { k: 'published', label: '🚀 Published (3 days)', rows: L.published, note: 'Posts auto import sent live lately.' },
+    { k: 'log', label: '📜 Activity', rows: [] as Row[], note: 'Everything auto import did (newest first).' },
+  ];
+  const [tab, setTab] = useState('pending');
+  const [q, setQ] = useState('');
+  const cur = tabs.find((t) => t.k === tab)!;
+  const match = (t: string) => !q || t.toLowerCase().includes(q.toLowerCase());
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    addEventListener('keydown', esc);
+    return () => removeEventListener('keydown', esc);
+  }, []);
+  return (
+    <div class="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-2 sm:p-6" onClick={onClose}>
+      <div class="card flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div class="flex items-center gap-2 border-b border-hairline p-3">
+          <b class="flex-1 text-ink">📋 Auto import — full list</b>
+          <input class={`${inputCls} h-9 max-w-[12rem]`} placeholder="Search…" value={q} onInput={(e) => setQ((e.target as HTMLInputElement).value)} />
+          <Btn onClick={onClose} aria-label="Close"><Ico n="x" /></Btn>
+        </div>
+        <div class="flex flex-wrap gap-1 border-b border-hairline p-2">
+          {tabs.map((t) => (
+            <button type="button" onClick={() => setTab(t.k)} class={`chip !px-2.5 !py-1 ${tab === t.k ? 'bg-primary text-on-primary' : 'border border-hairline bg-elevated text-ink'}`}>
+              {t.label} <span class="opacity-70">{t.k === 'log' ? s.log.length : t.rows.length}</span>
+            </button>
+          ))}
+        </div>
+        <p class="px-3 pt-2 text-xs text-mute">{cur.note}</p>
+        <div class="min-h-0 flex-1 overflow-auto p-3">
+          {tab === 'log' ? (
+            <ul class="space-y-1 text-sm">
+              {[...s.log].reverse().filter((l) => match(l.msg)).map((l) => (
+                <li class="flex gap-2"><span>{ICON[l.type]}</span><span class="min-w-0 flex-1 text-ink">{l.msg}{l.n && l.n > 1 ? <span class="text-mute"> (×{l.n})</span> : null}</span><span class="whitespace-nowrap font-mono text-[11px] text-mute">{ago(l.at)}</span></li>
+              ))}
+            </ul>
+          ) : cur.rows.filter((r) => match(r.t)).length === 0 ? (
+            <p class="py-8 text-center text-sm text-mute">Nothing here right now.</p>
+          ) : (
+            <ol class="divide-y divide-hairline text-sm">
+              {cur.rows.filter((r) => match(r.t)).map((r, i) => (
+                <li class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-1.5">
+                  <span class="w-7 text-right font-mono text-[11px] text-mute">{i + 1}.</span>
+                  <span class="min-w-0 flex-1 text-ink">{r.u ? <a href={r.u} target="_blank" rel="noopener" class="hover:underline">{r.t}</a> : r.t}</span>
+                  <span class="rounded bg-sunk px-1.5 py-0.5 text-[11px] text-mute">{CAT[r.c] || r.c}</span>
+                  {r.s && <span class="text-[11px] text-mute">{r.s}</span>}
+                  {r.at && <span class="font-mono text-[11px] text-mute">{ago(r.at)}</span>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }

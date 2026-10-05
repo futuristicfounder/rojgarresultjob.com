@@ -81,7 +81,7 @@ export async function commitChanges(env: GhEnv, changes: Change[], message: stri
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) throw new Error(`GitHub is not configured (GITHUB_TOKEN / GITHUB_REPO). ${FIX_TOKEN}`);
   const branch = env.GITHUB_BRANCH || 'main';
   const fullTree = buildTree(changes);
-  // Another commit (cron, AI drafts, second tab) can land between reading and moving the branch →
+  // Another commit (cron, auto import, second tab) can land between reading and moving the branch →
   // GitHub answers 422 "not a fast forward". Rebuild on the new head and try again.
   for (let attempt = 1; ; attempt++) {
     const ref = await gh(env, `/git/ref/heads/${branch}`);

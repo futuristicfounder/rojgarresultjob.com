@@ -76,7 +76,6 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
                     <button type="button" class="text-left font-medium text-ink hover:text-primary" onClick={() => onEdit(f)}>{f.data.title}</button>
                     <div class="flex gap-1">
                       {pending[f.path] && <span class="chip bg-accent text-on-accent !text-[9px]">● unpublished</span>}
-                      {f.data.aiNote && <span class="chip bg-primary-soft text-primary-deep !text-[9px]">🤖 AI draft</span>}
                       {f.data.featured && <span class="chip bg-primary-soft text-primary-deep !text-[9px]">⭐ featured</span>}
                       {f.data.ticker && <span class="chip bg-primary-soft text-primary-deep !text-[9px]">📢 ticker</span>}
                     </div>

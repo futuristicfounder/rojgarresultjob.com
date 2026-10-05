@@ -49,7 +49,6 @@ export function Editor({
     const clean: PostData = {
       ...d,
       status,
-      ...(status === 'published' ? { aiNote: '' } : {}), // you reviewed it → no longer an AI draft
       updateDate: today(),
       tags: d.tags.map((t) => slugify(t)).filter(Boolean),
       faqs: (d.faqs as Faq[]).map(({ q, a }) => ({ q, a })),
@@ -77,13 +76,6 @@ export function Editor({
         <Btn onClick={() => save('draft')}><Ico n="pencil" /> Save draft</Btn>
         <Btn kind="primary" onClick={() => save('published')}><Ico n="check" /> Save & queue publish</Btn>
       </div>
-
-      {d.aiNote && (
-        <div class="rounded-xl border border-primary/40 bg-primary-soft p-3 text-sm text-ink">
-          <b>🤖 Made by AI — please check before publishing.</b> {d.aiNote.replace(/^AI draft from \S+ \([^)]*\)\. /, '')}{' '}
-          {d.aiNote.match(/from (\S+)/) && <a class="text-primary underline" href={d.aiNote.match(/from (\S+)/)![1]} target="_blank" rel="noopener">Open official notice ↗</a>}
-        </div>
-      )}
 
       {copiedFrom && (
         <div class="rounded-xl border border-success/40 bg-success/10 p-3 text-sm text-ink">

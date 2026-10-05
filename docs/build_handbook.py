@@ -128,7 +128,7 @@ P('This handbook explains <b>everything</b> about the Rojgar Result Job website:
 T(['Reader', 'Read these parts first', 'Why'], [
     ['<b>New trainee / editor</b>', 'Part 1, 3, 4, 5, 8', 'To post jobs, admit cards and results correctly from day one.'],
     ['<b>Owner / CEO</b>', 'All parts, especially Part 7', 'To remember every feature built, run the team and grow the site.'],
-    ['<b>Social media person</b>', 'Part 1, 3.12, 4 (Example 7), 5', 'To share every new post on WhatsApp, Telegram and other apps.'],
+    ['<b>Social media person</b>', 'Part 1, 3.12, 4 (Example 6), 5', 'To share every new post on WhatsApp, Telegram and other apps.'],
 ], [0.27, 0.3, 0.43])
 P('Throughout the book you will see coloured boxes:')
 box('tip', 'A shortcut or a smart way of doing something.')
@@ -315,8 +315,7 @@ T(['Feature', 'What it does for us'], [
 H2('2.12  Robots that work without anyone')
 T(['When', 'What the robot does'], [
     ['Every 5 minutes', 'Sends phone alerts and Telegram auto-posts for posts that just went live (when set up).'],
-    ['Every 5 minutes', '<b>Auto import</b>: checks 6 job sites for new posts and copies only facts and official links into our templates. Short posts (result, admit card, answer key) are made on Cloudflare; long posts (job forms, syllabus) are made on GitHub. Everything waiting goes live together, at most every 40 minutes (changeable in the admin).'],
-    ['Every 3 hours', '<b>AI watch</b>: checks official websites (UPSC, IBPS, RPSC...) for new notices and makes <b>drafts</b> for a human to check.'],
+    ['Every 5 minutes', '<b>Auto import</b>: checks 4 job sites (rojgarresult.com, sarkariresult.com, sarkariexam.com, sarkariresult.app) for new posts and copies only facts and official links into our templates. Short posts (result, admit card, answer key) are made on Cloudflare; long posts (job forms, syllabus) are made on GitHub. Everything waiting goes live together, at most every 40 minutes (changeable in the admin).'],
     ['Every night (00:30 IST)', '<b>Clean-up</b>: deletes posts whose expiry + retention days have passed, plus their uploaded files.'],
 ], [0.22, 0.78])
 
@@ -332,7 +331,7 @@ N(f'Open <b>https://{LIVE}/admin</b> in Chrome (computer or phone).',
 box('warn', 'Never write the password in WhatsApp groups, notes on screen, or files on the website. If a team member leaves, the owner must change the password the same day.')
 
 H2('3.2  The admin screen')
-B('<b>Left menu</b>: Dashboard, Posts, AI Automation, Homepage, Pages, Media / PDFs, Social Share, Messages, Settings. At the bottom: View website, Dark / Light, Logout. On a phone, open the menu with the three-line icon at top-left.',
+B('<b>Left menu</b>: Dashboard, Posts, Auto Import, Homepage, Pages, Media / PDFs, Social Share, Messages, Settings. At the bottom: View website, Dark / Light, Logout. On a phone, open the menu with the three-line icon at top-left.',
   '<b>Publish bar</b> (top): shows "<b>N changes waiting to publish</b>" with a small <b>discard</b> link, and the <b>Publish</b> button. When nothing is waiting it shows "Everything is published" and the last build time.',
   '<b>Red "Publishing problem" banner</b>: appears if the connection to GitHub is broken. Click "check again" after the owner fixes it.')
 
@@ -356,7 +355,7 @@ B('<b>"What do you want to post today?"</b>: five quick buttons: + New Jobs, + N
 H2('3.5  Posts list')
 B('<b>New post</b>: choose a category in the drop-down, then click <b>New post</b>.',
   '<b>Search title</b> box, <b>All categories</b> filter, <b>Any status</b> filter (Live, Draft, Expired, Unpublished).',
-  'Small labels under a title: <b>unpublished</b>, <b>AI draft</b>, <b>featured</b>, <b>ticker</b>.',
+  'Small labels under a title: <b>unpublished</b>, <b>featured</b>, <b>ticker</b>.',
   'Row buttons: <b>pencil</b> = edit; <b>Copy to...</b> = copy this post into any category; <b>arrow</b> = view live page; <b>bin</b> = delete.',
   '<b>Bulk actions</b>: tick boxes on the left (or the top box to select all), then <b>Publish</b>, <b>Make draft</b>, <b>Extend +7 days</b> or <b>Delete</b>.')
 box('note', 'Bulk actions also go into the queue. Click <b>Publish</b> in the top bar afterwards.')
@@ -426,20 +425,16 @@ P('In the Posts list, use the <b>Copy to...</b> drop-down on any post. A copy op
   'word in the title swapped (for example "Answer Key" becomes "Result"). A green note shows where it was copied from. Change only what is different, '
   'then save. The copy starts as a draft.')
 
-H2('3.8  AI Automation page')
-T(['Card', 'What it does', 'What you do'], [
-    ['Daily robot', 'Checks the watched official sites every 3 hours.', 'Keep ON. Turn OFF only if it makes bad drafts.'],
-    ['Drafts made today / Last check', 'Shows how busy the robot was.', 'Just look.'],
-    ['<b>Auto import</b>', 'Every 5 minutes checks 6 job sites (each can be switched off). Short posts are made on Cloudflare, long posts on GitHub. Shows last check, last published, waiting posts, GitHub status and a log. The publish gap (20 min to 2 hours) sets how often new posts go live.', '<b>Import and publish now</b> runs it immediately. Spot-check new imported posts daily.'],
-    ['<b>Make a post from any official link</b>', 'Paste the link of an official notice (web page or PDF). AI reads it and fills the template (up to 1 minute).', 'Check every field against the notice, then save.'],
-    ['AI drafts waiting', 'List of drafts the robot made.', 'Click <b>Check and publish</b>, verify, save.'],
-    ['Run now', '<b>Check all sites now</b> or <b>Test run</b> (1 sample draft per new site).', 'Use when testing a newly added site.'],
-    ['Official sites to watch', 'Name, link, on/off, "Only" categories, and a green/red status line.', '<b>Add site</b> with the official "What\'s New" page.'],
-    ['AI settings', 'Which AI to use (Auto, Cloudflare, Gemini, OpenRouter), drafts per run (max 5) and per day (max 40).', 'Owner only.'],
-    ['Recent activity', 'Log of drafts, skips and errors.', 'Look for red errors.'],
+H2('3.8  Auto Import page')
+T(['Part', 'What it does', 'What you do'], [
+    ['ON / OFF switch', 'Auto import checks the 4 job sites every 5 minutes.', 'Keep ON.'],
+    ['Short posts / Long posts', 'Results, admit cards and answer keys are made on Cloudflare; job forms and syllabus on GitHub (about every 45 minutes).', 'Just look.'],
+    ['Source list', 'Each site with on/off switch and a green / orange status line.', 'Switch a site off only if it brings bad posts.'],
+    ['Publish gap', 'How often waiting posts go live (20 min to 2 hours). Each publish rebuilds the site.', 'Keep 40 min.'],
+    ['<b>Import and publish now</b>', 'Runs everything at once and publishes what is ready.', 'Use when you need a post live quickly.'],
+    ['<b>See full list</b>', 'A big window with tabs: Going live next, Checking (short), Checking (long), Published (3 days), Activity. Has a search box; titles open the source page.', 'Use it to find a post or see why something is not live yet.'],
 ], [0.22, 0.45, 0.33])
-box('rule', 'AI drafts are <b>never</b> published without a human. AI can misread dates and numbers. Always open the official notice and check every date, fee, age and vacancy before saving.')
-box('note', 'Websites that need JavaScript to show their notices (for example ssc.gov.in) cannot be watched. For those, use "Make a post from any official link".')
+box('rule', 'Auto import copies only facts and official links, never their text. Closed forms, old exams and posts already on the site are skipped by themselves. Posts you delete never come back. Spot-check new imported posts every day against the official notice.')
 
 H2('3.9  Homepage manager')
 B('<b>Top alert banner</b>: turn on/off, text and link. Leave text and link empty for automatic (newest open job form).',
@@ -515,38 +510,31 @@ N('Dashboard » <b>Expiring in next 5 days</b> or Posts search » open the post.
   'In Short Information add: <b>!!Last date extended to 16/10/2026!!</b>',
   'Turn on <b>Show in Breaking ticker</b>. Save and queue publish, then Publish.')
 
-H2('Example 5: Make a post from an official PDF using AI')
-N('Copy the link of the official notice PDF.',
-  'Admin » AI Automation » <b>Make a post from any official link</b> » paste » choose category (or Auto) » <b>Make draft</b>.',
-  'Wait up to 1 minute. The editor opens with a purple "Made by AI" note.',
-  'Click <b>Open official notice</b> and check every date, fee, age and vacancy number.',
-  'Save and queue publish. The AI note disappears automatically. Publish.')
-
-H2('Example 6: Upload a PDF and add it as a button')
+H2('Example 5: Upload a PDF and add it as a button')
 N('In the editor, go to the Important Links box.',
   'On the "Download Notification" row click the <b>file</b> icon.',
   'Drop the PDF in the upload box (max 15 MB). It is selected automatically.',
   'Set style to <b>PDF (highlight)</b>. Save.')
 
-H2('Example 7: Share a new post on WhatsApp and Telegram')
+H2('Example 6: Share a new post on WhatsApp and Telegram')
 N('Admin » <b>Social Share</b> » list shows "Not shared".',
   'Open the post card » choose <b>WhatsApp</b> » <b>Copy</b> » open the WhatsApp Channel » paste » send.',
   'On a phone you can instead use <b>Share image + text</b> to send the picture card with the message.',
   'Choose <b>Telegram</b> » <b>Post to channel now</b> (if the bot is set up) or Copy and paste.',
   'Repeat for X, Facebook and Instagram. The ticks show what is done.')
 
-H2('Example 8: Make one post very visible on the home page')
+H2('Example 7: Make one post very visible on the home page')
 N('Open the post » turn on <b>Featured</b> and <b>Show in Breaking ticker</b> » Save.',
   'For the top banner: Admin » Homepage » Top alert banner » Text "<b>SSC CGL 2026 Online Form Started - Apply Now</b>", Link "/latest-jobs/ssc-cgl-online-form-2026-for-14582-post" » Save changes.',
   'Publish. Remember to empty the banner text later so it goes back to automatic.')
 
-H2('Example 9: Fix a mistake in a live post')
+H2('Example 8: Fix a mistake in a live post')
 P('Posts » search » pencil » correct the field » <b>Save and queue publish</b> » <b>Publish</b>. The fix is live in 2 to 3 minutes.')
 
-H2('Example 10: Delete a wrong post')
+H2('Example 9: Delete a wrong post')
 P('Posts » bin icon » OK » Publish. If something was deleted by mistake, tell the owner at once: every old version is kept in GitHub history and can be restored.')
 
-H2('Example 11: Update a syllabus for the new year')
+H2('Example 10: Update a syllabus for the new year')
 P('Do <b>not</b> create a new syllabus post. Open the existing one (for example "SSC CGL Syllabus"), update the year in the title, the exam pattern and topics, and save. '
   'The same address keeps its Google ranking.')
 
@@ -557,7 +545,7 @@ part(5, 'Daily Work Routine',
 H2('5.1  Editor\'s daily schedule')
 T(['Time', 'Task', 'Where', 'Minutes'], [
     ['9:00', 'Morning check: red banner? Build success? Unpublished changes left from yesterday?', 'Dashboard', '5'],
-    ['9:05', 'Check auto-import log and AI drafts. Verify and publish good drafts; delete bad ones.', 'AI Automation', '20'],
+    ['9:05', 'Check the Auto Import page: anything red? Open See full list to know what goes live next.', 'Auto Import', '10'],
     ['9:30', 'Scan official sites and news for new forms, admit cards, results, answer keys. Make posts for anything missing.', 'Official sites, Posts', '60'],
     ['10:30', 'Spot-check 3 auto-imported posts against the official notice.', 'Posts', '15'],
     ['11:00', 'Publish the batch. Then share every new post.', 'Top bar, Social Share', '20'],
@@ -602,7 +590,7 @@ B('Monday: check all posts expiring this week; extend where boards extended date
 H2('5.5  Do and Don\'t')
 T(['Do', 'Don\'t'], [
     ['Publish once after saving a batch.', 'Close the browser with changes still waiting.'],
-    ['Check every AI draft against the official notice.', 'Publish an AI draft without reading it.'],
+    ['Spot-check auto-imported posts against the official notice.', 'Assume an imported post is always right.'],
     ['Use official links only.', 'Link to other job portals or Telegram groups.'],
     ['Edit the same syllabus page every year.', 'Create a second syllabus page for the same exam.'],
     ['Use Copy to... for the next stage of an exam.', 'Type the whole post again from zero.'],
@@ -620,8 +608,7 @@ T(['Problem', 'Likely reason', 'What to do'], [
     ['Admin page is blank', 'Old files cached in the browser.', 'Press Ctrl + Shift + R (hard reload) or clear the browser cache.'],
     ['Cannot log in', 'Wrong password or it was changed.', 'Ask the owner for the current password.'],
     ['Image card not showing in Social Share', 'Card is made during the rebuild.', 'Wait about 2 minutes after publishing.'],
-    ['AI page says "No AI is connected"', 'AI service not ready.', 'Tell the owner.'],
-    ['AI made wrong dates', 'AI misread the notice.', 'Correct by hand from the official notice. Never trust AI numbers.'],
+    ['Imported post has a wrong date', 'The source site had it wrong or changed it later.', 'Correct by hand from the official notice and publish.'],
     ['Post deleted by mistake', 'Bin was clicked.', 'If not yet published: click discard in the top bar. If published: owner restores it from GitHub history.'],
     ['Visitor says a link is broken', 'Official site changed its link.', 'Find the new official link, edit the post, publish.'],
 ], [0.27, 0.3, 0.43])
@@ -645,7 +632,7 @@ H2('7.2  Daily (15 - 20 minutes)')
 N('Open the live site on your phone. Does the home page load? Are today\'s posts there?',
   'Admin » Dashboard: no red banner, Build = success, Unpublished changes = 0 at day end.',
   'Spot-check 3 random new posts against the official notice (dates, fee, links).',
-  'AI Automation: any red errors in Auto import or Recent activity?',
+  'Auto Import: any red errors in the log?',
   'Messages: any complaint about wrong information? Get it fixed today.',
   'Glance at Telegram / WhatsApp channel growth.')
 
@@ -692,7 +679,6 @@ T(['Task', 'Why', 'How (short)'], [
     ['Telegram auto-post', 'Every new post goes to the channel by itself.', 'Create a bot with @BotFather, save TELEGRAM_BOT_TOKEN, add the bot as channel admin, set channel in Social Share.'],
     ['Real social links', 'Join buttons currently point to empty placeholders.', 'Admin » Settings » Social links.'],
     ['Second lock on /admin (Zero Trust)', 'Extra security: email code before the password.', 'Cloudflare Zero Trust » Access » protect /admin*.'],
-    ['Free Gemini key (optional)', 'Better AI drafts, reads PDFs.', 'aistudio.google.com/apikey » save GEMINI_API_KEY.'],
     ['Real logo', 'Brand identity.', 'Replace the logo files when ready.'],
 ], [0.3, 0.28, 0.42])
 box('note', 'Small known content fixes: the SSC CGL Tier 1 Result post still has an example.gov.in link; syllabus pages add "Download PDF" to the Google title although most syllabus pages have no PDF yet.')
@@ -710,7 +696,7 @@ T(['Idea', 'Benefit'], [
 H2('7.9  Team and access')
 T(['Role', 'Main work', 'Access'], [
     ['Owner / CEO', 'Everything in this part; final quality check.', 'Admin, GitHub, Cloudflare, all keys'],
-    ['Senior editor', 'Daily posting, checks trainees\' posts, AI drafts.', 'Admin password'],
+    ['Senior editor', 'Daily posting, checks trainees\' posts and imported posts.', 'Admin password'],
     ['Trainee editor', 'Posting under supervision for the first 2 weeks.', 'Admin password (changed when they leave)'],
     ['Social media', 'Social Share page, channel growth.', 'Admin password or only the channel apps'],
 ], [0.22, 0.48, 0.3])
@@ -741,7 +727,7 @@ T(['Day', 'Learn', 'Practice task'], [
     ['Day 1', 'Read Parts 1 and 2. Explore the live site on phone and computer, all 3 languages, dark mode, eligibility checker.', 'Write down 10 features from memory.'],
     ['Day 2', 'Read Part 3 (admin). Watch a senior editor publish.', 'Create 2 <b>drafts</b> (one job, one result) without publishing.'],
     ['Day 3', 'Read Part 4, Examples 1 to 4.', 'Make 3 posts; senior checks; then publish together.'],
-    ['Day 4', 'Copy to category, AI drafts, Media uploads.', 'Turn 1 job into its admit card; check 2 AI drafts.'],
+    ['Day 4', 'Copy to category, Auto Import page, Media uploads.', 'Turn 1 job into its admit card; check 2 imported posts.'],
     ['Day 5', 'Social Share and Messages.', 'Share all new posts of the day on every app.'],
     ['Day 6', 'Part 5 (daily routine) and Part 6 (troubleshooting).', 'Run the full daily routine with supervision.'],
     ['Day 7', 'Self-check quiz below.', 'Run the daily routine alone; senior reviews at the end.'],
@@ -754,7 +740,7 @@ N('You clicked Save. Can visitors see the post now?',
   'How do you make the Admit Card post from an existing Job post fastest?',
   'What do you type to make text red?',
   'Why must the Age Limit table always be filled?',
-  'Can you publish an AI draft without reading it?',
+  'Where do you see which posts go live next?',
   'The top bar says "3 changes waiting to publish" and it is 9 pm. What do you do?',
   'A board extended the last date. Which three things do you change?',
   'Which links are allowed in Important Links?')
@@ -776,7 +762,7 @@ H2('A.1  One-page cheat sheet')
 T(['I want to...', 'Go to'], [
     ['Post a new job / result / admit card', 'Dashboard » + New ... (or Posts » New post)'],
     ['Make the next stage of an exam', 'Posts » Copy to... » category'],
-    ['Make a post from an official PDF link', 'AI Automation » Make a post from any official link'],
+    ['See what auto import will publish next', 'Auto Import » See full list'],
     ['Extend a date', 'Open post » +7d next to Expiry date (or bulk Extend +7 days)'],
     ['Upload a PDF / image', 'Media / PDFs (or file icon inside the editor)'],
     ['Change home page banner / hot boxes', 'Homepage'],
@@ -790,7 +776,7 @@ T(['Keys', 'Action'], [['Ctrl + K', 'Open search'], ['/', 'Open search'], ['Arro
 H2('A.3  Secret names (values are never written down here)')
 T(['Name', 'Used for'], [
     ['ADMIN_PASSWORD', 'Admin login'], ['SESSION_SECRET', 'Keeps logins safe'], ['GITHUB_TOKEN', 'Publishing (renew before it expires)'],
-    ['ONESIGNAL_API_KEY', 'Phone alerts'], ['TELEGRAM_BOT_TOKEN', 'Telegram auto-post'], ['GEMINI_API_KEY / OPENROUTER_API_KEY', 'Optional better AI'],
+    ['ONESIGNAL_API_KEY', 'Phone alerts'], ['TELEGRAM_BOT_TOKEN', 'Telegram auto-post'],
     ['GOOGLE_SA_KEY', 'Google Indexing API'],
 ], [0.45, 0.55])
 

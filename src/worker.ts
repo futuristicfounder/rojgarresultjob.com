@@ -2,7 +2,6 @@
 import { handle } from '@astrojs/cloudflare/handler';
 import { isAuthed } from './lib/server/auth';
 import { runScheduled } from './lib/server/scheduler';
-import type { AiBinding } from './lib/server/ai/llm';
 
 interface Env {
   ASSETS: Fetcher;
@@ -16,9 +15,6 @@ interface Env {
   ONESIGNAL_API_KEY?: string;
   TELEGRAM_BOT_TOKEN?: string;
   SITE_URL?: string;
-  AI?: AiBinding;
-  GEMINI_API_KEY?: string;
-  OPENROUTER_API_KEY?: string;
 }
 
 export default {

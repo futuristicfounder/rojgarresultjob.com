@@ -102,7 +102,17 @@ export async function getImportState(env: ImportEnv): Promise<ImportState> {
   let raw: Record<string, any> | null = null;
   try { raw = (await (await env.MEDIA?.get(KEY))?.json()) as Record<string, any> | null; } catch {}
   if (!raw) return fresh();
-  if (raw.v === 3) return { ...fresh(), ...raw } as ImportState;
+  if (raw.v === 3) {
+    const s = { ...fresh(), ...raw } as ImportState;
+    // sites removed from SOURCES: their waiting items go (finished posts in the pending folder still publish)
+    const known = (q: Item[]) => q.filter((i) => srcOf(i.src));
+    s.queue = known(s.queue);
+    s.ghQueue = known(s.ghQueue);
+    s.inflight = known(s.inflight);
+    for (const id of Object.keys(s.sources)) if (!srcOf(id)) delete s.sources[id];
+    s.off = s.off.filter((id) => srcOf(id));
+    return s;
+  }
   // older version: keep the switch, log, last publish time; finished posts move to the pending folder
   const s = fresh();
   s.enabled = raw.enabled !== false;
@@ -194,6 +204,13 @@ export async function importStatus(env: ImportEnv) {
     gh: s.gh ? { at: new Date(s.gh.at).toISOString(), items: s.gh.items.length } : null,
     ghLast: s.ghLast,
     log: s.log,
+    // full lists for the admin "See full list" window
+    lists: {
+      pending: pending.map((p) => ({ t: p.title, c: p.cat, s: srcOf(p.src)?.name || '' })),
+      queue: [...s.queue, ...s.inflight].map((i) => ({ t: i.title2 || i.title, c: i.cat, s: srcOf(i.src)?.name || '', u: i.url })),
+      gh: [...(s.gh?.items || []), ...s.ghQueue].map((i) => ({ t: i.title2 || i.title, c: i.cat, s: srcOf(i.src)?.name || '', u: i.url })),
+      published: [...s.recent].reverse().map((r) => ({ t: r.t, c: r.c, at: new Date(r.at).toISOString() })),
+    },
     sources: SOURCES.map((x) => ({ id: x.id, name: x.name, on: !s.off.includes(x.id), lane: x.body === 'api' ? 'both' : 'github', ...s.sources[x.id] })),
   };
 }

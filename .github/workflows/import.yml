@@ -10,9 +10,9 @@ on:
   workflow_dispatch: # manual test: reads one source, prints what it would publish, sends nothing
     inputs:
       src:
-        description: 'Source id (rr, sr, srcm, srapp, srim, fja, ...)'
+        description: 'Source id (rr, sr, srapp, se)'
         required: true
-        default: fja
+        default: rr
 
 permissions:
   contents: read

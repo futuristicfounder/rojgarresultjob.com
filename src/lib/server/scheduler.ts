@@ -6,15 +6,13 @@
 import { runDailyCleanup } from './cron';
 import { flushPush } from './push';
 import { runImport, type ImportEnv } from './importer';
-import { runWatch, type AiEnv } from './ai/watch';
 
-type Env = ImportEnv & AiEnv;
-type Last = { import?: number; ai?: number; cleanup?: string };
+type Env = ImportEnv;
+type Last = { import?: number; cleanup?: string };
 
 const KEY = '_cron/last.json';
 const MIN = 60_000;
 const IMPORT_EVERY = 5 * MIN; // every tick: small steps, sources take turns (long posts go to GitHub)
-const AI_EVERY = 3 * 60 * MIN;
 // First tick after 00:00 UTC (05:30 IST): the rebuild it triggers is the first one that sees the new date,
 // so yesterday's closed forms leave the lists before people wake up (the build decides "expired" by UTC date).
 const CLEANUP_UTC_HOUR = 0;
@@ -32,7 +30,6 @@ export async function runScheduled(now: number, env: Env) {
 
   const job =
     d.getUTCHours() >= CLEANUP_UTC_HOUR && last.cleanup !== today ? 'cleanup'
-    : now - (last.ai ?? 0) >= AI_EVERY - slack ? 'ai'
     : now - (last.import ?? 0) >= IMPORT_EVERY - slack ? 'import'
     : null;
   if (!job) return;
@@ -42,7 +39,7 @@ export async function runScheduled(now: number, env: Env) {
   await env.MEDIA.put(KEY, JSON.stringify(next), { httpMetadata: { contentType: 'application/json' } });
 
   try {
-    const r = job === 'cleanup' ? await runDailyCleanup(env, env.SITE_URL || undefined) : job === 'ai' ? await runWatch(env, 'cron') : await runImport(env, 'cron');
+    const r = job === 'cleanup' ? await runDailyCleanup(env, env.SITE_URL || undefined) : await runImport(env, 'cron');
     console.log(`cron ${job}`, JSON.stringify(r).slice(0, 500));
   } catch (e) {
     console.error(`cron ${job} failed`, (e as Error).message);
