@@ -1,0 +1,117 @@
+{
+  "title": "MAHATET Result 2026 Paper 1 & 2",
+  "category": "result",
+  "shortDesc": "The board has declared the **MAHATET** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-04",
+  "updateDate": "2026-10-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the MAHATET result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **MAHATET** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "13 September 2025"
+        ],
+        [
+          "Application Begin",
+          "15 September 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "03 October 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "03 October 2025"
+        ],
+        [
+          "Correction Window",
+          "As Per Schedule"
+        ],
+        [
+          "Exam City Slip",
+          "As Per Schedule"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Exam Date",
+          "23 November 2025"
+        ],
+        [
+          "Answer Key",
+          "20 December 2025"
+        ],
+        [
+          "Raise Objection Last Date",
+          "27 December 2025"
+        ],
+        [
+          "Result Declared",
+          "16 January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mahatet.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://mahatet.in/Authenticate/StudentAuth/Login",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://mahatet.in/Main/DownloadDefaultFiles?salt=JX8vMCYRU1s75DBlx%2BR65FBJtgfEJaCZ8yItUWHIW6nc3Q4LJ3u4bRbPwxwFqCEnpVYSLd1UHHz%2BvEkGGXJAlQyUNl9avNzytlX6Mw6TymDA9vHiY0gxHxkPDpVeluWEz0QPBF6fsYF9oJ5UNeTb94bdXFZYN6srIveS1upBa16%2F53XFT7j2h6wYOQFXdQgeuBWZEcmbTSxgGozlU2HDU2i3DcotWc1bRDW%2Bp2LDFEu35P2HFxhHgGzP9E3wmzXOHFPQMv8oFhO6pDp10RNAJvpwh5QlwuzwcsKOyGIsIFc%3D",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://mahatet.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the MAHATET result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mahatet.in](https://mahatet.in)."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "UPSSSC Forest Guard Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **UPSSSC Forest Guard** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-04",
+  "updateDate": "2026-10-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsssc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the UPSSSC Forest Guard result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UPSSSC Forest Guard** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "20 September 2023"
+        ],
+        [
+          "Application Begin",
+          "20 September 2023"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10 October 2023"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "10 October 2023"
+        ],
+        [
+          "Correction Window",
+          "17 October 2023"
+        ],
+        [
+          "Exam City Slip",
+          "30 October 2025"
+        ],
+        [
+          "Admit Card Available",
+          "06 November 2025"
+        ],
+        [
+          "Exam Date",
+          "09 November 2025"
+        ],
+        [
+          "Result Declared",
+          "08 January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsssc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://upsssc.gov.in/ResultsDire.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://upsssc.gov.in/ViewPdf.aspx?uj/PsGPN75JpNreDD6ZEBbBGp6AVzQTYetRzYymO2mU=",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsssc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSSSC Forest Guard result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsssc.gov.in](https://upsssc.gov.in)."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "IB JIO Tech Tier-1 Result 2026 Roll No Wise List",
+  "category": "result",
+  "shortDesc": "The board has declared the **IB JIO Tech Tier-1** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-04",
+  "updateDate": "2026-10-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has declared the IB JIO Tech Tier-1 result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **IB JIO Tech Tier-1** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "23 August 2025"
+        ],
+        [
+          "Application Begin",
+          "23 August 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "14 September 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "14 September 2025"
+        ],
+        [
+          "Correction Window",
+          "As Per Schedule"
+        ],
+        [
+          "Exam City Slip",
+          "03 October 2025"
+        ],
+        [
+          "Admit Card Available",
+          "12 October 2025"
+        ],
+        [
+          "Exam Date",
+          "15 October 2025"
+        ],
+        [
+          "Answer Key",
+          "17 October 2025"
+        ],
+        [
+          "Result Declared",
+          "01 January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mha.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://www.mha.gov.in/en/notifications/vacancies",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IB JIO Tech Tier-1 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mha.gov.in](https://mha.gov.in)."
+    }
+  ]
+}

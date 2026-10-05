@@ -1,0 +1,114 @@
+{
+  "title": "CG Assistant Teacher Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **CG Assistant Teacher**. Exam date: ==11/10/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-10-11",
+  "expiryDate": "2026-10-11",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher",
+    "cg"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has issued the admit card / exam details for CG Assistant Teacher. Exam date: 11/10/2026. Download it from the official link below and carry a…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **CG Assistant Teacher**. Exam date: ==11/10/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Released",
+          "2026"
+        ],
+        [
+          "Admit Card Available",
+          "05 October 2026"
+        ],
+        [
+          "Exam Date",
+          "11 October 2026"
+        ],
+        [
+          "Answer Key",
+          "To Be Announced"
+        ],
+        [
+          "Result Declared",
+          "To Be Announced"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (cgssb.cgstate.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam Date Notice",
+          "url": "https://cgssb.cgstate.gov.in/uploads/pdfs/b369c8aa-714e-4756-bac1-336fa1bd0e55_Press%20Note%20LSAT26.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Admit Card",
+          "url": "https://vyapamprofile.cgstate.gov.in/online/",
+          "style": "primary"
+        },
+        {
+          "label": "Check Admit Card Notice",
+          "url": "https://cgssb.cgstate.gov.in/uploads/pdfs/8e84f6b1-f799-49fb-bce4-daf56ee5b477_4020.2.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cgssb.cgstate.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the CG Assistant Teacher exam?",
+      "a": "The exam is scheduled on **11/10/2026**."
+    },
+    {
+      "q": "How can I download the CG Assistant Teacher admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cgssb.cgstate.gov.in](https://cgssb.cgstate.gov.in)."
+    }
+  ]
+}
