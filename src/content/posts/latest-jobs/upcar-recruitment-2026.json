@@ -1,0 +1,190 @@
+{
+  "title": "UPCAR Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **UPCAR**. Interested candidates can apply till ==09/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-10-09",
+  "expiryDate": "2026-10-09",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "The board has invited online applications for UPCAR. Interested candidates can apply till 09/10/2026. Check eligibility, fee and age limit below before…",
+  "job": {
+    "orgUrl": "https://upcar.up.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **UPCAR**. Interested candidates can apply till ==09/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "18 September 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!09 October 2026 (till 11:59 PM)!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "09 October 2026"
+        ],
+        [
+          "Exam Date",
+          "To be notified later"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "Unreserved (UR)",
+          "₹570/-"
+        ],
+        [
+          "Economically Weaker Section (EWS)",
+          "₹570/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "17/09/2026"
+        ],
+        [
+          "Minimum Age",
+          "21 Years"
+        ],
+        [
+          "Maximum Age",
+          "40 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Computer Programmer",
+          "01 (UR)",
+          "Bachelor’s degree in Science with training in Computer Programming and Operation. Minimum 3 years’ experience (including at least 1 year in a scientific institution)"
+        ],
+        [
+          "Junior Assistant",
+          "02 (UR)",
+          "Intermediate (10+2) with Diploma in Computer Operation (DOEACC / CCC) or equivalent. Hindi/English typing speed of at least 25/30 wpm respectively"
+        ],
+        [
+          "Computer Operator",
+          "01 (UR)",
+          "Graduate with training in Computer Operation and Programming"
+        ],
+        [
+          "EPABX Operator",
+          "01 (UR)",
+          "Graduate with training in EPABX and Post & Telegraph Department training"
+        ],
+        [
+          "Accountant",
+          "01 (UR)",
+          "Graduate degree in Commerce (B.Com) with Accountancy. Two years’ experience of working in any Government/Semi-Govt./Autonomous/PSU"
+        ],
+        [
+          "Private Secretary to the Director General",
+          "01 (UR)",
+          "Bachelor’s degree in any subject. Hindi and English shorthand with typing speed of at least 25/30 wpm"
+        ],
+        [
+          "Stenographer",
+          "01 (EWS)",
+          "Intermediate (10+2). Hindi shorthand speed of 80 wpm and typing speed of 25 wpm. CCC certificate (DOEACC) or equivalent computer course"
+        ],
+        [
+          "Accounts Clerk",
+          "01 (UR)",
+          "Graduate with a Bachelor’s degree in Commerce (B.Com), along with knowledge of computer applications and accounting"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (upcar.up.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online Link",
+          "url": "https://www.onlineupcar.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Notification PDF",
+          "url": "https://onlineupcar.com/Advt_UPCAR_REC_03_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upcar.up.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UPCAR?",
+      "a": "The last date to apply online is **09/10/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "Unreserved (UR): **₹570/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **21 Years**, maximum **40 Years** as on 17/09/2026. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upcar.up.gov.in](https://upcar.up.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-05T14:45:35.448Z"
+}
