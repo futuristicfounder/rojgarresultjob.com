@@ -215,8 +215,13 @@ if (dlg) {
   function render() {
     if (!data) return;
     const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    // whole-word matches first ("ssc" → SSC posts before JSSC / UPSSSC), list order kept otherwise
+    const words = (t: string) => ` ${t.toLowerCase().replace(/[^a-z0-9]+/g, ' ')} `;
     const hits = data
       .filter((h) => (!cat || h.c === cat) && (!h.e || h.e >= todayStr) && q.every((w) => h.t.toLowerCase().includes(w)))
+      .map((h, i) => ({ h, i, s: q.filter((w) => words(h.t).includes(` ${w}`)).length }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map((x) => x.h)
       .slice(0, 40);
     sel = 0;
     out.innerHTML = hits.length
