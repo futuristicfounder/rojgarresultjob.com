@@ -37,12 +37,22 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: settings.siteName,
+    alternateName: ['RojgarResultJob', 'Rojgar Result'],
     url: 'https://' + settings.domain,
     potentialAction: { '@type': 'SearchAction', target: `https://${settings.domain}/?q={q}`, 'query-input': 'required name=q' },
   },
+  {
+    // Brand + logo for Google's site name / knowledge panel; only real profile links (not bare placeholders)
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: settings.siteName,
+    url: 'https://' + settings.domain,
+    logo: `https://${settings.domain}/icon-512.png`,
+    sameAs: Object.values(settings.social as Record<string, string>).filter((u) => u && new URL(u).pathname.length > 1),
+  },
 ];
 ---
-<Base title="RojgarResultJob 2026: Sarkari Result, Jobs & Admit Card Live" description="Super-fast Sarkari Result portal. Live updates for SSC, Bank PO, Railway & State Police forms, admit cards and results with direct official links — free!"jsonld={jsonld}>
+<Base title="Sarkari Result 2026: Latest Govt Jobs, Admit Card & Answer Key" description="Sarkari Result 2026 – latest govt jobs, admit card, result & answer key for SSC, Railway, Bank, Police & State exams. Direct official links, updated daily." jsonld={jsonld}>
   <div class="wrap mt-4 space-y-5">
     <!-- Main page heading for Google + screen readers; the boxes below already show it visually -->
     <h1 class="sr-only">Sarkari Result 2026: Latest Govt Jobs, Admit Card, Result & Answer Key</h1>
@@ -105,7 +115,7 @@ const jsonld = [
     <EligCTA />
 
     <!-- Floating shortcut to the eligibility card (hides once the card is on screen) -->
-    <a href="#elig" id="elig-fab" class="elig-fab" aria-label="Check which Sarkari jobs you can apply for">
+    <a href="#elig" id="elig-fab" class="elig-fab">
       <span class="text-lg" aria-hidden="true">🎯</span>
       <span class="leading-tight"><b class="block text-[13px]"><T en="Am I eligible?" hg="Kya main eligible hoon?" /></b><span class="text-[11px] text-mute"><T en="Check in 10 sec" hg="10 sec me check" /></span></span>
     </a>

@@ -21,7 +21,7 @@
   --sunk: #f2f2f2;
   --ink: #171717;
   --body: #4d4d4d;
-  --mute: #8f8f8f;
+  --mute: #6b6b6b;           /* 4.5:1+ on canvas/sunk (WCAG AA) */
   --hairline: #ebebeb;
   --hairline-soft: #f2f2f2;
   --primary: #171717;         /* black CTAs, active nav, header bands */
@@ -182,19 +182,21 @@
    Any element with data-anim animates in automatically when it scrolls into view.
    data-anim="up|down|left|right|zoom|blur|flip"   data-stagger on a parent = children cascade
    data-split on headings = word-by-word reveal. All disabled for prefers-reduced-motion. */
-[data-anim] { opacity: 0; transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; transition-delay: var(--d, 0ms); }
-[data-anim="up"] { transform: translateY(22px); }
-[data-anim="down"] { transform: translateY(-18px); }
-[data-anim="left"] { transform: translateX(-26px); }
-[data-anim="right"] { transform: translateX(26px); }
-[data-anim="zoom"] { transform: scale(.94); }
-[data-anim="blur"] { filter: blur(10px); transform: translateY(10px); }
-[data-anim="flip"] { transform: perspective(700px) rotateX(-18deg) translateY(14px); transform-origin: top; }
-[data-anim].in { opacity: 1; transform: none; filter: none; }
+.js [data-anim] { opacity: 0; transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; transition-delay: var(--d, 0ms); }
+.js [data-anim="up"] { transform: translateY(22px); }
+.js [data-anim="down"] { transform: translateY(-18px); }
+.js [data-anim="left"] { transform: translateX(-26px); }
+.js [data-anim="right"] { transform: translateX(26px); }
+.js [data-anim="zoom"] { transform: scale(.94); }
+.js [data-anim="blur"] { filter: blur(10px); transform: translateY(10px); }
+.js [data-anim="flip"] { transform: perspective(700px) rotateX(-18deg) translateY(14px); transform-origin: top; }
+.js [data-anim].in { opacity: 1; transform: none; filter: none; }
 
-[data-split] .w { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(2deg); filter: blur(6px);
+.js [data-split] .w { display: inline-block; opacity: 0; transform: translateY(.6em) rotate(2deg); filter: blur(6px);
   transition: all .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 45ms); }
-[data-split].in .w { opacity: 1; transform: none; filter: none; }
+.js [data-split].in .w { opacity: 1; transform: none; filter: none; }
+/* Already on screen at load (set by inline script in Base.astro): no fade, so LCP is not delayed */
+.js .now, .js .now .w { transition: none !important; }
 
 /* Hero mesh gradient (Vercel develop/preview stops), slowly drifting — the only decorative color on the page */
 .mesh { position: absolute; inset: -20%; pointer-events: none; filter: blur(70px); opacity: .32;

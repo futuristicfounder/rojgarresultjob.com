@@ -23,7 +23,7 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
   <!-- Top bar: pale maroon (same as home hot-link buttons), fixed in light + dark -->
   <div class="hdr-hot relative">
   <div class="wrap relative flex items-center gap-3 py-3 sm:py-4">
-    <a href="/" class="group flex min-w-0 items-center gap-3" aria-label={`${settings.siteName} home`}>
+    <a href="/" class="group flex min-w-0 items-center gap-3">
       <span class="transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-105"><Logo size={46} /></span>
       <span class="min-w-0">
         <!-- Phones: two-line lockup so the name never gets cut ("Rojgar Resu…") -->

@@ -16,7 +16,8 @@ const posts = await livePosts(cat.key);
 const ld = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: `${cat.label} ${new Date().getFullYear()}`,
+  name: cat.h1,
+  url: new URL(`/${cat.key}/`, Astro.site).href,
   description: cat.seoDesc,
 };
 ---
@@ -27,7 +28,7 @@ const ld = {
       <section class="card relative overflow-hidden p-5 sm:p-7">
         <div class="mesh opacity-30" aria-hidden="true"></div>
         <div class="relative">
-          <h1 class="text-3xl tracking-[-.045em] sm:text-4xl" data-split><span class="float inline-block">{cat.emoji}</span> {cat.label}</h1>
+          <h1 class="text-3xl tracking-[-.045em] sm:text-4xl" data-split><span class="float inline-block">{cat.emoji}</span> {cat.h1}</h1>
           <p class="mt-3 max-w-2xl leading-7" data-anim="blur" style="--d:200ms"><T en={cat.intro} hg={CAT_HG[cat.key].intro} /></p>
         </div>
       </section>

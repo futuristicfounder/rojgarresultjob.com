@@ -34,7 +34,7 @@ $$('[data-stagger]').forEach((p) =>
     if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', `${Math.min(i, 14) * 60}ms`);
   }),
 );
-$$('[data-split]').forEach(splitWords);
+$$('[data-split]:not(.now)').forEach(splitWords);
 
 const io = new IntersectionObserver(
   (entries) =>
@@ -45,7 +45,7 @@ const io = new IntersectionObserver(
     }),
   { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
 );
-$$('[data-anim],[data-split]').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
+$$('[data-anim]:not(.in),[data-split]:not(.in)').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
 
 // Cursor spotlight on .spot cards
 document.addEventListener('pointermove', (e) => {
