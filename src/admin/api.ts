@@ -62,6 +62,9 @@ export const api = {
 
   messages: (): Promise<{ messages: any[] }> => (DEV ? Promise.resolve({ messages: [] }) : req('/api/messages')),
   deleteMessage: (key: string) => req(`/api/messages?key=${encodeURIComponent(key)}`, { method: 'DELETE' }),
+  importState: () => req('/api/import'),
+  importRun: () => post('/api/import/run', {}),
+  importEnabled: (enabled: boolean) => post('/api/import/enabled', { enabled }),
   ai: () => req('/api/ai'),
   aiConfig: (cfg: unknown) => post('/api/ai/config', cfg),
   aiRun: (test: boolean) => post('/api/ai/run', { test }),

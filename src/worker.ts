@@ -4,6 +4,7 @@ import { isAuthed } from './lib/server/auth';
 import { runDailyCleanup } from './lib/server/cron';
 import { flushPush } from './lib/server/push';
 import { runWatch } from './lib/server/ai/watch';
+import { runImport } from './lib/server/importer';
 import type { AiBinding } from './lib/server/ai/llm';
 
 interface Env {
@@ -34,7 +35,8 @@ export default {
     return handle(request, env as any, ctx);
   },
   async scheduled(event, env, ctx) {
-    if (event.cron === '20 */3 * * *') ctx.waitUntil(runWatch(env, 'cron').then((r) => console.log('ai-watch', JSON.stringify(r))).catch((e) => console.log('ai-watch failed', e.message)));
+    if (event.cron === '*/20 * * * *') ctx.waitUntil(runImport(env, 'cron').then((r) => console.log('import', JSON.stringify(r))).catch((e) => console.error('import failed', e.message)));
+    else if (event.cron === '20 */3 * * *') ctx.waitUntil(runWatch(env, 'cron').then((r) => console.log('ai-watch', JSON.stringify(r))).catch((e) => console.log('ai-watch failed', e.message)));
     else if (event.cron === '*/5 * * * *') ctx.waitUntil(flushPush(env).then((r) => r.sent && console.log('push', JSON.stringify(r))));
     else ctx.waitUntil(runDailyCleanup(env).then((r) => console.log('cleanup', JSON.stringify(r))));
   },

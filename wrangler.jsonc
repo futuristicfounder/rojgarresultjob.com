@@ -22,6 +22,7 @@
 		"crons": [
 			"0 19 * * *",
 			"*/5 * * * *", // send queued phone alerts once a new post is live
+			"*/20 * * * *", // auto import: 2 new posts read per run, published together every 2 h (replaces the .bat file)
 			"20 */3 * * *" // AI automation: check official sites for new notices every 3 hours
 		]
 	},

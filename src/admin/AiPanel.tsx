@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api, DEV, type FileRec } from './api';
+import { AutoImport } from './AutoImport';
 import { Btn, Card, Field, Ico, IconBtn, Input, Toggle, inputCls } from './ui';
 import { CATEGORIES, CATEGORY_MAP, type CategoryKey } from '../lib/categories';
 import type { PostData } from '../lib/templates';
@@ -98,6 +99,8 @@ export function AiPanel({ posts, onOpenDraft, onEdit }: { posts: FileRec[]; onOp
           <p class="text-lg font-semibold text-ink">{ago(state.lastRun)}</p>
         </div>
       </div>
+
+      <AutoImport />
 
       {/* paste a link */}
       <Card title="✨ Make a post from any official link">

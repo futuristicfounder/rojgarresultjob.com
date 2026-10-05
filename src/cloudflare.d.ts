@@ -26,6 +26,13 @@ interface ExportedHandler<E = unknown> {
   fetch?(request: Request, env: E, ctx: ExecutionContext): Response | Promise<Response>;
   scheduled?(controller: ScheduledController, env: E, ctx: ExecutionContext): void | Promise<void>;
 }
+interface HTMLRewriterElement { getAttribute(name: string): string | null; onEndTag(fn: () => void): void }
+interface HTMLRewriterText { text: string; lastInTextNode: boolean }
+interface HTMLRewriterHandlers { element?(el: HTMLRewriterElement): void; text?(t: HTMLRewriterText): void }
+declare class HTMLRewriter {
+  on(selector: string, handlers: HTMLRewriterHandlers): HTMLRewriter;
+  transform(response: Response): Response;
+}
 declare module 'cloudflare:workers' {
   export const env: Record<string, unknown>;
 }

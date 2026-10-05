@@ -6,6 +6,7 @@ import { commitChanges, buildStatus, checkGitHub, type Change } from '../../lib/
 import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
+import { getImportState, runImport, setImportEnabled } from '../../lib/server/importer';
 import { getConfig, getState, runWatch, saveConfig } from '../../lib/server/ai/watch';
 import { draftFromUrl } from '../../lib/server/ai/draft';
 import { availableProviders, type AiBinding } from '../../lib/server/ai/llm';
@@ -22,6 +23,7 @@ const env = cfEnv as unknown as {
   GITHUB_BRANCH?: string;
   MEDIA_BASE?: string;
   GOOGLE_SA_KEY?: string;
+  SITE_URL?: string;
   ONESIGNAL_API_KEY?: string;
   AI?: AiBinding;
   GEMINI_API_KEY?: string;
@@ -144,6 +146,19 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         const key = url.searchParams.get('key');
         if (!key?.startsWith('_contact/') || !env.MEDIA) return json({ error: 'Bad key' }, 400);
         await env.MEDIA.delete(key);
+        return json({ ok: true });
+      }
+
+      /* ---------- auto import (rojgarresult.com facts → new posts) ---------- */
+      case 'GET import': {
+        const { seen, pending, ...s } = await getImportState(env);
+        return json({ ...s, seenCount: seen.length, pending: pending.map((p) => p.title) });
+      }
+      case 'POST import/run':
+        return json(await runImport(env, 'manual'));
+      case 'POST import/enabled': {
+        const { enabled } = (await request.json()) as { enabled?: boolean };
+        await setImportEnabled(env, !!enabled);
         return json({ ok: true });
       }
 
