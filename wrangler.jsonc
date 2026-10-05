@@ -36,9 +36,13 @@
 	"vars": {
 		"GITHUB_REPO": "futuristicfounder/rojgarresultjob.com",
 		"GITHUB_BRANCH": "main",
-		"SITE_URL": "https://rojgarresultjob.futuristicfounder.workers.dev", // switch to https://rojgarresultjob.com once domain is live
-		"MEDIA_BASE": "https://pub-98c0ac7164ee47c1ba02898a009aa6f1.r2.dev" // switch to https://media.rojgarresultjob.com once domain is on Cloudflare
-	}
+		"SITE_URL": "https://rojgarresultjob.com",
+		"MEDIA_BASE": "https://media.rojgarresultjob.com"
+	},
+	// Site lives on rojgarresultjob.com + www (custom domains, set in dashboard). Keep the old
+	// *.workers.dev address and preview URLs off so Google never sees a second copy of the site.
+	"workers_dev": false,
+	"preview_urls": false
 	// Secrets (set with `npx wrangler secret put NAME`):
 	//   ADMIN_PASSWORD, SESSION_SECRET, GITHUB_TOKEN, ONESIGNAL_API_KEY (phone alerts), TELEGRAM_BOT_TOKEN (optional: auto-post to Telegram channel), GOOGLE_SA_KEY (optional: Google Indexing API service-account JSON)
 }

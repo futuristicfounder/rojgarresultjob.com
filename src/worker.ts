@@ -20,6 +20,8 @@ interface Env {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // R2 private files (_import, _cron, _push, _contact) must never be served on the public media domain.
+    if (url.hostname.startsWith('media.') && url.pathname.startsWith('/_')) return new Response('Not found', { status: 404 });
     // Full content snapshot (incl. drafts) is admin-only
     if (url.pathname.startsWith('/admin-data/')) {
       if (!(await isAuthed(request, env.SESSION_SECRET))) return new Response('Unauthorized', { status: 401 });
