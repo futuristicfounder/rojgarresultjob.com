@@ -54,19 +54,19 @@ export function HomeEditor({ settings, posts, onSave }: { settings: any; posts: 
         <div class="space-y-3">
           <Toggle on={s.alertBanner.show} onChange={(v) => up({ alertBanner: { ...s.alertBanner, show: v } })} label="Show banner" />
           <div class="grid gap-3 sm:grid-cols-2">
-            <Field label="Text" hint="Keep it short; emojis welcome"><Input value={s.alertBanner.text} onValue={(v) => up({ alertBanner: { ...s.alertBanner, text: v } })} /></Field>
+            <Field label="Text" hint="Leave text + link empty = automatic (newest open job form)"><Input value={s.alertBanner.text} onValue={(v) => up({ alertBanner: { ...s.alertBanner, text: v } })} /></Field>
             <Field label="Link"><Input value={s.alertBanner.url} onValue={(v) => up({ alertBanner: { ...s.alertBanner, url: v } })} /></Field>
           </div>
         </div>
       </Card>
 
       <Card title="📰 Breaking news ticker">
-        <p class="mb-2 text-xs text-mute">Manual items below + every post with “Show in Breaking ticker” switched on.</p>
+        <p class="mb-2 text-xs text-mute">Automatic: newest posts + posts with “Show in Breaking ticker” on. Add items below only to pin something extra. Links to deleted/expired posts are hidden by themselves.</p>
         <LinkList items={s.ticker} labelKey="text" postOptions={postOptions} onChange={(v) => up({ ticker: v })} />
       </Card>
 
       <Card title="🔥 Hot link boxes (max 8)">
-        <p class="mb-2 text-xs text-mute">The big coloured boxes under the Telegram/WhatsApp buttons. If empty, ⭐ featured posts are used automatically.</p>
+        <p class="mb-2 text-xs text-mute">The big coloured boxes. Your picks below come first; empty slots fill with ⭐ featured, then the newest posts (mixed categories). Links to deleted/expired posts are hidden by themselves.</p>
         <LinkList items={s.hotLinks} labelKey="label" max={8} postOptions={postOptions} onChange={(v) => up({ hotLinks: v })} />
       </Card>
 

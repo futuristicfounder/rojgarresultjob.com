@@ -11,20 +11,15 @@ import Icon from '../components/Icon.astro';
 import EligCTA from '../components/elig/EligCTA.astro';
 import { EXAM_TOOLS, toolUrl } from '../lib/tools';
 import { livePosts, urlOf, settings, daysLeft } from '../lib/posts';
+import { homeFeed } from '../lib/home';
 import type { CategoryKey } from '../lib/categories';
 
 const VIBGYOR = ['#6d28d9', '#4338ca', '#1d4ed8', '#0e7490', '#047857', '#15803d', '#a16207', '#c2410c', '#b91c1c', '#be123c', '#a21caf', '#7e22ce'];
 const live = await livePosts();
 const byCat = (c: CategoryKey) => live.filter((p) => p.data.category === c);
 
-// Ticker = manual items from settings + posts flagged "ticker"
-const ticker = [
-  ...settings.ticker,
-  ...live.filter((p) => p.data.ticker).map((p) => ({ text: p.data.title, url: urlOf(p) })),
-];
-// Hot links = settings, else featured posts
-const featured = live.filter((p) => p.data.featured).map((p) => ({ label: p.data.title, url: urlOf(p) }));
-const hot = (settings.hotLinks.length ? settings.hotLinks : featured).slice(0, 8);
+// Banner, ticker, hot boxes: manual picks (only while live) + newest posts → never a dead link
+const { banner, ticker, hot } = homeFeed(live, settings);
 
 const boxes = settings.homeBoxes.filter((b) => b.show);
 const top4 = boxes.slice(0, 4);
@@ -49,10 +44,10 @@ const jsonld = [
 ---
 <Base title="RojgarResultJob 2026: Sarkari Result, Jobs & Admit Card Live" description="Super-fast Sarkari Result portal. Live updates for SSC, Bank PO, Railway & State Police forms, admit cards and results with direct official links — free!"jsonld={jsonld}>
   <div class="wrap mt-4 space-y-5">
-    {settings.alertBanner.show && (
-      <a href={settings.alertBanner.url} data-anim="zoom"
+    {banner && (
+      <a href={banner.url} data-anim="zoom"
         class="shine block rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-center text-base font-semibold text-primary-deep underline-offset-4 hover:underline sm:text-xl">
-        {settings.alertBanner.text}
+        {banner.text}
       </a>
     )}
 
