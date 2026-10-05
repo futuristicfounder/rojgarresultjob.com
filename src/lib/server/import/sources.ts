@@ -23,7 +23,8 @@ export const SOURCES: SourceDef[] = [
   { id: 'srapp', name: 'sarkariresult.app', base: 'https://www.sarkariresult.app', feed: 'api', body: 'api', messy: true },
   { id: 'srim', name: 'sarkariresult.com.im', base: 'https://sarkariresult.com.im', feed: 'api', body: 'api', messy: true },
   { id: 'fja', name: 'freejobalert.com', base: 'https://www.freejobalert.com', feed: 'rss', body: 'page', messy: true },
-  { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'api', body: 'api', messy: true },
+  // data feed is behind a bot check → RSS for the list, the post page (GitHub) for facts
+  { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'rss', body: 'page', messy: true },
   { id: 'fjs', name: 'fastjobsearchers.com', base: 'https://www.fastjobsearchers.com', feed: 'home', body: 'page', messy: true, post: /^\/[a-z]+\/[a-z0-9-]+(\.html)?$/ },
   { id: 'rb', name: 'resultbharat.com', base: 'https://www.resultbharat.com', feed: 'home', body: 'page', messy: true, post: /^\/[A-Za-z0-9_-]+-20\d\d[A-Za-z0-9_-]*\.html$/ },
 ];
@@ -71,6 +72,23 @@ async function get(url: string, accept: string, ms = 15_000) {
   } finally { clearTimeout(t); }
 }
 
+/** Body text, but stop reading after `max` bytes (keeps Worker CPU + memory low on huge pages/feeds). */
+async function capped(r: Response, max: number) {
+  if (!r.body) return '';
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let out = '';
+  let n = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.byteLength;
+    out += dec.decode(value, { stream: true });
+    if (n >= max) { reader.cancel().catch(() => {}); break; }
+  }
+  return out;
+}
+
 const decode = (s: string) =>
   s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;|&#038;/g, '&').replace(/&#8211;|&ndash;/g, '–').replace(/&#8217;/g, '’')
     .replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ')
@@ -95,7 +113,7 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
   if (src.feed === 'home') {
     try {
       const r = await get(`${src.base}/`, 'text/html');
-      const html = await r.text();
+      const html = await capped(r, 400_000);
       const host = new URL(src.base).hostname;
       const items: Listed[] = [];
       const ids = new Set<string>();
@@ -120,7 +138,7 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
   // RSS (newest first). guid "?p=123" carries the same post id as the API; else the URL is the id.
   try {
     const r = await get(`${src.base}/feed/`, 'application/rss+xml,application/xml,text/xml');
-    const xml = await r.text();
+    const xml = await capped(r, 400_000); // some feeds carry full posts (sarkariexam ≈ 1 MB) — the first items are enough
     const items: Listed[] = [];
     // only the small tags are read — descriptions / full content are skipped (keeps CPU low)
     for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {

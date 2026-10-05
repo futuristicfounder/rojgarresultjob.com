@@ -111,8 +111,16 @@ function tokens(title: string) {
 }
 /** True when two titles (same category) are the same item, written differently by different sites. */
 export function sameItem(a: string, b: string) {
-  const x = tokens(a), y = tokens(b);
+  let x = tokens(a), y = tokens(b);
   if (x.size < 2 || y.size < 2) return false;
+  // board short/long name as first word: "CG" vs "CGSSB", "MP" vs "MPESB" → same board
+  const fx = x.values().next().value!, fy = y.values().next().value!;
+  if (fx !== fy && /^[a-z]{2,8}$/.test(fx + fy) && (fx.startsWith(fy) || fy.startsWith(fx))) {
+    x = new Set([...x].map((w) => (w === fx ? fy : w)));
+  }
+  // "Admit Card 2026 Exam Date" is the admit card post (the date is part of it)
+  const fold = (s: Set<string>) => (s.has('admit') && (s.has('date') || s.has('schedule')) ? new Set([...s].filter((w) => w !== 'date' && w !== 'schedule')) : s);
+  x = fold(x); y = fold(y);
   let common = 0;
   for (const w of x) if (y.has(w)) common++;
   const contained = common === Math.min(x.size, y.size); // one title holds every word of the other

@@ -15,7 +15,7 @@ import { SOURCES, listNewest, setRelay, srcOf } from '../src/lib/server/import/s
 import { classify, cleanTitle, tidyTitle } from '../src/lib/server/import/build';
 import { isDup, keyOf, pathOf, processFull, type Built, type Item } from '../src/lib/server/import/process';
 
-type Payload = { nonce: string; hook: string; items: Item[]; known?: { c: string; t: string }[] };
+type Payload = { nonce: string; hook: string; items: Item[]; lists?: string[]; known?: { c: string; t: string }[] };
 
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 
@@ -79,6 +79,17 @@ async function onGitHub(p: Payload) {
   known.titles.push(...(p.known || []));
   console.log(`${p.items.length} item(s) to read`);
   const items = p.items.filter((i) => srcOf(i.src)).slice(0, 40);
+  // lists the Worker could not read (that site blocks Cloudflare) → read them here
+  for (const id of p.lists || []) {
+    const src = srcOf(id);
+    if (!src) continue;
+    try {
+      const { items: list } = await listNewest(src);
+      const got = pickNew(src, list).slice(0, 12);
+      items.push(...got);
+      console.log(`${src.name}: list read on GitHub, ${got.length} candidate(s)`);
+    } catch (e) { console.log(`${src.name}: list not readable on GitHub either (${(e as Error).message})`); }
+  }
   let out: Awaited<ReturnType<typeof buildAll>>;
   try { out = await buildAll(items, known); }
   catch (e) { await send(p.hook, { nonce: p.nonce, done: true, error: (e as Error).message }); throw e; }
@@ -89,6 +100,22 @@ async function onGitHub(p: Payload) {
   }
   await send(p.hook, { nonce: p.nonce, results: out.results, done: true, added, reasons: out.reasons });
   console.log(`built ${out.posts.length}, accepted by the site ${added}; skipped:`, out.reasons);
+}
+
+/** Newest list → items this site publishes (right category, current exam cycle). */
+function pickNew(src: NonNullable<ReturnType<typeof srcOf>>, list: Awaited<ReturnType<typeof listNewest>>['items']) {
+  const year = new Date().getFullYear();
+  const out: Item[] = [];
+  for (const it of list) {
+    const title = src.messy ? tidyTitle(it.title) : it.title;
+    const cat = classify(title);
+    if (!cat) continue;
+    const title2 = cleanTitle(title, cat);
+    const years = (title2.match(/\b20\d\d\b/g) || []).map(Number);
+    if (years.length && Math.max(...years) < year) continue;
+    out.push({ ...it, title, cat, title2 });
+  }
+  return out;
 }
 
 /** Local test: read a site's newest list, build, print (nothing is sent). */

@@ -30,7 +30,7 @@ export interface ImportEnv extends GhEnv, IndexEnv, PushEnv { ASSETS: Fetcher; M
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
 type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number };
-type GhRun = { nonce: string; at: number; items: Item[] };
+type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[] }; // lists = sources the Worker could not read → GitHub reads them
 export interface ImportState {
   v: 3;
   enabled: boolean;
@@ -269,22 +269,25 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
 const slim = ({ src, id, url, title, modified, cat, title2, tries }: Item): Item => ({ src, id, url, title, modified, cat, title2, ...(tries ? { tries } : {}) });
 
 async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pending: Pending[], force: boolean) {
-  if (s.gh || !s.ghQueue.length) return;
+  // sources whose list the Worker could not read (blocked / down for Cloudflare) → GitHub tries them itself
+  const lists = SOURCES.filter((x) => !s.off.includes(x.id) && s.sources[x.id]?.ok === false).map((x) => x.id);
+  if (s.gh || (!s.ghQueue.length && !lists.length)) return;
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
   const items = s.ghQueue.splice(0, GH_BATCH).map(slim);
   const nonce = crypto.randomUUID();
-  s.gh = { nonce, at: Date.now(), items };
+  s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}) };
   await saveState(env, s); // the code must be saved before GitHub can answer
   try {
     await dispatchWorkflow(env, 'import', {
       nonce,
       hook: `${origin}/api/import/hook`,
       items,
+      lists,
       // titles not in the repo yet (so the run can skip duplicates itself)
       known: [...s.recent.map((r) => ({ c: r.c, t: r.t })), ...pending.map((p) => ({ c: p.cat, t: p.title }))].slice(-150),
     });
     s.ghLast = { at: new Date().toISOString(), ok: true, msg: `GitHub started on ${items.length} long post(s)`, next: Date.now() + GH_GAP };
-    log(s, 'info', `GitHub is reading ${items.length} long post(s)…`);
+    log(s, 'info', `GitHub is reading ${items.length} long post(s)…${lists.length ? ` + the lists of ${lists.join(', ')} (Cloudflare could not read them)` : ''}`);
   } catch (e) {
     s.ghQueue.unshift(...items);
     s.gh = undefined;
@@ -348,6 +351,13 @@ export type HookBody = {
   error?: string;
 };
 
+const CATS = new Set<string>(['latest-jobs', 'admit-card', 'result', 'answer-key', 'syllabus']);
+/** A post GitHub found itself in a list the Worker could not read: key = "<src> <id> <cat>". */
+function fromList(run: GhRun, key: string): { src: string; cat: Cat } | undefined {
+  const [src, , cat] = key.split(' ');
+  return run.lists?.includes(src) && CATS.has(cat) && key.split(' ').length === 3 ? { src, cat: cat as Cat } : undefined;
+}
+
 /**
  * POST /api/import/hook — a GitHub run sends finished posts (a few per call) and its final report.
  * Never writes state.json (a 5-min run may be writing it at the same moment): posts go to the pending folder,
@@ -364,7 +374,7 @@ export async function importHook(env: ImportEnv, body: HookBody) {
   const results: InboxReport['results'] = [];
   let added = 0;
   for (const { key, post } of (body.posts || []).slice(0, 10)) {
-    const it = byKey.get(key);
+    const it = byKey.get(key) || fromList(s.gh, key);
     const cat = it?.cat;
     if (!it || !cat || post?.data?.category !== cat || !/^[a-z0-9-]{8,80}$/.test(post.slug || '')) continue;
     const title = String(post.data.title || '');
@@ -376,7 +386,7 @@ export async function importHook(env: ImportEnv, body: HookBody) {
     results.push({ key, title, added: true });
     added++;
   }
-  for (const r of (body.results || []).slice(0, 60)) if (byKey.has(r.key)) results.push({ key: r.key, retry: !!r.retry });
+  for (const r of (body.results || []).slice(0, 60)) if (byKey.has(r.key) || fromList(s.gh, r.key)) results.push({ key: r.key, retry: !!r.retry });
   const rep: InboxReport = { nonce: body.nonce, results, done: !!body.done, ...(body.done ? { items: s.gh.items, added: body.added, reasons: body.reasons, error: body.error?.slice(0, 200) } : {}) };
   await env.MEDIA.put(`${INBOX}${Date.now()}-${crypto.randomUUID().slice(0, 6)}.json`, JSON.stringify(rep), JSON_META);
   return { status: 200, ok: true, added };
