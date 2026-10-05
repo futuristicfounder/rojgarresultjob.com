@@ -1,0 +1,94 @@
+{
+  "title": "Uttarakhand TET UTET Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "**Uttarakhand Board of School Education (UBSE)** has published the **Uttarakhand TET UTET** answer key. Match your responses and calculate your expected score.",
+  "org": "Uttarakhand Board of School Education (UBSE)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "uttarakhand"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Uttarakhand Board of School Education (UBSE) has published the Uttarakhand TET UTET answer key. Match your responses and calculate your expected score.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "**Uttarakhand Board of School Education (UBSE)** has published the **Uttarakhand TET UTET** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "14 July 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "03 August 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "06 August 2026"
+        ],
+        [
+          "Modify Application Form",
+          "08-11 August 2026"
+        ],
+        [
+          "Exam Date",
+          "29 September 2026"
+        ],
+        [
+          "Admit Card Available",
+          "11 September 2026"
+        ],
+        [
+          "Answer Key",
+          "11 September 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Answer Key",
+          "url": "https://ukutet.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://ukutet.com/API/Notices/vigyapti1.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the Uttarakhand TET UTET answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    }
+  ]
+}
