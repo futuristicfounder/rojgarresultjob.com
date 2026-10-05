@@ -46,25 +46,51 @@ async function gh(env: GhEnv, path: string, init: RequestInit = {}) {
   }
 }
 
-function buildTree(changes: Change[]) {
+type TreeEntry = { path: string; mode: '100644'; type: 'blob'; sha?: null; content?: string };
+function buildTree(changes: Change[]): TreeEntry[] {
   return changes.map((c) => {
     const path = `src/content/${c.path.replace(/^\/+/, '')}`;
     if (!/^src\/content\/[a-z0-9/_.-]+\.json$/i.test(path) || path.includes('..')) throw new Error(`Invalid path ${c.path}`);
     return c.delete
-      ? { path, mode: '100644', type: 'blob', sha: null }
-      : { path, mode: '100644', type: 'blob', content: JSON.stringify(c.data, null, 2) + '\n' };
+      ? { path, mode: '100644' as const, type: 'blob' as const, sha: null }
+      : { path, mode: '100644' as const, type: 'blob' as const, content: JSON.stringify(c.data, null, 2) + '\n' };
   });
+}
+
+/** Which of these repo paths exist in the given tree (one call for the whole repo). */
+async function existingPaths(env: GhEnv, treeSha: string, paths: string[]) {
+  const t = await gh(env, `/git/trees/${treeSha}?recursive=1`);
+  if (!t.truncated) {
+    const all = new Set<string>((t.tree as { path: string; type: string }[]).filter((e) => e.type === 'blob').map((e) => e.path));
+    return new Set(paths.filter((p) => all.has(p)));
+  }
+  // very large repo → ask per file
+  const found = new Set<string>();
+  for (const p of paths) {
+    const ok = await gh(env, `/contents/${p}?ref=${treeSha}`).then(() => true, (e) => (e instanceof GhError && e.status === 404 ? false : Promise.reject(e)));
+    if (ok) found.add(p);
+  }
+  return found;
 }
 
 export async function commitChanges(env: GhEnv, changes: Change[], message: string) {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) throw new Error(`GitHub is not configured (GITHUB_TOKEN / GITHUB_REPO). ${FIX_TOKEN}`);
   const branch = env.GITHUB_BRANCH || 'main';
-  const tree = buildTree(changes);
+  const fullTree = buildTree(changes);
   // Another commit (cron, AI drafts, second tab) can land between reading and moving the branch →
   // GitHub answers 422 "not a fast forward". Rebuild on the new head and try again.
   for (let attempt = 1; ; attempt++) {
     const ref = await gh(env, `/git/ref/heads/${branch}`);
     const base = await gh(env, `/git/commits/${ref.object.sha}`);
+    // Deleting a file that is not in the repo (already deleted, or a post that was never published)
+    // makes GitHub reject the WHOLE commit with 422 "GitRPC::BadObjectState". It's already gone → drop it.
+    let tree = fullTree;
+    const dels = tree.filter((e) => e.sha === null).map((e) => e.path);
+    if (dels.length) {
+      const have = await existingPaths(env, base.tree.sha, dels);
+      tree = tree.filter((e) => e.sha !== null || have.has(e.path));
+    }
+    if (!tree.length) return { sha: ref.object.sha as string, nothingToDo: true }; // every change was already live
     const t = await gh(env, '/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
     const commit = await gh(env, '/git/commits', {
       method: 'POST',
@@ -72,7 +98,7 @@ export async function commitChanges(env: GhEnv, changes: Change[], message: stri
     });
     try {
       await gh(env, `/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
-      return { sha: commit.sha as string };
+      return { sha: commit.sha as string, nothingToDo: false };
     } catch (e) {
       if (e instanceof GhError && e.status === 422 && attempt < 4) { await sleep(400 * attempt); continue; }
       throw e;

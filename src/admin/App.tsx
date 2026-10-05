@@ -66,7 +66,9 @@ function Shell({ onLogout }: { onLogout: () => void }) {
   const pendingCount = Object.keys(pending).length;
 
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(null), 2600); };
-  const stage = (...ch: Change[]) => setPending((p) => { const n = { ...p }; ch.forEach((c) => (n[c.path] = c)); return n; });
+  const live = useMemo(() => new Set((base ?? []).map((f) => f.path)), [base]);
+  // Deleting something that was never published just drops it from the queue (no delete is sent to GitHub)
+  const stage = (...ch: Change[]) => setPending((p) => { const n = { ...p }; ch.forEach((c) => { if (c.delete && !live.has(c.path)) delete n[c.path]; else n[c.path] = c; }); return n; });
 
   const savePost = (path: string, data: PostData, oldPath: string | null) => {
     const ch: Change[] = [{ path, data }];
@@ -82,11 +84,11 @@ function Shell({ onLogout }: { onLogout: () => void }) {
     try {
       const changes = Object.values(pending);
       const titles = changes.filter((c) => c.data?.title).map((c) => c.data.title).slice(0, 3).join(', ');
-      await api.commit(changes, `content: ${changes.length} change(s)${titles ? ` — ${titles}` : ''}`);
+      const r = await api.commit(changes, `content: ${changes.length} change(s)${titles ? ` — ${titles}` : ''}`);
       setBase(files);
       setPending({});
       setPubErr(null);
-      flash(DEV ? '🚀 Saved to files (dev). Page reloads automatically.' : '🚀 Published! Site rebuilds in ~1 minute.');
+      flash(DEV ? '🚀 Saved to files (dev). Page reloads automatically.' : r?.nothingToDo ? '✓ Already live — nothing new to publish.' : '🚀 Published! Site rebuilds in ~1 minute.');
     } catch (e: any) {
       setPubErr(e.message);
       alert('Publish failed: ' + e.message);
