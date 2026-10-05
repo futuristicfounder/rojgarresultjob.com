@@ -2,6 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import type { Change, FileRec } from './api';
 import { CATEGORIES, CATEGORY_MAP, type CategoryKey } from '../lib/categories';
 import { Btn, Ico, IconBtn, inputCls, today } from './ui';
+import { liveStamp } from '../lib/format';
 
 export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStage, initialStatus = '' }: {
   posts: FileRec[]; pending: Record<string, Change>; onCreate: (c: CategoryKey) => void;
@@ -62,7 +63,7 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
           <thead class="bg-sunk text-left font-mono text-[10px] uppercase tracking-wider text-mute">
             <tr>
               <th class="w-8 p-3"><input type="checkbox" checked={sel.size > 0 && sel.size === list.length} onChange={(e) => setSel((e.target as HTMLInputElement).checked ? new Set(list.map((f) => f.path)) : new Set())} /></th>
-              <th class="p-3">Title</th><th class="p-3">Category</th><th class="p-3">Status</th><th class="p-3">Expiry</th><th class="p-3">Updated</th><th class="p-3"></th>
+              <th class="p-3">Title</th><th class="p-3">Category</th><th class="p-3">Status</th><th class="p-3">Expiry</th><th class="p-3">Updated</th><th class="p-3">Went live</th><th class="p-3"></th>
             </tr>
           </thead>
           <tbody>
@@ -84,6 +85,7 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
                   <td class="p-3"><span class={`chip ${s === 'live' ? 'bg-success/15 text-success' : s === 'draft' ? 'bg-accent text-on-accent' : 'bg-danger/10 text-danger'}`}>{s}</span></td>
                   <td class="whitespace-nowrap p-3 font-mono text-xs">{f.data.expiryDate || '∞'}</td>
                   <td class="whitespace-nowrap p-3 font-mono text-xs">{f.data.updateDate}</td>
+                  <td class="whitespace-nowrap p-3 font-mono text-xs">{liveStamp(f.data.liveAt) || <span class="text-mute">—</span>}</td>
                   <td class="whitespace-nowrap p-3 text-right">
                     <span class="inline-flex">
                       <IconBtn n="pencil" title="Edit" onClick={() => onEdit(f)} />

@@ -228,6 +228,15 @@
 .blink { animation: blink 1.4s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
 /* Hero callouts: bold red, soft blink (stays readable mid-fade) */
+/* Special nav item ("Am I Eligible?"): dark red pill, bright white bold text, pulsing glow */
+.nav-hot { background: #8f0a1f; color: #fff; border: 1px solid #ff6b81; animation: nav-hot-glow 1.4s ease-in-out infinite; }
+.nav-hot:hover { background: #a80d25; }
+.nav-hot[aria-current='page'] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #8f0a1f; animation: none; }
+@keyframes nav-hot-glow {
+  0%, 100% { background: #8f0a1f; box-shadow: 0 0 0 0 rgb(255 70 95 / .65); }
+  50% { background: #c4122f; box-shadow: 0 0 0 7px rgb(255 70 95 / 0); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-hot { animation: none; } }
 .blink-red { color: var(--danger); font-weight: 400; animation: blink-red 1.2s ease-in-out infinite; }
 @keyframes blink-red { 50% { opacity: .2; } }
 .wiggle { animation: wiggle 2.6s ease-in-out infinite; transform-origin: 50% 0; }

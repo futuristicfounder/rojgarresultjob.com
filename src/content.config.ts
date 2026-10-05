@@ -32,6 +32,7 @@ const posts = defineCollection({
     expiryDate: z.string().default(''), // YYYY-MM-DD, empty = never expires
     publishDate: z.string(),
     updateDate: z.string().default(''),
+    liveAt: z.string().default(''), // exact moment it went live (ISO, UTC) — stamped by the Worker on first publish
     status: z.enum(['published', 'draft']).default('published'),
     featured: z.boolean().default(false),
     ticker: z.boolean().default(false),

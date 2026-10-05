@@ -22,6 +22,7 @@ export interface PostData {
   expiryDate: string;
   publishDate: string;
   updateDate: string;
+  liveAt?: string; // ISO time it went live; set by the server on first publish
   status: 'published' | 'draft';
   featured: boolean;
   ticker: boolean;

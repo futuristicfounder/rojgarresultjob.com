@@ -30,3 +30,13 @@ export function faqHtml(s: string, site: string) {
 }
 
 export const plain =(s: string) => (s || '').replace(/\*\*|==|!!|\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+
+/** "5 Oct, 7:09 PM" in Indian time for the moment a post went live; '' if unknown. */
+export function liveStamp(iso?: string) {
+  const t = Date.parse(iso || "");
+  if (!Number.isFinite(t)) return '';
+  const o = { timeZone: 'Asia/Kolkata' } as const;
+  const day = new Date(t).toLocaleDateString('en-GB', { ...o, day: 'numeric', month: 'short' });
+  const time = new Date(t).toLocaleTimeString('en-US', { ...o, hour: 'numeric', minute: '2-digit' });
+  return `${day}, ${time}`;
+}

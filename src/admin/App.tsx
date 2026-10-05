@@ -114,7 +114,7 @@ function Shell({ onLogout }: { onLogout: () => void }) {
       const hit = CAT_WORDS[from].find((w) => new RegExp(w, 'i').test(title));
       title = hit ? title.replace(new RegExp(hit, 'i'), CAT_WORDS[c][0]) : `${title} ${CAT_WORDS[c][0]}`;
     } else title += ' (copy)';
-    setEditing({ path: null, data: { ...structuredClone(f.data), category: c, title, status: 'draft' }, copiedFrom: f.data.title });
+    setEditing({ path: null, data: { ...structuredClone(f.data), category: c, title, status: 'draft', liveAt: '' }, copiedFrom: f.data.title });
     setView('posts');
   };
   const create = (c: CategoryKey) => { setEditing({ path: null, data: newPost(c) }); setView('posts'); };

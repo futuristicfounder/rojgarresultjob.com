@@ -72,15 +72,16 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
             href={n.href}
             class:list={[
               'flex h-9 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-[13px] font-semibold uppercase tracking-wide transition-colors',
-              n.special && 'border',
-              isActive(n.key)
-                ? ['bg-primary text-on-primary shadow-soft', n.special && 'border-primary']
-                : n.special ? 'border-primary/40 text-primary hover:bg-elevated/80' : 'text-ink hover:bg-elevated/80',
+              n.special
+                ? 'nav-hot font-extrabold'
+                : isActive(n.key)
+                  ? 'bg-elevated text-ink shadow-[inset_0_-2px_0_var(--color-ink)]'
+                  : 'text-ink hover:bg-elevated/80',
             ]}
             aria-current={isActive(n.key) ? 'page' : undefined}
           >
             <span aria-hidden="true">{n.emoji}</span>{n.label}
-            {n.badge && <span class="rounded bg-danger px-1 text-[9px] leading-4 text-white">{n.badge}</span>}
+            {n.badge && <span class="rounded bg-white px-1 text-[9px] font-extrabold leading-4 text-[#b00020]">{n.badge}</span>}
           </a>
         </li>
       ))}
