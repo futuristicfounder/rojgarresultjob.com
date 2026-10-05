@@ -136,12 +136,25 @@ export async function checkGitHub(env: GhEnv): Promise<{ ok: boolean; error?: st
 }
 
 /** Latest build status of the branch head (from Cloudflare Workers Builds check runs). */
-export async function buildStatus(env: GhEnv) {
+export async function buildStatus(env: GhEnv): Promise<{ state: string; sha?: string; at?: string }> {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { state: 'unknown' };
-  const runs = await gh(env, `/commits/${env.GITHUB_BRANCH || 'main'}/check-runs?per_page=5`).catch(() => null);
-  const r = runs?.check_runs?.[0];
+  const runs = await gh(env, `/commits/${env.GITHUB_BRANCH || 'main'}/check-runs?per_page=10`).catch(() => null);
+  // the auto-import GitHub Action also reports on the head commit → pick Cloudflare's build, not the first run
+  const r = (runs?.check_runs as { name: string; status: string; conclusion: string; head_sha: string; completed_at: string; started_at: string }[] | undefined)
+    ?.find((x) => x.name.startsWith('Workers Builds'));
   if (!r) return { state: 'unknown' };
   return { state: r.status === 'completed' ? r.conclusion : r.status, sha: r.head_sha, at: r.completed_at || r.started_at };
+}
+
+/** Commit with no file changes — Cloudflare Workers Builds still builds it (used to re-run a failed build). */
+export async function emptyCommit(env: GhEnv, message: string) {
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) throw new Error(`GitHub is not configured (GITHUB_TOKEN / GITHUB_REPO). ${FIX_TOKEN}`);
+  const branch = env.GITHUB_BRANCH || 'main';
+  const ref = await gh(env, `/git/ref/heads/${branch}`);
+  const base = await gh(env, `/git/commits/${ref.object.sha}`);
+  const commit = await gh(env, '/git/commits', { method: 'POST', body: JSON.stringify({ message, tree: base.tree.sha, parents: [ref.object.sha] }) });
+  await gh(env, `/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+  return commit.sha as string;
 }
 
 /**

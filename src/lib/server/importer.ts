@@ -19,7 +19,7 @@
 //
 // R2 (no database): _import/state.json (small), _import/pending/<cat>/<slug>.json (finished posts waiting to go
 // live), _import/inbox/* (reports from GitHub runs), _import/gone.json (posts you deleted).
-import { commitChanges, dispatchWorkflow, type Change, type GhEnv } from './github';
+import { buildStatus, commitChanges, dispatchWorkflow, emptyCommit, type Change, type GhEnv } from './github';
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 import { queuePush, type PushEnv } from './push';
 import { SOURCES, fetchSource, listNewest, srcOf, type SourceDef } from './import/sources';
@@ -52,6 +52,7 @@ export interface ImportState {
   lastCommit?: string;
   pubFails?: number; // publishes failed in a row (GitHub down, token expired …)
   pubNext?: number; // no publish try before this time, so a failing publish never blocks reading new posts
+  built?: { sha: string; at: number; retried?: boolean }; // last publish commit, until its site build is seen to succeed
   lock?: number;
   fails: Record<string, number>;
   log: Log[];
@@ -75,6 +76,8 @@ const GH_TIMEOUT = 40 * 60_000; // a run that never reported back
 const GH_GAP_RETRY = 15 * 60_000; // next try after such a run (a run GitHub never starts costs no minutes)
 const GH_MAX_MISS = 8; // ~8 h of GitHub outage before a post is given up
 const MAX_PER_COMMIT = 10;
+const BUILD_WAIT = 8 * 60_000; // a site build takes ~2 min → look at it after 8
+const BUILD_GIVE_UP = 90 * 60_000; // status still unknown / running after this → stop watching
 // skip reasons that mean "their page could not be read" (not "nothing to publish")
 const UNREAD = new Set(['no official link', 'page layout not recognised']);
 const UNREAD_ALARM = 6; // posts in a row
@@ -469,6 +472,35 @@ export async function importFetch(env: ImportEnv, nonce: string, url: string) {
   return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/html', 'x-final-url': r.url || u.href } });
 }
 
+/* ---------------- site build after a publish ---------------- */
+/**
+ * Posts only go live when Cloudflare builds the publish commit. A build that fails on Cloudflare's side
+ * (seen 2026-10-05: "failed" in 0 s, nothing ran) would hide them until the next commit — at night maybe
+ * hours later. So: look at the build once, and if it failed, build again once (empty commit).
+ */
+async function checkBuild(env: ImportEnv, s: ImportState) {
+  const b = s.built;
+  if (!b || Date.now() - b.at < BUILD_WAIT) return;
+  const st = await buildStatus(env).catch(() => ({ state: 'unknown' }) as Awaited<ReturnType<typeof buildStatus>>);
+  // a newer commit is on top: its build contains these posts too
+  if (st.state === 'success' || (st.sha && st.sha !== b.sha)) { s.built = undefined; return; }
+  if (['failure', 'cancelled', 'timed_out'].includes(st.state)) {
+    if (b.retried) {
+      s.built = undefined;
+      log(s, 'error', 'Site build failed again after a retry — new posts are saved but not live yet. See Cloudflare → Workers → rojgarresultjob → Builds.');
+      return;
+    }
+    try {
+      s.built = { sha: await emptyCommit(env, 'chore: rebuild site (last build failed on Cloudflare)'), at: Date.now(), retried: true };
+      log(s, 'info', 'Site build failed on Cloudflare — started it once more');
+    } catch (e) {
+      log(s, 'error', `Site build failed and could not be restarted (will try again): ${(e as Error).message.slice(0, 200)}`);
+    }
+    return;
+  }
+  if (Date.now() - b.at > BUILD_GIVE_UP) s.built = undefined;
+}
+
 /* ---------------- one run ---------------- */
 /** Cron: small step. Manual ("Import & publish now"): read every site, start GitHub, publish what is waiting. */
 export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
@@ -495,6 +527,9 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
     if (mode === 'cron' && pending.length && due) {
       published = await publish(env, s, origin, pending, known);
     } else {
+      // 0) did the last publish's site build work? (one small GitHub call, only while one is being watched)
+      await checkBuild(env, s);
+
       // 1) read the next sites' newest lists (small JSON each)
       for (const src of dueSources(s, POLL[mode])) await refill(s, src, known);
 
@@ -570,6 +605,7 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     s.made.push(...picked.map((x) => x.p.path));
     s.recent.push(...done.map((x) => ({ c: x.p.cat, t: x.p.title, at: Date.now() })));
     s.lastCommit = new Date().toISOString();
+    if (!r.nothingToDo) s.built = { sha: r.sha, at: Date.now() };
     if (s.pubFails) log(s, 'info', 'Publishing works again');
     s.pubFails = 0;
     s.pubNext = undefined;
