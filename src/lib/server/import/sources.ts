@@ -23,8 +23,8 @@ export const SOURCES: SourceDef[] = [
   { id: 'srapp', name: 'sarkariresult.app', base: 'https://www.sarkariresult.app', feed: 'api', body: 'api', messy: true },
   { id: 'srim', name: 'sarkariresult.com.im', base: 'https://sarkariresult.com.im', feed: 'api', body: 'api', messy: true },
   { id: 'fja', name: 'freejobalert.com', base: 'https://www.freejobalert.com', feed: 'rss', body: 'page', messy: true },
-  // data feed is behind a bot check → RSS for the list, the post page (GitHub) for facts
-  { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'rss', body: 'page', messy: true },
+  // data feed blocks some servers (not Cloudflare) → falls back to RSS + the post page on GitHub by itself
+  { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'api', body: 'api', messy: true },
   { id: 'fjs', name: 'fastjobsearchers.com', base: 'https://www.fastjobsearchers.com', feed: 'home', body: 'page', messy: true, post: /^\/[a-z]+\/[a-z0-9-]+(\.html)?$/ },
   { id: 'rb', name: 'resultbharat.com', base: 'https://www.resultbharat.com', feed: 'home', body: 'page', messy: true, post: /^\/[A-Za-z0-9_-]+-20\d\d[A-Za-z0-9_-]*\.html$/ },
 ];
