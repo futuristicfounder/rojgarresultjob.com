@@ -54,6 +54,7 @@ export async function processFull(item: Item): Promise<Outcome> {
   try { got = await postHtml(src, item); }
   catch (e) {
     const moved = /moved/.test((e as Error).message);
+    console.error('import page', item.url, (e as Error).message);
     return { reason: moved ? 'source page moved' : 'source page did not open', retry: !moved };
   }
   return fromHtml(got.page ? articleOnly(got.html) : got.html, item);

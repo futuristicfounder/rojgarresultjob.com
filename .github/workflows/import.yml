@@ -7,6 +7,12 @@ name: Auto import (long posts)
 on:
   repository_dispatch:
     types: [import]
+  workflow_dispatch: # manual test: reads one source, prints what it would publish, sends nothing
+    inputs:
+      src:
+        description: 'Source id (rr, sr, srcm, srapp, srim, fja, ...)'
+        required: true
+        default: fja
 
 permissions:
   contents: read
@@ -28,4 +34,6 @@ jobs:
             src/lib/server/import/
             src/content/posts/
       - uses: oven-sh/setup-bun@v2
-      - run: bun scripts/gh-import.ts
+      - run: if [ -n "$SRC" ]; then bun scripts/gh-import.ts --src "$SRC" --limit 4 --fresh; else bun scripts/gh-import.ts; fi
+        env:
+          SRC: ${{ inputs.src }}
