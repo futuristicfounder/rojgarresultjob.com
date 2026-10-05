@@ -1,0 +1,110 @@
+{
+  "title": "IB MTS Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Intelligence Bureau (IB), Ministry of Home Affairs (MHA)** has declared the **IB MTS Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Intelligence Bureau (IB), Ministry of Home Affairs (MHA)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "mts"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Intelligence Bureau (IB), Ministry of Home Affairs (MHA) has declared the IB MTS Final result. Candidates can check it with their roll number / registration…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Intelligence Bureau (IB), Ministry of Home Affairs (MHA)** has declared the **IB MTS Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "22 November 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "14 December 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "14 December 2025"
+        ],
+        [
+          "Exam Date",
+          "27 January 2026"
+        ],
+        [
+          "Exam City Slip",
+          "08 January 2026"
+        ],
+        [
+          "Admit Card Available",
+          "24 January 2026"
+        ],
+        [
+          "Answer Key",
+          "29 January 2026"
+        ],
+        [
+          "Result Declared",
+          "13 April 2026"
+        ],
+        [
+          "Tier-II Exam Date",
+          "12 July 2026"
+        ],
+        [
+          "Tier-II Admit Card",
+          "11 July 2026"
+        ],
+        [
+          "Final Result",
+          "05 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mha.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://www.mha.gov.in/en",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IB MTS Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mha.gov.in](https://mha.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-05T15:25:35.907Z"
+}
