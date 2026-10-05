@@ -17,14 +17,11 @@
 			"/admin/preview"
 		]
 	},
-	// Daily 00:30 IST (19:00 UTC): archive/delete expired posts + rebuild
+	// ONE trigger on purpose: Cloudflare can drop crons that share a minute. Every 5 min the scheduler
+	// (src/lib/server/scheduler.ts) sends phone alerts + runs whichever job is due:
+	// auto import every 20 min, AI check every 3 h, daily cleanup after 00:30 IST.
 	"triggers": {
-		"crons": [
-			"0 19 * * *",
-			"*/5 * * * *", // send queued phone alerts once a new post is live
-			"*/20 * * * *", // auto import: 2 new posts read per run, published together every 2 h (replaces the .bat file)
-			"20 */3 * * *" // AI automation: check official sites for new notices every 3 hours
-		]
+		"crons": ["*/5 * * * *"]
 	},
 	// Keep Worker logs (free) so publish errors can be read later in the dashboard → Logs
 	"observability": {
