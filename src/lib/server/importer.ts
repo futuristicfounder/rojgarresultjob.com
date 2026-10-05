@@ -63,7 +63,10 @@ const POLL = { cron: 2, manual: SOURCES.length }; // lists read per run
 const CF_BUILD = { cron: 4, manual: 8 }; // short posts claimed per run …
 const CF_BYTES = { cron: 30_000, manual: 60_000 }; // … but only this much HTML is parsed per run
 const CF_MAX_BYTES = 40_000; // one bigger body → GitHub
-const GH_GAP = 45 * 60_000; // ≥ 45 min between GitHub runs (free 2000 min/month)
+const GH_GAP = 45 * 60_000; // ≥ 45 min between GitHub runs (free 2000 min/month) …
+const GH_GAP_BUSY = 25 * 60_000; // … 25 min while a big backlog waits (still < 1800 runs-min/month worst case)
+const GH_BUSY = 80; // backlog size that counts as big
+const GH_KEEP = 300; // backlog cap (was 150 and cut the NEWEST items)
 const GH_BATCH = 40; // ~1 min of GitHub time
 const GH_TIMEOUT = 40 * 60_000; // a run that never reported back
 const MAX_PER_COMMIT = 10;
@@ -77,6 +80,18 @@ function hash(str: string) {
   h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+/**
+ * Next GitHub batch: mostly the newest notices (they matter most), plus the longest-waiting ones so items
+ * without a date (home-page sources) are never starved. Takes them out of the queue.
+ */
+function takeBatch(s: ImportState) {
+  const old = s.ghQueue.slice(0, Math.min(10, GH_BATCH));
+  const rest = s.ghQueue.slice(old.length).sort((a, b) => (b.modified || '').localeCompare(a.modified || ''));
+  const batch = [...old, ...rest.slice(0, GH_BATCH - old.length)];
+  const picked = new Set(batch);
+  s.ghQueue = s.ghQueue.filter((x) => !picked.has(x));
+  return batch;
 }
 const laneOf = (it: Item) => (SHORT.has(it.cat) && srcOf(it.src)?.body === 'api' && !it.tries ? 'cf' : 'gh');
 
@@ -106,8 +121,8 @@ function trim(s: ImportState) {
   s.made = [...new Set(s.made)].slice(-500);
   const old = Date.now() - 3 * 86_400_000;
   s.recent = s.recent.filter((r) => r.at > old).slice(-200);
-  s.queue = s.queue.slice(0, 40);
-  s.ghQueue = s.ghQueue.slice(0, 150);
+  if (s.queue.length > 40) s.ghQueue.push(...s.queue.splice(40)); // too many for Cloudflare → GitHub does the rest
+  s.ghQueue = s.ghQueue.slice(-GH_KEEP); // queue order: the longest-waiting are dropped first
   s.log = s.log.slice(-60);
   for (const k of Object.keys(s.fails).slice(0, -200)) delete s.fails[k];
 }
@@ -273,7 +288,7 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
   const lists = SOURCES.filter((x) => !s.off.includes(x.id) && s.sources[x.id]?.ok === false).map((x) => x.id);
   if (s.gh || (!s.ghQueue.length && !lists.length)) return;
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
-  const items = s.ghQueue.splice(0, GH_BATCH).map(slim);
+  const items = takeBatch(s).map(slim);
   const nonce = crypto.randomUUID();
   s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}) };
   await saveState(env, s); // the code must be saved before GitHub can answer
@@ -286,7 +301,7 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
       // titles not in the repo yet (so the run can skip duplicates itself)
       known: [...s.recent.map((r) => ({ c: r.c, t: r.t })), ...pending.map((p) => ({ c: p.cat, t: p.title }))].slice(-150),
     });
-    s.ghLast = { at: new Date().toISOString(), ok: true, msg: `GitHub started on ${items.length} long post(s)`, next: Date.now() + GH_GAP };
+    s.ghLast = { at: new Date().toISOString(), ok: true, msg: `GitHub started on ${items.length} long post(s)`, next: Date.now() + (s.ghQueue.length >= GH_BUSY ? GH_GAP_BUSY : GH_GAP) };
     log(s, 'info', `GitHub is reading ${items.length} long post(s)…${lists.length ? ` + the lists of ${lists.join(', ')} (Cloudflare could not read them)` : ''}`);
   } catch (e) {
     s.ghQueue.unshift(...items);

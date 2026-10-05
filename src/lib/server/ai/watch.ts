@@ -16,7 +16,8 @@ export interface AiConfig {
   llm: LlmCfg;
   sources: Source[];
 }
-type SourceState = { baselined?: boolean; lastRun?: string; ok?: boolean; error?: string; found?: number; newFound?: number };
+// fails/next: a site that keeps failing (many govt sites block Cloudflare's servers) is tried less often
+type SourceState = { baselined?: boolean; lastRun?: string; ok?: boolean; error?: string; found?: number; newFound?: number; fails?: number; next?: number };
 export type LogItem = { at: string; type: 'draft' | 'error' | 'skip' | 'scan' | 'info'; msg: string; url?: string; path?: string };
 export interface AiState {
   seen: string[];
@@ -127,9 +128,13 @@ async function runInner(env: AiEnv, mode: 'cron' | 'manual', opts: { test?: bool
   let scanned = 0;
   for (const s of picked) {
     const ss = (st.sources[s.id] ??= {});
+    if (mode === 'cron' && ss.next && ss.next > Date.now()) continue; // resting after repeated failures
     ss.lastRun = new Date().toISOString();
     try {
-      const doc = await fetchDoc(s.url);
+      const doc = await fetchDoc(s.url, 25_000);
+      if (ss.fails) log(st, { type: 'info', msg: `${s.name}: reachable again` });
+      ss.fails = 0;
+      ss.next = 0;
       if (doc.kind !== 'html') throw new Error('Source must be a web page (not a PDF)');
       const cands = findNotices(extractLinks(doc.html, doc.url), doc.url, s.categories);
       const fresh = cands.filter((c) => !seen.has(c.url));
@@ -152,7 +157,11 @@ async function runInner(env: AiEnv, mode: 'cron' | 'manual', opts: { test?: bool
     } catch (e) {
       ss.ok = false;
       ss.error = (e as Error).message.slice(0, 160);
-      log(st, { type: 'error', msg: `${s.name}: could not read (${ss.error})`, url: s.url });
+      ss.fails = (ss.fails || 0) + 1;
+      // next try in 6 h, 12 h, then once a day — and only the first failure is logged as an error
+      ss.next = Date.now() + Math.min(24, 6 * 2 ** (ss.fails - 1)) * 3_600_000;
+      if (ss.fails === 1) log(st, { type: 'error', msg: `${s.name}: could not read (${ss.error}) — will keep trying, less often`, url: s.url });
+      else if (ss.fails === 3) log(st, { type: 'info', msg: `${s.name}: still not reachable from Cloudflare — now checked once a day. Many govt sites block foreign servers; use “Check all sites now” or pick another page of that site.`, url: s.url });
     }
   }
 

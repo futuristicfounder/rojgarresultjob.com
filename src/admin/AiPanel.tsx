@@ -12,7 +12,7 @@ type Cfg = {
   sources: Source[];
 };
 type Log = { at: string; type: 'draft' | 'error' | 'skip' | 'scan' | 'info'; msg: string; url?: string; path?: string };
-type State = { lastRun?: string; day: { date: string; drafts: number }; sources: Record<string, { lastRun?: string; ok?: boolean; error?: string; found?: number; newFound?: number; baselined?: boolean }>; log: Log[]; seenCount: number; retrying: number };
+type State = { lastRun?: string; day: { date: string; drafts: number }; sources: Record<string, { lastRun?: string; ok?: boolean; error?: string; found?: number; newFound?: number; baselined?: boolean; fails?: number }>; log: Log[]; seenCount: number; retrying: number };
 
 const PROVIDERS: Record<string, string> = {
   auto: '🤖 Auto (best free one available)',
@@ -170,8 +170,11 @@ export function AiPanel({ posts, onOpenDraft, onEdit }: { posts: FileRec[]; onOp
                 </div>
                 {h && (
                   <p class={`mt-2 text-xs ${h.ok ? 'text-success' : 'text-danger'}`}>
-                    {h.ok ? `✓ Working · ${h.found ?? 0} notices on page · checked ${ago(h.lastRun)}` : `✗ ${h.error || 'Not reachable'} · ${ago(h.lastRun)}`}
+                    {h.ok ? `✓ Working · ${h.found ?? 0} notices on page · checked ${ago(h.lastRun)}` : `✗ ${h.error || 'Not reachable'} · ${ago(h.lastRun)}${(h.fails ?? 0) >= 3 ? ' · now checked once a day' : ''}`}
                   </p>
+                )}
+                {h?.ok && !h.found && (
+                  <p class="mt-1 text-xs text-mute">0 notices found: this page probably builds its list with JavaScript (the robot only sees plain HTML). Try the site’s “What’s New”, “Notices” or RSS page instead.</p>
                 )}
               </div>
             );

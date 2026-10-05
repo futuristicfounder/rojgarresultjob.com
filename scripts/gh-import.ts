@@ -65,8 +65,10 @@ async function send(hook: string, body: unknown) {
       const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'rojgarresultjob-gh-import' }, body: JSON.stringify(body) });
       const j = (await r.json().catch(() => ({}))) as { error?: string; added?: number };
       if (r.ok) return j;
-      if (r.status === 403 || i >= 3) throw new Error(`hook answered ${r.status}: ${j.error || ''}`);
-    } catch (e) { if (i >= 3) throw e; }
+      const err = new Error(`hook answered ${r.status}: ${j.error || ''}`);
+      if (r.status === 403 || r.status === 400) (err as Error & { fatal?: boolean }).fatal = true; // retrying cannot help
+      throw err;
+    } catch (e) { if (i >= 3 || (e as Error & { fatal?: boolean }).fatal) throw e; }
     await new Promise((r) => setTimeout(r, 2000 * i));
   }
 }
@@ -92,14 +94,28 @@ async function onGitHub(p: Payload) {
   }
   let out: Awaited<ReturnType<typeof buildAll>>;
   try { out = await buildAll(items, known); }
-  catch (e) { await send(p.hook, { nonce: p.nonce, done: true, error: (e as Error).message }); throw e; }
+  catch (e) { await report(p, { done: true, error: (e as Error).message }); return; }
   let added = 0;
   for (let i = 0; i < out.posts.length; i += 3) {
-    const r = await send(p.hook, { nonce: p.nonce, posts: out.posts.slice(i, i + 3) });
-    added += r.added || 0;
+    const chunk = out.posts.slice(i, i + 3);
+    try { added += (await send(p.hook, { nonce: p.nonce, posts: chunk })).added || 0; }
+    catch (e) {
+      // the site did not take these → it queues them once more
+      warn(`could not hand over ${chunk.length} post(s): ${(e as Error).message}`);
+      out.results.push(...chunk.map((c) => ({ key: c.key, reason: 'could not hand over', retry: true })));
+    }
   }
-  await send(p.hook, { nonce: p.nonce, results: out.results, done: true, added, reasons: out.reasons });
+  await report(p, { results: out.results, done: true, added, reasons: out.reasons });
   console.log(`built ${out.posts.length}, accepted by the site ${added}; skipped:`, out.reasons);
+}
+
+/** GitHub annotation (yellow, not a failed run). */
+const warn = (msg: string) => console.log(`::warning::${msg.replace(/\s+/g, ' ')}`);
+
+/** Final report — if even that fails, the site notices on its own after 40 min and queues the items again. */
+async function report(p: Payload, body: Record<string, unknown>) {
+  try { await send(p.hook, { nonce: p.nonce, ...body }); }
+  catch (e) { warn(`could not send the final report: ${(e as Error).message}`); }
 }
 
 /** Newest list → items this site publishes (right category, current exam cycle). */
@@ -125,7 +141,14 @@ async function test() {
   const onlyCat = arg('cat');
   const outDir = arg('out');
   const year = new Date().getFullYear();
-  const { items: list, via } = await listNewest(src);
+  let got: Awaited<ReturnType<typeof listNewest>>;
+  try { got = await listNewest(src); }
+  catch (e) {
+    // e.g. a site that blocks GitHub's servers: real runs read it through the Worker relay, a test run cannot
+    warn(`${src.name}: list not readable from here (${(e as Error).message}). Real runs use the site's relay for this.`);
+    return;
+  }
+  const { items: list, via } = got;
   console.log(`${src.name}: ${list.length} newest (via ${via})`);
   const items: Item[] = [];
   for (const it of list) {
@@ -147,9 +170,14 @@ async function test() {
   }
 }
 
-if (process.env.GITHUB_EVENT_PATH && !arg('src')) {
-  const ev = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  await onGitHub(ev.client_payload as Payload);
-} else {
-  await test();
-}
+// Never ends as a failed (red) run: every problem is reported to the site's admin log or shown as a warning.
+try {
+  if (process.env.GITHUB_EVENT_PATH && !arg('src')) {
+    const ev = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+    const p = ev.client_payload as Payload;
+    try { await onGitHub(p); }
+    catch (e) { warn((e as Error).message); if (p?.nonce && p?.hook) await report(p, { done: true, error: (e as Error).message }); }
+  } else {
+    await test();
+  }
+} catch (e) { warn(`stopped: ${(e as Error).message}`); }
