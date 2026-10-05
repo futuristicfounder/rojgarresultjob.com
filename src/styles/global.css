@@ -156,6 +156,9 @@
 [data-theme="dark"] .tint-rose { --th: #301f23; --th-ink: #fda4af; }
 [data-theme="dark"] .tint-green { --th: #1a2d21; --th-ink: #86efac; }
 [data-theme="dark"] .tint-indigo { --th: #20223a; --th-ink: #a5b4fc; }
+/* Important Links block: pale maroon theme */
+.tint-maroon { --mr-head: #f6e4e6; --mr-ink: #6b1d2a; --mr: #8a2c3b; --mr-on: #ffffff; --mr-soft: #fbf0f1; --mr-line: #ecc9ce; }
+[data-theme="dark"] .tint-maroon { --mr-head: #2e1c1f; --mr-ink: #f2b8c0; --mr: #a8424f; --mr-on: #ffffff; --mr-soft: #241719; --mr-line: #4a2a30; }
 @utility box-head { @apply flex items-center gap-2 bg-box-head px-3.5 py-2.5 text-[15px] font-semibold text-on-box-head; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium; }
 @utility link-u {

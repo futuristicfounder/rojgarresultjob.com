@@ -16,13 +16,18 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
         <p class="leading-7 text-ink" set:html={fmt(b.body)} />
       </div>
     ) : (
-      <div class="card overflow-hidden">
-        {b.title && (
+      <div class:list={['card overflow-hidden', b.type === 'links' && 'tint-maroon !border-[var(--mr-line)]']}>
+        {b.title && (b.type === 'links' ? (
+          <h2 class="flex items-center gap-2 border-b border-[var(--mr-line)] bg-[var(--mr-head)] px-4 py-3 text-[17px] tracking-[-.02em] !text-[var(--mr-ink)]">
+            <span class="grid h-6 w-6 place-items-center rounded-md bg-[var(--mr)] font-mono text-[11px] text-[var(--mr-on)]">{bi + 1}</span>
+            {b.title}
+          </h2>
+        ) : (
           <h2 class="flex items-center gap-2 border-b border-hairline bg-primary-soft px-4 py-3 text-[17px] tracking-[-.02em] !text-primary-deep">
             <span class="grid h-6 w-6 place-items-center rounded-md bg-primary font-mono text-[11px] text-on-primary">{bi + 1}</span>
             {b.title}
           </h2>
-        )}
+        ))}
 
         {b.type === 'table' && (() => {
           const cols = Math.max(...b.rows.map((r) => r.length));
@@ -86,15 +91,15 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
         )}
 
         {b.type === 'links' && (
-          <div class="grid gap-2.5 p-4 sm:grid-cols-2 sm:p-5">
+          <div class="grid gap-2.5 bg-[var(--mr-soft)] p-4 sm:grid-cols-2 sm:p-5">
             {b.items.filter((i) => i.url.trim()).map((l, n) => (
               <a href={l.url} target={/^https?:/.test(l.url) ? '_blank' : undefined} rel="noopener"
                 data-anim="zoom" style={`--d:${n * 80}ms`}
                 class:list={[
                   'shine group flex min-h-12 items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5',
-                  l.style === 'primary' && 'bg-primary text-on-primary shadow-soft',
-                  l.style === 'pdf' && 'bg-accent text-on-accent',
-                  (l.style === 'secondary' || l.style === 'video') && 'border border-hairline bg-sunk text-ink hover:border-primary',
+                  l.style === 'primary' && 'bg-[var(--mr)] text-[var(--mr-on)] shadow-soft hover:brightness-110',
+                  l.style === 'pdf' && 'border border-[var(--mr)] bg-elevated text-[var(--mr-ink)]',
+                  (l.style === 'secondary' || l.style === 'video') && 'border border-[var(--mr-line)] bg-elevated text-[var(--mr-ink)] hover:border-[var(--mr)]',
                 ]}>
                 <span>{l.style === 'pdf' ? '📄 ' : l.style === 'video' ? '▶️ ' : ''}{l.label}</span>
                 <span class="transition-transform group-hover:translate-x-1"><Icon name={linkIcon[l.style] || 'link'} /></span>
