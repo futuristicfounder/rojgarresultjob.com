@@ -56,7 +56,7 @@ if (faqs.length)
 // 1:1 rule — JobPosting only on a single, still-open job page
 if (d.category === 'latest-jobs' && d.org && !expired) jsonld.push(jobPosting(post, site));
 ---
-<Base title={pageTitle} description={description} image={d.banner || undefined} noindex={expired} jsonld={jsonld}>
+<Base title={pageTitle} description={description} image={d.banner || `/card${url}.png`} noindex={expired} jsonld={jsonld}>
   <div class="wrap grid gap-6 pt-6 lg:grid-cols-[1fr_320px]">
     <div class="min-w-0 space-y-4">
       <Breadcrumbs items={[{ label: cat.label, href: `/${d.category}` }, { label: d.title }]} />

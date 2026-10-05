@@ -154,6 +154,9 @@ export function shareText(d: PostData, url: string, platform: Platform, cfg: Sha
 const GAP = '\n'; // blank line (missing facts are falsy and get dropped)
 const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
 
+/** Auto image card made at build time (src/pages/card) */
+export const cardUrl = (path: string) => `/card/${path.replace(/^posts\//, '').replace(/\.json$/, '')}.png`;
+
 /** Link that opens the app with the text filled in (null = app has no share link → copy & paste). */
 export function openLink(platform: Platform, text: string, url: string) {
   const e = encodeURIComponent;

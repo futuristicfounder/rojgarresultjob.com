@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { api, type FileRec } from './api';
 import { CATEGORIES } from '../lib/categories';
-import { PLATFORMS, catLabel, openLink, shareText, shareUrl, type Platform, type ShareCfg } from '../lib/share';
+import { PLATFORMS, cardUrl, catLabel, openLink, shareText, shareUrl, type Platform, type ShareCfg } from '../lib/share';
 import type { PostData } from '../lib/templates';
 import { Area, Btn, Card, Field, Ico, Input, Toggle, inputCls, today } from './ui';
 
@@ -154,6 +154,7 @@ function ShareCard({ f, cfg, done, tgReady, onShared }: { f: FileRec; cfg: Share
               </button>
             ))}
           </div>
+          <CardImage path={f.path} title={d.title} text={text} onShared={() => onShared(p)} />
           <Area rows={12} value={text} onValue={(v) => setEdits((e) => ({ ...e, [p]: v }))} class="font-mono !text-[13px]" />
           <div class="mt-3 flex flex-wrap items-center gap-2">
             <Btn kind="primary" onClick={copy}><Ico n="copy" /> Copy</Btn>
@@ -172,5 +173,31 @@ function ShareCard({ f, cfg, done, tgReady, onShared }: { f: FileRec; cfg: Share
         </div>
       )}
     </section>
+  );
+}
+
+// Auto image card: preview, download, or share image + text together (phones → WhatsApp channel etc.)
+function CardImage({ path, title, text, onShared }: { path: string; title: string; text: string; onShared: () => void }) {
+  const src = cardUrl(path);
+  const name = src.split('/').pop()!;
+  const [ok, setOk] = useState(true);
+  const shareImg = async () => {
+    try {
+      const blob = await fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject()));
+      const file = new File([blob], name, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text }); onShared(); }
+      else alert('This browser can’t share images directly. Use Download, then attach it in the app.');
+    } catch {}
+  };
+  if (!ok) return <p class="mb-3 rounded-lg bg-sunk p-3 text-xs text-mute">🖼️ Image card appears here after the site rebuilds (about 2 minutes after publishing).</p>;
+  return (
+    <div class="mb-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a href={src} target="_blank" rel="noopener" class="block overflow-hidden rounded-lg border border-hairline sm:w-72"><img src={src} alt={title} loading="lazy" width={1200} height={630} class="block h-auto w-full" onError={() => setOk(false)} /></a>
+      <div class="flex flex-wrap gap-2 sm:flex-col">
+        <a href={src} download={name} class="btn-ghost !h-9 !px-3"><Ico n="download" /> Download image</a>
+        {'canShare' in navigator && <Btn onClick={shareImg}><Ico n="share-2" /> Share image + text</Btn>}
+        <p class="text-[11px] text-mute sm:max-w-48">Also shows by itself as the link preview when the post link is shared.</p>
+      </div>
+    </div>
   );
 }
