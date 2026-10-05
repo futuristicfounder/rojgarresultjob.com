@@ -1,0 +1,60 @@
+// One source post → one post for this site (or the reason it was skipped).
+// Shared by the Cloudflare Worker (short posts) and GitHub Actions (long posts, scripts/gh-import.ts),
+// so both follow exactly the same rules.
+import { apiBody, postHtml, srcOf, type Listed } from './sources';
+import { articleOnly, parseFacts, type Parsed } from './parse';
+import { buildPost, sameItem, type Cat } from './build';
+
+export type Item = Listed & { cat: Cat; title2: string; tries?: number };
+export type Built = { slug: string; data: Record<string, unknown> };
+export type Outcome = { post: Built } | { reason: string; retry?: boolean; big?: boolean };
+
+/** "<source> <post id> <category>" — one source post can become one post per category (job → admit card → result). */
+export const keyOf = (i: { src: string; id: string; cat: Cat }) => `${i.src} ${i.id} ${i.cat}`;
+export const pathOf = (cat: Cat, slug: string) => `posts/${cat}/${slug}.json`;
+
+/** Same exam already in this list of titles (same category)? */
+export const isDup = (titles: { c: string; t: string }[], cat: Cat, title: string) => titles.some((x) => x.c === cat && sameItem(x.t, title));
+
+function build(facts: Parsed, item: Item): Outcome {
+  try {
+    const post = buildPost(facts, item.cat, item.title, item.modified);
+    return typeof post === 'string' ? { reason: post } : { post };
+  } catch (e) {
+    console.error('import build', item.url, (e as Error).message);
+    return { reason: 'page layout not recognised' };
+  }
+}
+
+async function fromHtml(html: string, item: Item): Promise<Outcome> {
+  let facts: Parsed;
+  try { facts = await parseFacts(html); }
+  catch (e) { console.error('import parse', item.url, (e as Error).message); return { reason: 'page layout not recognised' }; }
+  return build(facts, item);
+}
+
+/**
+ * Worker version: only the small API body is used. Anything else (site hides the body, body too big,
+ * site hiccup) comes back as `big` → handed to GitHub, which has no CPU limit.
+ */
+export async function processShort(item: Item, maxBytes: number): Promise<Outcome & { bytes?: number }> {
+  const src = srcOf(item.src);
+  if (!src) return { reason: 'unknown source' };
+  let html: string | null = null;
+  try { html = await apiBody(src, item); } catch { /* → GitHub reads the page */ }
+  if (!html || html.length > maxBytes) return { reason: 'needs GitHub', big: true, bytes: html?.length || 0 };
+  return { ...(await fromHtml(html, item)), bytes: html.length };
+}
+
+/** GitHub version: API body or the full web page, no size limit. */
+export async function processFull(item: Item): Promise<Outcome> {
+  const src = srcOf(item.src);
+  if (!src) return { reason: 'unknown source' };
+  let got: Awaited<ReturnType<typeof postHtml>>;
+  try { got = await postHtml(src, item); }
+  catch (e) {
+    const moved = /moved/.test((e as Error).message);
+    return { reason: moved ? 'source page moved' : 'source page did not open', retry: !moved };
+  }
+  return fromHtml(got.page ? articleOnly(got.html) : got.html, item);
+}

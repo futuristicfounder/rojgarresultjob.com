@@ -2,6 +2,7 @@
 // and touch a heartbeat file so the static site rebuilds (expired posts drop out of lists/sitemap).
 import { commitChanges, type Change, type GhEnv } from './github';
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
+import { rememberGone } from './importer';
 
 interface Env extends GhEnv, IndexEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; MEDIA_BASE?: string }
 type File = { path: string; data: any };
@@ -41,6 +42,8 @@ export async function runDailyCleanup(env: Env, origin = 'https://rojgarresultjo
     { path: 'site/heartbeat.json', data: { lastRun: new Date().toISOString(), purged: purge.length, mediaDeleted } },
   ];
   await commitChanges(env, changes, `chore: daily cleanup — removed ${purge.length} expired post(s)`);
+  // auto import must not re-create what cleanup removed
+  await rememberGone(env, purge.map((f) => f.path)).catch(() => undefined);
 
   // Google for Jobs: jobs that closed yesterday → recrawl (page is now "closed" + noindex, schema removed);
   // purged jobs → URL_DELETED (page now 404s)

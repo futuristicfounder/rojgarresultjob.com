@@ -58,8 +58,14 @@ function Shell({ onLogout }: { onLogout: () => void }) {
 
   const load = () => api.files().then((r) => { setBase(r.files); setBuiltAt(r.builtAt); }).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
+  const [tokWarn, setTokWarn] = useState<string | null>(null); // GitHub token about to expire
   // Check the GitHub connection up front so a broken token is visible before you click Publish
-  useEffect(() => { api.health().then((h) => setPubErr(h.github.ok ? null : h.github.error || 'GitHub connection failed')).catch(() => {}); }, []);
+  const checkHealth = () => api.health().then((h) => {
+    setPubErr(h.github.ok ? null : h.github.error || 'GitHub connection failed');
+    const d = h.github.daysLeft;
+    setTokWarn(h.github.ok && d !== undefined && d <= 14 ? `GitHub token expires in ${Math.max(0, d)} day(s). Make a new one (repo rojgarresultjob.com, Contents: Read and write) and save it with: npx wrangler secret put GITHUB_TOKEN — otherwise Publish and auto import stop on that day.` : null);
+  });
+  useEffect(() => { checkHealth().catch(() => {}); }, []);
   useEffect(() => { try { localStorage.setItem(PENDING, JSON.stringify(pending)); } catch {} }, [pending]);
 
   const files = useMemo(() => (base ? applyChanges(base, Object.values(pending)) : []), [base, pending]);
@@ -161,7 +167,12 @@ function Shell({ onLogout }: { onLogout: () => void }) {
         {pubErr && (
           <div role="alert" class="flex items-start gap-2 border-b border-red-500/40 bg-red-500/10 px-4 py-2.5 text-sm text-ink">
             <span>⚠️</span><span class="mr-auto"><b>Publishing problem:</b> {pubErr}</span>
-            <button type="button" class="text-xs text-mute underline" onClick={() => api.health().then((h) => setPubErr(h.github.ok ? null : h.github.error || 'GitHub connection failed')).catch((e) => setPubErr(e.message))}>check again</button>
+            <button type="button" class="text-xs text-mute underline" onClick={() => checkHealth().catch((e) => setPubErr(e.message))}>check again</button>
+          </div>
+        )}
+        {!pubErr && tokWarn && (
+          <div role="status" class="flex items-start gap-2 border-b border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-ink">
+            <span>⏳</span><span><b>Heads-up:</b> {tokWarn}</span>
           </div>
         )}
 

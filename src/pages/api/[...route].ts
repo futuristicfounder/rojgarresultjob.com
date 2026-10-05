@@ -7,7 +7,7 @@ import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
 import { sendTelegram, validChat } from '../../lib/server/telegram';
-import { getImportState, runImport, setImportEnabled } from '../../lib/server/importer';
+import { importHook, importStatus, rememberGone, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
 import { getConfig, getState, runWatch, saveConfig } from '../../lib/server/ai/watch';
 import { draftFromUrl } from '../../lib/server/ai/draft';
 import { availableProviders, type AiBinding } from '../../lib/server/ai/llm';
@@ -70,6 +70,14 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
     return json({ ok: true }, 200, { 'set-cookie': await createSession(env.SESSION_SECRET) });
   }
 
+  // GitHub Actions sends finished long posts back here (checked with the one-time code of its run, no login)
+  if (route === 'import/hook' && method === 'POST') {
+    if (Number(request.headers.get('content-length') || 0) > 1_000_000) return json({ error: 'Too big' }, 413);
+    const b = (await request.json().catch(() => null)) as HookBody | null;
+    const r = await importHook(env, b as HookBody).catch((e) => ({ status: 500, error: (e as Error).message }));
+    return json(r, r.status);
+  }
+
   /* ---------- admin only ---------- */
   if (!(await isAuthed(request, env.SESSION_SECRET))) return json({ error: 'Login expired. Please log in again — your unpublished changes are kept.' }, 401);
 
@@ -95,6 +103,8 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         if (!Array.isArray(changes) || !changes.length) return json({ error: 'No changes' }, 400);
         const r = await commitChanges(env, changes, message || `content: update ${changes.length} file(s) via admin`);
         console.log('publish ok', r.sha, changes.length);
+        // deleted posts are never brought back by auto import
+        await rememberGone(env, changes.filter((c) => c.delete).map((c) => c.path)).catch((e) => console.error('remember deleted', e.message));
         // Google for Jobs: new/edited job → URL_UPDATED, deleted/unpublished → URL_DELETED
         const indexed = await notifyGoogle(env, changes.flatMap((c) => {
           const u = jobUrl(c.path, url.origin);
@@ -160,16 +170,24 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         return json({ ok: true });
       }
 
-      /* ---------- auto import (rojgarresult.com facts → new posts) ---------- */
-      case 'GET import': {
-        const { seen, pending, ...s } = await getImportState(env);
-        return json({ ...s, seenCount: seen.length, pending: pending.map((p) => p.title) });
-      }
+      /* ---------- auto import (other job sites' facts → new posts) ---------- */
+      case 'GET import':
+        return json(await importStatus(env));
       case 'POST import/run':
         return json(await runImport(env, 'manual'));
       case 'POST import/enabled': {
         const { enabled } = (await request.json()) as { enabled?: boolean };
         await setImportEnabled(env, !!enabled);
+        return json({ ok: true });
+      }
+      case 'POST import/gap': {
+        const { min } = (await request.json()) as { min?: number };
+        await setPublishGap(env, Number(min));
+        return json({ ok: true });
+      }
+      case 'POST import/source': {
+        const { id, enabled } = (await request.json()) as { id?: string; enabled?: boolean };
+        await setSourceEnabled(env, String(id || ''), !!enabled);
         return json({ ok: true });
       }
 

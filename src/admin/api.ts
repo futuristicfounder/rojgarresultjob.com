@@ -50,7 +50,7 @@ export const api = {
     return r;
   },
 
-  health: (): Promise<{ github: { ok: boolean; error?: string } }> => (DEV ? Promise.resolve({ github: { ok: true } }) : req('/api/health')),
+  health: (): Promise<{ github: { ok: boolean; error?: string; daysLeft?: number } }> => (DEV ? Promise.resolve({ github: { ok: true } }) : req('/api/health')),
   status: () => (DEV ? Promise.resolve({ state: 'dev' }) : req('/api/status')),
 
   async upload(file: File): Promise<{ url: string; key: string }> {
@@ -65,6 +65,8 @@ export const api = {
   importState: () => req('/api/import'),
   importRun: () => post('/api/import/run', {}),
   importEnabled: (enabled: boolean) => post('/api/import/enabled', { enabled }),
+  importSource: (id: string, enabled: boolean) => post('/api/import/source', { id, enabled }),
+  importGap: (min: number) => post('/api/import/gap', { min }),
   ai: () => req('/api/ai'),
   aiConfig: (cfg: unknown) => post('/api/ai/config', cfg),
   aiRun: (test: boolean) => post('/api/ai/run', { test }),

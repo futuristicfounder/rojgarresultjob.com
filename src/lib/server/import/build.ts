@@ -1,0 +1,371 @@
+// Facts → a post for this site. Only facts are kept (dates, fees, age, vacancy, official links); every
+// sentence is written here, source wording / branding / links are dropped.
+// Also decides which category a source title belongs to, and whether two titles are the same exam.
+import type { Parsed } from './parse';
+
+export type Cat = 'latest-jobs' | 'admit-card' | 'result' | 'answer-key' | 'syllabus';
+
+/** Today in India (the site's audience) as YYYY-MM-DD. */
+export const todayIst = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+
+/* ---------------- titles ---------------- */
+const STATUS_TAIL = /\s*[–—-]+\s*(out|released|start(ed)?|live|link active|declared|new|update[ds]?|available|active|soon|today|last date (today|extended|tomorrow)|date extended|re-?open(ed)?)\s*$/i;
+export const mainTitle = (t: string) => t.split(/\s+\|\s+|\s+\|\|\s+/)[0].trim();
+
+// Not jobs: welfare schemes, scholarships, admissions, private/fair listings, census …
+const NOT_JOB = /\byoj[a]?na\b|\byojna\b|\bscheme\b|scholarship|rojgar\s*mela|job\s*fair|private\s*job|janganana|census|ration\s*card|pension|ayushman|e-?shram|kisan|\bloan\b|voter\s*(id|list)|aadha+r|pan\s*card|current\s*affairs/i;
+// fine as results/admit cards (NEET, CUET …) but not "Latest Jobs"
+const NOT_RECRUIT = /admission|entrance|counsel+ing|\bb\.?\s?ed\b|d\.?\s?el\.?\s?ed|polytechnic|olympiad|certificate/i;
+
+const RULES: [Cat, RegExp][] = [
+  ['syllabus', /syllabus|exam\s*pattern/i],
+  ['answer-key', /answer\s*key|response\s*sheet/i],
+  ['admit-card', /admit\s*card|hall\s*ticket|call\s*letter|exam\s*city|city\s*(slip|intimation|details)|exam\s*date|exam\s*schedule/i],
+  ['result', /\bresults?\b|score\s*card|scorecard|merit\s*list|\bmarks\b|cut\s*-?\s*off|final\s*selection|selection\s*list/i],
+  ['latest-jobs', /online\s*form|offline\s*form|recruitment|vacanc|apply\s*online|\bbharti\b|apprentice|notification|registration|\bposts?\b/i],
+];
+
+// "High Court Jobs 2026 Check Today …", "Bank Jobs in UP" = their round-up pages, not one recruitment
+const ROUNDUP = /\bjobs\b/i;
+
+/**
+ * SEO-heavy source titles → the plain item name, e.g.
+ *   "SSC CHSL 10+2 Recruitment 2026 Out – Apply Online 2536 Posts" → "SSC CHSL 10+2 Recruitment 2026 for 2536 Posts"
+ *   "CGSSB Assistant Teacher Admit Card 2026 [Out] Exam Date, Hall Ticket Download" → "CGSSB Assistant Teacher Admit Card 2026 Exam Date"
+ *   "Kendrapara UCB Recruitment 2026 - Apply Online for 14 Manager and Assistant Manager Posts" → "… Recruitment 2026 for 14 Posts"
+ */
+// never category words (admit / card / result / key / date / syllabus …): those decide the category
+const JUNK = new Set('out download check now link links direct schedule detail details merit list pdf apply online offline notification released today new here soon live eligibility process salary full info started start exam and with at'.split(' '));
+export function tidyTitle(raw: string) {
+  let t = raw.replace(/\[\s*(\d[\d,]*)\+?\s*posts?\s*\]/i, ' for $1 Posts').replace(/\[[^\]]*\]|\((out|new|live|active|released)\)/gi, ' ').replace(/\s+/g, ' ').trim();
+  const cut = t.search(/\s+[–—-]\s+|\s*[:|,]\s+|\s+@\s*/);
+  const head = cut > 10 ? t.slice(0, cut) : t;
+  const tail = cut > 10 ? t.slice(cut) : '';
+  t = head;
+  const NOISE = /\s+(out|now|check|download|apply|online|offline|link|direct|today|new|released|notification|here|soon|live)$/i;
+  for (let i = 0; i < 6 && NOISE.test(t); i++) t = t.replace(NOISE, '').trim();
+  // "… Result 2026 Download Merit List PDF" → "… Result 2026": words after the last year that only add SEO noise
+  const y = t.match(/^(.*\b20\d\d\b)(.*)$/);
+  if (y && y[2].trim()) {
+    const posts = (y[2].match(/\bfor\s+[\d,]+\s+posts?\b/i) || [''])[0];
+    const words = y[2].replace(posts, ' ').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (words.every((w) => JUNK.has(w))) t = `${y[1]}${posts ? ' ' + posts : ''}`;
+  }
+  const n = (tail.match(/(\d[\d,]*)\+?\s+(?:[a-z.&,]+\s+){0,10}?(?:posts?|vacanc\w*)\b/i) || [])[1];
+  if (n && !/\bfor\s+[\d,]+\s+posts?/i.test(t)) t += ` for ${n} Posts`;
+  return t;
+}
+
+/** Category of a source title, or null when it is not something this site publishes. */
+export function classify(title: string): Cat | null {
+  const t = mainTitle(title);
+  if (t.length < 12 || NOT_JOB.test(t)) return null;
+  for (const [cat, re] of RULES) {
+    if (!re.test(t)) continue;
+    if (cat === 'latest-jobs' && (NOT_RECRUIT.test(t) || ROUNDUP.test(t))) return null;
+    return cat;
+  }
+  return null;
+}
+
+const TITLE_WORD: Record<Cat, string> = { 'latest-jobs': 'Online Form', 'admit-card': 'Admit Card', result: 'Result', 'answer-key': 'Answer Key', syllabus: 'Syllabus' };
+const HAS: Record<Cat, RegExp> = { 'latest-jobs': /form|recruitment|vacanc|apply|bharti/i, 'admit-card': /admit|city|hall|exam date|schedule/i, result: /result|score|merit|marks/i, 'answer-key': /answer key|response/i, syllabus: /syllabus|pattern/i };
+export function cleanTitle(t: string, cat: Cat) {
+  let s = clean(mainTitle(t));
+  for (let i = 0; i < 3 && STATUS_TAIL.test(s); i++) s = s.replace(STATUS_TAIL, '').trim();
+  s = s.replace(/\s+(released|out)$/i, '').replace(/\(\s*([\d,]+)\s*posts?\s*\)/i, 'for $1 Posts').replace(/\s{2,}/g, ' ').trim();
+  if (!HAS[cat].test(s)) s = /\b20\d\d\b/.test(s) ? s.replace(/\s*\b(20\d\d)\b/, ` ${TITLE_WORD[cat]} $1`) : `${s} ${TITLE_WORD[cat]}`;
+  return s;
+}
+export const slugify = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, '');
+export const slugOf = (title: string) => slugify(title.replace(/\s+for\s+[\d,]+\s+posts?/i, ''));
+
+/* ---------------- same exam? (so three sources never make three posts) ---------------- */
+const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16', xvii: '17', xviii: '18', xix: '19', xx: '20' };
+const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam'.split(' '));
+// words that make it a DIFFERENT update of the same exam (Tier 1 vs Tier 2, Final vs Pre, Exam City vs Admit Card …)
+const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule 1 2 3 4 5'.split(' '));
+// one title is compared with hundreds of others → its word set is made once (Worker CPU limit)
+const TOK = new Map<string, Set<string>>();
+function tokens(title: string) {
+  let out = TOK.get(title);
+  if (out) return out;
+  if (TOK.size > 3000) TOK.clear();
+  TOK.set(title, (out = new Set<string>()));
+  const t = mainTitle(title).toLowerCase()
+    .replace(/\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
+    .replace(/\bre-?\s?open(ed)?\b/g, ' '); // a re-opened form is the same post
+  for (let w of t.replace(/[^a-z0-9]+/g, ' ').split(' ')) {
+    if (!w) continue;
+    w = ROMAN[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
+    if (/^\d{3,}$/.test(w) && !/^20\d\d$/.test(w)) continue; // post counts differ between sites
+    if (!FILLER.has(w)) out.add(w);
+  }
+  return out;
+}
+/** True when two titles (same category) are the same item, written differently by different sites. */
+export function sameItem(a: string, b: string) {
+  const x = tokens(a), y = tokens(b);
+  if (x.size < 2 || y.size < 2) return false;
+  let common = 0;
+  for (const w of x) if (y.has(w)) common++;
+  const contained = common === Math.min(x.size, y.size); // one title holds every word of the other
+  if (!contained && common / (x.size + y.size - common) < 0.7) return false; // most pairs end here (cheap)
+  for (const w of x) if (!y.has(w) && STAGE.has(w)) return false;
+  for (const w of y) if (!x.has(w) && STAGE.has(w)) return false;
+  const yearsX = [...x].filter((w) => /^20\d\d$/.test(w)), yearsY = [...y].filter((w) => /^20\d\d$/.test(w));
+  if (yearsX.length && yearsY.length && !yearsX.some((w) => yearsY.includes(w))) return false; // different exam cycle
+  return true;
+}
+
+/* ---------------- facts → our blocks ---------------- */
+export const clean = (s: string) =>
+  (s || '')
+    .replace(/ /g, ' ')
+    .replace(/\bRs\.?\s*(?=\d)/gi, '₹')
+    .replace(/₹\s+/g, '₹')
+    .replace(/(kindly\s+)?read\s+(the\s+)?(full\s+)?notification(\s+before\s+apply)?\.?|more details read the notification\.?/gi, 'As per notification')
+    .replace(/^[^\n]{0,120}(is|are) (available|given|mentioned) in the (official )?notification\.?$/gim, 'As per notification')
+    .replace(/^(\d[\d,]*)\s*posts?\.?$/i, '$1 Posts')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\s*\n\s*/g, '\n')
+    .replace(/\.$/, '')
+    .trim();
+// anything that names a source site, or is a call-to-action of theirs
+const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarkari\s*exam|sarkariexam|free\s*job\s*alert|freejobalert|\.com\.cm|click here|watch video|join (our|us)|telegram|whatsapp|youtube|android app/i;
+const bad = (s: string) => BRAND.test(s);
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+/** Last calendar date found in a text → YYYY-MM-DD (or ''). */
+export function lastDate(s: string) {
+  s = (s || '').toLowerCase();
+  const found: number[][] = [];
+  for (const m of s.matchAll(/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d)/g)) found.push([+m[3], +m[2], +m[1]]);
+  for (const m of s.matchAll(/(\d{1,2})(?:\s*(?:-|to|–|&|and)\s*(\d{1,2}))?\s*(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s*(20\d\d)/g)) {
+    const mo = MONTHS.indexOf(m[3]);
+    if (mo >= 0) found.push([+m[4], mo + 1, +(m[2] || m[1])]);
+  }
+  const ok = found.filter(([, mo, d]) => mo >= 1 && mo <= 12 && d >= 1 && d <= 31);
+  if (!ok.length) return '';
+  const [y, mo, d] = ok.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).at(-1)!;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+const dmy = (iso: string) => (iso ? iso.split('-').reverse().join('/') : '');
+
+type T = Parsed['tables'][number];
+type Row = [string, string];
+const kv = (t: T) => t.rows.filter((r) => r.length === 2 && r[0] && r[1] && !bad(r[0] + r[1])).map(([k, v]) => [clean(k), clean(v)] as Row).filter(([k, v]) => k && v);
+const findT = (p: Parsed, re: RegExp, notRe?: RegExp) => p.tables.find((t) => re.test(t.head) && !(notRe && notRe.test(t.head)) && kv(t).length);
+
+const OVERVIEW: [RegExp, string][] = [
+  [/^organi[sz]ation|^department|^board|^recruitment board|^conducting body/i, 'Organization'],
+  [/^post name|^exam name|^name of post/i, 'Post Name'],
+  [/advt|advertisement/i, 'Advt. No.'],
+  [/total (vacancy|post)/i, 'Total Vacancy'],
+  [/salary|pay scale/i, 'Pay Scale'],
+  [/application mode|apply mode/i, 'Application Mode'],
+  [/location/i, 'Job Location'],
+  [/official website/i, 'Official Website'],
+];
+const DATES: [RegExp, string][] = [
+  [/(start|begin)/i, 'Application Begin'],
+  [/^(?!.*(start|begin|commence)).*fee/i, 'Last Date Pay Exam Fee'],
+  [/correction/i, 'Correction Window'],
+  [/(last|close).*(apply|registration|online|form)|(registration|application|apply)\b.*\b(end|closing|close)\b|^last date$|apply online last|online apply last/i, 'Last Date for Apply Online'],
+  [/admit/i, 'Admit Card Available'],
+  [/city/i, 'Exam City Slip'],
+  [/answer key/i, 'Answer Key'],
+  [/result/i, 'Result Declared'],
+  [/exam date/i, 'Exam Date'],
+];
+const AGE: [RegExp, string][] = [
+  [/as on/i, 'Age as on'],
+  [/min/i, 'Minimum Age'],
+  [/max/i, 'Maximum Age'],
+  [/relax/i, 'Age Relaxation'],
+];
+function relabel(rows: Row[], map: [RegExp, string][], keepOthers = true) {
+  const used = new Set<string>();
+  const out: Row[] = [];
+  for (const [k, v] of rows) {
+    const hit = map.find(([re, lbl]) => re.test(k) && !used.has(lbl));
+    if (hit) { used.add(hit[1]); out.push([hit[1], v]); }
+    else if (keepOthers) out.push([k.replace(/[:：]\s*$/, ''), v]);
+  }
+  return out;
+}
+
+const SKIP_LINK = /rojgarresult|sarkari|freejobalert|jobalert|testbook|adda247|youtube|youtu\.be|facebook|instagram|t\.me|telegram|whatsapp|twitter|x\.com|play\.google|apps\.apple|itunes|jobjhalak|generatepress|vdo\.ai|google\.com\/(?!forms)|\.com\.cm/i;
+const WANT: Record<Cat, RegExp> = {
+  'latest-jobs': /apply|registration|notification|notice|syllabus|official|correction|form|advertisement|advt/i,
+  'admit-card': /admit|city|hall|call letter|exam date|schedule|notice|notification|official/i,
+  result: /result|score|merit|cut|marks|final|notice|official/i,
+  'answer-key': /answer|objection|response|key|notice|official/i,
+  syllabus: /syllabus|pattern|notification|previous|paper|official/i,
+};
+function officialLinks(p: Parsed, cat: Cat) {
+  const seen = new Set<string>();
+  const out: { label: string; url: string; style: string }[] = [];
+  for (const l of p.links) {
+    if (!/^https?:\/\//i.test(l.url) || SKIP_LINK.test(l.url) || seen.has(l.url)) continue;
+    const label = clean(l.label).replace(/\s*[–-]\s*form kaise bhare/i, '').replace(/\n/g, ' ').replace(/\s*[:：]\s*$/, '').slice(0, 80);
+    if (!label || bad(label) || !WANT[cat].test(label) || /video/i.test(label)) continue;
+    seen.add(l.url);
+    const style = /official website/i.test(label) ? 'secondary' : /notification|notice|pdf|syllabus/i.test(label) || /\.pdf(\?|$)/i.test(l.url) ? 'pdf' : 'primary';
+    out.push({ label, url: l.url, style });
+  }
+  return [...out.filter((l) => l.style !== 'secondary'), ...out.filter((l) => l.style === 'secondary')].slice(0, 8);
+}
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const ORG = /board|commission|department|bank|railway|university|council|authority|corporation|ministry|service|police|army|navy|air force|institute|agency|committee|limited|\bltd\b|directorate|court|society|organi[sz]ation|vidyalaya|sangathan|office|nigam|mandal|parishad|aayog|bureau/i;
+
+function tagsOf(title: string) {
+  const KNOWN = ['ssc', 'rrb', 'railway', 'ibps', 'sbi', 'upsc', 'uppsc', 'upsssc', 'bpsc', 'rpsc', 'mppsc', 'hpsc', 'dsssb', 'ctet', 'army', 'navy', 'air force', 'police', 'bank', 'teacher', 'aiims', 'isro', 'drdo', 'nta', 'cgl', 'chsl', 'mts', 'gd', 'ntpc', 'je', 'po', 'clerk', 'apprentice', 'bihar', 'up', 'rajasthan', 'mp', 'haryana', 'delhi', 'jharkhand', 'uttarakhand', 'cg'];
+  const words = ' ' + title.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
+  return KNOWN.filter((k) => words.includes(` ${k} `)).slice(0, 5);
+}
+
+/** Returns the post, or a string = why it was skipped. */
+export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: string): { slug: string; data: Record<string, unknown> } | string {
+  const TODAY = todayIst();
+  const title = cleanTitle(sourceTitle, cat);
+  const ovT = p.tables.find((t) => /overview|short detail/i.test(t.head) && kv(t).length) || p.tables.find((t) => kv(t).some(([k]) => /organi[sz]ation/i.test(k)));
+  const ov = ovT ? relabel(kv(ovT).filter(([k]) => !/^last date/i.test(k)), OVERVIEW, false) : [];
+  const get = (rows: Row[], l: string) => (rows.find(([k]) => k === l) || [])[1] || '';
+  const dateT = findT(p, /important date/i);
+  const dates = dateT ? relabel(kv(dateT), DATES) : [];
+  const feeT = findT(p, /fee/i, /exam fee date/i);
+  const fees = feeT ? kv(feeT).filter(([k]) => !/payment mode|pay the|through/i.test(k)) : [];
+  const ageT = findT(p, /age limit|age limits/i);
+  const ages = ageT ? relabel(kv(ageT), AGE) : [];
+  const asOn = ageT?.head.match(/as\s+on\s*:?\s*([0-9][^|]{5,30}?\d{4})/i)?.[1];
+  if (asOn && !ages.some(([k]) => k === 'Age as on')) ages.unshift(['Age as on', asOn.trim()]);
+  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib/i.test(h)) || '').replace(/\n/g, ' ');
+  const links = officialLinks(p, cat);
+  const site = get(ov, 'Official Website') || links.find((l) => /official website/i.test(l.label))?.url || '';
+  const siteHost = host(site.startsWith('http') ? site : 'https://' + site);
+  let vacancy = get(ov, 'Total Vacancy').replace(/\bpost\b/i, 'Posts');
+  if (!vacancy) { const m = title.match(/(\d[\d,]*)\s*posts?/i); if (m) vacancy = `${m[1]} Posts`; }
+  if (!links.length && siteHost && !SKIP_LINK.test(siteHost) && cat !== 'latest-jobs') links.push({ label: 'Official Website', url: `https://${siteHost}`, style: 'secondary' });
+  if (!links.length) return 'no official link';
+
+  const ovLast = ovT ? (kv(ovT).find(([k]) => /^last date/i.test(k)) || [])[1] || '' : '';
+  // re-opened / extended forms: the newest of those dates counts
+  const reopen = dates.filter(([k]) => /re-?\s?open|extend/i.test(k)).map(([, v]) => lastDate(v)).filter(Boolean);
+  const lastApply = [lastDate(get(dates, 'Last Date for Apply Online') || ovLast), ...reopen].sort().at(-1) || '';
+  const examDate = lastDate(get(dates, 'Exam Date'));
+  const blocks: Record<string, unknown>[] = [];
+  const orgB = org ? `**${org}**` : 'The board';
+  const name = title.replace(/\s+(online form|offline form|admit card|exam city|exam date|result|answer key|syllabus|recruitment).*$/i, '').trim() || title;
+
+  let keyDate = '';
+  let expiryDate = '';
+  let short = '';
+  if (cat === 'latest-jobs') {
+    if (!lastApply || lastApply < TODAY) return 'form closed / no last date';
+    keyDate = expiryDate = lastApply;
+    short = `${orgB} has invited online applications for **${name}**${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
+  } else if (cat === 'admit-card') {
+    if (examDate && examDate < TODAY) return 'exam over';
+    keyDate = expiryDate = examDate;
+    short = `${orgB} has issued the admit card / exam details for **${name}**.${examDate ? ` Exam date: ==${dmy(examDate)}==.` : ''} Download it from the official link below and carry a valid photo ID to the centre.`;
+  } else if (cat === 'result') {
+    short = `${orgB} has declared the **${name}** result. Candidates can check it with their roll number / registration details using the official link below.`;
+  } else if (cat === 'answer-key') {
+    const obj = lastDate((dates.find(([k]) => /objection|challenge/i.test(k)) || [])[1] || '');
+    if (obj && obj >= TODAY) keyDate = expiryDate = obj;
+    short = `${orgB} has published the **${name}** answer key. Match your responses and calculate your expected score.${obj && obj >= TODAY ? ` Objections can be raised till ==${dmy(obj)}==.` : ''}`;
+  } else {
+    short = `Latest **${name}** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.`;
+  }
+  blocks.push({ type: 'notice', title: { 'latest-jobs': 'Short Information', 'admit-card': 'Admit Card Status', result: 'Result Status', 'answer-key': 'Answer Key Status', syllabus: 'About This Syllabus' }[cat], body: short });
+
+  if (ov.length) {
+    const rows = ov.filter(([k]) => k !== 'Official Website');
+    if (siteHost && !SKIP_LINK.test(siteHost)) rows.push(['Official Website', siteHost]);
+    blocks.push({ type: 'table', title: 'Overview', rows });
+  }
+  if (dates.length) blocks.push({ type: 'table', title: 'Important Dates', rows: dates.map(([k, v]) => [k, k === 'Last Date for Apply Online' && cat === 'latest-jobs' ? `!!${v}!!` : v]) });
+  if (cat === 'latest-jobs') {
+    if (fees.length) blocks.push({ type: 'table', title: 'Application Fee', rows: fees });
+    if (ages.length) blocks.push({ type: 'table', title: 'Age Limit', rows: ages });
+  }
+  // multi-column fact tables (vacancy/eligibility, cut-off, exam pattern …)
+  for (const t of p.tables) {
+    const multi = t.rows.filter((r) => r.length >= 3 || (r.length === 2 && /eligib|qualif/i.test(t.head)));
+    if (multi.length < 2 && !/vacanc|eligib/i.test(t.head)) continue;
+    if (t.rows.some((r) => r.some(bad)) || t === ovT || t === dateT || t === feeT || t === ageT) continue;
+    const h = t.head;
+    let title2 = '';
+    if (cat === 'latest-jobs' && /vacanc|eligib|post detail/i.test(h) && !/category|wise/i.test(h)) title2 = 'Vacancy Details & Eligibility';
+    else if (cat === 'latest-jobs' && /category|wise|state|zone|bank|district/i.test(h)) title2 = 'Category-wise Vacancy';
+    else if ((cat === 'result' || cat === 'answer-key') && /cut\s*-?\s*off/i.test(h)) title2 = 'Cut-off Marks';
+    else if (cat === 'syllabus' && /pattern|scheme/i.test(h)) title2 = 'Exam Pattern';
+    else if (cat === 'syllabus' && /syllabus/i.test(h)) title2 = 'Subject-wise Syllabus';
+    if (!title2 || blocks.some((b) => b.title === title2)) continue;
+    const rows = t.rows.filter((r) => r.some((c) => c)).map((r) => r.map(clean)).slice(0, 60);
+    if (rows.length < 2) continue;
+    const width = Math.max(...rows.map((r) => r.length));
+    if (width < 2 || width > 12) continue;
+    const pad = (r: string[]) => [...r, ...Array(width - r.length).fill('')];
+    const isNum = (c: string) => /^\d[\d,]*$/.test(c || '');
+    // first row = column titles only when it reads like titles (short, no plain numbers)
+    const titled = rows[0].every((c) => c.length < 40 && !isNum(c));
+    const body = titled ? rows.slice(1) : rows;
+    const counts = width === 2 && body.filter((r) => isNum(r[1])).length * 2 >= body.length; // "Post | 8"
+    const fixed = title2 !== 'Vacancy Details & Eligibility' ? null
+      : width === 3 ? ['#Post Name', '#Total Post', '#Eligibility']
+      : width === 2 ? (counts ? ['#Post Name', '#Total Post'] : ['#Post Name', '#Eligibility'])
+      : null;
+    const head = fixed || pad(rows[0]).map((c) => '#' + c.replace(/^#/, ''));
+    blocks.push({ type: 'table', title: title2, rows: [head, ...(fixed || titled ? body : rows.slice(1)).map(pad)] });
+  }
+
+  const where = siteHost && !SKIP_LINK.test(siteHost) ? `the official website (${siteHost})` : 'the official website';
+  const steps = {
+    'latest-jobs': [`Read the full notification and confirm you meet the age and qualification rules.`, `Open ${where} or use the Apply Online button below.`, `Register with your mobile number and email, then fill in the application form.`, `Upload photo, signature and documents in the required size.`, `Pay the application fee (if any) and submit the form.`, `Download and keep a printout of the final submitted form.`],
+    'admit-card': [`Open ${where} or the Download Admit Card button below.`, `Enter your Registration / Roll Number and Date of Birth or password.`, `Check your name, photo, exam centre and timing carefully.`, `Download and take a clear colour printout.`],
+    result: [`Open ${where} or the Check Result button below.`, `Enter your Roll Number / Registration Number and Date of Birth.`, `Submit and check your status, marks and qualifying details.`, `Download the result / score card and keep it for document verification.`],
+    'answer-key': [`Open ${where} or the Download Answer Key button below.`, `Log in with your registration details to view your response sheet.`, `Match each answer with the official key and count correct and wrong answers.`, `Raise an objection online within the given time if you find a mistake.`],
+    syllabus: [`Download the official syllabus PDF from the link below.`, `Note down the exam pattern: number of questions, marks and time.`, `Make a subject-wise study plan and practise previous year papers.`],
+  }[cat];
+  blocks.push({ type: 'steps', title: { 'latest-jobs': 'How to Apply', 'admit-card': 'How to Download Admit Card', result: 'How to Check Result', 'answer-key': 'How to Check Answer Key', syllabus: 'How to Prepare' }[cat], items: steps });
+  if (cat === 'admit-card') blocks.push({ type: 'list', title: 'Documents to Carry', items: ['Printed admit card (colour print preferred)', 'Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence', 'Two recent passport-size photographs (same as uploaded)'] });
+  blocks.push({ type: 'links', title: 'Important Links', items: links });
+
+  const faqs: { q: string; a: string }[] = [];
+  if (cat === 'latest-jobs') {
+    faqs.push({ q: `What is the last date to apply for ${name}?`, a: `The last date to apply online is **${dmy(lastApply)}**.` });
+    if (vacancy) faqs.push({ q: `How many vacancies are there in ${name}?`, a: `There are **${vacancy}** in total.` });
+    const gen = fees.find(([k]) => /gen|ur|obc/i.test(k));
+    if (gen) faqs.push({ q: `What is the application fee?`, a: `${gen[0]}: **${gen[1]}**. See the fee table above for other categories.` });
+    const mn = get(ages, 'Minimum Age'), mx = get(ages, 'Maximum Age');
+    if (mn || mx) faqs.push({ q: `What is the age limit?`, a: `${mn ? `Minimum **${mn}**` : ''}${mn && mx ? ', ' : ''}${mx ? `maximum **${mx}**` : ''}${get(ages, 'Age as on') ? ` as on ${get(ages, 'Age as on')}` : ''}. Age relaxation applies as per rules.` });
+  } else if (cat === 'admit-card') {
+    if (examDate) faqs.push({ q: `When is the ${name} exam?`, a: `The exam is scheduled on **${dmy(examDate)}**.` });
+    faqs.push({ q: `How can I download the ${name} admit card?`, a: `Use the Download Admit Card link on this page and log in with your registration number and date of birth.` });
+  } else if (cat === 'result') {
+    faqs.push({ q: `How can I check the ${name} result?`, a: `Use the Check Result link on this page and enter your roll number / registration details.` });
+  } else if (cat === 'answer-key') {
+    faqs.push({ q: `How do I calculate my score from the ${name} answer key?`, a: `Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones.` });
+  } else {
+    faqs.push({ q: `Where can I download the ${name} syllabus PDF?`, a: `Use the official link in the Important Links section on this page.` });
+  }
+  if (siteHost && !SKIP_LINK.test(siteHost)) faqs.push({ q: `What is the official website?`, a: `The official website is [${siteHost}](https://${siteHost}).` });
+
+  const plain = short.replace(/\*\*|==/g, '');
+  const pub = /^\d{4}-\d\d-\d\d/.test(sourceDate) && sourceDate.slice(0, 10) < TODAY ? sourceDate.slice(0, 10) : TODAY;
+  const slug = slugOf(title);
+  if (slug.length < 8) return 'title too short';
+  return {
+    slug,
+    data: {
+      title, category: cat, shortDesc: short, org, vacancy, keyDate, expiryDate,
+      publishDate: pub, updateDate: pub, status: 'published', featured: false, ticker: true,
+      tags: tagsOf(title), banner: '', seoTitle: '',
+      seoDesc: plain.length > 160 ? plain.slice(0, 157).replace(/\s+\S*$/, '') + '…' : plain,
+      ...(cat === 'latest-jobs' && siteHost && !SKIP_LINK.test(siteHost) ? { job: { orgUrl: `https://${siteHost}` } } : {}),
+      hinglish: '', blocks, faqs,
+    },
+  };
+}

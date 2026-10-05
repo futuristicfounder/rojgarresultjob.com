@@ -36,7 +36,7 @@ export async function queuePush(env: PushEnv, origin: string, changes: { path: s
 export async function flushPush(env: PushEnv) {
   if (!env.MEDIA) return { sent: 0 };
   const site = env.SITE_URL || 'https://rojgarresultjob.com';
-  const list = await env.MEDIA.list({ prefix: Q, limit: 20 });
+  const list = await env.MEDIA.list({ prefix: Q, limit: 6 }); // few per tick: stays inside the free per-run request limit
   let sent = 0;
   for (const o of list.objects) {
     const item = (await (await env.MEDIA.get(o.key))?.json()) as Item | undefined;

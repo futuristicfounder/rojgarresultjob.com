@@ -1,0 +1,113 @@
+// Where auto-import reads from. Most sources are WordPress sites: their newest posts come from the public
+// REST API (tiny JSON, keeps working when they redesign pages, rename URLs or move category pages), with the
+// RSS feed as backup. Sites without that API are read from RSS only.
+// `body` says where a post's facts are: 'api' = the API sends the post body (small, the Worker can handle it),
+// 'page' = only the post's own web page has it (big HTML → done on GitHub, see scripts/gh-import.ts).
+// The category (job / admit card / result / …) is decided later from the TITLE — never from their menus.
+
+export type SourceDef = {
+  id: string;
+  name: string;
+  base: string;
+  feed: 'api' | 'rss';
+  body: 'api' | 'page';
+  /** titles carry SEO junk ("… 2026 Out – Apply Online 2536 Posts", "[Out]") → trimmed by tidyTitle */
+  messy?: boolean;
+};
+export const SOURCES: SourceDef[] = [
+  { id: 'rr', name: 'rojgarresult.com', base: 'https://rojgarresult.com', feed: 'api', body: 'api' },
+  { id: 'sr', name: 'sarkariresult.com', base: 'https://www.sarkariresult.com', feed: 'api', body: 'page' },
+  { id: 'srcm', name: 'sarkariresult.com.cm', base: 'https://sarkariresult.com.cm', feed: 'api', body: 'page' },
+  { id: 'srapp', name: 'sarkariresult.app', base: 'https://www.sarkariresult.app', feed: 'api', body: 'api', messy: true },
+  { id: 'srim', name: 'sarkariresult.com.im', base: 'https://sarkariresult.com.im', feed: 'api', body: 'api', messy: true },
+  { id: 'fja', name: 'freejobalert.com', base: 'https://www.freejobalert.com', feed: 'rss', body: 'page', messy: true },
+];
+export const srcOf = (id: string) => SOURCES.find((s) => s.id === id);
+
+/** A post seen in a source's newest list. `id` = WordPress post id: stays the same even if they rename the URL. */
+export type Listed = { src: string; id: string; url: string; title: string; modified: string };
+
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
+const LIST_SIZE = 30;
+
+export class SourceError extends Error {}
+
+async function get(url: string, accept: string, ms = 15_000) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, headers: { 'user-agent': UA, accept, 'accept-language': 'en-IN,en;q=0.9' } });
+    if (!r.ok) throw new SourceError(`answered ${r.status}`);
+    return r;
+  } catch (e) {
+    if ((e as Error).name === 'AbortError') throw new SourceError('took too long to answer');
+    if (e instanceof SourceError) throw e;
+    throw new SourceError(`could not be reached (${(e as Error).message})`);
+  } finally { clearTimeout(t); }
+}
+
+const decode = (s: string) =>
+  s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;|&#038;/g, '&').replace(/&#8211;|&ndash;/g, '–').replace(/&#8217;/g, '’')
+    .replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
+
+/** Newest posts of a source (recently changed first, so a job that moves on to "Admit Card" shows up again). */
+export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via: 'api' | 'rss' }> {
+  let apiErr = '';
+  if (src.feed === 'api') {
+    try {
+      const r = await get(`${src.base}/wp-json/wp/v2/posts?per_page=${LIST_SIZE}&orderby=modified&order=desc&_fields=id,link,title,modified`, 'application/json');
+      const data = (await r.json().catch(() => null)) as { id: number; link: string; title?: { rendered?: string }; modified?: string }[] | null;
+      if (!Array.isArray(data)) throw new SourceError('data feed did not send a post list');
+      const items = data
+        .filter((p) => p && p.id && p.link)
+        .map((p) => ({ src: src.id, id: String(p.id), url: p.link, title: decode(p.title?.rendered || ''), modified: p.modified || '' }));
+      if (items.length) return { items, via: 'api' };
+      apiErr = 'data feed was empty';
+    } catch (e) { apiErr = (e as Error).message; }
+  }
+
+  // RSS (newest first). guid "?p=123" carries the same post id as the API; else the URL is the id.
+  try {
+    const r = await get(`${src.base}/feed/`, 'application/rss+xml,application/xml,text/xml');
+    const xml = await r.text();
+    const items: Listed[] = [];
+    // only the small tags are read — descriptions / full content are skipped (keeps CPU low)
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+      const x = m[1];
+      const tag = (n: string) => decode((x.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1] || '');
+      const url = tag('link');
+      const id = (tag('guid').match(/[?&]p=(\d+)/) || [])[1] || (url.match(/-(\d{5,})\/?$/) || [])[1] || url;
+      const when = Date.parse(tag('pubDate'));
+      if (url) items.push({ src: src.id, id, url, title: tag('title'), modified: Number.isFinite(when) ? new Date(when).toISOString().slice(0, 19) : '' });
+      if (items.length >= LIST_SIZE) break;
+    }
+    if (!items.length) throw new SourceError('feed had no posts');
+    return { items, via: 'rss' };
+  } catch (e) {
+    throw new SourceError(`${src.name}: ${apiErr ? `${apiErr}; feed ` : 'feed '}${(e as Error).message}`);
+  }
+}
+
+/** API post body (null when the site does not share it there). */
+export async function apiBody(src: SourceDef, item: Listed): Promise<string | null> {
+  if (!/^\d+$/.test(item.id) || src.feed !== 'api') return null;
+  const r = await get(`${src.base}/wp-json/wp/v2/posts/${item.id}?_fields=link,content`, 'application/json');
+  const j = (await r.json().catch(() => null)) as { link?: string; content?: { rendered?: string } } | null;
+  if (j?.link) item.url = j.link; // newest URL
+  const html = j?.content?.rendered || '';
+  return html.length > 800 ? html : null;
+}
+
+/** HTML that holds the post's facts: the API body if the site shares it, else the post's own page. */
+export async function postHtml(src: SourceDef, item: Listed): Promise<{ html: string; page: boolean; url: string }> {
+  if (src.body === 'api') {
+    try { const html = await apiBody(src, item); if (html) return { html, page: false, url: item.url }; }
+    catch { /* fall through to the page */ }
+  }
+  const r = await get(item.url, 'text/html', 25_000);
+  const final = new URL(r.url || item.url);
+  // a dead post URL often redirects to their home page — that is not the post
+  if (final.pathname === '/' && new URL(item.url).pathname !== '/') throw new SourceError('post page moved (redirects to home)');
+  return { html: await r.text(), page: true, url: final.href };
+}

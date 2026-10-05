@@ -1,0 +1,126 @@
+// Auto import — the GitHub Actions half ("long posts": job forms, syllabus, sites with only full web pages).
+// Started by the Cloudflare Worker (src/lib/server/importer.ts) through .github/workflows/import.yml.
+// Runs the SAME parser as the Worker, with no CPU limit, and sends finished posts back to the Worker's
+// /api/import/hook. It never commits: the Worker publishes everything together.
+//
+// Run with Bun (has HTMLRewriter built in, like Cloudflare):
+//   On GitHub:  bun scripts/gh-import.ts                 (reads the run's payload)
+//   Test here:  bun scripts/gh-import.ts --src fja --limit 5 [--cat latest-jobs] [--out folder] [--fresh]
+//               → reads that site's newest posts, prints what would be published, sends nothing.
+//               (--fresh = ignore posts already on this site, to test the parser)
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SOURCES, listNewest, srcOf } from '../src/lib/server/import/sources';
+import { classify, cleanTitle, tidyTitle } from '../src/lib/server/import/build';
+import { isDup, keyOf, pathOf, processFull, type Built, type Item } from '../src/lib/server/import/process';
+
+type Payload = { nonce: string; hook: string; items: Item[]; known?: { c: string; t: string }[] };
+
+const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
+
+/** Every post already in the repo (drafts and expired too). */
+function repoPosts() {
+  const root = fileURLToPath(new URL('../src/content/posts', import.meta.url));
+  const paths = new Set<string>();
+  const titles: { c: string; t: string }[] = [];
+  for (const cat of readdirSync(root)) {
+    let files: string[] = [];
+    try { files = readdirSync(join(root, cat)).filter((f) => f.endsWith('.json')); } catch { continue; }
+    for (const f of files) {
+      paths.add(`posts/${cat}/${f}`);
+      try { titles.push({ c: cat, t: String(JSON.parse(readFileSync(join(root, cat, f), 'utf8')).title || '') }); } catch {}
+    }
+  }
+  return { paths, titles };
+}
+
+/** Build every item (3 at a time) and drop what this site already has. */
+async function buildAll(items: Item[], known: { paths: Set<string>; titles: { c: string; t: string }[] }) {
+  const posts: { key: string; post: Built }[] = [];
+  const results: { key: string; reason: string; retry?: boolean }[] = [];
+  const reasons: Record<string, number> = {};
+  const skip = (key: string, reason: string, retry?: boolean) => { results.push({ key, reason, retry }); reasons[reason] = (reasons[reason] || 0) + 1; };
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const it = items[next++];
+      const key = keyOf(it);
+      const r = await processFull(it);
+      if ('reason' in r) { skip(key, r.reason, r.retry); continue; }
+      const title = String(r.post.data.title);
+      if (known.paths.has(pathOf(it.cat, r.post.slug)) || isDup(known.titles, it.cat, title)) { skip(key, 'already on your site'); continue; }
+      known.paths.add(pathOf(it.cat, r.post.slug));
+      known.titles.push({ c: it.cat, t: title });
+      posts.push({ key, post: r.post });
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  return { posts, results, reasons };
+}
+
+async function send(hook: string, body: unknown) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetch(hook, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'rojgarresultjob-gh-import' }, body: JSON.stringify(body) });
+      const j = (await r.json().catch(() => ({}))) as { error?: string; added?: number };
+      if (r.ok) return j;
+      if (r.status === 403 || i >= 3) throw new Error(`hook answered ${r.status}: ${j.error || ''}`);
+    } catch (e) { if (i >= 3) throw e; }
+    await new Promise((r) => setTimeout(r, 2000 * i));
+  }
+}
+
+async function onGitHub(p: Payload) {
+  if (!p?.nonce || !/^https:\/\//.test(p.hook || '') || !Array.isArray(p.items)) throw new Error('Bad payload');
+  const known = repoPosts();
+  known.titles.push(...(p.known || []));
+  console.log(`${p.items.length} item(s) to read`);
+  const items = p.items.filter((i) => srcOf(i.src)).slice(0, 40);
+  let out: Awaited<ReturnType<typeof buildAll>>;
+  try { out = await buildAll(items, known); }
+  catch (e) { await send(p.hook, { nonce: p.nonce, done: true, error: (e as Error).message }); throw e; }
+  let added = 0;
+  for (let i = 0; i < out.posts.length; i += 3) {
+    const r = await send(p.hook, { nonce: p.nonce, posts: out.posts.slice(i, i + 3) });
+    added += r.added || 0;
+  }
+  await send(p.hook, { nonce: p.nonce, results: out.results, done: true, added, reasons: out.reasons });
+  console.log(`built ${out.posts.length}, accepted by the site ${added}; skipped:`, out.reasons);
+}
+
+/** Local test: read a site's newest list, build, print (nothing is sent). */
+async function test() {
+  const src = srcOf(arg('src') || '') || SOURCES[0];
+  const limit = Number(arg('limit') || 5);
+  const onlyCat = arg('cat');
+  const outDir = arg('out');
+  const year = new Date().getFullYear();
+  const { items: list, via } = await listNewest(src);
+  console.log(`${src.name}: ${list.length} newest (via ${via})`);
+  const items: Item[] = [];
+  for (const it of list) {
+    const title = src.messy ? tidyTitle(it.title) : it.title;
+    const cat = classify(title);
+    const title2 = cat ? cleanTitle(title, cat) : '';
+    const old = (title2.match(/\b20\d\d\b/g) || []).map(Number).some((y) => y >= year) === false && /\b20\d\d\b/.test(title2);
+    console.log(`  ${cat ? cat.padEnd(11) : '—'.padEnd(11)} ${old ? '(old) ' : ''}${it.title}${title !== it.title ? `\n              → ${title2}` : ''}`);
+    if (cat && !old && (!onlyCat || cat === onlyCat) && items.length < limit) items.push({ ...it, title, cat, title2 });
+  }
+  const t0 = performance.now();
+  const out = await buildAll(items, process.argv.includes('--fresh') ? { paths: new Set(), titles: [] } : repoPosts());
+  console.log(`\nbuilt ${out.posts.length}/${items.length} in ${Math.round(performance.now() - t0)} ms; skipped:`, out.reasons);
+  for (const r of out.results) console.log(`  ✗ ${r.reason.padEnd(26)} ${items.find((i) => keyOf(i) === r.key)?.title2}`);
+  for (const { post } of out.posts) {
+    const blocks = (post.data.blocks as { type: string; title?: string; rows?: unknown[]; items?: unknown[] }[]).map((b) => `${b.title}(${(b.rows || b.items || []).length})`).join(', ');
+    console.log(`  ✓ ${post.data.category}/${post.slug}\n      ${blocks}`);
+    if (outDir) { mkdirSync(join(outDir, String(post.data.category)), { recursive: true }); writeFileSync(join(outDir, String(post.data.category), post.slug + '.json'), JSON.stringify(post.data, null, 2)); }
+  }
+}
+
+if (process.env.GITHUB_EVENT_PATH && !arg('src')) {
+  const ev = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+  await onGitHub(ev.client_payload as Payload);
+} else {
+  await test();
+}

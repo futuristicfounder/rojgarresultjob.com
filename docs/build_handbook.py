@@ -315,7 +315,7 @@ T(['Feature', 'What it does for us'], [
 H2('2.12  Robots that work without anyone')
 T(['When', 'What the robot does'], [
     ['Every 5 minutes', 'Sends phone alerts and Telegram auto-posts for posts that just went live (when set up).'],
-    ['Every 20 minutes', '<b>Auto import</b>: looks for new posts on a partner list site, copies only facts and official links into our templates, and publishes them together every 2 hours.'],
+    ['Every 5 minutes', '<b>Auto import</b>: checks 6 job sites for new posts and copies only facts and official links into our templates. Short posts (result, admit card, answer key) are made on Cloudflare; long posts (job forms, syllabus) are made on GitHub. Everything waiting goes live together, at most every 40 minutes (changeable in the admin).'],
     ['Every 3 hours', '<b>AI watch</b>: checks official websites (UPSC, IBPS, RPSC...) for new notices and makes <b>drafts</b> for a human to check.'],
     ['Every night (00:30 IST)', '<b>Clean-up</b>: deletes posts whose expiry + retention days have passed, plus their uploaded files.'],
 ], [0.22, 0.78])
@@ -430,7 +430,7 @@ H2('3.8  AI Automation page')
 T(['Card', 'What it does', 'What you do'], [
     ['Daily robot', 'Checks the watched official sites every 3 hours.', 'Keep ON. Turn OFF only if it makes bad drafts.'],
     ['Drafts made today / Last check', 'Shows how busy the robot was.', 'Just look.'],
-    ['<b>Auto import</b>', 'Every 20 minutes finds new posts (facts and official links only) and publishes them together every 2 hours. Shows last check, last published, waiting, and a log.', '<b>Import and publish now</b> runs it immediately. Spot-check new imported posts daily.'],
+    ['<b>Auto import</b>', 'Every 5 minutes checks 6 job sites (each can be switched off). Short posts are made on Cloudflare, long posts on GitHub. Shows last check, last published, waiting posts, GitHub status and a log. The publish gap (20 min to 2 hours) sets how often new posts go live.', '<b>Import and publish now</b> runs it immediately. Spot-check new imported posts daily.'],
     ['<b>Make a post from any official link</b>', 'Paste the link of an official notice (web page or PDF). AI reads it and fills the template (up to 1 minute).', 'Check every field against the notice, then save.'],
     ['AI drafts waiting', 'List of drafts the robot made.', 'Click <b>Check and publish</b>, verify, save.'],
     ['Run now', '<b>Check all sites now</b> or <b>Test run</b> (1 sample draft per new site).', 'Use when testing a newly added site.'],

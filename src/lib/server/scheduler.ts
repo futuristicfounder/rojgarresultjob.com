@@ -13,9 +13,11 @@ type Last = { import?: number; ai?: number; cleanup?: string };
 
 const KEY = '_cron/last.json';
 const MIN = 60_000;
-const IMPORT_EVERY = 20 * MIN;
+const IMPORT_EVERY = 5 * MIN; // every tick: small steps, sources take turns (long posts go to GitHub)
 const AI_EVERY = 3 * 60 * MIN;
-const CLEANUP_UTC_HOUR = 19; // 00:30 IST
+// First tick after 00:00 UTC (05:30 IST): the rebuild it triggers is the first one that sees the new date,
+// so yesterday's closed forms leave the lists before people wake up (the build decides "expired" by UTC date).
+const CLEANUP_UTC_HOUR = 0;
 
 export async function runScheduled(now: number, env: Env) {
   // light: phone alerts (does nothing when the queue is empty)

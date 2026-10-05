@@ -73,7 +73,11 @@ async function existingPaths(env: GhEnv, treeSha: string, paths: string[]) {
   return found;
 }
 
-export async function commitChanges(env: GhEnv, changes: Change[], message: string) {
+/**
+ * `onlyNew`: never overwrite a file that already exists in the repo (auto import must not touch posts you
+ * created or edited — drafts and not-yet-built posts included). Those paths come back in `skipped`.
+ */
+export async function commitChanges(env: GhEnv, changes: Change[], message: string, opts: { onlyNew?: boolean } = {}) {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) throw new Error(`GitHub is not configured (GITHUB_TOKEN / GITHUB_REPO). ${FIX_TOKEN}`);
   const branch = env.GITHUB_BRANCH || 'main';
   const fullTree = buildTree(changes);
@@ -85,12 +89,15 @@ export async function commitChanges(env: GhEnv, changes: Change[], message: stri
     // Deleting a file that is not in the repo (already deleted, or a post that was never published)
     // makes GitHub reject the WHOLE commit with 422 "GitRPC::BadObjectState". It's already gone → drop it.
     let tree = fullTree;
+    let skipped: string[] = [];
     const dels = tree.filter((e) => e.sha === null).map((e) => e.path);
-    if (dels.length) {
-      const have = await existingPaths(env, base.tree.sha, dels);
-      tree = tree.filter((e) => e.sha !== null || have.has(e.path));
+    const adds = opts.onlyNew ? tree.filter((e) => e.sha !== null).map((e) => e.path) : [];
+    if (dels.length || adds.length) {
+      const have = await existingPaths(env, base.tree.sha, [...dels, ...adds]);
+      skipped = adds.filter((p) => have.has(p)).map((p) => p.replace(/^src\/content\//, ''));
+      tree = tree.filter((e) => (e.sha === null ? have.has(e.path) : !(opts.onlyNew && have.has(e.path))));
     }
-    if (!tree.length) return { sha: ref.object.sha as string, nothingToDo: true }; // every change was already live
+    if (!tree.length) return { sha: ref.object.sha as string, nothingToDo: true, skipped }; // every change was already live
     const t = await gh(env, '/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
     const commit = await gh(env, '/git/commits', {
       method: 'POST',
@@ -98,7 +105,7 @@ export async function commitChanges(env: GhEnv, changes: Change[], message: stri
     });
     try {
       await gh(env, `/git/refs/heads/${branch}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
-      return { sha: commit.sha as string, nothingToDo: false };
+      return { sha: commit.sha as string, nothingToDo: false, skipped };
     } catch (e) {
       if (e instanceof GhError && e.status === 422 && attempt < 4) { await sleep(400 * attempt); continue; }
       throw e;
@@ -106,15 +113,22 @@ export async function commitChanges(env: GhEnv, changes: Change[], message: stri
   }
 }
 
-/** Can the token write to the repo? Used by the admin to warn BEFORE a publish fails. */
-export async function checkGitHub(env: GhEnv): Promise<{ ok: boolean; error?: string }> {
+/** Can the token write to the repo, and when does it expire? Used by the admin to warn BEFORE a publish fails. */
+export async function checkGitHub(env: GhEnv): Promise<{ ok: boolean; error?: string; daysLeft?: number }> {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { ok: false, error: `GitHub is not configured. ${FIX_TOKEN}` };
   try {
-    const repo = await gh(env, '');
+    const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}`, {
+      headers: { authorization: `Bearer ${env.GITHUB_TOKEN.trim()}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'rojgarresultjob-admin' },
+    });
+    const body = await r.text();
+    if (!r.ok) return { ok: false, error: explain(r.status, body, '') };
+    const repo = JSON.parse(body) as { permissions?: { push?: boolean } };
     if (repo.permissions && !repo.permissions.push) return { ok: false, error: `GitHub token can read but not write. ${FIX_TOKEN}` };
-    return { ok: true };
+    // e.g. "2026-12-01 10:00:00 UTC" — tokens with an end date stop working silently that day
+    const exp = Date.parse((r.headers.get('github-authentication-token-expiration') || '').replace(' UTC', 'Z').replace(' ', 'T'));
+    return { ok: true, ...(Number.isFinite(exp) ? { daysLeft: Math.floor((exp - Date.now()) / 86_400_000) } : {}) };
   } catch (e) {
-    return { ok: false, error: (e as Error).message };
+    return { ok: false, error: `Could not reach GitHub: ${(e as Error).message}` };
   }
 }
 
@@ -125,4 +139,18 @@ export async function buildStatus(env: GhEnv) {
   const r = runs?.check_runs?.[0];
   if (!r) return { state: 'unknown' };
   return { state: r.status === 'completed' ? r.conclusion : r.status, sha: r.head_sha, at: r.completed_at || r.started_at };
+}
+
+/**
+ * Starts a GitHub Actions workflow listening for `repository_dispatch` (see .github/workflows/import.yml).
+ * Needs only the token's "Contents: Read and write" permission. GitHub answers 204 (no body).
+ */
+export async function dispatchWorkflow(env: GhEnv, eventType: string, payload: Record<string, unknown>) {
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) throw new Error(`GitHub is not configured (GITHUB_TOKEN / GITHUB_REPO). ${FIX_TOKEN}`);
+  const r = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/dispatches`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.GITHUB_TOKEN.trim()}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'rojgarresultjob-admin', 'content-type': 'application/json' },
+    body: JSON.stringify({ event_type: eventType, client_payload: payload }),
+  });
+  if (!r.ok) throw new Error(explain(r.status, await r.text(), '/dispatches'));
 }

@@ -1,0 +1,31 @@
+# Auto import — long posts (job forms, syllabus, sites that only have full web pages).
+# Started by the Cloudflare Worker (src/lib/server/importer.ts) only when long posts are waiting, at most
+# every 45 min. Reads them with the same parser as the Worker (Bun has Cloudflare's HTMLRewriter built in)
+# and sends the finished posts back to the Worker, which publishes them. This workflow never commits.
+name: Auto import (long posts)
+
+on:
+  repository_dispatch:
+    types: [import]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/gh-import.ts
+            src/lib/server/import/
+            src/content/posts/
+      - uses: oven-sh/setup-bun@v2
+      - run: bun scripts/gh-import.ts

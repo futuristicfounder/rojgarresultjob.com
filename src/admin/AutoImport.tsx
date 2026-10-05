@@ -1,36 +1,46 @@
-// Auto import card: new posts from rojgarresult.com facts, every 20 min on Cloudflare (replaces the old .bat file).
+// Auto import card: new posts from other job sites (facts only). Short posts are made on Cloudflare every
+// 5 min, long posts on GitHub; everything goes live together (see src/lib/server/importer.ts).
 import { useEffect, useState } from 'preact/hooks';
-import { api } from './api';
-import { Btn, Card, Ico, Toggle } from './ui';
+import { api, DEV } from './api';
+import { Btn, Card, Ico, Toggle, inputCls } from './ui';
 
-type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string };
-type St = { enabled: boolean; lastRun?: string; lastCommit?: string; queue: unknown[]; pending: string[]; seenCount: number; log: Log[] };
+type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
+type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number };
+type St = {
+  enabled: boolean; lastRun?: string; lastCommit?: string; gapMin: number; gapChoices: number[];
+  queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number };
+  pending: string[]; log: Log[]; sources: Src[];
+};
 const ICON: Record<Log['type'], string> = { added: '➕', published: '🚀', error: '⚠️', info: 'ℹ️' };
 const ago = (iso?: string) => {
   if (!iso) return 'never';
   const m = Math.round((Date.now() - Date.parse(iso)) / 60_000);
   return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`;
 };
+const inMin = (t?: number) => (t && t > Date.now() ? Math.max(1, Math.round((t - Date.now()) / 60_000)) : 0);
 
 export function AutoImport() {
   const [s, setS] = useState<St | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const load = () => api.importState().then(setS).catch((e) => setMsg(`⚠️ ${e.message}`));
-  useEffect(() => { load(); }, []);
+  useEffect(() => { if (!DEV) load(); }, []);
+
+  if (DEV) return <Card title="📥 Auto import — new posts by itself"><p class="text-sm text-mute">Runs only on the live site (Cloudflare every 5 min + GitHub for long posts). Open the live admin to see it.</p></Card>;
 
   const run = async () => {
     setBusy(true); setMsg('');
     try {
       const r = await api.importRun();
-      if (r.skipped) setMsg(`Skipped: ${r.skipped}`);
+      if (r.skipped) setMsg(r.skipped === 'already running' ? 'An import is running right now — try again in a minute.' : `Skipped: ${r.skipped}`);
+      else if (r.error) setMsg(`⚠️ ${r.error}`);
       else {
         const why = Object.entries((r.reasons || {}) as Record<string, number>).map(([k, n]) => `${n} ${k}`).join(', ');
         setMsg([
-          r.published ? `🚀 ${r.published} new post(s) sent live — site updates in ~2 minutes.` : r.added ? `${r.added} new post(s) found.` : 'No new posts in this batch.',
-          !r.published && r.pending ? `⚠️ ${r.pending} post(s) still waiting — publishing failed, see the list below.` : '',
+          r.published ? `🚀 ${r.published} new post(s) sent live — site updates in ~2 minutes.` : r.added ? `${r.added} new post(s) found.` : 'No new short posts in this batch.',
+          !r.published && r.pending ? `⏳ ${r.pending} post(s) waiting — they go live with the next publish.` : '',
           why && `Skipped: ${why}.`,
-          r.queued ? `${r.queued} more pages to check — they are checked automatically every 20 min (or click again).` : '',
+          r.gh ? '🐙 GitHub is reading the long posts now — they arrive in 1–3 minutes (click again after that to publish them).' : '',
         ].filter(Boolean).join(' '));
       }
       await load();
@@ -38,26 +48,73 @@ export function AutoImport() {
     setBusy(false);
   };
   const toggle = async (v: boolean) => { await api.importEnabled(v).catch((e) => alert(e.message)); load(); };
+  const toggleSrc = async (id: string, v: boolean) => { await api.importSource(id, v).catch((e) => alert(e.message)); load(); };
+  const setGap = async (min: number) => { await api.importGap(min).catch((e) => alert(e.message)); load(); };
+  const allDown = s?.sources.filter((x) => x.on).every((x) => x.ok === false);
 
   return (
     <Card title="📥 Auto import — new posts by itself">
       {!s ? <div class="skeleton h-24 rounded-xl" /> : (
         <div class="space-y-3">
           <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <Toggle on={s.enabled} onChange={toggle} label={s.enabled ? 'ON — checks every 20 min' : 'OFF'} />
+            <Toggle on={s.enabled} onChange={toggle} label={s.enabled ? 'ON — checks every 5 min' : 'OFF'} />
             <span class="text-mute">Last check: <b class="text-ink">{ago(s.lastRun)}</b></span>
             <span class="text-mute">Last published: <b class="text-ink">{ago(s.lastCommit)}</b></span>
-            <span class="text-mute">Waiting: <b class="text-ink">{s.pending.length}</b></span>
+            <span class="text-mute">Waiting to go live: <b class="text-ink">{s.pending.length}</b></span>
           </div>
+          {s.enabled && allDown && <p class="rounded-lg bg-red-500/10 p-3 text-sm text-ink">⚠️ No source site can be reached right now. Import continues by itself when they answer again.</p>}
+
+          <div class="grid gap-2 text-sm sm:grid-cols-2">
+            <div class="rounded-xl border border-hairline p-3">
+              <b class="text-ink">⚡ Short posts — Cloudflare</b>
+              <p class="mt-1 text-xs text-mute">Result, admit card, answer key. Made here every 5 min.{s.queued ? ` ${s.queued} to check.` : ''}</p>
+            </div>
+            <div class="rounded-xl border border-hairline p-3">
+              <b class="text-ink">🐙 Long posts — GitHub</b>
+              <p class="mt-1 text-xs text-mute">
+                Job forms, syllabus, big pages.{' '}
+                {s.gh ? `Reading ${s.gh.items} post(s) now (started ${ago(s.gh.at)}).`
+                  : s.ghQueued ? `${s.ghQueued} waiting — next run ${inMin(s.ghLast?.next) ? `in ${inMin(s.ghLast?.next)} min` : 'within 5 min'}.`
+                  : 'Nothing waiting.'}
+              </p>
+              {s.ghLast && <p class={`mt-1 text-xs ${s.ghLast.ok ? 'text-mute' : 'text-red-600'}`}>{s.ghLast.ok ? '✅' : '⚠️'} {s.ghLast.msg} · {ago(s.ghLast.at)}</p>}
+            </div>
+          </div>
+
+          <ul class="divide-y divide-hairline rounded-xl border border-hairline text-sm">
+            {s.sources.map((x) => (
+              <li class="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+                <Toggle on={x.on} onChange={(v) => toggleSrc(x.id, v)} label="" />
+                <b class="text-ink">{x.name}</b>
+                <span class="rounded bg-sunk px-1.5 py-0.5 text-[11px] text-mute">{x.lane === 'both' ? '⚡ + 🐙' : '🐙 only'}</span>
+                <span class="text-xs text-mute">
+                  {!x.on ? 'off' : x.ok === undefined ? 'not checked yet' : x.ok
+                    ? `✅ working · checked ${ago(x.at)}${x.via === 'rss' ? ' (news feed)' : ''}`
+                    : `⚠️ not answering · next try in ${inMin(x.next)} min`}
+                </span>
+                {x.on && x.ok === false && x.error && <span class="w-full text-xs text-mute">{x.error}</span>}
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2 text-sm">
+            <span class="text-mute">Send new posts live at most every</span>
+            <select class={`${inputCls} h-9 w-auto`} value={s.gapMin} onChange={(e) => setGap(Number((e.target as HTMLSelectElement).value))}>
+              {s.gapChoices.map((m) => <option value={m}>{m < 60 ? `${m} min` : `${m / 60} hour${m > 60 ? 's' : ''}`}</option>)}
+            </select>
+            <span class="text-xs text-mute">Each publish rebuilds the site (~2 min of the free 3,000 build minutes a month). 40 min is a safe choice.</span>
+          </div>
+
           <div class="flex flex-wrap items-center gap-2">
-            <Btn kind="primary" disabled={busy} onClick={run}>{busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="download" />} Import & publish now</Btn>
-            <span class="text-xs text-mute">Only facts + official links. Posts already on the site (or deleted by you) are never touched. New posts go live together every 2 hours.</span>
+            <Btn kind="primary" disabled={busy || !s.enabled} onClick={run}>{busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="download" />} Import & publish now</Btn>
+            <span class="text-xs text-mute">Only facts + official links, own wording. Schemes / admissions skipped. Same exam on two sites = one post. Posts already on the site (or deleted by you) are never touched.</span>
           </div>
           {msg && <p class="rounded-lg bg-sunk p-3 text-sm text-ink">{msg}</p>}
+          {s.pending.length > 0 && <p class="text-xs text-mute">Waiting to go live: {s.pending.slice(0, 5).join(' · ')}{s.pending.length > 5 ? ' …' : ''}</p>}
           {s.log.length > 0 && (
             <ul class="max-h-56 space-y-1 overflow-auto text-sm">
-              {[...s.log].reverse().slice(0, 15).map((l) => (
-                <li class="flex gap-2"><span>{ICON[l.type]}</span><span class="min-w-0 flex-1 text-ink">{l.msg}</span><span class="whitespace-nowrap font-mono text-[11px] text-mute">{ago(l.at)}</span></li>
+              {[...s.log].reverse().slice(0, 25).map((l) => (
+                <li class="flex gap-2"><span>{ICON[l.type]}</span><span class="min-w-0 flex-1 text-ink">{l.msg}{l.n && l.n > 1 ? <span class="text-mute"> (×{l.n})</span> : null}</span><span class="whitespace-nowrap font-mono text-[11px] text-mute">{ago(l.at)}</span></li>
               ))}
             </ul>
           )}
