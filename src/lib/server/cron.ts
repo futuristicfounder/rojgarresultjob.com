@@ -14,7 +14,7 @@ export async function runDailyCleanup(env: Env, origin = 'https://rojgarresultjo
   const { files } = (await res.json()) as { files: File[] };
   const settings = files.find((f) => f.path === 'site/settings.json')?.data ?? {};
   const retention: Record<string, number> = settings.retention ?? {};
-  const today = new Date(new Date().toISOString().slice(0, 10)).getTime();
+  const today = new Date(new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10)).getTime(); // IST date
 
   const purge = files.filter((f) => {
     if (!f.path.startsWith('posts/')) return false;

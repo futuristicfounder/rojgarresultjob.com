@@ -13,9 +13,9 @@ type Last = { import?: number; cleanup?: string };
 const KEY = '_cron/last.json';
 const MIN = 60_000;
 const IMPORT_EVERY = 5 * MIN; // every tick: small steps, sources take turns (long posts go to GitHub)
-// First tick after 00:00 UTC (05:30 IST): the rebuild it triggers is the first one that sees the new date,
-// so yesterday's closed forms leave the lists before people wake up (the build decides "expired" by UTC date).
-const CLEANUP_UTC_HOUR = 0;
+// First tick after 00:00 IST: the rebuild it triggers is the first one that sees the new India date,
+// so yesterday's closed forms leave the lists right at midnight (the build decides "expired" by IST date).
+const IST = 330 * MIN;
 
 export async function runScheduled(now: number, env: Env) {
   // light: phone alerts (does nothing when the queue is empty)
@@ -24,12 +24,11 @@ export async function runScheduled(now: number, env: Env) {
 
   let last: Last = {};
   try { last = ((await (await env.MEDIA.get(KEY))?.json()) as Last) ?? {}; } catch {}
-  const d = new Date(now);
-  const today = d.toISOString().slice(0, 10);
+  const today = new Date(now + IST).toISOString().slice(0, 10); // India date
   const slack = MIN; // tick times wobble by up to a minute
 
   const job =
-    d.getUTCHours() >= CLEANUP_UTC_HOUR && last.cleanup !== today ? 'cleanup'
+    last.cleanup !== today ? 'cleanup'
     : now - (last.import ?? 0) >= IMPORT_EVERY - slack ? 'import'
     : null;
   if (!job) return;

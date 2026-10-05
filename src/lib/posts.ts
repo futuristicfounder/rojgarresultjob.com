@@ -9,7 +9,8 @@ export const slugOf = (p: Post) => p.id.split('/').pop()!;
 export const urlOf = (p: Post) => `/${p.data.category}/${slugOf(p)}`;
 
 const DAY = 86_400_000;
-const today = () => new Date(new Date().toISOString().slice(0, 10)).getTime();
+// India date (IST), same as the admin and nightly cleanup
+const today = () => new Date(new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10)).getTime();
 
 export function isExpired(p: Post, now = today()) {
   const e = p.data.expiryDate;

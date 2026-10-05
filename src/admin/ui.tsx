@@ -81,4 +81,5 @@ export const Card = ({ title, children, actions, class: c = '' }: { title?: Comp
 export const slugify = (s: string) =>
   s.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 90);
 
-export const today = () => new Date().toISOString().slice(0, 10);
+// India date (IST): a form with last date 5 Oct counts as expired from 00:00 IST on 6 Oct
+export const today = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);

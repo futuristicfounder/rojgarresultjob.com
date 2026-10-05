@@ -15,7 +15,7 @@ export function Dashboard({ posts, settings, pending, onCreate, onOpen, onGo, on
   const drafts = posts.filter((p) => p.data.status === 'draft');
   const expired = posts.filter((p) => p.data.expiryDate && p.data.expiryDate < t);
   const soon = live
-    .filter((p) => p.data.expiryDate && (new Date(p.data.expiryDate).getTime() - new Date(t).getTime()) / DAY <= 5)
+    .filter((p) => p.data.expiryDate && p.data.expiryDate >= t && (new Date(p.data.expiryDate).getTime() - new Date(t).getTime()) / DAY <= 5)
     .sort((a, b) => a.data.expiryDate.localeCompare(b.data.expiryDate));
   const [status, setStatus] = useState<any>(null);
   useEffect(() => { api.status().then(setStatus).catch(() => setStatus({ state: 'unknown' })); }, []);
