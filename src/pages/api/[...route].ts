@@ -7,7 +7,7 @@ import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
 import { sendTelegram, validChat } from '../../lib/server/telegram';
-import { importHook, importStatus, rememberGone, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
+import { importFetch, importHook,importStatus, rememberGone, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
 import { getConfig, getState, runWatch, saveConfig } from '../../lib/server/ai/watch';
 import { draftFromUrl } from '../../lib/server/ai/draft';
 import { availableProviders, type AiBinding } from '../../lib/server/ai/llm';
@@ -76,6 +76,11 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
     const b = (await request.json().catch(() => null)) as HookBody | null;
     const r = await importHook(env, b as HookBody).catch((e) => ({ status: 500, error: (e as Error).message }));
     return json(r, r.status);
+  }
+  // some sources block GitHub's servers → the run asks the Worker to fetch the page (same one-time code)
+  if (route === 'import/fetch' && method === 'POST') {
+    const b = (await request.json().catch(() => null)) as { nonce?: string; url?: string } | null;
+    return importFetch(env, b?.nonce || '', b?.url || '').catch((e) => json({ error: (e as Error).message }, 502));
   }
 
   /* ---------- admin only ---------- */

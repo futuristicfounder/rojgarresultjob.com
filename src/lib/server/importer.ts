@@ -22,7 +22,7 @@
 import { commitChanges, dispatchWorkflow, type Change, type GhEnv } from './github';
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 import { queuePush, type PushEnv } from './push';
-import { SOURCES, listNewest, srcOf, type SourceDef } from './import/sources';
+import { SOURCES, fetchSource, listNewest, srcOf, type SourceDef } from './import/sources';
 import { classify, cleanTitle, slugOf, tidyTitle, todayIst, type Cat } from './import/build';
 import { isDup, keyOf, pathOf, processShort, type Built, type Item } from './import/process';
 
@@ -380,6 +380,24 @@ export async function importHook(env: ImportEnv, body: HookBody) {
   const rep: InboxReport = { nonce: body.nonce, results, done: !!body.done, ...(body.done ? { items: s.gh.items, added: body.added, reasons: body.reasons, error: body.error?.slice(0, 200) } : {}) };
   await env.MEDIA.put(`${INBOX}${Date.now()}-${crypto.randomUUID().slice(0, 6)}.json`, JSON.stringify(rep), JSON_META);
   return { status: 200, ok: true, added };
+}
+
+/**
+ * POST /api/import/fetch — some sources answer 403 to GitHub's servers. The run asks here instead; the Worker
+ * only passes the bytes through (no parsing → almost no CPU). Only for the run in progress and only for
+ * pages on a known source site.
+ */
+export async function importFetch(env: ImportEnv, nonce: string, url: string) {
+  const deny = (status: number, error: string) => new Response(JSON.stringify({ error }), { status, headers: { 'content-type': 'application/json' } });
+  if (!env.MEDIA) return deny(503, 'R2 not configured');
+  let u: URL;
+  try { u = new URL(url); } catch { return deny(400, 'Bad URL'); }
+  const host = u.hostname.replace(/^www\./, '');
+  if (u.protocol !== 'https:' || !SOURCES.some((x) => new URL(x.base).hostname.replace(/^www\./, '') === host)) return deny(400, 'Not a source page');
+  const s = await getImportState(env);
+  if (!nonce || !s.gh || s.gh.nonce !== nonce || Date.now() - s.gh.at > GH_TIMEOUT) return deny(403, 'Unknown or expired run');
+  const r = await fetchSource(u.href);
+  return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/html', 'x-final-url': r.url || u.href } });
 }
 
 /* ---------------- one run ---------------- */

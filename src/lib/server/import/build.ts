@@ -9,7 +9,7 @@ export type Cat = 'latest-jobs' | 'admit-card' | 'result' | 'answer-key' | 'syll
 export const todayIst = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
 
 /* ---------------- titles ---------------- */
-const STATUS_TAIL = /\s*[–—-]+\s*(out|released|start(ed)?|live|link active|declared|new|update[ds]?|available|active|soon|today|last date (today|extended|tomorrow)|date extended|re-?open(ed)?)\s*$/i;
+const STATUS_TAIL = /\s*[–—-]+\s*(out|released|start(ed)?|live|link active|declared|new|update[ds]?|available|active|soon|today|last date( (today|extended|tomorrow))?|date extended|re-?open(ed)?|reminder|revised|corrected)\s*$/i;
 export const mainTitle = (t: string) => t.split(/\s+\|\s+|\s+\|\|\s+/)[0].trim();
 
 // Not jobs: welfare schemes, scholarships, admissions, private/fair listings, census …
@@ -38,7 +38,13 @@ const ROUNDUP = /\bjobs\b/i;
 const JUNK = new Set('out download check now link links direct schedule detail details merit list pdf apply online offline notification released today new here soon live eligibility process salary full info started start exam and with at'.split(' '));
 export function tidyTitle(raw: string) {
   let t = raw.replace(/\[\s*(\d[\d,]*)\+?\s*posts?\s*\]/i, ' for $1 Posts').replace(/\[[^\]]*\]|\((out|new|live|active|released)\)/gi, ' ').replace(/\s+/g, ' ').trim();
-  const cut = t.search(/\s+[–—-]\s+|\s*[:|,]\s+|\s+@\s*/);
+  // cut the SEO tail at the first " – " / ": " / ", " … that comes AFTER the year, so names with commas
+  // ("Group A, B & C Answer Key 2026 – Out", "Stenographer C, D Answer Key 2026") stay whole
+  let cut = -1;
+  for (const m of t.matchAll(/\s+[–—-]\s+|\s*[:|,]\s+|\s+@\s*/g)) {
+    if (m.index! > 10 && /\b20\d\d\b/.test(t.slice(0, m.index))) { cut = m.index!; break; }
+  }
+  if (cut < 0) { const m = t.match(/\s+[–—-]\s+|\s*\|\s+/); if (m && m.index! > 10) cut = m.index!; }
   const head = cut > 10 ? t.slice(0, cut) : t;
   const tail = cut > 10 ? t.slice(cut) : '';
   t = head;
@@ -171,7 +177,7 @@ const DATES: [RegExp, string][] = [
   [/(start|begin)/i, 'Application Begin'],
   [/^(?!.*(start|begin|commence)).*fee/i, 'Last Date Pay Exam Fee'],
   [/correction/i, 'Correction Window'],
-  [/(last|close).*(apply|registration|online|form)|(registration|application|apply)\b.*\b(end|closing|close)\b|^last date$|apply online last|online apply last/i, 'Last Date for Apply Online'],
+  [/(last|close).*(apply|registration|online|form)|(registration|application|apply)\b.*\b(end|closing|close)\b|^last date$|apply online last|online apply last|^(online\s+)?(application|apply|registration|form)( form)?\s+last\b/i, 'Last Date for Apply Online'],
   [/admit/i, 'Admit Card Available'],
   [/city/i, 'Exam City Slip'],
   [/answer key/i, 'Answer Key'],

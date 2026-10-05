@@ -89,7 +89,7 @@ export function AutoImport() {
                 <span class="rounded bg-sunk px-1.5 py-0.5 text-[11px] text-mute">{x.lane === 'both' ? '⚡ + 🐙' : '🐙 only'}</span>
                 <span class="text-xs text-mute">
                   {!x.on ? 'off' : x.ok === undefined ? 'not checked yet' : x.ok
-                    ? `✅ working · checked ${ago(x.at)}${x.via === 'rss' ? ' (news feed)' : ''}`
+                    ? `✅ working · checked ${ago(x.at)}${x.via === 'rss' ? ' (news feed)' : x.via === 'home' ? ' (home page)' : ''}`
                     : `⚠️ not answering · next try in ${inMin(x.next)} min`}
                 </span>
                 {x.on && x.ok === false && x.error && <span class="w-full text-xs text-mute">{x.error}</span>}

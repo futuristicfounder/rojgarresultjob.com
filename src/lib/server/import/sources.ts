@@ -9,8 +9,10 @@ export type SourceDef = {
   id: string;
   name: string;
   base: string;
-  feed: 'api' | 'rss';
+  /** 'home' = no feed at all: newest posts are the links on their home page whose path matches `post` */
+  feed: 'api' | 'rss' | 'home';
   body: 'api' | 'page';
+  post?: RegExp;
   /** titles carry SEO junk ("… 2026 Out – Apply Online 2536 Posts", "[Out]") → trimmed by tidyTitle */
   messy?: boolean;
 };
@@ -21,6 +23,9 @@ export const SOURCES: SourceDef[] = [
   { id: 'srapp', name: 'sarkariresult.app', base: 'https://www.sarkariresult.app', feed: 'api', body: 'api', messy: true },
   { id: 'srim', name: 'sarkariresult.com.im', base: 'https://sarkariresult.com.im', feed: 'api', body: 'api', messy: true },
   { id: 'fja', name: 'freejobalert.com', base: 'https://www.freejobalert.com', feed: 'rss', body: 'page', messy: true },
+  { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'api', body: 'api', messy: true },
+  { id: 'fjs', name: 'fastjobsearchers.com', base: 'https://www.fastjobsearchers.com', feed: 'home', body: 'page', messy: true, post: /^\/[a-z]+\/[a-z0-9-]+(\.html)?$/ },
+  { id: 'rb', name: 'resultbharat.com', base: 'https://www.resultbharat.com', feed: 'home', body: 'page', messy: true, post: /^\/[A-Za-z0-9_-]+-20\d\d[A-Za-z0-9_-]*\.html$/ },
 ];
 export const srcOf = (id: string) => SOURCES.find((s) => s.id === id);
 
@@ -32,13 +37,33 @@ const LIST_SIZE = 30;
 
 export class SourceError extends Error {}
 
+/** Plain fetch of a source page, as a browser would (also used by the Worker's /api/import/fetch relay). */
+export function fetchSource(url: string, accept = 'text/html,application/json,*/*', signal?: AbortSignal) {
+  return fetch(url, { signal, redirect: 'follow', headers: { 'user-agent': UA, accept, 'accept-language': 'en-IN,en;q=0.9' } });
+}
+
+/**
+ * GitHub only: some sources answer 403 to GitHub's servers. Then the page is asked for through the Worker
+ * (scripts/gh-import.ts sets this to its /api/import/fetch relay).
+ */
+let relay: ((url: string, signal: AbortSignal) => Promise<Response>) | null = null;
+export const setRelay = (fn: typeof relay) => { relay = fn; };
+
 async function get(url: string, accept: string, ms = 15_000) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
   try {
-    const r = await fetch(url, { signal: ctl.signal, headers: { 'user-agent': UA, accept, 'accept-language': 'en-IN,en;q=0.9' } });
-    if (!r.ok) throw new SourceError(`answered ${r.status}`);
-    return r;
+    let r = await fetchSource(url, accept, ctl.signal).catch((e) => { if (!relay || (e as Error).name === 'AbortError') throw e; return null; });
+    if (relay && (!r || r.status === 403 || r.status === 429 || r.status === 503)) {
+      const via = await relay(url, ctl.signal);
+      if (via.ok) {
+        const final = via.headers.get('x-final-url') || url;
+        r = new Response(via.body, { status: 200, headers: { 'content-type': via.headers.get('content-type') || '' } });
+        Object.defineProperty(r, 'url', { value: final });
+      } else r = via;
+    }
+    if (!r!.ok) throw new SourceError(`answered ${r!.status}`);
+    return r!;
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw new SourceError('took too long to answer');
     if (e instanceof SourceError) throw e;
@@ -52,7 +77,7 @@ const decode = (s: string) =>
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
 
 /** Newest posts of a source (recently changed first, so a job that moves on to "Admit Card" shows up again). */
-export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via: 'api' | 'rss' }> {
+export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via: 'api' | 'rss' | 'home' }> {
   let apiErr = '';
   if (src.feed === 'api') {
     try {
@@ -65,6 +90,31 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
       if (items.length) return { items, via: 'api' };
       apiErr = 'data feed was empty';
     } catch (e) { apiErr = (e as Error).message; }
+  }
+
+  if (src.feed === 'home') {
+    try {
+      const r = await get(`${src.base}/`, 'text/html');
+      const html = await r.text();
+      const host = new URL(src.base).hostname;
+      const items: Listed[] = [];
+      const ids = new Set<string>();
+      // only <a href>text</a> is read (no DOM) — cheap even on a big home page
+      for (const m of html.matchAll(/<a\s[^>]*?href=["']([^"'#?]+)["'][^>]*>([\s\S]{10,200}?)<\/a>/gi)) {
+        let u: URL;
+        try { u = new URL(m[1], src.base); } catch { continue; }
+        if (u.hostname !== host || !src.post?.test(u.pathname)) continue;
+        const title = decode(m[2]);
+        if (title.length < 12 || ids.has(u.pathname)) continue;
+        ids.add(u.pathname);
+        items.push({ src: src.id, id: u.pathname, url: u.href, title, modified: '' });
+        if (items.length >= LIST_SIZE * 2) break;
+      }
+      if (!items.length) throw new SourceError('home page had no post links (layout changed?)');
+      return { items, via: 'home' };
+    } catch (e) {
+      throw new SourceError(`${src.name}: home page ${(e as Error).message}`);
+    }
   }
 
   // RSS (newest first). guid "?p=123" carries the same post id as the API; else the URL is the id.

@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SOURCES, listNewest, srcOf } from '../src/lib/server/import/sources';
+import { SOURCES, listNewest, setRelay, srcOf } from '../src/lib/server/import/sources';
 import { classify, cleanTitle, tidyTitle } from '../src/lib/server/import/build';
 import { isDup, keyOf, pathOf, processFull, type Built, type Item } from '../src/lib/server/import/process';
 
@@ -73,6 +73,8 @@ async function send(hook: string, body: unknown) {
 
 async function onGitHub(p: Payload) {
   if (!p?.nonce || !/^https:\/\//.test(p.hook || '') || !Array.isArray(p.items)) throw new Error('Bad payload');
+  const relayUrl = p.hook.replace(/\/hook$/, '/fetch');
+  setRelay((url, signal) => fetch(relayUrl, { method: 'POST', signal, headers: { 'content-type': 'application/json', 'user-agent': 'rojgarresultjob-gh-import' }, body: JSON.stringify({ nonce: p.nonce, url }) }));
   const known = repoPosts();
   known.titles.push(...(p.known || []));
   console.log(`${p.items.length} item(s) to read`);
