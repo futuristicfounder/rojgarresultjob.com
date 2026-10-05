@@ -140,14 +140,14 @@
 @utility btn-ghost { @apply btn border border-hairline bg-elevated text-ink hover:bg-sunk hover:border-mute/40; }
 [data-theme="dark"] { --box-head: #222222; --on-box-head: #ededed; }
 /* Pale header tints for list boxes; dark mode swaps to deep tinted grey + light tinted text */
-.tint-violet { --th: #ede9fe; --th-ink: #5b21b6; }
-.tint-sky { --th: #e0f2fe; --th-ink: #075985; }
-.tint-orange { --th: #ffedd5; --th-ink: #9a3412; }
-.tint-teal { --th: #ccfbf1; --th-ink: #115e59; }
-.tint-pink { --th: #fce7f3; --th-ink: #9d174d; }
-.tint-rose { --th: #ffe4e6; --th-ink: #9f1239; }
-.tint-green { --th: #dcfce7; --th-ink: #166534; }
-.tint-indigo { --th: #e0e7ff; --th-ink: #3730a3; }
+.tint-violet { --th: #ddd6fe; --th-ink: #4c1d95; }
+.tint-sky { --th: #bae6fd; --th-ink: #0c4a6e; }
+.tint-orange { --th: #fed7aa; --th-ink: #7c2d12; }
+.tint-teal { --th: #99f6e4; --th-ink: #134e4a; }
+.tint-pink { --th: #fbcfe8; --th-ink: #831843; }
+.tint-rose { --th: #fecdd3; --th-ink: #881337; }
+.tint-green { --th: #bbf7d0; --th-ink: #14532d; }
+.tint-indigo { --th: #c7d2fe; --th-ink: #312e81; }
 [data-theme="dark"] .tint-violet { --th: #262033; --th-ink: #c4b5fd; }
 [data-theme="dark"] .tint-sky { --th: #1a2833; --th-ink: #7dd3fc; }
 [data-theme="dark"] .tint-orange { --th: #2f251c; --th-ink: #fdba74; }
