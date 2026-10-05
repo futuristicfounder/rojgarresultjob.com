@@ -92,7 +92,7 @@
         },
         {
           "label": "Download Exam Date Notice PDF",
-          "url": "https://pgimer.edu.in/PGIMER_PORTAL/AbstractFilePath?FileType=E&amp;FileName=CBT%20Notice%20Nursing%20Officer05Oct2026121702.pdf&amp;PathKey=EVENTS_PATH",
+          "url": "https://pgimer.edu.in/PGIMER_PORTAL/AbstractFilePath?FileType=E&FileName=CBT%20Notice%20Nursing%20Officer05Oct2026121702.pdf&PathKey=EVENTS_PATH",
           "style": "pdf"
         },
         {

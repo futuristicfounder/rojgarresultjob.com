@@ -9,7 +9,9 @@ export type Cat = 'latest-jobs' | 'admit-card' | 'result' | 'answer-key' | 'syll
 export const todayIst = () => new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
 
 /* ---------------- titles ---------------- */
-const STATUS_TAIL = /\s*[–—-]+\s*(out|released|start(ed)?|live|link active|declared|new|update[ds]?|available|active|soon|today|last date( (today|extended|tomorrow))?|date extended|re-?open(ed)?|reminder|revised|corrected)\s*$/i;
+// "(Date Extended)", "[Update]", "(Reopen)" … a status, not part of the name (else the same form becomes a 2nd post)
+const STATUS_TAG = /\s*[([]\s*((last\s+)?date\s+extended|extended|update[ds]?|re-?\s?open(ed)?|revised|corrected|new|out|live|released|started|reminder|active)\s*[)\]]/gi;
+const STATUS_TAIL =/\s*[–—-]+\s*(out|released|start(ed)?|live|link active|declared|new|update[ds]?|available|active|soon|today|last date( (today|extended|tomorrow))?|date extended|re-?open(ed)?|reminder|revised|corrected)\s*$/i;
 export const mainTitle = (t: string) => t.split(/\s+\|\s+|\s+\|\|\s+/)[0].trim();
 
 // Not jobs: welfare schemes, scholarships, admissions, private/fair listings, census …
@@ -59,6 +61,9 @@ export function tidyTitle(raw: string) {
   }
   const n = (tail.match(/(\d[\d,]*)\+?\s+(?:[a-z.&,]+\s+){0,10}?(?:posts?|vacanc\w*)\b/i) || [])[1];
   if (n && !/\bfor\s+[\d,]+\s+posts?/i.test(t)) t += ` for ${n} Posts`;
+  // a cut right after "…/2026" must not eat the closing bracket: "(CEN 03/2026)" stays whole
+  t = t.replace(/\s*\($/, '');
+  if ((t.match(/\(/g) || []).length > (t.match(/\)/g) || []).length) t += ')';
   return t;
 }
 
@@ -77,7 +82,7 @@ export function classify(title: string): Cat | null {
 const TITLE_WORD: Record<Cat, string> = { 'latest-jobs': 'Online Form', 'admit-card': 'Admit Card', result: 'Result', 'answer-key': 'Answer Key', syllabus: 'Syllabus' };
 const HAS: Record<Cat, RegExp> = { 'latest-jobs': /form|recruitment|vacanc|apply|bharti/i, 'admit-card': /admit|city|hall|exam date|schedule/i, result: /result|score|merit|marks/i, 'answer-key': /answer key|response/i, syllabus: /syllabus|pattern/i };
 export function cleanTitle(t: string, cat: Cat) {
-  let s = clean(mainTitle(t));
+  let s = clean(mainTitle(t)).replace(STATUS_TAG, ' ').replace(/\s{2,}/g, ' ').trim();
   for (let i = 0; i < 3 && STATUS_TAIL.test(s); i++) s = s.replace(STATUS_TAIL, '').trim();
   s = s.replace(/\s+(released|out)$/i, '').replace(/\(\s*([\d,]+)\s*posts?\s*\)/i, 'for $1 Posts').replace(/\s{2,}/g, ' ').trim();
   if (!HAS[cat].test(s)) s = /\b20\d\d\b/.test(s) ? s.replace(/\s*\b(20\d\d)\b/, ` ${TITLE_WORD[cat]} $1`) : `${s} ${TITLE_WORD[cat]}`;
@@ -96,28 +101,74 @@ export const slugOf = (title: string) => slugify(title.replace(/\s+for\s+[\d,]+\
 const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16', xvii: '17', xviii: '18', xix: '19', xx: '20' };
 const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam'.split(' '));
 // words that make it a DIFFERENT update of the same exam (Tier 1 vs Tier 2, Final vs Pre, Exam City vs Admit Card …)
-const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule 1 2 3 4 5'.split(' '));
-// one title is compared with hundreds of others → its word set is made once (Worker CPU limit)
-const TOK = new Map<string, Set<string>>();
-function tokens(title: string) {
-  let out = TOK.get(title);
-  if (out) return out;
+const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule supplementary compartment improvement 1 2 3 4 5'.split(' '));
+// stage words that say WHICH round (not what kind of update) …
+const LEVEL = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview cbt stage part paper round waiting second third supplementary compartment improvement 1 2 3 4 5'.split(' '));
+// … and the ones a title without any round means: "IBPS Clerk Admit Card" = the Pre / Tier 1 / CBT 1 one
+const FIRST = new Set('pre prelims preliminary tier phase cbt stage paper 1'.split(' '));
+// one title is compared with hundreds of others → its words are worked out once (Worker CPU limit)
+type Tok = { set: Set<string>; list: string[]; runs: Map<string, [number, number]> };
+const TOK = new Map<string, Tok>();
+const ACRO = /^[a-z]{2,6}$/;
+/** initials of every 2–6 word run → where it is ("junior court assistant" → jca) */
+function runsOf(list: string[]) {
+  const runs = new Map<string, [number, number]>();
+  for (let i = 0; i < list.length; i++) {
+    let ini = '';
+    for (let n = 1; n <= 6 && i + n <= list.length; n++) {
+      if (!/^[a-z]/.test(list[i + n - 1])) break;
+      ini += list[i + n - 1][0];
+      if (n >= 2 && !runs.has(ini)) runs.set(ini, [i, n]);
+    }
+  }
+  return runs;
+}
+function tokens(title: string): Tok {
+  const hit = TOK.get(title);
+  if (hit) return hit;
   if (TOK.size > 3000) TOK.clear();
-  TOK.set(title, (out = new Set<string>()));
   const t = mainTitle(title).toLowerCase()
     .replace(/\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
     .replace(/\bre-?\s?open(ed)?\b/g, ' '); // a re-opened form is the same post
+  let list: string[] = [];
   for (let w of t.replace(/[^a-z0-9]+/g, ' ').split(' ')) {
     if (!w) continue;
     w = ROMAN[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
     if (/^\d{3,}$/.test(w) && !/^20\d\d$/.test(w)) continue; // post counts differ between sites
-    if (!FILLER.has(w)) out.add(w);
+    if (!FILLER.has(w)) list.push(w);
   }
+  // "Junior Engineer JE" / "Junior Court Assistant (JCA)": the long name and its short form are one word
+  const runs = runsOf(list);
+  const drop = new Set<number>();
+  for (const w of new Set(list)) {
+    const r = ACRO.test(w) ? runs.get(w) : undefined;
+    if (r && !list.slice(r[0], r[0] + r[1]).includes(w)) for (let k = r[0]; k < r[0] + r[1]; k++) drop.add(k);
+  }
+  if (drop.size) list = list.filter((_, k) => !drop.has(k));
+  const out: Tok = { set: new Set(list), list, runs: drop.size ? runsOf(list) : runs };
+  TOK.set(title, out);
   return out;
+}
+/** x's words, with long names written as a short form the other title uses ("Junior Engineer" → "je"). */
+function foldTo(x: Tok, y: Tok) {
+  let used: Set<number> | null = null;
+  const add: string[] = [];
+  for (const a of y.set) {
+    if (x.set.has(a) || !ACRO.test(a)) continue;
+    const r = x.runs.get(a);
+    if (!r) continue;
+    const run = x.list.slice(r[0], r[0] + r[1]);
+    used ??= new Set();
+    if (run.some((w) => y.set.has(w)) || run.some((_, k) => used!.has(r[0] + k))) continue;
+    for (let k = 0; k < r[1]; k++) used.add(r[0] + k);
+    add.push(a);
+  }
+  return used ? new Set([...x.list.filter((_, k) => !used!.has(k)), ...add]) : x.set;
 }
 /** True when two titles (same category) are the same item, written differently by different sites. */
 export function sameItem(a: string, b: string) {
-  let x = tokens(a), y = tokens(b);
+  const ta = tokens(a), tb = tokens(b);
+  let x = foldTo(ta, tb), y = foldTo(tb, ta);
   if (x.size < 2 || y.size < 2) return false;
   // board short/long name as first word: "CG" vs "CGSSB", "MP" vs "MPESB" → same board
   const fx = x.values().next().value!, fy = y.values().next().value!;
@@ -131,8 +182,20 @@ export function sameItem(a: string, b: string) {
   for (const w of x) if (y.has(w)) common++;
   const contained = common === Math.min(x.size, y.size); // one title holds every word of the other
   if (!contained && common / (x.size + y.size - common) < 0.7) return false; // most pairs end here (cheap)
-  for (const w of x) if (!y.has(w) && STAGE.has(w)) return false;
-  for (const w of y) if (!x.has(w) && STAGE.has(w)) return false;
+  const onlyX = [...x].filter((w) => !y.has(w)), onlyY = [...y].filter((w) => !x.has(w));
+  // each names a different exam / board: "UPSC CDS II" vs "UPSC NDA II"
+  const code = (w: string) => /^[a-z]{2,5}$/.test(w) && !STAGE.has(w);
+  if (!contained && onlyX.some(code) && onlyY.some(code)) return false;
+  // different class / round number: "10th" vs "12th", "Tier 1" vs "Tier 2" (no number on one side = fine)
+  const nums = (s: Set<string>) => [...s].filter((w) => /^\d{1,2}$/.test(w)).sort().join();
+  const nx = nums(x), ny = nums(y);
+  if (nx && ny && nx !== ny) return false;
+  // a title with no round at all is the first round
+  const noLevel = (s: Set<string>) => ![...s].some((w) => LEVEL.has(w));
+  const firstOnly = (ws: string[]) => ws.filter((w) => STAGE.has(w)).every((w) => FIRST.has(w));
+  const stageX = onlyX.filter((w) => STAGE.has(w)), stageY = onlyY.filter((w) => STAGE.has(w));
+  if (stageX.length && !(firstOnly(stageX) && noLevel(y))) return false;
+  if (stageY.length && !(firstOnly(stageY) && noLevel(x))) return false;
   const yearsX = [...x].filter((w) => /^20\d\d$/.test(w)), yearsY = [...y].filter((w) => /^20\d\d$/.test(w));
   if (yearsX.length && yearsY.length && !yearsX.some((w) => yearsY.includes(w))) return false; // different exam cycle
   return true;
@@ -152,7 +215,7 @@ export const clean = (s: string) =>
     .replace(/\.$/, '')
     .trim();
 // anything that names a source site, or is a call-to-action of theirs
-const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarkari\s*exam|sarkariexam|free\s*job\s*alert|freejobalert|\.com\.cm|click here|watch video|join (our|us)|telegram|whatsapp|youtube|android app/i;
+const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarkari\s*exam|sarkariexam|sarkari\s*disha|free\s*job\s*alert|freejobalert|\.com\.cm|click here|watch video|join (our|us)|telegram|whatsapp|youtube|android app/i;
 const bad = (s: string) => BRAND.test(s);
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -178,7 +241,7 @@ const kv = (t: T) => t.rows.filter((r) => r.length === 2 && r[0] && r[1] && !bad
 const findT = (p: Parsed, re: RegExp, notRe?: RegExp) => p.tables.find((t) => re.test(t.head) && !(notRe && notRe.test(t.head)) && kv(t).length);
 
 const OVERVIEW: [RegExp, string][] = [
-  [/^organi[sz]ation|^department|^board|^recruitment board|^conducting body/i, 'Organization'],
+  [/^organi[sz]ation|^department|^board|^recruitment board|^conducting body|^authority/i, 'Organization'],
   [/^post name|^exam name|^name of post/i, 'Post Name'],
   [/advt|advertisement/i, 'Advt. No.'],
   [/total (vacancy|post)/i, 'Total Vacancy'],
@@ -265,7 +328,7 @@ function tagsOf(title: string) {
 export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: string): { slug: string; data: Record<string, unknown> } | string {
   const TODAY = todayIst();
   const title = cleanTitle(sourceTitle, cat);
-  const ovT = p.tables.find((t) => /overview|short detail/i.test(t.head) && kv(t).length) || p.tables.find((t) => kv(t).some(([k]) => /organi[sz]ation/i.test(k)));
+  const ovT = p.tables.find((t) => /overview|short detail|summary/i.test(t.head) && kv(t).length) || p.tables.find((t) => kv(t).some(([k]) => /organi[sz]ation/i.test(k)));
   const ov = ovT ? relabel(kv(ovT).filter(([k]) => !/^last date/i.test(k)), OVERVIEW, false) : [];
   const get = (rows: Row[], l: string) => (rows.find(([k]) => k === l) || [])[1] || '';
   const dateT = findT(p, /important date/i);
@@ -276,7 +339,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const ages = ageT ? relabel(kv(ageT), AGE) : [];
   const asOn = ageT?.head.match(/as\s+on\s*:?\s*([0-9][^|]{5,30}?\d{4})/i)?.[1];
   if (asOn && !ages.some(([k]) => k === 'Age as on')) ages.unshift(['Age as on', asOn.trim()]);
-  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
+  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib|overview|summary|notification|\b20\d\d\b/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
   const links = officialLinks(p, cat);
   const site = get(ov, 'Official Website') || links.find((l) => /official website/i.test(l.label))?.url || '';
   const siteHost = host(site.startsWith('http') ? site : 'https://' + site);

@@ -13,7 +13,7 @@ type Cell = { text: string; links: string[]; heads: string[]; lis: Li[]; th: boo
 type Li = { text: string; links: string[] };
 type TableCtx = { rows: Cell[][]; head: string };
 
-const TAGS = 'table,tr,td,th,li,h1,h2,h3,h4,h5,h6,p,br,a,script,style,noscript,svg';
+const TAGS = 'table,tr,td,th,li,h1,h2,h3,h4,h5,h6,p,br,a,script,style,noscript,svg,del,s,strike';
 const HEAD = /^h[1-6]$/;
 
 export const ent = (s: string) =>
@@ -48,7 +48,7 @@ export async function parseFacts(html: string): Promise<Parsed> {
     .on(TAGS, {
       element(el) {
         const tag = el.tagName.toLowerCase();
-        evs.push(tag === 'a' ? { o: tag, href: (el.getAttribute('href') || '').trim() } : { o: tag });
+        evs.push(tag === 'a' ? { o: tag, href: ent((el.getAttribute('href') || '').trim()) } : { o: tag });
         if (tag !== 'br') try { el.onEndTag(() => { evs.push({ c: tag }); }); } catch { evs.push({ c: tag }); } // self-closing: ends at once
       },
     })
@@ -68,25 +68,37 @@ export async function parseFacts(html: string): Promise<Parsed> {
   let looseHead = '';
   let loose: FactTable | null = null;
   let anchor: { text: string; href: string } | null = null;
+  // a paragraph outside tables/lists: "Last Date: 28 October 2026" lines under a heading (sarkaridisha)
+  let para: string | null = null;
 
   const linkOf = (label: string, urls: string[]) => { for (const u of urls) links.push({ label: squash(label).replace(/\n/g, ' '), url: u }); };
+  const addLoose = (p: [string, string]) => {
+    if (!loose || loose.head !== looseHead) { loose = { head: looseHead, rows: [] }; tables.push(loose); }
+    loose.rows.push(p);
+  };
   const closeLi = (li: Li, owner: Cell | null) => {
     const text = squash(li.text);
     if (!text) return;
     if (owner) { owner.lis.push({ text, links: li.links }); return; }
     const p = pair(text);
-    if (p) {
-      if (!loose || loose.head !== looseHead) { loose = { head: looseHead, rows: [] }; tables.push(loose); }
-      loose.rows.push(p);
-    }
+    if (p) addLoose(p);
     if (li.links.length) linkOf(p ? p[0] : text, li.links);
+  };
+  // only short "Label: Value" lines under a heading count — prose ("Note: this is a short detail …") does not
+  const closePara = (text: string) => {
+    if (!looseHead) return;
+    for (const line of squash(text).split('\n')) {
+      const p = pair(line);
+      if (p && p[0].length <= 60 && p[1].length <= 200 && !/[.!?]\s/.test(p[0])) addLoose(p);
+    }
   };
 
   for (const e of evs) {
     if ('o' in e) {
       const t = e.o;
-      if (t === 'script' || t === 'style' || t === 'noscript' || t === 'svg') { skip++; continue; }
+      if (t === 'script' || t === 'style' || t === 'noscript' || t === 'svg' || t === 'del' || t === 's' || t === 'strike') { skip++; continue; }
       if (skip) continue;
+      if (para !== null && (t === 'table' || HEAD.test(t))) { closePara(para); para = null; }
       if (t === 'table') {
         // a top-level table takes the heading written just above it (freejobalert: <h2>Important Dates</h2><table>)
         const top = !cell && !stack.length;
@@ -101,7 +113,11 @@ export async function parseFacts(html: string): Promise<Parsed> {
         if (row) { cell = { text: '', links: [], heads: [], lis: [], th: t === 'th' }; row.push(cell); }
       } else if (t === 'li') lis.push({ text: '', links: [] });
       else if (HEAD.test(t)) head = '';
-      else if (t === 'br' || t === 'p') { if (cell) cell.text += '\n'; if (lis.length) lis[lis.length - 1].text += ' '; }
+      else if (t === 'br' || t === 'p') {
+        if (cell) cell.text += '\n';
+        if (lis.length) lis[lis.length - 1].text += ' ';
+        else if (!cell && head === null) { if (t === 'p') { if (para !== null) closePara(para); para = ''; } else if (para !== null) para += '\n'; }
+      }
       // an "Important Links" box made of plain links (no list, no table)
       else if (t === 'a' && e.href && !e.href.startsWith('#') && !lis.length && !cell && /link/i.test(looseHead)) anchor = { text: '', href: e.href };
       else if (t === 'a' && e.href && !e.href.startsWith('#')) {
@@ -110,7 +126,7 @@ export async function parseFacts(html: string): Promise<Parsed> {
       }
     } else if ('c' in e) {
       const t = e.c;
-      if (t === 'script' || t === 'style' || t === 'noscript' || t === 'svg') { skip = Math.max(0, skip - 1); continue; }
+      if (t === 'script' || t === 'style' || t === 'noscript' || t === 'svg' || t === 'del' || t === 's' || t === 'strike') { skip = Math.max(0, skip - 1); continue; }
       if (skip) continue;
       if (t === 'li') { const li = lis.pop(); if (li) closeLi(li, cell); if (cell) cell.text += '\n'; }
       else if (HEAD.test(t)) {
@@ -118,7 +134,7 @@ export async function parseFacts(html: string): Promise<Parsed> {
         head = null;
         if (h) { if (cell) cell.heads.push(h); else { looseHead = h; loose = null; } }
         if (cell) cell.text += '\n';
-      } else if (t === 'p') { if (cell) cell.text += '\n'; }
+      } else if (t === 'p') { if (cell) cell.text += '\n'; if (para !== null) { closePara(para); para = null; } }
       else if (t === 'a') { if (anchor) { linkOf(anchor.text, [anchor.href]); anchor = null; } }
       else if (t === 'td' || t === 'th') {
         // a cell's own links (outside list items) belong to it; list-item links were added already
@@ -131,10 +147,12 @@ export async function parseFacts(html: string): Promise<Parsed> {
     } else if (!skip) {
       if (head !== null) head += e.s;
       if (anchor) anchor.text += e.s;
+      if (para !== null && !lis.length && !cell && head === null) para += e.s;
       if (lis.length) lis[lis.length - 1].text += e.s;
       if (cell) cell.text += e.s;
     }
   }
+  if (para !== null) closePara(para);
   return { tables: tables.filter((t) => t.rows.length || t.head), links };
 }
 
@@ -178,8 +196,12 @@ function flushTable(ctx: TableCtx, out: FactTable[], linkOf: (label: string, url
     if (!cur && ctx.head && cells.length === 2 && cells.every((c) => c.th) && /^(dates?|details?|amount|fees?|value|info(rmation)?|particulars|description)$/i.test(squash(cells[1].text))) { cur = { head: ctx.head, rows: [] }; out.push(cur); continue; }
     if (!cur) { cur = { head: ctx.head, rows: [] }; out.push(cur); }
     cur.rows.push(cells.map((c) => squash(c.text)));
-    const label = squash(cells[0].text).replace(/\n/g, ' ');
-    for (const c of cells.slice(1)) { if (c.links.length) linkOf(label, c.links); liLinks(c); }
+    // label = nearest cell before the link that has words: "07/10/2026 | Apply Online Form | Click Here" (sarkaridisha)
+    const words = (c: Cell) => !c.links.length && /\p{L}{3}/u.test(squash(c.text));
+    cells.slice(1).forEach((c, i) => {
+      if (c.links.length) linkOf(squash((cells.slice(0, i + 1).reverse().find(words) || cells[0]).text).replace(/\n/g, ' '), c.links);
+      liLinks(c);
+    });
     liLinks(cells[0]);
   }
 }

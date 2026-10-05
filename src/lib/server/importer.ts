@@ -112,6 +112,7 @@ export async function getImportState(env: ImportEnv): Promise<ImportState> {
     s.ghQueue = known(s.ghQueue);
     s.inflight = known(s.inflight);
     for (const id of Object.keys(s.sources)) if (!srcOf(id)) delete s.sources[id];
+    for (const k of Object.keys(s.cursor)) if (!srcOf(k.split(':')[0])) delete s.cursor[k];
     s.off = s.off.filter((id) => srcOf(id));
     return s;
   }

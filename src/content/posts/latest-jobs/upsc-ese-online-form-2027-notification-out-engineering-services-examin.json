@@ -132,7 +132,7 @@
         },
         {
           "label": "Apply Online Link",
-          "url": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&amp;redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&amp;state=0%2F9c18678b-86bf-af4e-5f7b-ebf149991216&amp;response_type=code&amp;scope=openid",
+          "url": "https://upsconline.nic.in/candidate/realms/candidate-portal/protocol/openid-connect/auth?client_id=account&redirect_uri=https%3A%2F%2Fupsconline.nic.in%2Fcandidate%2Frealms%2Fcandidate-portal%2Faccount%2Flogin-redirect&state=0%2F9c18678b-86bf-af4e-5f7b-ebf149991216&response_type=code&scope=openid",
           "style": "primary"
         },
         {
