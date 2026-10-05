@@ -1,0 +1,183 @@
+{
+  "title": "demo 1",
+  "category": "result",
+  "shortDesc": "its a demo , delte it now.....",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": false,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "",
+      "hint": "e.g. \"Result declared on 03/10/2026. Candidates can check merit list below.\""
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          ""
+        ],
+        [
+          "Post Name",
+          ""
+        ],
+        [
+          "Advt. No.",
+          ""
+        ],
+        [
+          "Exam Name",
+          ""
+        ],
+        [
+          "Total Vacancy",
+          ""
+        ],
+        [
+          "Official Website",
+          ""
+        ]
+      ],
+      "hints": [
+        "Full name of the recruiting body, e.g. Railway Recruitment Board (RRB)",
+        "Exact post names from the notification",
+        "Advertisement number, e.g. CEN 02/2026",
+        "Which stage result",
+        "e.g. 60244 Posts",
+        "e.g. https://indianrailways.gov.in"
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          ""
+        ],
+        [
+          "Answer Key",
+          ""
+        ],
+        [
+          "Result Declared",
+          ""
+        ],
+        [
+          "Next Stage (PET / DV)",
+          ""
+        ]
+      ],
+      "hints": [
+        "DD/MM/YYYY",
+        "DD/MM/YYYY",
+        "DD/MM/YYYY",
+        "DD/MM/YYYY or \"Notify soon\""
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Cut-off"
+        ],
+        [
+          "General",
+          ""
+        ],
+        [
+          "OBC",
+          ""
+        ],
+        [
+          "EWS",
+          ""
+        ],
+        [
+          "SC",
+          ""
+        ],
+        [
+          "ST",
+          ""
+        ]
+      ],
+      "hints": [
+        "",
+        "Marks or percentile"
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "",
+        "",
+        ""
+      ],
+      "hint": "Short steps to check the result online."
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "hint": "Paste the official URLs. Upload PDFs from the Media tab and paste their link here.",
+      "items": [
+        {
+          "label": "Check Result",
+          "url": "",
+          "style": "primary"
+        },
+        {
+          "label": "Merit List PDF",
+          "url": "",
+          "style": "pdf"
+        },
+        {
+          "label": "Cut-off PDF",
+          "url": "",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "",
+      "a": ""
+    },
+    {
+      "q": "",
+      "a": ""
+    },
+    {
+      "q": "",
+      "a": ""
+    },
+    {
+      "q": "",
+      "a": ""
+    }
+  ],
+  "aiNote": ""
+}
