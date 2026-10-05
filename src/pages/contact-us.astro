@@ -11,14 +11,14 @@ import settings from '../content/site/settings.json';
     <header class="card relative overflow-hidden p-6 sm:p-8">
       <div class="mesh opacity-40" aria-hidden="true"></div>
       <div class="relative">
-        <span class="float inline-block text-4xl">✉️</span>
-        <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl" data-split>Contact Us</h1>
-        <p class="mt-2 max-w-xl" data-anim="blur">Found a mistake, want us to cover a job, or have a question? We usually reply within 24–48 hours.</p>
+        <span class="inline-block text-4xl">✉️</span>
+        <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl">Contact Us</h1>
+        <p class="mt-2 max-w-xl">Found a mistake, want us to cover a job, or have a question? We usually reply within 24–48 hours.</p>
       </div>
     </header>
 
     <div class="grid gap-5 md:grid-cols-[1fr_280px]">
-      <form id="contact" class="card space-y-4 p-5 sm:p-6" data-anim="up">
+      <form id="contact" class="card space-y-4 p-5 sm:p-6">
         <div class="grid gap-4 sm:grid-cols-2">
           <label class="block text-sm font-medium text-ink">Name
             <input name="name" required maxlength="80" class="mt-1 h-11 w-full rounded-lg border border-hairline bg-canvas px-3 text-ink outline-none focus:border-primary" />
@@ -36,10 +36,10 @@ import settings from '../content/site/settings.json';
           <textarea name="message" required maxlength="2000" rows="5" class="mt-1 w-full rounded-lg border border-hairline bg-canvas p-3 text-ink outline-none focus:border-primary"></textarea>
         </label>
         <input name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-        <button class="btn-primary shine" type="submit"><Icon name="send" /> Send Message</button>
+        <button class="btn-primary" type="submit"><Icon name="send" /> Send Message</button>
         <p id="contact-msg" class="text-sm" role="status"></p>
       </form>
-      <aside class="space-y-4" data-stagger="right">
+      <aside class="space-y-4">
         <div class="card p-5"><p class="eyebrow">Email</p><a class="mt-1 block break-all font-medium text-ink hover:text-primary" href={`mailto:${settings.contactEmail}`}>📧 {settings.contactEmail}</a></div>
         <div class="card p-5"><p class="eyebrow mb-3">Follow us</p><Social /></div>
         <div class="card p-5 text-sm"><p class="eyebrow">Note</p><p class="mt-1">We never ask money for jobs. Report fraud using this form.</p></div>

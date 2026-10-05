@@ -18,7 +18,6 @@ const nav: NavItem[] = [
 ];
 const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || path.startsWith(`/${k}/`));
 ---
-<div id="progress" aria-hidden="true"></div>
 <header class="relative overflow-hidden border-b border-hairline bg-elevated">
   <!-- Top bar: pale maroon (same as home hot-link buttons), fixed in light + dark -->
   <div class="hdr-hot relative">
@@ -67,7 +66,7 @@ const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || p
   <nav class="relative border-t border-hairline bg-canvas/80 backdrop-blur" aria-label="Main">
     <ul class="wrap flex snap-x gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">
       {nav.map((n, i) => (
-        <li class="snap-start" data-anim="down" style={`--d:${i * 50}ms`}>
+        <li class="snap-start">
           <a
             href={n.href}
             class:list={[

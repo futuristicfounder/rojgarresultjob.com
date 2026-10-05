@@ -8,7 +8,7 @@ const ld = {
   itemListElement: all.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, item: it.href ? new URL(it.href, Astro.site).href : undefined })),
 };
 ---
-<nav aria-label="Breadcrumb" class="font-mono text-[11px] text-mute" data-anim="down">
+<nav aria-label="Breadcrumb" class="font-mono text-[11px] text-mute">
   <ol class="flex flex-wrap items-center gap-1">
     {all.map((it, i) => (
       <li class="flex items-center gap-1">

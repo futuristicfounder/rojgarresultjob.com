@@ -6,11 +6,11 @@ const { faqs, title = 'Frequently Asked Questions' } = Astro.props;
 const list = faqs.filter((f) => f.q.trim() && f.a.trim());
 ---
 {list.length > 0 && (
-  <section id="faq" class="card overflow-hidden" data-anim="up">
+  <section id="faq" class="card overflow-hidden">
     <h2 class="flex items-center gap-2 border-b border-hairline bg-primary-soft px-4 py-3 text-[17px] tracking-[-.02em] !text-primary-deep">
       <Icon name="circle-question-mark" /> {title}
     </h2>
-    <div class="divide-y divide-hairline-soft" data-stagger="up">
+    <div class="divide-y divide-hairline-soft">
       {list.map((f, i) => (
         <details class="group" open={i === 0}>
           <summary class="flex cursor-pointer list-none items-start gap-3 px-4 py-3.5 font-medium text-ink transition-colors hover:bg-hairline-soft [&::-webkit-details-marker]:hidden">

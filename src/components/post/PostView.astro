@@ -21,7 +21,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 ---
 <article class="min-w-0 space-y-5">
   {expired && (
-    <div class="rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-ink" data-anim="zoom">
+    <div class="rounded-xl border border-danger/30 bg-danger/10 p-4 text-sm text-ink">
       <T html en="⏳ <b>This update has expired.</b> The last date has passed and this page will be removed soon." hg={HG.expired} />
       <a href={`/${d.category}`} class="font-semibold text-primary underline">See latest {cat.label} →</a>
     </div>
@@ -30,22 +30,22 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   <header class="card relative overflow-hidden p-5 sm:p-7">
     <div class="mesh opacity-30" aria-hidden="true"></div>
     <div class="relative">
-      <a href={`/${d.category}`} class="chip bg-primary text-on-primary" data-anim="down">{cat.emoji} {cat.label}</a>
-      <h1 class="mt-3 text-[26px] leading-[1.15] tracking-[-.04em] sm:text-4xl" data-split>{d.title || 'Untitled post'}</h1>
+      <a href={`/${d.category}`} class="chip bg-primary text-on-primary">{cat.emoji} {cat.label}</a>
+      <h1 class="mt-3 text-[26px] leading-[1.15] tracking-[-.04em] sm:text-4xl">{d.title || 'Untitled post'}</h1>
       {d.keyDate && cat.showDate && !(d.org || d.vacancy) && (
-        <p class="mt-3 flex items-center gap-1 font-mono text-[11px] font-semibold text-danger" data-anim="up" style="--d:200ms"><Icon name="clock" /> <T en={cat.dateLabel} hg={CAT_HG[d.category].dateLabel} />: {fmtDate(d.keyDate)}</p>
+        <p class="mt-3 flex items-center gap-1 font-mono text-[11px] font-semibold text-danger"><Icon name="clock" /> <T en={cat.dateLabel} hg={CAT_HG[d.category].dateLabel} />: {fmtDate(d.keyDate)}</p>
       )}
-      {d.shortDesc && <p class="mt-4 leading-7" data-anim="blur" style="--d:300ms" set:html={fmt(d.shortDesc)} />}
+      {d.shortDesc && <p class="mt-4 leading-7" set:html={fmt(d.shortDesc)} />}
 
       {(d.org || d.vacancy) && (
-        <div class="mt-5 grid gap-2 sm:grid-cols-3" data-stagger="zoom">
+        <div class="mt-5 grid gap-2 sm:grid-cols-3">
           {d.org && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute"><T en="Organisation" hg={HG.org} /></p><p class="text-sm font-semibold text-ink">{d.org}</p></div>}
           {d.vacancy && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute"><T en="Vacancy" hg={HG.vacancy} /></p><p class="text-sm font-semibold text-ink">🎯 {d.vacancy}</p></div>}
           {d.keyDate && cat.showDate && <div class="rounded-lg border border-hairline bg-sunk px-3 py-2"><p class="eyebrow !text-mute"><T en={cat.dateLabel} hg={CAT_HG[d.category].dateLabel} /></p><p class="text-sm font-semibold text-ink">{fmtDate(d.keyDate)} <span data-days={d.keyDate} class="text-danger"></span></p></div>}
         </div>
       )}
 
-      <div class="no-print mt-5 flex flex-wrap gap-2" data-anim="up" style="--d:400ms">
+      <div class="no-print mt-5 flex flex-wrap gap-2">
         <button type="button" class="btn-ghost h-9 aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary-deep" data-save={url} data-title={d.title}><Icon name="bookmark" /> <T en="Save" hg={HG.save} /></button>
         <button type="button" class="btn-ghost h-9 data-copied:text-success" data-share><Icon name="share-2" /> <T en="Share" hg={HG.share} /></button>
         <button type="button" class="btn-ghost h-9" data-print><Icon name="printer" /> Print</button>
@@ -58,9 +58,9 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 
   {bhaiya.length > 0 && (
     <section class="l-hg notranslate" translate="no" aria-label={HG.bhaiyaTitle}>
-      <div class="force-light tint-orange card overflow-hidden" data-anim="up">
+      <div class="force-light tint-orange card overflow-hidden">
         <h2 class="box-head"><span class="text-lg">🧑‍🏫</span>{HG.bhaiyaTitle}<span class="ml-auto text-lg">💬</span></h2>
-        <div class="space-y-2.5 p-4 sm:p-5" data-stagger="left">
+        <div class="space-y-2.5 p-4 sm:p-5">
           {bhaiya.map((l) => <p class="w-fit max-w-full rounded-2xl rounded-tl-sm bg-sunk px-3.5 py-2 text-[15px] leading-6 text-ink" set:html={fmt(l)} />)}
         </div>
       </div>
@@ -68,14 +68,14 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   )}
 
   {toc.length > 2 && (
-    <nav class="no-print card flex gap-2 overflow-x-auto p-2 text-xs [scrollbar-width:none]" aria-label="On this page" data-anim="up">
+    <nav class="no-print card flex gap-2 overflow-x-auto p-2 text-xs [scrollbar-width:none]" aria-label="On this page">
       {toc.map((t) => <a href={`#${slug(t)}`} class="whitespace-nowrap rounded-full bg-sunk px-3 py-1.5 font-medium text-ink hover:bg-accent">{t}</a>)}
     </nav>
   )}
 
   <Blocks blocks={d.blocks} url={url} />
 
-  <section class="no-print card flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:justify-between sm:text-left" data-anim="up">
+  <section class="no-print card flex flex-col items-center gap-3 p-5 text-center sm:flex-row sm:justify-between sm:text-left">
     <p class="text-sm"><T html en='<b class="text-ink">📲 Get the next update first.</b> Join free alerts.' hg={HG.nextUpdate} /></p>
     <Social />
   </section>
@@ -83,21 +83,21 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   <Faq faqs={d.faqs} title={`${d.title.split(/[–\-|]/)[0].trim()} – FAQs`} />
 
   {d.banner && (
-    <figure class="card overflow-hidden" data-anim="zoom">
+    <figure class="card overflow-hidden">
       <img src={d.banner} alt={d.title} loading="lazy" decoding="async" class="w-full" />
     </figure>
   )}
 
   {d.tags.length > 0 && (
-    <div class="flex flex-wrap gap-1.5" data-stagger="zoom">
+    <div class="flex flex-wrap gap-1.5">
       {d.tags.map((t) => <span class="chip border border-hairline bg-elevated text-mute">#{t}</span>)}
     </div>
   )}
 
   {related.length > 0 && (
-    <section class="card p-5" data-anim="up">
+    <section class="card p-5">
       <h2 class="eyebrow mb-3"><T en="Related posts" hg={HG.related} /></h2>
-      <ul class="divide-y divide-hairline-soft" data-stagger="left">
+      <ul class="divide-y divide-hairline-soft">
         {related.map((r) => (
           <li><a href={r.url} class="row-link flex items-center justify-between gap-3 rounded-md px-2 py-2.5 text-sm text-ink"><span>{r.title}</span><span class="font-mono text-[10px] uppercase text-mute">{r.cat}</span></a></li>
         ))}

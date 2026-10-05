@@ -7,9 +7,9 @@ const { items } = Astro.props;
 const loop = [...items, ...items]; // duplicated for seamless marquee
 ---
 {items.length > 0 && (
-  <div class="card flex items-stretch overflow-hidden" data-anim="up" role="region" aria-label="Breaking news">
+  <div class="card flex items-stretch overflow-hidden" role="region" aria-label="Breaking news">
     <span class="flex shrink-0 items-center gap-2 bg-primary px-3 text-xs font-bold uppercase tracking-wider text-on-primary sm:px-4">
-      <span class="pulse-dot"></span><Icon name="megaphone" class="wiggle" /><span class="hidden sm:inline"><T en="Breaking" hg={HG.breaking} /></span>
+      <span class="pulse-dot ping"></span><Icon name="megaphone" /><span class="hidden sm:inline"><T en="Breaking" hg={HG.breaking} /></span>
     </span>
     <div class="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)]">
       <div class="marquee py-2.5" style={`--speed:${Math.max(25, items.length * 9)}s`}>

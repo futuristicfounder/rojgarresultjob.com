@@ -8,12 +8,12 @@ import { livePosts, urlOf } from '../lib/posts';
 const latest = (await livePosts()).slice(0, 10);
 ---
 <aside class="space-y-5 lg:sticky lg:top-4 lg:self-start">
-  <button type="button" data-search-open class="card flex h-12 w-full items-center gap-2 px-4 text-sm text-mute hover:border-primary" data-anim="right">
+  <button type="button" data-search-open class="card flex h-12 w-full items-center gap-2 px-4 text-sm text-mute hover:border-primary">
     <Icon name="search" /> <T en="Search all posts…" hg={HG.searchAll} />
   </button>
 
-  <section class="force-light tint-indigo card overflow-hidden" data-anim="right" style="--d:100ms">
-    <h2 class="box-head"><span class="wiggle">⚡</span> <T en="Today’s Highlights" hg={HG.highlights} /></h2>
+  <section class="force-light tint-indigo card overflow-hidden">
+    <h2 class="box-head"><span class="">⚡</span> <T en="Today’s Highlights" hg={HG.highlights} /></h2>
     <ul class="divide-y divide-hairline-soft p-1.5">
       {latest.map((p) => (
         <li>
@@ -25,7 +25,7 @@ const latest = (await livePosts()).slice(0, 10);
     </ul>
   </section>
 
-  <section class="card p-4" data-anim="right" style="--d:200ms">
+  <section class="card p-4">
     <h2 class="eyebrow mb-3"><T en="Important Links" hg={HG.importantLinks} /></h2>
     <div class="grid grid-cols-2 gap-2">
       {CATEGORIES.map((c) => (
@@ -36,7 +36,7 @@ const latest = (await livePosts()).slice(0, 10);
     </div>
   </section>
 
-  <section class="card p-4" data-anim="right" style="--d:300ms">
+  <section class="card p-4">
     <h2 class="eyebrow mb-3"><T en="Follow Us" hg={HG.followUs} /></h2>
     <Social />
   </section>

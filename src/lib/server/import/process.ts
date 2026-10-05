@@ -16,6 +16,33 @@ export const pathOf = (cat: Cat, slug: string) => `posts/${cat}/${slug}.json`;
 /** Same exam already in this list of titles (same category)? */
 export const isDup = (titles: { c: string; t: string }[], cat: Cat, title: string) => titles.some((x) => x.c === cat && sameItem(x.t, title));
 
+const str = (v: unknown) => typeof v === 'string';
+const strOpt = (v: unknown) => v === undefined || typeof v === 'string';
+const strs = (v: unknown) => Array.isArray(v) && v.every(str);
+const BLOCK: Record<string, (b: Record<string, any>) => boolean> = {
+  table: (b) => str(b.title) && Array.isArray(b.rows) && b.rows.every(strs),
+  text: (b) => strOpt(b.title) && str(b.body),
+  notice: (b) => strOpt(b.title) && str(b.body),
+  list: (b) => str(b.title) && strs(b.items),
+  steps: (b) => str(b.title) && strs(b.items),
+  links: (b) => str(b.title) && Array.isArray(b.items) && b.items.every((l: any) => l && str(l.label) && str(l.url) && (l.style === undefined || ['primary', 'secondary', 'pdf', 'video'].includes(l.style))),
+};
+/**
+ * Same shape the site build expects (src/content.config.ts). One malformed post file would fail EVERY
+ * site build after it, so a post that does not match is never published.
+ */
+export function validPost(d: Record<string, any> | null, cat: Cat) {
+  if (!d || typeof d !== 'object' || d.category !== cat || !str(d.title) || !d.title.trim() || !str(d.publishDate)) return false;
+  for (const k of ['shortDesc', 'org', 'vacancy', 'keyDate', 'expiryDate', 'updateDate', 'liveAt', 'banner', 'seoTitle', 'seoDesc', 'hinglish']) if (!strOpt(d[k])) return false;
+  if (d.status !== undefined && d.status !== 'published' && d.status !== 'draft') return false;
+  for (const k of ['featured', 'ticker']) if (d[k] !== undefined && typeof d[k] !== 'boolean') return false;
+  if (d.tags !== undefined && !strs(d.tags)) return false;
+  if (d.job !== undefined && (typeof d.job !== 'object' || !d.job || !['orgUrl', 'orgLogo', 'state', 'city'].every((k) => strOpt(d.job[k])))) return false;
+  if (d.blocks !== undefined && !(Array.isArray(d.blocks) && d.blocks.every((b: any) => b && BLOCK[b.type]?.(b)))) return false;
+  if (d.faqs !== undefined && !(Array.isArray(d.faqs) && d.faqs.every((f: any) => f && str(f.q) && str(f.a)))) return false;
+  return true;
+}
+
 function build(facts: Parsed, item: Item): Outcome {
   try {
     const post = buildPost(facts, item.cat, item.title, item.modified);

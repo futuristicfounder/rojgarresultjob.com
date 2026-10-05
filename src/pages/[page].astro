@@ -17,12 +17,12 @@ const fill = (s: string) => s.replaceAll('{domain}', settings.domain).replaceAll
     <header class="card relative overflow-hidden p-6 sm:p-8">
       <div class="mesh opacity-40" aria-hidden="true"></div>
       <div class="relative">
-        <span class="float inline-block text-4xl">{p.data.emoji}</span>
-        <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl" data-split>{p.data.title}</h1>
+        <span class="inline-block text-4xl">{p.data.emoji}</span>
+        <h1 class="mt-2 text-3xl tracking-[-.045em] sm:text-4xl">{p.data.title}</h1>
       </div>
     </header>
     {p.data.sections.map((s, i) => (
-      <section class="card p-5 sm:p-6" data-anim="up" style={`--d:${i * 60}ms`}>
+      <section class="card p-5 sm:p-6">
         <h2 class="text-lg tracking-[-.02em]"><span class="font-mono text-sm text-primary">{String(i + 1).padStart(2, '0')}.</span> {s.heading}</h2>
         <p class="mt-2 leading-7" set:html={fmt(fill(s.body))} />
       </section>

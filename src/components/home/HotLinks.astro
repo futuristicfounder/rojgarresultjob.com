@@ -6,9 +6,7 @@ const { items } = Astro.props;
   {items.map((h, i) => (
     <a
       href={h.url}
-      data-anim="flip"
-      style={`--d:${i * 70}ms`}
-      class="shine lift group relative flex min-h-[74px] items-center justify-center rounded-xl bg-hot px-3 py-3 text-center text-[13px] font-semibold leading-snug text-on-hot hover:bg-hot-deep sm:text-[15px]"
+      class="lift group relative flex min-h-[74px] items-center justify-center rounded-xl bg-hot px-3 py-3 text-center text-[13px] font-semibold leading-snug text-on-hot hover:bg-hot-deep sm:text-[15px]"
     >
       <span class="absolute right-2 top-2 text-[10px] opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
       {h.label}

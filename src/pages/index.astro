@@ -57,8 +57,8 @@ const jsonld = [
     <!-- Main page heading for Google + screen readers; the boxes below already show it visually -->
     <h1 class="sr-only">Sarkari Result 2026: Latest Govt Jobs, Admit Card, Result & Answer Key</h1>
     {banner && (
-      <a href={banner.url} data-anim="zoom"
-        class="shine block rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-center text-base font-semibold text-primary-deep underline-offset-4 hover:underline sm:text-xl">
+      <a href={banner.url}
+        class="block rounded-xl border border-primary/30 bg-primary-soft px-4 py-3 text-center text-base font-semibold text-primary-deep underline-offset-4 hover:underline sm:text-xl">
         {banner.text}
       </a>
     )}
@@ -80,20 +80,20 @@ const jsonld = [
         <CategoryBox category={b.category as CategoryKey} title={b.title} posts={byCat(b.category as CategoryKey).slice(0, b.limit)} />
       ))}
 
-      <section class="force-light tint-rose card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:90ms">
+      <section class="force-light tint-rose card lift flex flex-col overflow-hidden">
         <header class="box-head">
-          <span class="float text-lg">🔥</span><T en="Closing Soon" hg={HG.closingSoon} />
-          <span class="ml-auto font-mono text-[10px] opacity-70"><T en="next 10 days" hg={HG.next10} /></span>
+          <span class="text-lg">🔥</span><T en="Closing Soon" hg={HG.closingSoon} />
+          <span class="ml-auto font-mono text-[10px]"><T en="next 10 days" hg={HG.next10} /></span>
         </header>
-        <ul class="flex-1 divide-y divide-hairline-soft p-1.5" data-stagger="left">
+        <ul class="flex-1 divide-y divide-hairline-soft p-1.5">
           {closingSoon.map((p) => <PostRow post={p} compact />)}
           {closingSoon.length === 0 && <li class="px-3 py-8 text-center text-sm text-mute"><T en="🎉 No deadlines in the next 10 days." hg={HG.closingEmpty} /></li>}
         </ul>
       </section>
 
-      <section class="force-light tint-green card spot lift flex flex-col overflow-hidden" data-anim="up" style="--d:180ms">
+      <section class="force-light tint-green card lift flex flex-col overflow-hidden">
         <header class="box-head">
-          <span class="float text-lg">⭐</span><T en="My Saved Jobs" hg={HG.savedTitle} />
+          <span class="text-lg">⭐</span><T en="My Saved Jobs" hg={HG.savedTitle} />
         </header>
         <div class="flex-1 p-1.5">
           <ul id="saved-list" class="divide-y divide-hairline-soft">
@@ -102,7 +102,7 @@ const jsonld = [
         </div>
       </section>
 
-      <section class="card spot lift flex flex-col justify-between gap-3 overflow-hidden p-5" data-anim="up" style="--d:270ms">
+      <section class="card lift flex flex-col justify-between gap-3 overflow-hidden p-5">
         <div>
           <p class="eyebrow"><T en="Never miss an update" hg={HG.alertsEyebrow} /></p>
           <h2 class="mt-2 text-xl tracking-[-.03em]"><T en="Get alerts on your phone 📲" hg={HG.alertsTitle} /></h2>
@@ -128,16 +128,16 @@ const jsonld = [
     </script>
 
     <!-- Exam photo & signature tools (fixed list, links to 108pdf.com) -->
-    <section class="force-light card overflow-hidden" data-anim="up">
-      <header class="xt-head shine relative flex items-center gap-2 overflow-hidden px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
-        <span class="float text-lg">📸</span>Exam Photo &amp; Signature Resize Tools
+    <section class="force-light card overflow-hidden">
+      <header class="xt-head relative flex items-center gap-2 overflow-hidden px-4 py-3 text-sm font-semibold uppercase tracking-wide text-white">
+        <span class="text-lg">📸</span>Exam Photo &amp; Signature Resize Tools
         <a href="/tools" class="ml-auto rounded-md bg-white/15 px-2 py-1 text-[11px] font-semibold text-white hover:bg-white/25">All tools →</a>
       </header>
       <ul id="xt-grid" class="grid gap-2.5 p-3 sm:grid-cols-2 lg:grid-cols-5">
         {EXAM_TOOLS.map((e, i) => {
           const c = VIBGYOR[i % VIBGYOR.length];
           return (
-            <li class="xt-card relative overflow-hidden rounded-xl border p-3" style={`--c:${c};animation-delay:${i * 70}ms`}>
+            <li class="xt-card relative overflow-hidden rounded-xl border p-3" style={`--c:${c}`}>
               <span class="xt-mark" aria-hidden="true">{e.mark}</span>
               <p class="relative text-sm font-bold text-white">{e.exam}</p>
               <div class="relative mt-2 flex flex-wrap gap-1.5">
@@ -151,18 +151,12 @@ const jsonld = [
       </ul>
     </section>
     <style>
-      .xt-head { background: linear-gradient(110deg,#0b0b1a,#2a1250 35%,#0f2a4a 65%,#0b0b1a); background-size: 250% 100%; animation: xt-pan 8s ease-in-out infinite alternate; }
-      .xt-head::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%); transform:translateX(-100%); animation: xt-sweep 3.5s ease-in-out infinite; pointer-events:none; }
-      .xt-card { background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #000), color-mix(in srgb, var(--c) 40%, #000)); border-color: color-mix(in srgb, var(--c) 55%, #000); animation: xt-in .6s cubic-bezier(.2,.8,.2,1) both; transition: transform .25s, box-shadow .25s; }
-      .xt-card:hover { transform: translateY(-4px) rotate(-.5deg); box-shadow: 0 12px 26px -8px var(--c); }
-      .xt-mark { position:absolute; right:-6px; bottom:-14px; font-size:64px; line-height:1; opacity:.22; filter: grayscale(1) brightness(1.8) drop-shadow(0 4px 10px rgba(0,0,0,.6)); transform: rotate(-12deg); transition: transform .4s, opacity .4s; pointer-events:none; }
-      .xt-card:hover .xt-mark { transform: rotate(0) scale(1.12); opacity:.35; }
-      .xt-btn { background: rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); transition: background .2s, color .2s, transform .2s; }
-      .xt-btn:hover { background:#fff; color: color-mix(in srgb, var(--c) 70%, #000); transform: scale(1.06); }
-      @keyframes xt-pan { to { background-position: 100% 0; } }
-      @keyframes xt-sweep { 60%,100% { transform: translateX(100%); } }
-      @keyframes xt-in { from { opacity:0; transform: translateY(14px) scale(.96); } }
-      @media (prefers-reduced-motion: reduce) { .xt-head,.xt-head::after,.xt-card { animation: none; } }
+      .xt-head { background: linear-gradient(110deg,#0b0b1a,#2a1250 35%,#0f2a4a 65%,#0b0b1a); }
+      .xt-card { background: linear-gradient(145deg, color-mix(in srgb, var(--c) 70%, #000), color-mix(in srgb, var(--c) 40%, #000)); border-color: color-mix(in srgb, var(--c) 55%, #000); }
+      .xt-card:hover { box-shadow: 0 12px 26px -8px var(--c); }
+      .xt-mark { position:absolute; right:-6px; bottom:-14px; font-size:64px; line-height:1; opacity:.22; filter: grayscale(1) brightness(1.8); transform: rotate(-12deg); pointer-events:none; }
+      .xt-btn { background: rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); }
+      .xt-btn:hover { background:#fff; color: color-mix(in srgb, var(--c) 70%, #000); }
     </style>
     <script is:inline data-c={JSON.stringify(VIBGYOR)}>
       (() => {
@@ -173,10 +167,10 @@ const jsonld = [
     </script>
 
     <!-- SEO intro + latest across all categories -->
-    <section class="card p-5 sm:p-7" data-anim="up">
+    <section class="card p-5 sm:p-7">
       <p class="eyebrow"><T en="Latest updates" hg={HG.latestEyebrow} /></p>
-      <h2 class="mt-2 text-2xl tracking-[-.04em]" data-split><T en="Today’s newest posts" hg={HG.latestTitle} /></h2>
-      <ul class="mt-4 divide-y divide-hairline-soft" data-stagger="up">
+      <h2 class="mt-2 text-2xl tracking-[-.04em]"><T en="Today’s newest posts" hg={HG.latestTitle} /></h2>
+      <ul class="mt-4 divide-y divide-hairline-soft">
         {live.slice(0, 10).map((p) => <PostRow post={p} showCat />)}
       </ul>
     </section>

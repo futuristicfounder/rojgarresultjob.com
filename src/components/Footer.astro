@@ -17,28 +17,28 @@ const legal = [
 <footer class="relative mt-16 overflow-hidden border-t border-hairline bg-elevated">
   <div class="mesh opacity-25" aria-hidden="true"></div>
   <div class="wrap relative grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-    <div data-anim="up" class="lg:col-span-1">
+    <div class="lg:col-span-1">
       <a href="/" class="flex items-center gap-3"><Logo size={40} /><span class="notranslate text-lg font-semibold tracking-[-.03em] text-ink" translate="no">Rojgar Result Job</span></a>
       <p class="mt-3 text-sm leading-6"><T en={settings.tagline} hg={HG.tagline} /></p>
       <div class="mt-4"><Social /></div>
     </div>
-    <div data-anim="up" style="--d:100ms">
+    <div>
       <p class="eyebrow mb-3">Categories</p>
       <ul class="space-y-2 text-sm">
         {CATEGORIES.map((c) => <li><a class="link-u hover:text-primary" href={`/${c.key}`}>{c.emoji} {c.label}</a></li>)}
       </ul>
     </div>
-    <div data-anim="up" style="--d:200ms">
+    <div>
       <p class="eyebrow mb-3"><T en="Connect With Us" hg={HG.footConnect} /></p>
       <ul class="space-y-2 text-sm">
         {legal.map(([l, h]) => <li><a class="link-u hover:text-primary" href={h}>{l}</a></li>)}
         <li><a class="link-u hover:text-primary" href="/sitemap">Sitemap</a></li>
       </ul>
     </div>
-    <div data-anim="up" style="--d:300ms">
+    <div>
       <p class="eyebrow mb-3"><T en="Get Alerts Free" hg={HG.footAlerts} /></p>
       <p class="text-sm leading-6"><T en="Join our channels to get every new job, admit card and result the moment it’s out." hg={HG.footAlertsText} /></p>
-      <a href={settings.social.telegram} target="_blank" rel="noopener" class="btn-primary shine mt-4"><Icon name="bell-ring" class="wiggle" /> <T en="Get Instant Alerts" hg={HG.footAlertsBtn} /></a>
+      <a href={settings.social.telegram} target="_blank" rel="noopener" class="btn-primary mt-4"><Icon name="bell-ring" class="" /> <T en="Get Instant Alerts" hg={HG.footAlertsBtn} /></a>
     </div>
   </div>
   <div class="relative border-t border-hairline">

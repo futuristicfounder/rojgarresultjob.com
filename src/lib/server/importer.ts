@@ -24,7 +24,7 @@ import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 import { queuePush, type PushEnv } from './push';
 import { SOURCES, fetchSource, listNewest, srcOf, type SourceDef } from './import/sources';
 import { classify, cleanTitle, slugOf, tidyTitle, todayIst, type Cat } from './import/build';
-import { isDup, keyOf, pathOf, processShort, type Built, type Item } from './import/process';
+import { isDup, keyOf, pathOf, processShort, validPost, type Built, type Item } from './import/process';
 
 export interface ImportEnv extends GhEnv, IndexEnv, PushEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; SITE_URL?: string }
 
@@ -50,6 +50,8 @@ export interface ImportState {
   sources: Record<string, Health>;
   lastRun?: string;
   lastCommit?: string;
+  pubFails?: number; // publishes failed in a row (GitHub down, token expired …)
+  pubNext?: number; // no publish try before this time, so a failing publish never blocks reading new posts
   lock?: number;
   fails: Record<string, number>;
   log: Log[];
@@ -487,7 +489,7 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
     await readInbox(env, s);
     let pending = await listPending(env);
     const known = await siteIndex(env, origin, s, pending);
-    const due = !s.lastCommit || Date.now() - Date.parse(s.lastCommit) >= s.gapMin * 60_000 - 60_000;
+    const due = (!s.lastCommit || Date.now() - Date.parse(s.lastCommit) >= s.gapMin * 60_000 - 60_000) && !(s.pubNext && s.pubNext > Date.now());
 
     // publishing is the heaviest step → a cron run that publishes does nothing else
     if (mode === 'cron' && pending.length && due) {
@@ -550,6 +552,7 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     // re-check with today's rules: drops posts whose form closed meanwhile, or that the site got another way
     const drop =
       !data ? 'unreadable'
+      : !validPost(data, p.cat) ? 'post data broken'
       : classify(String(data.title)) !== p.cat ? 'no longer fits'
       : p.cat === 'latest-jobs' && String(data.expiryDate || '') < today ? 'form closed meanwhile'
       : s.made.includes(p.path) || isDup([...builtTitles, ...picked.map((x) => ({ c: x.p.cat, t: x.p.title }))], p.cat, p.title) ? 'already on your site'
@@ -567,6 +570,9 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     s.made.push(...picked.map((x) => x.p.path));
     s.recent.push(...done.map((x) => ({ c: x.p.cat, t: x.p.title, at: Date.now() })));
     s.lastCommit = new Date().toISOString();
+    if (s.pubFails) log(s, 'info', 'Publishing works again');
+    s.pubFails = 0;
+    s.pubNext = undefined;
     await Promise.all(picked.map((x) => env.MEDIA!.delete(x.p.key)));
     if (done.length) log(s, 'published', `${done.length} post(s) sent live: ${done.slice(0, 3).map((x) => x.p.title).join(', ')}${done.length > 3 ? '…' : ''}`);
     if (skipped.size) log(s, 'info', `${skipped.size} post(s) skipped — a file with the same name is already on your site`);
@@ -576,7 +582,11 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     await queuePush(env, origin, live).catch(() => 0);
     return done.length;
   } catch (e) {
-    log(s, 'error', `Publish failed (will retry next run): ${(e as Error).message.slice(0, 220)}`); // posts stay in the pending folder
+    // posts stay in the pending folder; retry after 5, 10, 20 … max 60 min (reading new posts goes on meanwhile)
+    s.pubFails = (s.pubFails || 0) + 1;
+    const wait = Math.min(60, 5 * 2 ** (s.pubFails - 1));
+    s.pubNext = Date.now() + wait * 60_000;
+    log(s, 'error', `Publish failed (will retry in ${wait} min): ${(e as Error).message.slice(0, 220)}`);
     return 0;
   }
 }

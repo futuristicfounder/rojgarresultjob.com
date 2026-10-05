@@ -12,7 +12,7 @@ interface Props {
   noindex?: boolean;
   jsonld?: object[];
   bare?: boolean; // no header/footer (admin)
-  admin?: boolean; // admin app: none of the public-site scripts (Google Translate, Hinglish, scroll effects)
+  admin?: boolean; // admin app: none of the public-site scripts (Google Translate, Hinglish)
 }
 const { title, description: rawDesc = settings.tagline, image = '/og.png', noindex = false, jsonld = [], bare = false, admin = false } = Astro.props;
 // Google cuts titles ~60 chars: add the brand only when it still fits
@@ -49,7 +49,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       (function () {
         try {
-          document.documentElement.classList.add('js'); // motion CSS hides content only when JS can reveal it
           var t = localStorage.getItem('theme') || 'light'; // light by default; dark only when the visitor picks it
           document.documentElement.dataset.theme = t;
           if (localStorage.getItem('lang') === 'hg' && !document.documentElement.classList.contains('admin') && !/googtrans=\/en\/hi/.test(document.cookie)) {
@@ -71,15 +70,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {!bare && <Footer />}
     {!bare && <SearchModal />}
     <div id="google_translate_element" aria-hidden="true"></div>
-    <!-- Whatever is on screen at load shows at once (fast LCP); only content below the fold animates in on scroll -->
-    <script is:inline>
-      (function () {
-        var h = innerHeight;
-        document.querySelectorAll('[data-anim],[data-split],[data-stagger]>*').forEach(function (el) {
-          if (el.getBoundingClientRect().top < h) el.classList.add('in', 'now');
-        });
-      })();
-    </script>
     {!admin && (
       <script>
         import '../scripts/site';
@@ -87,6 +77,3 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     )}
   </body>
 </html>
-<style is:global>
-  @view-transition { navigation: auto; }
-</style>

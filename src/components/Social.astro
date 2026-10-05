@@ -7,8 +7,8 @@ interface Props { variant?: 'big' | 'icons' }
 const { variant = 'icons' } = Astro.props;
 const s = settings.social as Record<string, string>;
 const all = [
-  { k: 'telegram', label: 'Telegram', bg: '#229ED9' },
-  { k: 'whatsapp', label: 'WhatsApp', bg: '#25D366' },
+  { k: 'telegram', label: 'Telegram', bg: '#0E76A8' },
+  { k: 'whatsapp', label: 'WhatsApp', bg: '#167D3E' },
   { k: 'youtube', label: 'YouTube', bg: '#FF0000' },
   { k: 'instagram', label: 'Instagram', bg: 'linear-gradient(45deg,#f09433,#dc2743,#bc1888)' },
   { k: 'facebook', label: 'Facebook', bg: '#1877F2' },
@@ -16,11 +16,11 @@ const all = [
 ].filter((x) => s[x.k]);
 ---
 {variant === 'big' ? (
-  <div class="flex flex-wrap justify-center gap-3" data-stagger>
+  <div class="flex flex-wrap justify-center gap-3">
     {all.slice(0, 2).map((x, i) => (
-      <a href={s[x.k]} target="_blank" rel="noopener" data-anim="zoom"
-        class="shine group inline-flex h-12 items-center gap-2.5 rounded-pill px-6 text-[15px] font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
-        style={`background:${x.bg};--d:${i * 120}ms`}>
+      <a href={s[x.k]} target="_blank" rel="noopener"
+        class="group inline-flex h-12 items-center gap-2.5 rounded-pill px-6 text-[15px] font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+        style={`background:${x.bg}`}>
         <span class="grid h-7 w-7 place-items-center rounded-full bg-white/20 transition-transform duration-500 group-hover:rotate-[360deg]"><Icon name={x.k} brand /></span>
         <T en={`Join ${x.label} Channel`} hg={HG.joinChannel(x.label)} />
         <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>

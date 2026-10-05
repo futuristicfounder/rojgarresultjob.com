@@ -1,90 +1,17 @@
-// Site-wide behaviour: motion system, theme, language (Google Translate), search, expiry, bookmarks.
+// Site-wide behaviour: theme, language (Google Translate), search, expiry, bookmarks.
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- 1. Motion: auto-animate anything with data-anim / data-split ---------- */
-function splitWords(el: HTMLElement) {
-  if (el.dataset.splitDone) return;
-  el.dataset.splitDone = '1';
-  const walk = (node: Node) => {
-    [...node.childNodes].forEach((n) => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent!.split(/(\s+)/).forEach((t) => {
-          if (!t) return;
-          if (/^\s+$/.test(t)) return frag.append(t);
-          const s = document.createElement('span');
-          s.className = 'w';
-          s.textContent = t;
-          frag.append(s);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1 && !(n as Element).classList.contains('w')) walk(n);
-    });
-  };
-  walk(el);
-  $$('.w', el).forEach((w, i) => w.style.setProperty('--i', String(i)));
-}
-
-$$('[data-stagger]').forEach((p) =>
-  [...p.children].forEach((c, i) => {
-    const el = c as HTMLElement;
-    if (!el.dataset.anim) el.dataset.anim = p.getAttribute('data-stagger') || 'up';
-    if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', `${Math.min(i, 14) * 60}ms`);
-  }),
-);
-$$('[data-split]:not(.now)').forEach(splitWords);
-
-const io = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }),
-  { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
-);
-$$('[data-anim]:not(.in),[data-split]:not(.in)').forEach((el) => (reduce ? el.classList.add('in') : io.observe(el)));
-
-// Cursor spotlight on .spot cards
-document.addEventListener('pointermove', (e) => {
-  const card = (e.target as Element)?.closest?.('.spot') as HTMLElement | null;
-  if (!card) return;
-  const r = card.getBoundingClientRect();
-  card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  card.style.setProperty('--my', `${e.clientY - r.top}px`);
-});
-
-// Scroll progress
-const bar = $('#progress');
-if (bar) {
-  const onScroll = () => {
-    const h = document.documentElement;
-    bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
-/* ---------- 2. Theme ---------- */
+/* ---------- 1. Theme ---------- */
 $$('[data-theme-toggle]').forEach((b) =>
   b.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    const apply = () => {
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch {}
-    };
-    if (!(document as any).startViewTransition || reduce) return apply();
-    // Rapid double-tap aborts the previous transition; swallow that rejection
-    const t = (document as any).startViewTransition(apply);
-    t.ready.catch(() => {});
-    t.finished.catch(() => {});
-    t.updateCallbackDone.catch(() => {});
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
   }),
 );
 
-/* ---------- 3. Language: Google Translate, loaded only when Hindi is chosen ---------- */
+/* ---------- 2. Language: Google Translate, loaded only when Hindi is chosen ---------- */
 const isHindi = () => /googtrans=\/en\/hi/.test(document.cookie);
 function setTransCookie(v: string | null) {
   const host = location.hostname;
@@ -133,7 +60,7 @@ $$('[data-lang-set]').forEach((b) => b.addEventListener('click', () => setLang(b
 $$<HTMLSelectElement>('[data-lang-select]').forEach((s) => s.addEventListener('change', () => setLang(s.value as Lang)));
 applyAttrLang();
 
-/* ---------- 4. Expiry: hide expired rows instantly (even before the nightly rebuild) ---------- */
+/* ---------- 3. Expiry: hide expired rows instantly (even before the nightly rebuild) ---------- */
 const todayStr = new Date().toISOString().slice(0, 10);
 $$('[data-exp]').forEach((el) => {
   if (el.dataset.exp && el.dataset.exp < todayStr) el.remove();
@@ -150,7 +77,7 @@ function renderDays() {
 }
 renderDays();
 
-/* ---------- 5. Bookmarks (saved jobs, per device) ---------- */
+/* ---------- 4. Bookmarks (saved jobs, per device) ---------- */
 const BK = 'rrj-saved';
 const getSaved = (): { url: string; title: string }[] => { try { return JSON.parse(localStorage.getItem(BK) || '[]'); } catch { return []; } };
 const setSaved = (v: unknown) => { try { localStorage.setItem(BK, JSON.stringify(v)); } catch {} };
@@ -175,7 +102,7 @@ if (savedBox) {
   }
 }
 
-/* ---------- 6. Share + print ---------- */
+/* ---------- 5. Share + print ---------- */
 $$('[data-share]').forEach((b) =>
   b.addEventListener('click', async () => {
     const data = { title: document.title, url: location.href };
@@ -187,7 +114,7 @@ $$('[data-share]').forEach((b) =>
 );
 $$('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
 
-/* ---------- 7. Search (lazy-loads /search.json once) ---------- */
+/* ---------- 6. Search (lazy-loads /search.json once) ---------- */
 type Hit = { t: string; u: string; c: string; d: string; e: string };
 const dlg = $<HTMLDialogElement>('#search');
 if (dlg) {

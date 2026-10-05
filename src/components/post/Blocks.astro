@@ -9,7 +9,7 @@ const linkIcon: Record<string, string> = { primary: 'external-link', secondary: 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 {blocks.filter(has).map((b, bi) => (
-  <section class="scroll-mt-20" id={b.title ? slug(b.title) : undefined} data-anim="up">
+  <section class="scroll-mt-20" id={b.title ? slug(b.title) : undefined}>
     {b.type === 'notice' ? (
       <div class="relative overflow-hidden rounded-xl border-l-4 border-primary bg-accent/40 p-4 sm:p-5">
         {b.title && <p class="eyebrow mb-1.5">📌 {b.title}</p>}
@@ -94,9 +94,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
           <div class="grid gap-2.5 bg-[var(--mr-soft)] p-4 sm:grid-cols-2 sm:p-5">
             {b.items.filter((i) => i.url.trim()).map((l, n) => (
               <a href={l.url} target={/^https?:/.test(l.url) ? '_blank' : undefined} rel="noopener"
-                data-anim="zoom" style={`--d:${n * 80}ms`}
                 class:list={[
-                  'shine group flex min-h-12 items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5',
+                  'group flex min-h-12 items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5',
                   l.style === 'primary' && 'bg-[var(--mr)] text-[var(--mr-on)] shadow-soft hover:brightness-110',
                   l.style === 'pdf' && 'border border-[var(--mr)] bg-elevated text-[var(--mr-ink)]',
                   (l.style === 'secondary' || l.style === 'video') && 'border border-[var(--mr-line)] bg-elevated text-[var(--mr-ink)] hover:border-[var(--mr)]',

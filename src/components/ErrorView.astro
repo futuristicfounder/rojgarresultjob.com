@@ -7,12 +7,12 @@ const { code, title, text, emoji } = Astro.props;
 <section class="relative overflow-hidden">
   <div class="mesh" aria-hidden="true"></div>
   <div class="wrap relative flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
-    <div class="float text-6xl" aria-hidden="true">{emoji}</div>
-    <p class="grad-text mt-4 font-mono text-[96px] font-bold leading-none tracking-[-.06em] sm:text-[140px]" data-anim="zoom">{code}</p>
-    <h1 class="mt-2 text-2xl tracking-[-.04em] sm:text-3xl" data-split>{title}</h1>
-    <p class="mt-3 max-w-md" data-anim="blur" style="--d:200ms">{text}</p>
-    <div class="mt-6 flex flex-wrap justify-center gap-2" data-anim="up" style="--d:300ms">
-      <a href="/" class="btn-primary shine"><Icon name="house" /> Go Home</a>
+    <div class="text-6xl" aria-hidden="true">{emoji}</div>
+    <p class="grad-text mt-4 font-mono text-[96px] font-bold leading-none tracking-[-.06em] sm:text-[140px]">{code}</p>
+    <h1 class="mt-2 text-2xl tracking-[-.04em] sm:text-3xl">{title}</h1>
+    <p class="mt-3 max-w-md">{text}</p>
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      <a href="/" class="btn-primary"><Icon name="house" /> Go Home</a>
       <button type="button" data-search-open class="btn-ghost"><Icon name="search" /> Search</button>
     </div>
     {code === '404' && (
@@ -21,7 +21,7 @@ const { code, title, text, emoji } = Astro.props;
         <ul class="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-elevated"></ul>
       </div>
     )}
-    <div class="mt-8 flex flex-wrap justify-center gap-2" data-stagger="zoom">
+    <div class="mt-8 flex flex-wrap justify-center gap-2">
       {CATEGORIES.map((c) => <a href={`/${c.key}`} class="chip lift border border-hairline bg-elevated !px-3 !py-1.5 text-xs text-ink">{c.emoji} {c.label}</a>)}
     </div>
   </div>
