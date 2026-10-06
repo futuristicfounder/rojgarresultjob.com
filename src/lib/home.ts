@@ -14,7 +14,8 @@ export const shortTitle = (t: string, max = 48) => {
   const s = t.replace(/\s+for\s+[\d,]+\s+posts?\b.*$/i, '').replace(/\s*[|–-]?\s*(apply now|out now|released|link active)\s*$/i, '').trim();
   return s.length > max ? s.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : s;
 };
-const newest = (a: Post, b: Post) => (b.data.publishDate || '').localeCompare(a.data.publishDate || '');
+const newest = (a: Post, b: Post) =>
+  (b.data.publishDate || '').localeCompare(a.data.publishDate || '') || (b.data.liveAt || '').localeCompare(a.data.liveAt || '');
 const dayMon = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 export function homeFeed(live: Post[], settings: { alertBanner: { show: boolean; text: string; url: string }; ticker: { text: string; url: string }[]; hotLinks: Link[] }) {

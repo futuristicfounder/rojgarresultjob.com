@@ -48,12 +48,14 @@ async function gh(env: GhEnv, path: string, init: RequestInit = {}) {
 
 type TreeEntry = { path: string; mode: '100644'; type: 'blob'; sha?: null; content?: string };
 function buildTree(changes: Change[]): TreeEntry[] {
-  return changes.map((c) => {
+  const now = Date.now();
+  return changes.map((c, i) => {
     const path = `src/content/${c.path.replace(/^\/+/, '')}`;
     if (!/^src\/content\/[a-z0-9/_.-]+\.json$/i.test(path) || path.includes('..')) throw new Error(`Invalid path ${c.path}`);
-    // first publish of a post → remember the exact moment it went live (shown as a small time stamp)
+    // first publish of a post → remember the exact moment it went live (shown as a small time stamp).
+    // +i ms: posts in one batch get distinct times, so lists keep the batch order (later in list = newer)
     const d = c.data as { liveAt?: string } | undefined;
-    if (!c.delete && d && typeof d === 'object' && path.startsWith('src/content/posts/') && !d.liveAt) d.liveAt = new Date().toISOString();
+    if (!c.delete && d && typeof d === 'object' && path.startsWith('src/content/posts/') && !d.liveAt) d.liveAt = new Date(now + i).toISOString();
     return c.delete
       ? { path, mode: '100644' as const, type: 'blob' as const, sha: null }
       : { path, mode: '100644' as const, type: 'blob' as const, content: JSON.stringify(c.data, null, 2) + '\n' };

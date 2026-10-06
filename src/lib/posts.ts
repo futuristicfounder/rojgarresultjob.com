@@ -24,10 +24,16 @@ export function isPurgeable(p: Post, now = today()) {
   return new Date(p.data.expiryDate).getTime() + days * DAY < now;
 }
 
+/** Newest first: latest day (update or publish), then the exact moment it went live.
+ *  Dates are day-only, so without liveAt same-day posts fell back to A→Z order. */
+export const newestFirst = (a: Post, b: Post) =>
+  (b.data.updateDate || b.data.publishDate).localeCompare(a.data.updateDate || a.data.publishDate) ||
+  (b.data.liveAt || '').localeCompare(a.data.liveAt || '');
+
 /** All published posts, newest first. Expired ones included (rendered as archived page). */
 export async function allPosts() {
   const list = await getCollection('posts', (p) => p.data.status === 'published');
-  return list.sort((a, b) => (b.data.updateDate || b.data.publishDate).localeCompare(a.data.updateDate || a.data.publishDate));
+  return list.sort(newestFirst);
 }
 
 /** Posts that should appear in lists / home / sitemap. */

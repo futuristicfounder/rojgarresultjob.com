@@ -26,7 +26,7 @@ export function PostList({ posts, pending, onCreate, onEdit, onDuplicate, onStag
     () =>
       posts
         .filter((f) => (!cat || f.data.category === cat) && (!st || (st === 'pending' ? !!pending[f.path] : statusOf(f) === st)) && (!q || f.data.title.toLowerCase().includes(q.toLowerCase())))
-        .sort((a, b) => (b.data.updateDate || b.data.publishDate || '').localeCompare(a.data.updateDate || a.data.publishDate || '')),
+        .sort((a, b) => (b.data.updateDate || b.data.publishDate || '').localeCompare(a.data.updateDate || a.data.publishDate || '') || (b.data.liveAt || '').localeCompare(a.data.liveAt || '')),
     [posts, pending, q, cat, st],
   );
   const toggle = (p: string) => setSel((s) => { const n = new Set(s); n.has(p) ? n.delete(p) : n.add(p); return n; });

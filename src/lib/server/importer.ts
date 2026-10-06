@@ -235,7 +235,7 @@ export async function setPublishGap(env: ImportEnv, min: number) {
 }
 
 /* ---------------- finished posts waiting to go live ---------------- */
-type Pending = { key: string; path: string; title: string; cat: Cat; src: string };
+type Pending = { key: string; path: string; title: string; cat: Cat; src: string; at: number };
 async function putPending(env: ImportEnv, path: string, title: string, src: string, k: string, data: unknown) {
   await env.MEDIA!.put(PENDING + path.replace(/^posts\//, ''), JSON.stringify(data), {
     ...JSON_META,
@@ -248,9 +248,10 @@ async function listPending(env: ImportEnv): Promise<Pending[]> {
   for (const o of r.objects) {
     const path = 'posts/' + o.key.slice(PENDING.length);
     const m = o.customMetadata || {};
-    out.push({ key: o.key, path, cat: path.split('/')[1] as Cat, title: decodeURIComponent(m.t || ''), src: m.s || '' });
+    out.push({ key: o.key, path, cat: path.split('/')[1] as Cat, title: decodeURIComponent(m.t || ''), src: m.s || '', at: +o.uploaded });
   }
-  return out;
+  // oldest-found first → the newest-found post gets the latest liveAt and lists on top
+  return out.sort((a, b) => a.at - b.at);
 }
 
 /** What the admin card shows. */
