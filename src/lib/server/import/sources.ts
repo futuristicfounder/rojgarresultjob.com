@@ -90,12 +90,37 @@ const decode = (s: string) =>
     .replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
 
+/**
+ * Last resort when a site's data feed AND news feed both stop working: the post links on its home page.
+ * No per-site setup: a post link = same site, a long hyphenated last path part ("ssc-cgl-recruitment-2026"),
+ * not a category / tag / page / author address. The link text is the title.
+ */
+async function homeLinks(src: SourceDef, size: number): Promise<Listed[]> {
+  const r = await get(`${src.base}/`, 'text/html');
+  const html = await capped(r, 600_000);
+  const host = new URL(src.base).hostname;
+  const items: Listed[] = [];
+  const ids = new Set<string>();
+  for (const m of html.matchAll(/<a\s[^>]*?href=["']([^"'#?]+)["'][^>]*>([\s\S]{10,300}?)<\/a>/gi)) {
+    let u: URL;
+    try { u = new URL(m[1], src.base); } catch { continue; }
+    if (u.hostname !== host || ids.has(u.pathname)) continue;
+    if (src.post ? !src.post.test(u.pathname) : !/\/[a-z0-9]+(?:-[a-z0-9]+){2,}\/?$/i.test(u.pathname) || /\/(category|tag|page|author|feed|wp-|search|about|contact|privacy|disclaimer|terms)/i.test(u.pathname)) continue;
+    const title = decode(m[2]);
+    if (title.length < 12) continue;
+    ids.add(u.pathname);
+    items.push({ src: src.id, id: u.pathname, url: u.href, title, modified: '' });
+    if (items.length >= size * 2) break;
+  }
+  return items;
+}
+
 /** Newest posts of a source (recently changed first, so a job that moves on to "Admit Card" shows up again). */
-export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via: 'api' | 'rss' | 'home' }> {
+export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ items: Listed[]; via: 'api' | 'rss' | 'home' }> {
   let apiErr = '';
   if (src.feed === 'api') {
     try {
-      const r = await get(`${src.base}/wp-json/wp/v2/posts?per_page=${LIST_SIZE}&orderby=modified&order=desc&_fields=id,link,title,modified`, 'application/json');
+      const r = await get(`${src.base}/wp-json/wp/v2/posts?per_page=${Math.min(100, size)}&orderby=modified&order=desc&_fields=id,link,title,modified`, 'application/json');
       const data = (await r.json().catch(() => null)) as { id: number; link: string; title?: { rendered?: string }; modified?: string }[] | null;
       if (!Array.isArray(data)) throw new SourceError('data feed did not send a post list');
       const items = data
@@ -108,23 +133,8 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
 
   if (src.feed === 'home') {
     try {
-      const r = await get(`${src.base}/`, 'text/html');
-      const html = await capped(r, 400_000);
-      const host = new URL(src.base).hostname;
-      const items: Listed[] = [];
-      const ids = new Set<string>();
-      // only <a href>text</a> is read (no DOM) — cheap even on a big home page
-      for (const m of html.matchAll(/<a\s[^>]*?href=["']([^"'#?]+)["'][^>]*>([\s\S]{10,200}?)<\/a>/gi)) {
-        let u: URL;
-        try { u = new URL(m[1], src.base); } catch { continue; }
-        if (u.hostname !== host || !src.post?.test(u.pathname)) continue;
-        const title = decode(m[2]);
-        if (title.length < 12 || ids.has(u.pathname)) continue;
-        ids.add(u.pathname);
-        items.push({ src: src.id, id: u.pathname, url: u.href, title, modified: '' });
-        if (items.length >= LIST_SIZE * 2) break;
-      }
-      if (!items.length) throw new SourceError('home page had no post links (layout changed?)');
+      const items = await homeLinks(src, size);
+      if (!items.length) throw new SourceError('had no post links (layout changed?)');
       return { items, via: 'home' };
     } catch (e) {
       throw new SourceError(`${src.name}: home page ${(e as Error).message}`);
@@ -132,6 +142,7 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
   }
 
   // RSS (newest first). guid "?p=123" carries the same post id as the API; else the URL is the id.
+  let feedErr = '';
   try {
     const r = await get(`${src.base}/feed/`, 'application/rss+xml,application/xml,text/xml');
     const xml = await capped(r, 400_000); // some feeds carry full posts (sarkariexam ≈ 1 MB) — the first items are enough
@@ -144,12 +155,19 @@ export async function listNewest(src: SourceDef): Promise<{ items: Listed[]; via
       const id = (tag('guid').match(/[?&]p=(\d+)/) || [])[1] || (url.match(/-(\d{5,})\/?$/) || [])[1] || url;
       const when = Date.parse(tag('pubDate'));
       if (url) items.push({ src: src.id, id, url, title: tag('title'), modified: Number.isFinite(when) ? new Date(when).toISOString().slice(0, 19) : '' });
-      if (items.length >= LIST_SIZE) break;
+      if (items.length >= size) break;
     }
     if (!items.length) throw new SourceError('feed had no posts');
     return { items, via: 'rss' };
+  } catch (e) { feedErr = (e as Error).message; }
+
+  // both feeds gone (site moved off WordPress, feeds switched off …) → the links on their home page
+  try {
+    const items = await homeLinks(src, size);
+    if (items.length >= 5) return { items, via: 'home' };
+    throw new SourceError('had no post links');
   } catch (e) {
-    throw new SourceError(`${src.name}: ${apiErr ? `${apiErr}; feed ` : 'feed '}${(e as Error).message}`);
+    throw new SourceError(`${src.name}: ${apiErr ? `${apiErr}; ` : ''}feed ${feedErr}; home page ${(e as Error).message}`);
   }
 }
 

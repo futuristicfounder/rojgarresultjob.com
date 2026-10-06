@@ -156,6 +156,84 @@ export async function parseFacts(html: string): Promise<Parsed> {
   return { tables: tables.filter((t) => t.rows.length || t.head), links };
 }
 
+/* ---------------- backup reader (any layout) ---------------- */
+// Used only when the reader above finds no facts / links (their page was redesigned: tables rebuilt with <div>s,
+// headings renamed, lists gone …). It ignores the page structure completely: the page becomes plain text lines,
+// facts are found by WHAT they say ("Last Date … 25/10/2026", "General / OBC … ₹100", "Maximum Age … 35 Years"),
+// links by their own words or the words right before them. Plain regex, no HTMLRewriter.
+
+const BLOCK_TAG = /<\/?(p|div|li|ul|ol|tr|table|tbody|thead|h[1-6]|section|article|header|aside|main|blockquote|figure|figcaption|dl|dt|dd|center|form|fieldset|details|summary|nav|hr)\b[^>]*>|<br\s*\/?>/gi;
+const LINK_MARK = /⟦([^⟧]+)⟧/g;
+// link words that say nothing ("Click Here") → the words before the link / the line above name it
+const GENERIC = /^(click\s*here|here|link|links|link\s*\d|server\s*\d|download|open|visit|view|check|click|go|official|direct\s*link|active|available|apply|now|pdf)$/i;
+// words that say what a link is
+const MEANS = /apply|registration|register|login|admit|hall\s*ticket|call\s*letter|city|result|score|merit|marks|cut\s*-?\s*off|answer|objection|response|notification|notice|advertisement|advt|syllabus|pattern|official\s*website|form/i;
+
+export type BackupFacts = { lines: string[]; ld: { lastApply?: string; org?: string; vacancy?: string; site?: string }; links: { label: string; url: string }[] };
+
+/** JSON-LD the source's SEO plugin writes (JobPosting, FAQPage …): facts in a fixed, layout-free format. */
+function ldFacts(html: string) {
+  const out: BackupFacts['ld'] = {};
+  const faq: string[] = [];
+  const walk = (x: any, depth = 0) => {
+    if (!x || typeof x !== 'object' || depth > 6) return;
+    if (Array.isArray(x)) { for (const y of x) walk(y, depth + 1); return; }
+    const type = ([] as string[]).concat(x['@type'] || []).join(' ');
+    if (/JobPosting/.test(type)) {
+      if (typeof x.validThrough === 'string') out.lastApply ??= x.validThrough.slice(0, 10);
+      const org = x.hiringOrganization?.name;
+      if (typeof org === 'string') out.org ??= org;
+      if (x.totalJobOpenings) out.vacancy ??= String(x.totalJobOpenings);
+      if (typeof x.hiringOrganization?.sameAs === 'string') out.site ??= x.hiringOrganization.sameAs;
+    }
+    if (/Question/.test(type) && typeof x.name === 'string') {
+      const a = x.acceptedAnswer?.text;
+      if (typeof a === 'string') faq.push(`${x.name} ${a}`);
+    }
+    for (const k of ['@graph', 'mainEntity', 'itemListElement']) if (x[k]) walk(x[k], depth + 1);
+  };
+  for (const m of html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { walk(JSON.parse(m[1].trim())); } catch { /* broken JSON-LD on their side */ }
+  }
+  return { ld: out, faq: faq.map((t) => squash(t.replace(/<[^>]+>/g, ' ')).replace(/\n/g, ' ')) };
+}
+
+export function backupFacts(html: string): BackupFacts {
+  const { ld, faq } = ldFacts(html);
+  const text = html
+    .slice(0, 600_000)
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<(script|style|noscript|svg|del|s|strike|button|select|iframe)\b[\s\S]*?<\/\1>/gi, ' ')
+    // a link keeps its address in the text: "Apply Online ⟦https://…⟧"
+    .replace(/<a\b[^>]*?href\s*=\s*["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => ` ${inner} ⟦${ent(href).trim()}⟧ `)
+    .replace(/<\/t[dh]>\s*<t[dh]\b[^>]*>/gi, ' | ')
+    .replace(BLOCK_TAG, '\n')
+    .replace(/<[^>]+>/g, ' ');
+  const lines = [...squash(text).split('\n'), ...faq].map((l) => l.trim().replace(/^\|\s*|\s*\|$/g, '').trim()).filter(Boolean).slice(0, 3000);
+
+  const links: BackupFacts['links'] = [];
+  const words = (s: string) => s.replace(LINK_MARK, ' ').replace(/[|:–\-•»→]+/g, ' ').replace(/\s+/g, ' ').trim();
+  lines.forEach((line, i) => {
+    const urls = [...line.matchAll(LINK_MARK)].map((m) => m[1]);
+    if (!urls.length) return;
+    const before = words(line.slice(0, line.indexOf('⟦')));
+    const first = line.indexOf('⟦');
+    // label = the link's own words if they say something, else the words before it on the line, else the line above
+    for (const m of line.matchAll(/([^⟦⟧|]*)⟦([^⟧]+)⟧/g)) {
+      const own = words(m[1]);
+      const lead = m.index! >= first ? before.slice(0, Math.max(0, before.length - own.length)).trim() : '';
+      const up: string[] = [];
+      for (let k = i - 1; k >= Math.max(0, i - 2); k--) { const w = words(lines[k]); if (w && w.length <= 80 && !/⟦/.test(lines[k])) { up.push(w); break; } }
+      // the first text that NAMES the link: its own words ("Download Admit Card"), the words before it on the line
+      // ("Apply Online | Click Here"), or the line above (<div> grids) — "Link will be active on 14/10" names nothing
+      const cands = [own, lead, ...up].filter((c) => c && !GENERIC.test(c));
+      const label = cands.find((c) => MEANS.test(c)) || cands[0] || own;
+      links.push({ label: label.slice(0, 100), url: m[2] });
+    }
+  });
+  return { lines: lines.map((l) => l.replace(LINK_MARK, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean), ld, links };
+}
+
 /** One HTML table → one or more fact tables (a one-cell row starts a new section). */
 function flushTable(ctx: TableCtx, out: FactTable[], linkOf: (label: string, urls: string[]) => void) {
   let cur: FactTable | null = null;

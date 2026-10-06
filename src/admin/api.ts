@@ -64,6 +64,7 @@ export const api = {
   deleteMessage: (key: string) => req(`/api/messages?key=${encodeURIComponent(key)}`, { method: 'DELETE' }),
   importState: () => req('/api/import'),
   importRun: () => post('/api/import/run', {}),
+  importRecheck: () => post('/api/import/recheck', {}),
   importEnabled: (enabled: boolean) => post('/api/import/enabled', { enabled }),
   importSource: (id: string, enabled: boolean) => post('/api/import/source', { id, enabled }),
   importGap: (min: number) => post('/api/import/gap', { min }),

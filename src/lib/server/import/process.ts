@@ -3,11 +3,16 @@
 // so both follow exactly the same rules.
 import { apiBody, postHtml, srcOf, type Listed } from './sources';
 import { articleOnly, parseFacts, type Parsed } from './parse';
-import { buildPost, sameItem, type Cat } from './build';
+import { buildPost, sameItem, withFallback, type Cat } from './build';
 
 export type Item = Listed & { cat: Cat; title2: string; tries?: number; miss?: number }; // miss = GitHub runs that never reported (outage)
 export type Built = { slug: string; data: Record<string, unknown> };
-export type Outcome = { post: Built } | { reason: string; retry?: boolean; big?: boolean };
+export type Outcome = { post: Built; fb?: boolean } | { reason: string; retry?: boolean; big?: boolean };
+
+/** Skips that can mean "their page layout changed" (not "nothing to publish") → the backup reader tries. */
+export const RECOVER = new Set(['no official link', 'no last date', 'page layout not recognised']);
+/** Built, but an admit card without exam date (their dates box may have been renamed) → the backup reader looks too. */
+const thin = (post: Built) => post.data.category === 'admit-card' && !post.data.keyDate;
 
 /** "<source> <post id> <category>" — one source post can become one post per category (job → admit card → result). */
 export const keyOf = (i: { src: string; id: string; cat: Cat }) => `${i.src} ${i.id} ${i.cat}`;
@@ -53,11 +58,27 @@ function build(facts: Parsed, item: Item): Outcome {
   }
 }
 
-async function fromHtml(html: string, item: Item): Promise<Outcome> {
-  let facts: Parsed;
+/**
+ * Page → post. `full` (GitHub, no CPU limit): when the normal reader finds too little, the backup reader
+ * (any layout, see parse.ts backupFacts) fills the gaps — `fb` marks such posts.
+ */
+export async function fromHtml(html: string, item: Item, full = false): Promise<Outcome> {
+  let facts: Parsed | null = null;
   try { facts = await parseFacts(html); }
-  catch (e) { console.error('import parse', item.url, (e as Error).message); return { reason: 'page layout not recognised' }; }
-  return build(facts, item);
+  catch (e) { console.error('import parse', item.url, (e as Error).message); }
+  const first: Outcome = facts ? build(facts, item) : { reason: 'page layout not recognised' };
+  if (!full || !('reason' in first ? RECOVER.has(first.reason) : thin(first.post))) return first;
+  try {
+    const { parsed, used } = withFallback(facts || { tables: [], links: [] }, html, item.cat);
+    if (!used) return first;
+    const second = build(parsed, item);
+    if ('post' in second) return 'post' in first && thin(second.post) ? first : { ...second, fb: true };
+    // the backup reader found the exam date and it is over → that is the right answer
+    return 'post' in first && second.reason === 'exam over' ? second : first;
+  } catch (e) {
+    console.error('import backup', item.url, (e as Error).message);
+    return first;
+  }
 }
 
 /**
@@ -70,7 +91,10 @@ export async function processShort(item: Item, maxBytes: number): Promise<Outcom
   let html: string | null = null;
   try { html = await apiBody(src, item); } catch { /* → GitHub reads the page */ }
   if (!html || html.length > maxBytes) return { reason: 'needs GitHub', big: true, bytes: html?.length || 0 };
-  return { ...(await fromHtml(html, item)), bytes: html.length };
+  const r = await fromHtml(html, item);
+  // too little in the API body → GitHub reads the full page, with the backup reader too (no CPU limit there)
+  if ('reason' in r ? RECOVER.has(r.reason) : thin(r.post)) return { reason: 'needs GitHub', big: true, bytes: html.length };
+  return { ...r, bytes: html.length };
 }
 
 /** GitHub version: API body or the full web page, no size limit. */
@@ -84,5 +108,5 @@ export async function processFull(item: Item): Promise<Outcome> {
     console.error('import page', item.url, (e as Error).message);
     return { reason: moved ? 'source page moved' : 'source page did not open', retry: !moved };
   }
-  return fromHtml(got.page ? articleOnly(got.html) : got.html, item);
+  return fromHtml(got.page ? articleOnly(got.html) : got.html, item, true);
 }

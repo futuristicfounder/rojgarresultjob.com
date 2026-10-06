@@ -12,10 +12,11 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCES, listNewest, setRelay, srcOf } from '../src/lib/server/import/sources';
-import { classify, cleanTitle, tidyTitle } from '../src/lib/server/import/build';
+import { classify, cleanTitle, slugOf, tidyTitle } from '../src/lib/server/import/build';
 import { isDup, keyOf, pathOf, processFull, type Built, type Item } from '../src/lib/server/import/process';
 
-type Payload = { nonce: string; hook: string; items: Item[]; lists?: string[]; known?: { c: string; t: string }[] };
+// recheck = days: read the lists of `lists` that far back (rules changed / admin asked) — not only blocked sites
+type Payload = { nonce: string; hook: string; items: Item[]; lists?: string[]; known?: { c: string; t: string }[]; recheck?: number };
 
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 
@@ -37,7 +38,7 @@ function repoPosts() {
 
 /** Build every item (3 at a time) and drop what this site already has. */
 async function buildAll(items: Item[], known: { paths: Set<string>; titles: { c: string; t: string }[] }) {
-  const posts: { key: string; post: Built }[] = [];
+  const posts: { key: string; post: Built; fb?: boolean }[] = [];
   const results: { key: string; reason: string; retry?: boolean }[] = [];
   const reasons: Record<string, number> = {};
   const skip = (key: string, reason: string, retry?: boolean) => { results.push({ key, reason, retry }); reasons[reason] = (reasons[reason] || 0) + 1; };
@@ -46,13 +47,15 @@ async function buildAll(items: Item[], known: { paths: Set<string>; titles: { c:
     while (next < items.length) {
       const it = items[next++];
       const key = keyOf(it);
+      // already here under the same name → no need to open their page at all
+      if (known.paths.has(pathOf(it.cat, slugOf(it.title2))) || isDup(known.titles, it.cat, it.title2)) { skip(key, 'already on your site'); continue; }
       const r = await processFull(it);
       if ('reason' in r) { skip(key, r.reason, r.retry); continue; }
       const title = String(r.post.data.title);
       if (known.paths.has(pathOf(it.cat, r.post.slug)) || isDup(known.titles, it.cat, title)) { skip(key, 'already on your site'); continue; }
       known.paths.add(pathOf(it.cat, r.post.slug));
       known.titles.push({ c: it.cat, t: title });
-      posts.push({ key, post: r.post });
+      posts.push({ key, post: r.post, ...(r.fb ? { fb: true } : {}) });
     }
   };
   await Promise.all([worker(), worker(), worker()]);
@@ -86,8 +89,8 @@ async function onGitHub(p: Payload) {
     const src = srcOf(id);
     if (!src) continue;
     try {
-      const { items: list } = await listNewest(src);
-      const got = pickNew(src, list).slice(0, 12);
+      const { items: list } = await listNewest(src, p.recheck ? 100 : undefined);
+      const got = pickNew(src, list, p.recheck).slice(0, p.recheck ? 80 : 12);
       items.push(...got);
       console.log(`${src.name}: list read on GitHub, ${got.length} candidate(s)`);
     } catch (e) { console.log(`${src.name}: list not readable on GitHub either (${(e as Error).message})`); }
@@ -119,10 +122,12 @@ async function report(p: Payload, body: Record<string, unknown>) {
 }
 
 /** Newest list → items this site publishes (right category, current exam cycle). */
-function pickNew(src: NonNullable<ReturnType<typeof srcOf>>, list: Awaited<ReturnType<typeof listNewest>>['items']) {
+function pickNew(src: NonNullable<ReturnType<typeof srcOf>>, list: Awaited<ReturnType<typeof listNewest>>['items'], days?: number) {
   const year = new Date().getFullYear();
+  const since = days ? new Date(Date.now() - (days + 1) * 86_400_000).toISOString().slice(0, 10) : ''; // +1: their clock is IST
   const out: Item[] = [];
   for (const it of list) {
+    if (since && it.modified && it.modified.slice(0, 10) < since) continue;
     const title = src.messy ? tidyTitle(it.title) : it.title;
     const cat = classify(title);
     if (!cat) continue;

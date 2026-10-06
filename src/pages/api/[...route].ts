@@ -7,7 +7,7 @@ import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
 import { sendTelegram, validChat } from '../../lib/server/telegram';
-import { importFetch, importHook,importStatus, rememberGone, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
+import { importFetch, importHook, importStatus, rememberGone, requestRecheck, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
 
 export const prerender = false;
 
@@ -174,6 +174,8 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
         return json(await importStatus(env));
       case 'POST import/run':
         return json(await runImport(env, 'manual'));
+      case 'POST import/recheck':
+        return json(await requestRecheck(env));
       case 'POST import/enabled': {
         const { enabled } = (await request.json()) as { enabled?: boolean };
         await setImportEnabled(env, !!enabled);

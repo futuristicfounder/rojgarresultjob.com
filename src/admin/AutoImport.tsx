@@ -5,10 +5,10 @@ import { api, DEV } from './api';
 import { Btn, Card, Ico, Toggle, inputCls, useLockScroll } from './ui';
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
-type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number };
+type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; quiet?: boolean };
 type St = {
   enabled: boolean; lastRun?: string; lastCommit?: string; gapMin: number; gapChoices: number[];
-  queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number };
+  queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number }; recheck?: boolean;
   pending: string[]; log: Log[]; sources: Src[];
   lists?: { pending: Row[]; queue: Row[]; gh: Row[]; published: Row[] };
 };
@@ -47,10 +47,10 @@ export function AutoImport() {
 
   if (DEV) return <Card title="📥 Auto import — new posts by itself"><p class="text-sm text-mute">Runs only on the live site (Cloudflare every 5 min + GitHub for long posts). Open the live admin to see it.</p></Card>;
 
-  const run = async () => {
+  const run = async (recheck = false) => {
     setBusy(true); setMsg('');
     try {
-      const r = await api.importRun();
+      const r = await (recheck ? api.importRecheck() : api.importRun());
       if (r.skipped) setMsg(r.skipped === 'already running' ? 'An import is running right now — try again in a minute.' : `Skipped: ${r.skipped}`);
       else if (r.error) setMsg(`⚠️ ${r.error}`);
       else {
@@ -59,7 +59,7 @@ export function AutoImport() {
           r.published ? `🚀 ${r.published} new post(s) sent live — site updates in ~2 minutes.` : r.added ? `${r.added} new post(s) found.` : 'No new short posts in this batch.',
           !r.published && r.pending ? `⏳ ${r.pending} post(s) waiting — they go live with the next publish.` : '',
           why && `Skipped: ${why}.`,
-          r.gh ? '🐙 GitHub is reading the long posts now — they arrive in 1–3 minutes (click again after that to publish them).' : '',
+          r.gh ? (recheck ? '🔁 GitHub is re-checking the last 4 days of every site now — missed posts arrive in 2–5 minutes and go live with the next publish.' : '🐙 GitHub is reading the long posts now — they arrive in 1–3 minutes (click again after that to publish them).') : recheck ? '🔁 Re-check is queued — it starts as soon as the GitHub run in progress has finished.' : '',
         ].filter(Boolean).join(' '));
       }
       await load();
@@ -130,6 +130,8 @@ export function AutoImport() {
                 </span>
                 {x.on && x.ok === false && x.error && <span class="w-full text-xs text-mute">{x.error}</span>}
                 {x.on && (x.unread || 0) >= 6 && <span class="w-full text-xs text-red-600">⚠️ Last {x.unread} posts from this site had no readable facts/official links — their page layout may have changed. Other sites keep importing.</span>}
+                {x.on && (x.fb || 0) >= 3 && <span class="w-full text-xs text-amber-700">⚠️ Their page layout changed — posts still come in through the backup reader (a few details like vacancy tables may be missing). Tell Claude to update the reader for this site.</span>}
+                {x.on && x.ok && x.quiet && <span class="w-full text-xs text-amber-700">⚠️ No new job posts from this site for over a day — it may be quiet, or it changed how it lists posts.</span>}
               </li>
             ))}
           </ul>
@@ -143,8 +145,12 @@ export function AutoImport() {
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <Btn kind="primary" disabled={busy || !s.enabled} onClick={run}>{busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="download" />} Import & publish now</Btn>
+            <Btn kind="primary" disabled={busy || !s.enabled} onClick={() => run()}>{busy ? <span class="animate-spin"><Ico n="rotate-ccw" /></span> : <Ico n="download" />} Import & publish now</Btn>
             <span class="text-xs text-mute">Only facts + official links, own wording. Schemes / admissions skipped. Same exam on two sites = one post. Posts already on the site (or deleted by you) are never touched.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <Btn disabled={busy || !s.enabled || s.recheck} onClick={() => run(true)}><Ico n="rotate-ccw" /> {s.recheck ? 'Re-check queued…' : 'Re-check missed posts'}</Btn>
+            <span class="text-xs text-mute">Reads the last 4 days of every site again (after a site was down or changed its layout). Posts already on the site are skipped.</span>
           </div>
           {msg && <p class="rounded-lg bg-sunk p-3 text-sm text-ink">{msg}</p>}
           <Btn class="!h-auto min-h-9 py-1.5 text-left" onClick={() => { load(); setFull('pending'); }}><Ico n="list" class="shrink-0" /> <span>See full list ({(s.lists?.pending.length || 0) + (s.lists?.queue.length || 0) + (s.lists?.gh.length || 0)} waiting · {s.lists?.published.length || 0} published)</span></Btn>

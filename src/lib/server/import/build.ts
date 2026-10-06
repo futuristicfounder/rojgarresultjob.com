@@ -1,7 +1,7 @@
 // Facts → a post for this site. Only facts are kept (dates, fees, age, vacancy, official links); every
 // sentence is written here, source wording / branding / links are dropped.
 // Also decides which category a source title belongs to, and whether two titles are the same exam.
-import type { Parsed } from './parse';
+import { backupFacts, pair, type Parsed } from './parse';
 
 export type Cat = 'latest-jobs' | 'admit-card' | 'result' | 'answer-key' | 'syllabus';
 
@@ -129,7 +129,8 @@ function tokens(title: string): Tok {
   if (TOK.size > 3000) TOK.clear();
   const t = mainTitle(title).toLowerCase()
     .replace(/\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
-    .replace(/\bre-?\s?open(ed)?\b/g, ' '); // a re-opened form is the same post
+    .replace(/\bre-?\s?open(ed)?\b/g, ' ') // a re-opened form is the same post
+    .replace(/\b(\d{1,2})\.0\b/g, '$1'); // "TRE 4.0" = "TRE 4"
   let list: string[] = [];
   for (let w of t.replace(/[^a-z0-9]+/g, ' ').split(' ')) {
     if (!w) continue;
@@ -180,7 +181,9 @@ export function sameItem(a: string, b: string) {
   x = fold(x); y = fold(y);
   let common = 0;
   for (const w of x) if (y.has(w)) common++;
-  const contained = common === Math.min(x.size, y.size); // one title holds every word of the other
+  let contained = common === Math.min(x.size, y.size); // one title holds every word of the other
+  // … but "UPCAR 2026" (one name + year) is not inside "UP Ayodhya ECCE Educator 2026": the small side needs 2 real words
+  if (contained && x.size !== y.size && [...(x.size < y.size ? x : y)].filter((w) => !/^20\d\d$/.test(w)).length < 2) contained = false;
   if (!contained && common / (x.size + y.size - common) < 0.7) return false; // most pairs end here (cheap)
   const onlyX = [...x].filter((w) => !y.has(w)), onlyY = [...y].filter((w) => !x.has(w));
   // each names a different exam / board: "UPSC CDS II" vs "UPSC NDA II"
@@ -324,6 +327,115 @@ function tagsOf(title: string) {
   return KNOWN.filter((k) => words.includes(` ${k} `)).slice(0, 5);
 }
 
+/* ---------------- backup reader → the same fact tables ---------------- */
+const D_LABEL = /date|start|begin|commence|last|closing|close|deadline|till|exam|admit|result|answer|objection|correction|schedule|upto|re-?\s?open|extend/i;
+const F_LABEL = /\b(gen(eral)?|ur|obc|ews|sc|st|female|wom[ae]n|pwd|ph|pwbd|divyang|all\s+(candidates|categor(y|ies))|other\s+states?|reserved|unreserved|fees?)\b/i;
+const F_VAL = /₹|\brs\.?\s*\d|\d+\s*\/-|^\s*\d{1,5}(\.\d+)?\s*$|\bnil\b|\bfree\b|exempt|no\s+fee/i;
+const A_LABEL = /\bage\b|minimum|maximum|upper|lower/i;
+const O_LABEL = /^(organi[sz]ation|department|recruitment board|conducting body|board|post name|name of (the )?posts?|advt|advertisement|total\s+(posts?|vacanc\w*)|no\.?\s*of\s*(posts?|vacanc\w*)|salary|pay scale|official website|application mode|job location)/i;
+const GOVISH = /\.(gov|nic|ac|edu|res|org|co)\.in$|\.gov$|\.nic\.in$|^(www\.)?[a-z0-9-]+\.(gov|nic)\.in$/i;
+// a sentence that says the last date: "The last date to apply online is 08 October 2026" / "Apply till 25/10/2026"
+const LAST_SAY = /\b(last|closing|end(ing)?|final)\s+date\b|\bapply\s+(online\s+)?(till|before|by|upto|up\s+to)\b|\blast\s+day\b/i;
+const NOT_APPLY = /fee|payment|correction|admit|exam|result|answer|objection|edit|modif|hard\s*copy|receipt/i;
+
+/** Label/value pairs in plain text lines, whatever the page structure was. */
+function linePairs(lines: string[]): Row[] {
+  const out: Row[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (l.length > 220) continue;
+    const cells = l.split(/\s+\|\s+/).map((s) => s.trim()).filter(Boolean);
+    if (cells.length === 2) { out.push([cells[0].replace(/[:：]\s*$/, ''), cells[1]]); continue; }
+    if (cells.length > 2) continue;
+    const p = pair(l);
+    if (p && p[0].length <= 70) { out.push(p); continue; }
+    // label on its own line, value on the next one ("Last Date" / "25/10/2026") — <div> grids
+    const nx = lines[i + 1];
+    if (nx && l.length <= 60 && /\p{L}{3}/u.test(l) && !lastDate(l) && !/₹|\d{2,}/.test(l) && nx.length <= 120 && !pair(nx)
+      && (lastDate(nx) || /₹|\brs\.?\s*\d|\d+\s*\/-|\byears?\b|\bnil\b|\bposts?\b|^\d[\d,]*$/i.test(nx))) {
+      out.push([l.replace(/[:：]\s*$/, ''), nx]);
+      i++;
+    }
+  }
+  return out;
+}
+
+/**
+ * The page's own reader found too little (their layout changed) → fill the gaps from the backup reader.
+ * Only missing parts are added: whatever the normal reader found stays as it was.
+ */
+export function withFallback(p: Parsed, html: string, cat: Cat): { parsed: Parsed; used: boolean } {
+  const b = backupFacts(html);
+  // a label is short words, never a question (FAQ lines) or a list number ("6. What is …")
+  const pairs = linePairs(b.lines).map(([k, v]) => [clean(k), clean(v)] as Row)
+    .filter(([k, v]) => k && v && k.length <= 60 && v.length <= 300 && !/\?|^\d+[.)]\s/.test(k) && !bad(k + v));
+  const firstOf = (rows: Row[]) => { const seen = new Set<string>(); return rows.filter(([k]) => (seen.has(k.toLowerCase()) ? false : (seen.add(k.toLowerCase()), true))); };
+  const dates = firstOf(pairs.filter(([k, v]) => D_LABEL.test(k) && lastDate(v)));
+  const fees = firstOf(pairs.filter(([k, v]) => F_LABEL.test(k) && F_VAL.test(v) && !lastDate(v) && !D_LABEL.test(k) && v.length <= 80));
+  const ages = firstOf(pairs.filter(([k, v]) => A_LABEL.test(k) && /\byears?\b|\byrs\b/i.test(v) && !lastDate(k)));
+  // (a table's column titles "Post Name | Total Post" are not a fact)
+  const ov = firstOf(pairs.filter(([k, v]) => O_LABEL.test(k) && !O_LABEL.test(v) && v.length <= 150));
+
+  const tables = [...p.tables];
+  let used = false;
+  const add = (head: string, rows: Row[], first = false) => {
+    if (!rows.length) return;
+    if (first) tables.unshift({ head, rows }); else tables.push({ head, rows });
+    used = true;
+  };
+
+  // dates: what their page says in words, the JSON-LD job data, then sentences ("last date to apply is …")
+  const dateT = findT(p, /important date/i);
+  const have = dateT ? relabel(kv(dateT), DATES) : [];
+  const hasLast = have.some(([k]) => k === 'Last Date for Apply Online');
+  const need = cat === 'latest-jobs' ? !hasLast : cat === 'admit-card' ? !have.some(([k]) => k === 'Exam Date') : !dateT;
+  if (need) {
+    const extra: Row[] = [...dates];
+    const relabeled = relabel(extra, DATES);
+    if (cat === 'latest-jobs' && !hasLast && !relabeled.some(([k]) => k === 'Last Date for Apply Online')) {
+      const say = b.lines.find((l) => l.length <= 300 && LAST_SAY.test(l) && !NOT_APPLY.test(l) && lastDate(l));
+      const d = (say && lastDate(say)) || (/^\d{4}-\d\d-\d\d$/.test(b.ld.lastApply || '') ? b.ld.lastApply! : '');
+      if (d) extra.push(['Last Date for Apply Online', dmy(d)]);
+    }
+    const old = dateT ? dateT.rows.filter((r) => r.length === 2) : [];
+    const known = new Set(old.map(([k]) => clean(k).toLowerCase()));
+    const rows = [...old, ...extra.filter(([k]) => !known.has(k.toLowerCase()))] as Row[];
+    if (rows.length > old.length) {
+      if (dateT) tables.splice(tables.indexOf(dateT), 1);
+      add('Important Dates', rows, true);
+    }
+  }
+  if (cat === 'latest-jobs') {
+    if (!findT(p, /fee/i, /exam fee date/i)) add('Application Fee', fees);
+    if (!findT(p, /age limit|age limits/i)) add('Age Limit', ages);
+  }
+  const hasOv = p.tables.some((t) => (/overview|short detail|summary/i.test(t.head) && kv(t).length) || kv(t).some(([k]) => /organi[sz]ation/i.test(k)));
+  if (!hasOv) {
+    const rows = [...ov];
+    if (b.ld.org && !rows.some(([k]) => /organi[sz]ation/i.test(k))) rows.push(['Organization', clean(b.ld.org)]);
+    if (b.ld.vacancy && !rows.some(([k]) => /total|no\.? of/i.test(k))) rows.push(['Total Vacancy', `${b.ld.vacancy} Posts`]);
+    add('Overview', rows);
+  }
+
+  // links: only when the normal reader found no usable official link
+  let links = p.links;
+  if (!officialLinks(p, cat).length) {
+    let more = [...b.links];
+    if (b.ld.site && /^https?:\/\//.test(b.ld.site)) more.push({ label: 'Official Website', url: b.ld.site });
+    // still nothing with a clear label → an official (gov / nic / university) address is the official link anyway
+    // (the first PDF = notification, the first page = website; never a pile of unnamed links)
+    if (!officialLinks({ tables, links: [...p.links, ...more] }, cat).length) {
+      const gov = b.links.filter((l) => GOVISH.test(host(l.url)));
+      const pdf = gov.find((l) => /\.pdf(\?|$)/i.test(l.url));
+      const page = gov.find((l) => !/\.pdf(\?|$)/i.test(l.url));
+      more = [...(pdf ? [{ label: 'Official Notification', url: pdf.url }] : []), ...(page ? [{ label: 'Official Website', url: `https://${host(page.url)}/` }] : [])];
+    }
+    links = [...p.links, ...more];
+    used ||= more.length > 0;
+  }
+  return { parsed: { tables, links }, used };
+}
+
 /** Returns the post, or a string = why it was skipped. */
 export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: string): { slug: string; data: Record<string, unknown> } | string {
   const TODAY = todayIst();
@@ -351,8 +463,11 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const ovLast = ovT ? (kv(ovT).find(([k]) => /^last date/i.test(k)) || [])[1] || '' : '';
   // re-opened / extended forms: the newest of those dates counts
   const reopen = dates.filter(([k]) => /re-?\s?open|extend/i.test(k)).map(([, v]) => lastDate(v)).filter(Boolean);
-  const lastApply = [lastDate(get(dates, 'Last Date for Apply Online') || ovLast), ...reopen].sort().at(-1) || '';
-  const examDate = lastDate(get(dates, 'Exam Date'));
+  // a date over a year away is a misread (a year typo on their page, a phone number …), not a deadline
+  const far = new Date(Date.parse(TODAY) + 400 * 86_400_000).toISOString().slice(0, 10);
+  const sane = (d: string) => (d && d <= far ? d : '');
+  const lastApply = sane([lastDate(get(dates, 'Last Date for Apply Online') || ovLast), ...reopen].sort().at(-1) || '');
+  const examDate = sane(lastDate(get(dates, 'Exam Date')));
   const blocks: Record<string, unknown>[] = [];
   const orgB = org ? `**${org}**` : 'The board';
   const name = title.replace(/\s+(online form|offline form|admit card|exam city|exam date|result|answer key|syllabus|recruitment).*$/i, '').trim() || title;
@@ -361,7 +476,8 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   let expiryDate = '';
   let short = '';
   if (cat === 'latest-jobs') {
-    if (!lastApply || lastApply < TODAY) return 'form closed / no last date';
+    if (!lastApply) return 'no last date';
+    if (lastApply < TODAY) return 'form closed';
     keyDate = expiryDate = lastApply;
     short = `${orgB} has invited online applications for **${name}**${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
   } else if (cat === 'admit-card') {

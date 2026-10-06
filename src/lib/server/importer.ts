@@ -16,6 +16,10 @@
 //  • The same exam on several sites becomes ONE post (title match), and nothing already on this site —
 //    or deleted by you — is ever written again (checked again right before publishing).
 //  • A site that fails is retried later with growing pauses; the other sites keep importing.
+//  • Their page redesigned? A backup reader that ignores page structure fills the gaps (GitHub lane), and the
+//    admin log warns early. A list feed gone? RSS, then the links on their home page.
+//  • Rules changed (RULES below) or "Re-check missed posts" pressed → GitHub reads the last few days of every
+//    site once more, so posts missed by an old rule still come in.
 //
 // R2 (no database): _import/state.json (small), _import/pending/<cat>/<slug>.json (finished posts waiting to go
 // live), _import/inbox/* (reports from GitHub runs), _import/gone.json (posts you deleted).
@@ -30,7 +34,9 @@ export interface ImportEnv extends GhEnv, IndexEnv, PushEnv { ASSETS: Fetcher; M
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
 // unread = posts in a row whose page gave no facts/links (their layout changed?) → admin alarm
-type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number };
+// fb = posts in a row read only by the backup reader (their layout changed, still importing) → early warning
+// lastNew / quiet = last time the list had a new post / "no new posts for a day" already logged
+type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean };
 type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[] }; // lists = sources the Worker could not read → GitHub reads them
 export interface ImportState {
   v: 3;
@@ -54,6 +60,8 @@ export interface ImportState {
   pubNext?: number; // no publish try before this time, so a failing publish never blocks reading new posts
   built?: { sha: string; at: number; retried?: boolean }; // last publish commit, until its site build is seen to succeed
   lock?: number;
+  rules?: number; // RULES this state last ran with
+  recheck?: number; // asked: GitHub re-reads the last RECHECK_DAYS of every site (once)
   fails: Record<string, number>;
   log: Log[];
 }
@@ -78,15 +86,37 @@ const GH_MAX_MISS = 8; // ~8 h of GitHub outage before a post is given up
 const MAX_PER_COMMIT = 10;
 const BUILD_WAIT = 8 * 60_000; // a site build takes ~2 min → look at it after 8
 const BUILD_GIVE_UP = 90 * 60_000; // status still unknown / running after this → stop watching
-// skip reasons that mean "their page could not be read" (not "nothing to publish")
-const UNREAD = new Set(['no official link', 'page layout not recognised']);
+// skip reasons that mean "their page could not be read" (not "nothing to publish") — even by the backup reader
+const UNREAD = new Set(['no official link', 'page layout not recognised', 'no last date']);
 const UNREAD_ALARM = 6; // posts in a row
+const FB_ALARM = 3; // posts in a row that only the backup reader could read
+const QUIET_MS = 24 * 3600_000; // a reachable site with no new post for this long → its list may have changed
+const MAX_CHECKS = 25; // new list items checked per site per run (title match vs all posts ≈ 0.2 ms each, CPU limit)
+// Bump when the reader / same-exam rules change: the last RECHECK_DAYS of every site are then read once more,
+// so posts an old rule missed still come in (posts already on the site are skipped before any page is opened).
+const RULES = 2; // 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title
+const RECHECK_DAYS = 4;
+// moving to a RULES version: posts an old rule wrongly marked "done" (hashes of keyOf) get another chance
+const UNSEE: Record<number, string[]> = {
+  // sarkariresult.com UP Mathura / Ayodhya / Rampur ECCE Educator forms, taken for "UPCAR Recruitment 2026"
+  2: ['22ys0q16zck', 'fdb0s58tva', 'n8ybygg14q'],
+};
 
-/** Every finished post counts for its site: a run of unreadable posts = their page layout changed. */
-function noteRead(s: ImportState, srcId: string, ok: boolean) {
+/**
+ * Every finished post counts for its site: a run of unreadable posts = their page layout changed.
+ * `fb`: true = only the backup reader could read it, false = the normal reader did (undefined = unknown).
+ */
+function noteRead(s: ImportState, srcId: string, ok: boolean, fb?: boolean) {
   const h = s.sources[srcId];
   const src = srcOf(srcId);
   if (!h || !src) return;
+  if (ok && fb) {
+    h.fb = (h.fb || 0) + 1;
+    if (h.fb === FB_ALARM) log(s, 'error', `${src.name}: their page layout changed — posts still come in through the backup reader (fewer details, e.g. no vacancy table). Tell Claude to update the main reader for this site.`);
+  } else if (ok && fb === false) {
+    if ((h.fb || 0) >= FB_ALARM) log(s, 'info', `${src.name}: the main reader works again`);
+    h.fb = 0;
+  }
   if (ok) {
     if ((h.unread || 0) >= UNREAD_ALARM) log(s, 'info', `${src.name}: posts are read fine again`);
     h.unread = 0;
@@ -188,6 +218,14 @@ export async function setSourceEnabled(env: ImportEnv, id: string, on: boolean) 
   log(s, 'info', `${src.name} turned ${on ? 'ON' : 'OFF'}`);
   await saveState(env, s);
 }
+/** Admin "Re-check missed posts": GitHub reads the last few days of every site once more, now. */
+export async function requestRecheck(env: ImportEnv) {
+  const s = await getImportState(env);
+  s.recheck = Date.now();
+  log(s, 'info', `Re-check of the last ${RECHECK_DAYS} days asked from the admin`);
+  await saveState(env, s);
+  return runImport(env, 'manual');
+}
 export async function setPublishGap(env: ImportEnv, min: number) {
   if (!GAP_CHOICES.includes(min)) throw new Error('Pick one of: ' + GAP_CHOICES.join(', '));
   const s = await getImportState(env);
@@ -230,6 +268,7 @@ export async function importStatus(env: ImportEnv) {
     ghQueued: s.ghQueue.length,
     gh: s.gh ? { at: new Date(s.gh.at).toISOString(), items: s.gh.items.length } : null,
     ghLast: s.ghLast,
+    recheck: !!s.recheck,
     log: s.log,
     // full lists for the admin "See full list" window
     lists: {
@@ -302,9 +341,12 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
   const cur = s.cursor[ck] || '';
   let newest = cur;
   let found = 0;
-  for (const it of list.items) {
-    // the list is newest-changed first: anything not changed since the last look was handled then
-    if (cur && it.modified && it.modified <= cur) continue;
+  let checks = 0;
+  // anything not changed since the last look was handled then; the rest oldest first, so a run that stops
+  // early (MAX_CHECKS) leaves the cursor right before what is left
+  const fresh = list.items.filter((it) => !(cur && it.modified && it.modified <= cur)).reverse();
+  for (const it of fresh) {
+    if (checks >= MAX_CHECKS) break;
     if (it.modified > newest) newest = it.modified;
     const title = src.messy ? tidyTitle(it.title) : it.title;
     const cat = classify(title);
@@ -315,6 +357,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
     const title2 = cleanTitle(title, cat);
     const years = (title2.match(/\b20\d\d\b/g) || []).map(Number);
     if (years.length && Math.max(...years) < year) continue; // old exam cycle
+    checks++;
     if (known.paths.has(pathOf(cat, slugOf(title2))) || isDup(known.titles, cat, title2)) { s.seen.push(hash(k)); continue; }
     const item: Item = { ...it, title, cat, title2 };
     (laneOf(item) === 'cf' ? s.queue : s.ghQueue).push(item);
@@ -322,6 +365,19 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
   }
   s.cursor[ck] = newest;
   h.found = found;
+  // a reachable site that lists nothing new for a whole day: maybe it changed how it lists posts
+  const now = new Date().toISOString();
+  if (found) {
+    if (h.quiet) log(s, 'info', `${src.name}: new posts are coming again`);
+    h.lastNew = now;
+    h.quiet = false;
+  } else {
+    h.lastNew ??= now;
+    if (!h.quiet && Date.now() - Date.parse(h.lastNew) > QUIET_MS) {
+      h.quiet = true;
+      log(s, 'error', `${src.name}: no new job posts for 24 h — the site may be quiet, or it changed how it lists posts. Other sites keep importing.`);
+    }
+  }
 }
 
 /* ---------------- GitHub lane ---------------- */
@@ -329,7 +385,9 @@ const slim = ({ src, id, url, title, modified, cat, title2, tries, miss }: Item)
 
 async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pending: Pending[], force: boolean) {
   // sources whose list the Worker could not read (blocked / down for Cloudflare) → GitHub tries them itself
-  const lists = SOURCES.filter((x) => !s.off.includes(x.id) && s.sources[x.id]?.ok === false).map((x) => x.id);
+  // re-check asked: GitHub reads every site's last RECHECK_DAYS itself
+  const rc = !!s.recheck;
+  const lists = SOURCES.filter((x) => !s.off.includes(x.id) && (rc || s.sources[x.id]?.ok === false)).map((x) => x.id);
   if (s.gh || (!s.ghQueue.length && !lists.length)) return;
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
   const items = takeBatch(s).map(slim);
@@ -342,11 +400,15 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
       hook: `${origin}/api/import/hook`,
       items,
       lists,
+      ...(rc ? { recheck: RECHECK_DAYS } : {}),
       // titles not in the repo yet (so the run can skip duplicates itself)
       known: [...s.recent.map((r) => ({ c: r.c, t: r.t })), ...pending.map((p) => ({ c: p.cat, t: p.title }))].slice(-150),
     });
     s.ghLast = { at: new Date().toISOString(), ok: true, msg: `GitHub started on ${items.length} long post(s)`, next: Date.now() + (s.ghQueue.length >= GH_BUSY ? GH_GAP_BUSY : GH_GAP) };
-    log(s, 'info', `GitHub is reading ${items.length} long post(s)…${lists.length ? ` + the lists of ${lists.join(', ')} (Cloudflare could not read them)` : ''}`);
+    s.recheck = undefined;
+    log(s, 'info', rc
+      ? `GitHub is re-checking the last ${RECHECK_DAYS} days of every site (posts missed earlier come in; posts already here are skipped)${items.length ? ` + ${items.length} long post(s)` : ''}…`
+      : `GitHub is reading ${items.length} long post(s)…${lists.length ? ` + the lists of ${lists.join(', ')} (Cloudflare could not read them)` : ''}`);
   } catch (e) {
     s.ghQueue.unshift(...items);
     s.gh = undefined;
@@ -367,9 +429,9 @@ async function readInbox(env: ImportEnv, s: ImportState) {
     for (const x of rep.results) {
       if (mine) s.gh!.items = s.gh!.items.filter((i) => keyOf(i) !== x.key);
       const ok = x.added || x.dup ? true : x.reason ? readOk(x.reason) : null;
-      if (ok !== null) noteRead(s, x.key.split(' ')[0], ok);
+      if (ok !== null) noteRead(s, x.key.split(' ')[0], ok, x.added || x.dup ? !!x.fb : undefined);
       if (x.added || x.dup) s.seen.push(hash(x.key));
-      if (x.added) log(s, 'added', `${x.title} (long post, via GitHub)`);
+      if (x.added) log(s, 'added', `${x.title} (long post, via GitHub${x.fb ? ', backup reader' : ''})`);
       else if (x.retry && mine) {
         const it = rep.items?.find((i) => keyOf(i) === x.key);
         if (it && !it.tries) s.ghQueue.push({ ...it, tries: 1 });
@@ -397,7 +459,7 @@ async function readInbox(env: ImportEnv, s: ImportState) {
 type InboxReport = {
   nonce: string;
   items?: Item[];
-  results: { key: string; title?: string; added?: boolean; dup?: boolean; retry?: boolean; reason?: string }[];
+  results: { key: string; title?: string; added?: boolean; dup?: boolean; fb?: boolean; retry?: boolean; reason?: string }[];
   done?: boolean;
   added?: number;
   reasons?: Record<string, number>;
@@ -405,7 +467,7 @@ type InboxReport = {
 };
 export type HookBody = {
   nonce: string;
-  posts?: { key: string; post: Built }[];
+  posts?: { key: string; post: Built; fb?: boolean }[];
   results?: { key: string; reason: string; retry?: boolean }[];
   done?: boolean;
   added?: number;
@@ -433,19 +495,23 @@ export async function importHook(env: ImportEnv, body: HookBody) {
   const pending = await listPending(env);
   const titles: { c: string; t: string }[] = [...s.recent, ...pending.map((p) => ({ c: p.cat, t: p.title }))];
   const paths = new Set([...s.made, ...pending.map((p) => p.path)]);
+  // posts you deleted never come back (a re-check reads days-old posts again)
+  try { for (const p of ((await (await env.MEDIA.get(GONE))?.json()) as string[]) || []) paths.add(p); } catch {}
+  const seen = new Set(s.seen);
   const results: InboxReport['results'] = [];
   let added = 0;
-  for (const { key, post } of (body.posts || []).slice(0, 10)) {
+  for (const { key, post, fb } of (body.posts || []).slice(0, 10)) {
     const it = byKey.get(key) || fromList(s.gh, key);
     const cat = it?.cat;
     if (!it || !cat || post?.data?.category !== cat || !/^[a-z0-9-]{8,80}$/.test(post.slug || '')) continue;
     const title = String(post.data.title || '');
     const path = pathOf(cat, post.slug);
-    if (paths.has(path) || isDup(titles, cat, title)) { results.push({ key, dup: true }); continue; }
+    // done before (imported, or the same exam under another title) — a re-check reads old posts again
+    if (seen.has(hash(key)) || paths.has(path) || isDup(titles, cat, title)) { results.push({ key, dup: true, fb: !!fb }); continue; }
     await putPending(env, path, title, it.src, key, post.data);
     paths.add(path);
     titles.push({ c: cat, t: title });
-    results.push({ key, title, added: true });
+    results.push({ key, title, added: true, fb: !!fb });
     added++;
   }
   for (const r of (body.results || []).slice(0, 60)) if (byKey.has(r.key) || fromList(s.gh, r.key)) results.push({ key: r.key, retry: !!r.retry, reason: String(r.reason || '').slice(0, 40) });
@@ -511,6 +577,13 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
   // a run that was cut off (CPU limit) left its items here → GitHub does them (no CPU limit there)
   if (s.inflight.length) { s.ghQueue.push(...s.inflight.map((i) => ({ ...i, tries: 0 }))); s.inflight = []; }
   s.lock = Date.now();
+  if (s.rules !== RULES) {
+    const drop = new Set(Object.entries(UNSEE).filter(([v]) => +v > (s.rules || 1) && +v <= RULES).flatMap(([, h]) => h));
+    if (drop.size) s.seen = s.seen.filter((h) => !drop.has(h));
+    s.rules = RULES;
+    s.recheck = Date.now();
+    log(s, 'info', `Import rules updated — the last ${RECHECK_DAYS} days of every site will be checked once more (posts missed before come in).`);
+  }
 
   const origin = (env.SITE_URL || 'https://rojgarresultjob.com').replace(/\/$/, '');
   let added = 0;
@@ -548,7 +621,7 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
         s.inflight = s.inflight.filter((x) => x !== item);
         if ('big' in r && r.big) { s.ghQueue.push(item); continue; }
         if ('reason' in r) { why(r.reason); const ok = readOk(r.reason); if (ok !== null) noteRead(s, item.src, ok); continue; } // looked at again only if the source edits it
-        noteRead(s, item.src, true);
+        noteRead(s, item.src, true, false);
         const { slug, data } = r.post;
         const title = data.title as string;
         const path = pathOf(item.cat, slug);
@@ -562,7 +635,10 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       }
 
       // 3) long posts → GitHub (at most every 45 min; "Import now" starts it at once if none is running)
-      if (s.ghQueue.length) { pending = await listPending(env); await startGitHub(env, s, origin, pending, mode === 'manual'); }
+      if (s.ghQueue.length || s.recheck || SOURCES.some((x) => !s.off.includes(x.id) && s.sources[x.id]?.ok === false)) {
+        pending = await listPending(env);
+        await startGitHub(env, s, origin, pending, mode === 'manual');
+      }
 
       // 4) "Import & publish now": publish what is waiting
       if (mode === 'manual') { pending = await listPending(env); if (pending.length) published = await publish(env, s, origin, pending, known); }
