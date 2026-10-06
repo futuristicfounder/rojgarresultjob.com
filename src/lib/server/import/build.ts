@@ -99,6 +99,8 @@ export const slugOf = (title: string) => slugify(title.replace(/\s+for\s+[\d,]+\
 
 /* ---------------- same exam? (so three sources never make three posts) ---------------- */
 const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16', xvii: '17', xviii: '18', xix: '19', xx: '20' };
+// one stage, spelled differently by different sites: "Pre" = "Prelims" = "Preliminary", "Main" = "Mains"
+const SAME_WORD: Record<string, string> = { prelims: 'pre', preliminary: 'pre', main: 'mains' };
 const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam'.split(' '));
 // words that make it a DIFFERENT update of the same exam (Tier 1 vs Tier 2, Final vs Pre, Exam City vs Admit Card …)
 const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule supplementary compartment improvement 1 2 3 4 5'.split(' '));
@@ -121,6 +123,10 @@ function runsOf(list: string[]) {
       if (n >= 2 && !runs.has(ini)) runs.set(ini, [i, n]);
     }
   }
+  // "Exam" is a filler word, so "ESE" / "CSE" carry an E the title words lack:
+  // "Engineering Services" also answers to "ese" (only runs of 2+ words, so 3+ letters)
+  // (never a stage word like "pre" / "dme": those keep their own meaning)
+  for (const [ini, r] of [...runs]) if (ini.length < 6 && !runs.has(ini + 'e') && !STAGE.has(ini + 'e')) runs.set(ini + 'e', r);
   return runs;
 }
 function tokens(title: string): Tok {
@@ -134,7 +140,7 @@ function tokens(title: string): Tok {
   let list: string[] = [];
   for (let w of t.replace(/[^a-z0-9]+/g, ' ').split(' ')) {
     if (!w) continue;
-    w = ROMAN[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
+    w = ROMAN[w] ?? SAME_WORD[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
     if (/^\d{3,}$/.test(w) && !/^20\d\d$/.test(w)) continue; // post counts differ between sites
     if (!FILLER.has(w)) list.push(w);
   }

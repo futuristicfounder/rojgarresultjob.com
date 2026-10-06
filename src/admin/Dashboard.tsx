@@ -25,7 +25,7 @@ export function Dashboard({ posts, settings, pending, onCreate, onOpen, onGo, on
     const r = retention[p.data.category] ?? 7;
     return r >= 0;
   });
-  const recent = [...posts].sort((a, b) => (b.data.updateDate || '').localeCompare(a.data.updateDate || '')).slice(0, 8);
+  const recent = [...posts].sort((a, b) => (b.data.updateDate || b.data.publishDate || '').localeCompare(a.data.updateDate || a.data.publishDate || '') || (b.data.liveAt || '').localeCompare(a.data.liveAt || '')).slice(0, 8);
 
   return (
     <div class="space-y-6">
