@@ -1,3 +1,6 @@
 # Permanent redirects for removed/merged pages (Cloudflare static assets _redirects format)
 /result/ssc-cgl-2025-graduate-level-tier-ii-marks-2026-answer-key/ /answer-key/ssc-cgl-2025-graduate-level-tier-ii-marks-2026-answer-key/ 301
 /result/ssc-cgl-2025-graduate-level-tier-ii-marks-2026-answer-key /answer-key/ssc-cgl-2025-graduate-level-tier-ii-marks-2026-answer-key/ 301
+
+# Common sitemap address used by SEO tools → real sitemap
+/sitemap.xml /sitemap-index.xml 301

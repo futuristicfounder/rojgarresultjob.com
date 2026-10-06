@@ -34,7 +34,8 @@ const ownImage = image === '/og.png' || image.startsWith('/card/'); // our own 1
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {/* public noindex pages (expired posts, 404) still pass link value to live posts; admin stays fully closed */}
+    {noindex && <meta name="robots" content={admin ? 'noindex, nofollow' : 'noindex, follow'} />}
     <meta name="theme-color" content="#fafafa" />
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
