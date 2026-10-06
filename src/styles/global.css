@@ -85,6 +85,8 @@
   --font-sans: "Geist Variable", Inter, "Noto Sans Devanagari", Arial, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
   --font-script: "Dancing Script Variable", "Segoe Script", cursive;
+  /* phone/PC built-in font (Segoe UI, San Francisco, Roboto) — home category boxes */
+  --font-system: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, "Noto Sans Devanagari", sans-serif;
   --color-canvas: var(--canvas);
   --color-elevated: var(--elevated);
   --color-sunk: var(--sunk);

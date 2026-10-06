@@ -3,15 +3,15 @@ import T from './T.astro';
 import { HG, CAT_HG } from '../lib/hinglish';
 import { urlOf, fmtDate, isNew, type Post } from '../lib/posts';
 import { CATEGORY_MAP } from '../lib/categories';
-interface Props { post: Post; compact?: boolean; showCat?: boolean; class?: string; [k: `data-${string}`]: string }
-const { post, compact = false, showCat = false, class: cls, ...rest } = Astro.props;
+interface Props { post: Post; compact?: boolean; bold?: boolean; showCat?: boolean; class?: string; [k: `data-${string}`]: string }
+const { post, compact = false, bold = false, showCat = false, class: cls, ...rest } = Astro.props;
 const d = post.data;
 const cat = CATEGORY_MAP[d.category];
 const keyIsDate = /^\d{4}-\d{2}-\d{2}$/.test(d.keyDate);
 ---
 <li data-exp={d.expiryDate || undefined} class={cls} {...rest}>
   <a href={urlOf(post)} class:list={['row-link flex gap-2 rounded-md', compact ? 'flex-col px-2.5 py-2' : 'flex-col px-3 py-3 sm:flex-row sm:items-center sm:justify-between']}>
-    <span class:list={['text-ink', compact ? 'text-[13px] leading-snug' : 'text-[15px] font-medium']}>
+    <span class:list={['text-ink', compact ? 'text-[13px] leading-snug' : 'text-[15px] font-medium', bold && '!text-[14px] !leading-[1.25] font-semibold']}>
       {showCat && <span class="mr-1">{cat.emoji}</span>}
       {d.title}
       {isNew(post) && <span class="chip ml-1 bg-danger/10 align-middle !text-[9px] font-bold uppercase text-danger"><span class="pulse-dot !h-1.5 !w-1.5"></span><T en="New" hg={HG.isNew} /></span>}
