@@ -11,11 +11,13 @@ const cat = CATEGORY_MAP[category];
 ---
 <section class:list={['force-light card lift flex flex-col overflow-hidden font-system', cat.tint, category === 'latest-jobs' && 'max-sm:order-first' /* phones: jobs box on top */]} aria-labelledby={`box-${category}`}>
   <header class="box-head justify-between">
-    <h2 id={`box-${category}`} class="flex items-center gap-2 text-[20px] font-semibold !text-inherit">
-      <span class="text-lg">{cat.emoji}</span>{title || cat.label}
-      <span class="font-mono text-[10px]">({posts.length})</span>
+    <!-- Single line: title truncates before it ever wraps; count is a small badge -->
+    <h2 id={`box-${category}`} class="flex min-w-0 items-center gap-2 whitespace-nowrap !text-inherit">
+      <span class="shrink-0 text-[17px] leading-none">{cat.emoji}</span>
+      <span class="truncate">{title || cat.label}</span>
+      <span class="shrink-0 rounded-full bg-white/60 px-1.5 py-px text-[10.5px] font-semibold tabular-nums leading-4 ring-1 ring-on-box-head/15">{posts.length}</span>
     </h2>
-    <a href={`/${category}`} class="chip h-7 gap-1 !px-3 text-[11px] font-semibold bg-white/70 text-on-box-head ring-1 ring-on-box-head/20 transition-transform hover:scale-105 hover:bg-white dark:bg-white/5 dark:ring-on-box-head/30 dark:hover:bg-white/10">
+    <a href={`/${category}`} class="chip h-7 shrink-0 gap-1 whitespace-nowrap !px-2.5 text-[11.5px] font-semibold bg-white/70 text-on-box-head ring-1 ring-on-box-head/20 transition-colors hover:bg-white dark:bg-white/5 dark:ring-on-box-head/30 dark:hover:bg-white/10">
       <T en="View All" hg={HG.viewAll} /> <Icon name="arrow-right" />
     </a>
   </header>
