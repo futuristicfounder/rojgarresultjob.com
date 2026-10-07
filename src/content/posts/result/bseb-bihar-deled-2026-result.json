@@ -1,0 +1,109 @@
+{
+  "title": "BSEB Bihar DELED 2026 Result",
+  "category": "result",
+  "shortDesc": "**Bihar School Examination Board** has declared the **BSEB Bihar DELED 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bihar School Examination Board",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-28",
+  "updateDate": "2026-09-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Bihar School Examination Board has declared the BSEB Bihar DELED 2026 result. Candidates can check it with their roll number / registration details using…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bihar School Examination Board** has declared the **BSEB Bihar DELED 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11/12/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "24/12/2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "24/12/2025"
+        ],
+        [
+          "Exam Date",
+          "08/06/2026"
+        ],
+        [
+          "Admit Card Available",
+          "28/05/2026"
+        ],
+        [
+          "Result Declared",
+          "06/08/2026"
+        ],
+        [
+          "Face to Face Result Available",
+          "28/09/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bsebdeled.com) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result (Face to Face)",
+          "url": "https://deledresult.biharboardonline.org/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://bsebdeled.com/login",
+          "style": "primary"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://d36u7o29c3qco3.cloudfront.net/deled-counsel/vigyapti-02-07-26.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.bsebdeled.com/login",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the BSEB Bihar DELED 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bsebdeled.com](https://bsebdeled.com)."
+    }
+  ],
+  "liveAt": "2026-10-07T19:15:10.655Z"
+}
