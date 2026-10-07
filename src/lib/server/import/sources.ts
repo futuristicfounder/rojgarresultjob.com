@@ -16,13 +16,20 @@ export type SourceDef = {
   /** titles carry SEO junk ("… 2026 Out – Apply Online 2536 Posts", "[Out]") → trimmed by tidyTitle */
   messy?: boolean;
 };
-// Only the sites that import cleanly (tested 2026-10-05: 6-8 of 8 newest posts built, the rest correctly
+// Sites that import cleanly (first 3 tested 2026-10-05: 6-8 of 8 newest posts built, the rest correctly
 // skipped as closed / over). Mirror sites and page-only sites were dropped: few usable posts, big queues.
 export const SOURCES: SourceDef[] = [
   { id: 'rr', name: 'rojgarresult.com', base: 'https://rojgarresult.com', feed: 'api', body: 'api' },
   { id: 'sr', name: 'sarkariresult.com', base: 'https://www.sarkariresult.com', feed: 'api', body: 'page' },
   // data feed blocks some servers (not Cloudflare) → falls back to RSS + the post page on GitHub by itself
   { id: 'se', name: 'sarkariexam.com', base: 'https://www.sarkariexam.com', feed: 'api', body: 'api', messy: true },
+  // added 2026-10-07 (user request). Same post on several sites → published once (sameItem vs every live post).
+  // data feed lists posts but sends no post body → facts read from the post page on GitHub
+  { id: 'srcm', name: 'sarkariresult.com.cm', base: 'https://sarkariresult.com.cm', feed: 'api', body: 'page' },
+  { id: 'sd', name: 'sarkaridisha.com', base: 'https://www.sarkaridisha.com', feed: 'api', body: 'api', messy: true },
+  { id: 'sjf', name: 'sarkarijobfind.com', base: 'https://sarkarijobfind.com', feed: 'api', body: 'api', messy: true },
+  // not WordPress-API: news feed only, facts from the post page on GitHub
+  { id: 'fja', name: 'freejobalert.com', base: 'https://www.freejobalert.com', feed: 'rss', body: 'page', messy: true },
 ];
 export const srcOf = (id: string) => SOURCES.find((s) => s.id === id);
 

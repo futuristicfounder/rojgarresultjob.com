@@ -100,8 +100,9 @@ export const slugOf = (title: string) => slugify(title.replace(/\s+for\s+[\d,]+\
 /* ---------------- same exam? (so three sources never make three posts) ---------------- */
 const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16', xvii: '17', xviii: '18', xix: '19', xx: '20' };
 // one stage, spelled differently by different sites: "Pre" = "Prelims" = "Preliminary", "Main" = "Mains"
-const SAME_WORD: Record<string, string> = { prelims: 'pre', preliminary: 'pre', main: 'mains' };
-const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam'.split(' '));
+// short forms too: "Jr" = "Junior", "Gr" = "Grade", "Asst" = "Assistant"
+const SAME_WORD: Record<string, string> = { prelims: 'pre', preliminary: 'pre', main: 'mains', jr: 'junior', sr: 'senior', gr: 'grade', asst: 'assistant' };
+const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam india'.split(' '));
 // words that make it a DIFFERENT update of the same exam (Tier 1 vs Tier 2, Final vs Pre, Exam City vs Admit Card …)
 const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule supplementary compartment improvement 1 2 3 4 5'.split(' '));
 // stage words that say WHICH round (not what kind of update) …
@@ -109,7 +110,8 @@ const LEVEL = new Set('final mains main pre prelims preliminary tier phase typin
 // … and the ones a title without any round means: "IBPS Clerk Admit Card" = the Pre / Tier 1 / CBT 1 one
 const FIRST = new Set('pre prelims preliminary tier phase cbt stage paper 1'.split(' '));
 // one title is compared with hundreds of others → its words are worked out once (Worker CPU limit)
-type Tok = { set: Set<string>; list: string[]; runs: Map<string, [number, number]> };
+// adv = advertisement numbers ("04/2026"): when both titles give one, they must share it
+type Tok = { set: Set<string>; list: string[]; runs: Map<string, [number, number]>; adv: string[] };
 const TOK = new Map<string, Tok>();
 const ACRO = /^[a-z]{2,6}$/;
 /** initials of every 2–6 word run → where it is ("junior court assistant" → jca) */
@@ -133,8 +135,12 @@ function tokens(title: string): Tok {
   const hit = TOK.get(title);
   if (hit) return hit;
   if (TOK.size > 3000) TOK.clear();
-  const t = mainTitle(title).toLowerCase()
-    .replace(/\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
+  const low = mainTitle(title).toLowerCase();
+  const adv = [...low.matchAll(/(?<![\d/])\b(\d{1,3})\s*\/\s*(20\d\d)\b/g)].map((m) => `${+m[1]}/${m[2]}`);
+  const t = low
+    .replace(/(?<![\d/])\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
+    .replace(/\b10\s*\+\s*2\b/g, ' ') // "SSC CHSL 10+2" = "SSC CHSL" (a qualification, not a round number)
+    .replace(/\b(20\d\d)\s*[-–]\s*\d{2}\b/g, '$1') // session "2027-28" = 2027
     .replace(/\bre-?\s?open(ed)?\b/g, ' ') // a re-opened form is the same post
     .replace(/\b(\d{1,2})\.0\b/g, '$1'); // "TRE 4.0" = "TRE 4"
   let list: string[] = [];
@@ -152,7 +158,7 @@ function tokens(title: string): Tok {
     if (r && !list.slice(r[0], r[0] + r[1]).includes(w)) for (let k = r[0]; k < r[0] + r[1]; k++) drop.add(k);
   }
   if (drop.size) list = list.filter((_, k) => !drop.has(k));
-  const out: Tok = { set: new Set(list), list, runs: drop.size ? runsOf(list) : runs };
+  const out: Tok = { set: new Set(list), list, runs: drop.size ? runsOf(list) : runs, adv };
   TOK.set(title, out);
   return out;
 }
@@ -166,7 +172,10 @@ function foldTo(x: Tok, y: Tok) {
     if (!r) continue;
     const run = x.list.slice(r[0], r[0] + r[1]);
     used ??= new Set();
-    if (run.some((w) => y.set.has(w)) || run.some((_, k) => used!.has(r[0] + k))) continue;
+    // the other title already spells most of the long name out → not its short form
+    // ("Supreme Court Junior Court Assistant" still folds to JCA: only 1 of 3 words is elsewhere;
+    //  "UPESSC Principal" is not "UP": half of it is in the other title)
+    if (run.filter((w) => y.set.has(w)).length * 2 >= run.length || run.some((_, k) => used!.has(r[0] + k))) continue;
     for (let k = 0; k < r[1]; k++) used.add(r[0] + k);
     add.push(a);
   }
@@ -176,7 +185,11 @@ function foldTo(x: Tok, y: Tok) {
 export function sameItem(a: string, b: string) {
   const ta = tokens(a), tb = tokens(b);
   let x = foldTo(ta, tb), y = foldTo(tb, ta);
-  if (x.size < 2 || y.size < 2) return false;
+  // both give an advertisement number: different numbers = different notices; the same number = strong match
+  const advBoth = ta.adv.length > 0 && tb.adv.length > 0;
+  const advSame = advBoth && ta.adv.some((a) => tb.adv.includes(a));
+  if (advBoth && !advSame) return false;
+  if (!advSame && (x.size < 2 || y.size < 2)) return false;
   // board short/long name as first word: "CG" vs "CGSSB", "MP" vs "MPESB" → same board
   const fx = x.values().next().value!, fy = y.values().next().value!;
   if (fx !== fy && /^[a-z]{2,8}$/.test(fx + fy) && (fx.startsWith(fy) || fy.startsWith(fx))) {
@@ -190,6 +203,8 @@ export function sameItem(a: string, b: string) {
   let contained = common === Math.min(x.size, y.size); // one title holds every word of the other
   // … but "UPCAR 2026" (one name + year) is not inside "UP Ayodhya ECCE Educator 2026": the small side needs 2 real words
   if (contained && x.size !== y.size && [...(x.size < y.size ? x : y)].filter((w) => !/^20\d\d$/.test(w)).length < 2) contained = false;
+  // same advt no. + a shared name word: "DSSSB 04/2026 …" = "Delhi DSSSB … Advt. No. 04/2026"
+  if (advSame && [...x].some((w) => y.has(w) && !/^20\d\d$/.test(w))) contained = true;
   if (!contained && common / (x.size + y.size - common) < 0.7) return false; // most pairs end here (cheap)
   const onlyX = [...x].filter((w) => !y.has(w)), onlyY = [...y].filter((w) => !x.has(w));
   // each names a different exam / board: "UPSC CDS II" vs "UPSC NDA II"
@@ -224,7 +239,7 @@ export const clean = (s: string) =>
     .replace(/\.$/, '')
     .trim();
 // anything that names a source site, or is a call-to-action of theirs
-const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarkari\s*exam|sarkariexam|sarkari\s*disha|free\s*job\s*alert|freejobalert|\.com\.cm|click here|watch video|join (our|us)|telegram|whatsapp|youtube|android app/i;
+const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarkari\s*exam|sarkariexam|sarkari\s*disha|sarkaridisha|sarkari\s*job\s*find|sarkarijobfind|free\s*job\s*alert|freejobalert|\.com\.cm|click here|watch video|join (our|us)|telegram|whatsapp|youtube|android app/i;
 const bad = (s: string) => BRAND.test(s);
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];

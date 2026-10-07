@@ -97,6 +97,9 @@ const UNREAD_ALARM = 6; // posts in a row
 const FB_ALARM = 3; // posts in a row that only the backup reader could read
 const QUIET_MS = 24 * 3600_000; // a reachable site with no new post for this long → its list may have changed
 const MAX_CHECKS = 25; // new list items checked per site per run (title match vs all posts ≈ 0.2 ms each, CPU limit)
+// … and for ALL sites of one run together: with 7 sites, two brand-new lists in one run must not pass the 10 ms
+// CPU limit (a killed run saves nothing and would be killed again every 5 min). What is left waits for the next run.
+const RUN_CHECKS = { cron: 12, manual: 25 }; // ~0.4 ms each when the Worker starts cold → ~5 ms; 144 checks an hour is plenty
 // Bump when the reader / same-exam rules change: the last RECHECK_DAYS of every site are then read once more,
 // so posts an old rule missed still come in (posts already on the site are skipped before any page is opened).
 const RULES = 3; // 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title; 3 = long posts GitHub could not open (source blocks it) read again
@@ -325,7 +328,7 @@ function dueSources(s: ImportState, n: number): SourceDef[] {
 }
 
 /** Read one source's newest list and queue what is new for this site (no post page is opened here). */
-async function refill(s: ImportState, src: SourceDef, known: Known) {
+async function refill(s: ImportState, src: SourceDef, known: Known, budget: { left: number }) {
   const h: Health = (s.sources[src.id] ??= {});
   h.at = new Date().toISOString();
   let list: Awaited<ReturnType<typeof listNewest>>;
@@ -352,7 +355,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
   // early (MAX_CHECKS) leaves the cursor right before what is left
   const fresh = list.items.filter((it) => !(cur && it.modified && it.modified <= cur)).reverse();
   for (const it of fresh) {
-    if (checks >= MAX_CHECKS) break;
+    if (checks >= MAX_CHECKS || budget.left <= 0) break;
     if (it.modified > newest) newest = it.modified;
     const title = src.messy ? tidyTitle(it.title) : it.title;
     const cat = classify(title);
@@ -364,6 +367,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known) {
     const years = (title2.match(/\b20\d\d\b/g) || []).map(Number);
     if (years.length && Math.max(...years) < year) continue; // old exam cycle
     checks++;
+    budget.left--;
     if (known.paths.has(pathOf(cat, slugOf(title2))) || isDup(known.titles, cat, title2)) { s.seen.push(hash(k)); continue; }
     const item: Item = { ...it, title, cat, title2 };
     (laneOf(item) === 'cf' ? s.queue : s.ghQueue).push(item);
@@ -621,7 +625,8 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       await checkBuild(env, s);
 
       // 1) read the next sites' newest lists (small JSON each)
-      for (const src of dueSources(s, POLL[mode])) await refill(s, src, known);
+      const budget = { left: RUN_CHECKS[mode] };
+      for (const src of dueSources(s, POLL[mode])) await refill(s, src, known, budget);
 
       // 2) short posts: built here from the small API body; anything bigger goes to GitHub
       // (~1 ms CPU per 10 KB of HTML → stop after CF_BYTES; what is left stays queued for the next run)
