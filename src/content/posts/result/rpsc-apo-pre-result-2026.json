@@ -1,0 +1,70 @@
+{
+  "title": "RPSC APO Pre Result 2026",
+  "category": "result",
+  "shortDesc": "**RAJASTHAN PUBLIC SERVICE COMMISSION (RPSC)** has declared the **RPSC APO Pre** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "RAJASTHAN PUBLIC SERVICE COMMISSION (RPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-01",
+  "updateDate": "2026-10-01",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "RAJASTHAN PUBLIC SERVICE COMMISSION (RPSC) has declared the RPSC APO Pre result. Candidates can check it with their roll number / registration details using…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**RAJASTHAN PUBLIC SERVICE COMMISSION (RPSC)** has declared the **RPSC APO Pre** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rpsc.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Pre Result",
+          "url": "https://rpsc.rajasthan.gov.in/Static/Result/DA8B4C8FB6244F57A6425B1F27F4956C.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Answer Key Notice",
+          "url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/FA7C2C7D-B9CE-4108-A45D-7C4F8A8B5FC2.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "RPSC Official Website",
+          "url": "https://rpsc.rajasthan.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RPSC APO Pre result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rpsc.rajasthan.gov.in](https://rpsc.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-07T21:15:15.095Z"
+}
