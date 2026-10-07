@@ -37,8 +37,10 @@ type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: st
 // unread = posts in a row whose page gave no facts/links (their layout changed?) → admin alarm
 // fb = posts in a row read only by the backup reader (their layout changed, still importing) → early warning
 // lastNew / quiet = last time the list had a new post / "no new posts for a day" already logged
-type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean };
-type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[] }; // lists = sources the Worker could not read → GitHub reads them
+// downSince = first failed read of an outage (back after a long one → automatic catch-up re-check)
+// gap = last list was all newer than the cursor (site posted more than one list holds) → next read takes 100
+type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean; downSince?: number; gap?: boolean };
+type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[]; rc?: boolean }; // lists = sources the Worker could not read → GitHub reads them; rc = re-check run
 export interface ImportState {
   v: 3;
   enabled: boolean;
@@ -64,6 +66,8 @@ export interface ImportState {
   rules?: number; // RULES this state last ran with
   bodies?: boolean; // saved API bodies are waiting in BODY (cleared once GitHub has nothing left to read)
   recheck?: number; // asked: GitHub re-reads the last RECHECK_DAYS of every site (once)
+  ghFails?: number; // GitHub runs in a row that failed / never reported → at GH_DOWN Cloudflare takes over what it can
+  cfTried?: string[]; // keys Cloudflare already tried while GitHub was down (too big for it → they wait for GitHub)
   fails: Record<string, number>;
   log: Log[];
 }
@@ -86,9 +90,20 @@ const GH_BUSY = 80; // backlog size that counts as big
 const GH_KEEP = 300; // backlog cap (was 150 and cut the NEWEST items)
 const GH_BATCH = 40; // ~1 min of GitHub time
 const GH_TIMEOUT = 40 * 60_000; // a run that never reported back
-const GH_GAP_RETRY = 15 * 60_000; // next try after such a run (a run GitHub never starts costs no minutes)
-const GH_MAX_MISS = 8; // ~8 h of GitHub outage before a post is given up
+const GH_GAP_RETRY = 15 * 60_000; // next try after such a run (× runs failed in a row, max 1 h; a run GitHub never starts costs no minutes)
+const ghRetry = (s: { ghFails?: number }) => GH_GAP_RETRY * Math.min(4, Math.max(1, s.ghFails || 1));
+// GitHub outage: posts are KEPT. Retries slow down (15, 30, 45, 60 min) and a post is only let go after ~3 days
+// of misses — by then the automatic catch-up re-check (after GitHub is back) brings in anything still open.
+const GH_MAX_MISS = 72;
+const GH_DOWN = 2; // failed GitHub runs in a row = "GitHub is down" → Cloudflare builds the posts it can itself
+const CF_TAKEOVER = 2; // … at most this many waiting long posts per 5-min run (10 ms CPU)
+const CATCH_UP_AFTER = 30 * 60_000; // a site / GitHub / the cron itself out this long → catch-up re-check once it is back
 const MAX_PER_COMMIT = 10;
+// fast posting: a big backlog (after an outage) goes out in bigger batches and shorter gaps — the number of
+// site builds (Cloudflare build minutes) stays the same or drops, posts just wait less
+const FAST_BACKLOG = 20;
+const FAST_PER_COMMIT = 20;
+const FAST_GAP_MIN = 20;
 const BUILD_WAIT = 8 * 60_000; // a site build takes ~2 min → look at it after 8
 const BUILD_GIVE_UP = 90 * 60_000; // status still unknown / running after this → stop watching
 // skip reasons that mean "their page could not be read" (not "nothing to publish") — even by the backup reader
@@ -332,17 +347,24 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
   const h: Health = (s.sources[src.id] ??= {});
   h.at = new Date().toISOString();
   let list: Awaited<ReturnType<typeof listNewest>>;
-  try { list = await listNewest(src); }
+  const size = h.gap ? 100 : 30;
+  try { list = await listNewest(src, size); }
   catch (e) {
     h.ok = false;
+    h.downSince ??= Date.now();
     h.fails = (h.fails || 0) + 1;
     h.error = (e as Error).message.slice(0, 200);
     h.next = Date.now() + Math.min(6 * 60, 10 * 2 ** (h.fails - 1)) * 60_000; // 10 min, 20, 40 … max 6 h
     log(s, 'error', `${src.name} could not be read — will try again later (${h.error})`);
     return;
   }
-  if (h.ok === false) log(s, 'info', `${src.name} is reachable again`);
-  Object.assign(h, { ok: true, fails: 0, error: '', next: 0, via: list.via });
+  if (h.ok === false) {
+    // out for a while: GitHub reads its lists meanwhile, but a catch-up re-check makes sure nothing slipped through
+    const long = h.downSince && Date.now() - h.downSince >= CATCH_UP_AFTER;
+    if (long) s.recheck ??= Date.now();
+    log(s, 'info', `${src.name} is reachable again${long ? ` — catching up: its last ${RECHECK_DAYS} days are checked once more` : ''}`);
+  }
+  Object.assign(h, { ok: true, fails: 0, error: '', next: 0, via: list.via, downSince: undefined });
   const year = +todayIst().slice(0, 4);
   const seen = new Set(s.seen);
   const queued = new Set([...s.queue, ...s.ghQueue, ...(s.gh?.items || [])].map(keyOf));
@@ -354,6 +376,13 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
   // anything not changed since the last look was handled then; the rest oldest first, so a run that stops
   // early (MAX_CHECKS) leaves the cursor right before what is left
   const fresh = list.items.filter((it) => !(cur && it.modified && it.modified <= cur)).reverse();
+  // every listed post is newer than what we saw last → more came out than one list holds: read 100 next time
+  // (the WordPress data feed only; news feeds have a fixed size → the catch-up re-check covers those)
+  const wasGap = h.gap;
+  const allNew = list.via === 'api' && !!cur && list.items.length >= size && list.items.every((it) => it.modified && it.modified > cur);
+  h.gap = allNew && size < 100;
+  if (h.gap && !wasGap) log(s, 'info', `${src.name} posted a lot since the last look — reading its 100 newest next time`);
+  if (allNew && size >= 100) s.recheck ??= Date.now(); // even 100 is not enough → GitHub reads its last days
   for (const it of fresh) {
     if (checks >= MAX_CHECKS || budget.left <= 0) break;
     if (it.modified > newest) newest = it.modified;
@@ -402,7 +431,7 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
   const items = takeBatch(s).map(slim);
   const nonce = crypto.randomUUID();
-  s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}) };
+  s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}), ...(rc ? { rc } : {}) };
   await saveState(env, s); // the code must be saved before GitHub can answer
   try {
     await dispatchWorkflow(env, 'import', {
@@ -422,9 +451,11 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
   } catch (e) {
     s.ghQueue.unshift(...items);
     s.gh = undefined;
+    s.ghFails = (s.ghFails || 0) + 1;
     const msg = (e as Error).message.slice(0, 200);
-    s.ghLast = { at: new Date().toISOString(), ok: false, msg, next: Date.now() + 30 * 60_000 };
-    log(s, 'error', `Could not start GitHub (will retry in 30 min): ${msg}`);
+    const wait = Math.max(30 * 60_000, ghRetry(s));
+    s.ghLast = { at: new Date().toISOString(), ok: false, msg, next: Date.now() + wait };
+    log(s, 'error', `Could not start GitHub (will retry in ${Math.round(wait / 60_000)} min${s.ghFails >= GH_DOWN ? '; Cloudflare builds what it can meanwhile' : ''}): ${msg}`);
   }
 }
 
@@ -453,6 +484,8 @@ async function readInbox(env: ImportEnv, s: ImportState) {
       s.ghLast = { ...s.ghLast!, at: new Date().toISOString(), ok: !rep.error, msg: rep.error ? `GitHub run failed: ${rep.error}` : `GitHub finished: ${added} new post(s)${why ? ` · skipped: ${why}` : ''}` };
       log(s, rep.error ? 'error' : 'info', s.ghLast.msg);
       for (const it of s.gh!.items) if (!it.tries) s.ghQueue.push({ ...it, tries: 1 }); // never reported → once more
+      if (rep.error) ghFailed(s);
+      else ghWorks(s);
       s.gh = undefined;
     }
   }
@@ -460,10 +493,27 @@ async function readInbox(env: ImportEnv, s: ImportState) {
   // Nothing was read, so this is not a failed try: keep the items (GitHub outages can last hours) and retry sooner.
   if (s.gh && Date.now() - s.gh.at > GH_TIMEOUT) {
     for (const it of s.gh.items) if ((it.miss || 0) < GH_MAX_MISS) s.ghQueue.unshift({ ...it, miss: (it.miss || 0) + 1 });
-    s.ghLast = { at: new Date().toISOString(), ok: false, msg: 'GitHub run did not report back (GitHub busy/down) — posts kept, retrying soon', next: Date.now() + GH_GAP_RETRY };
+    ghFailed(s);
+    s.ghLast = { at: new Date().toISOString(), ok: false, msg: `GitHub run did not report back (GitHub busy/down) — posts kept, retrying in ${Math.round(ghRetry(s) / 60_000)} min${(s.ghFails || 0) >= GH_DOWN ? '; Cloudflare builds what it can meanwhile' : ''}`, next: Date.now() + ghRetry(s) };
     log(s, 'error', s.ghLast.msg);
     s.gh = undefined;
   }
+}
+
+/** A GitHub run failed / never came back. A re-check it was doing is asked again (never lost). */
+function ghFailed(s: ImportState) {
+  s.ghFails = (s.ghFails || 0) + 1;
+  if (s.gh?.rc) s.recheck ??= Date.now();
+  if (s.ghFails === GH_DOWN) log(s, 'error', 'GitHub is down / failing — Cloudflare now builds the waiting long posts it can by itself; the rest are kept safely until GitHub is back.');
+}
+/** A GitHub run finished. After an outage: catch-up re-check, so posts that came out meanwhile are not missed. */
+function ghWorks(s: ImportState) {
+  if ((s.ghFails || 0) >= GH_DOWN) {
+    s.recheck ??= Date.now();
+    log(s, 'info', `GitHub works again — catching up: the last ${RECHECK_DAYS} days of every site are checked once more.`);
+  }
+  s.ghFails = 0;
+  s.cfTried = undefined;
 }
 
 type InboxReport = {
@@ -592,6 +642,11 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
   // a run that was cut off (CPU limit) left its items here → GitHub does them (no CPU limit there)
   if (s.inflight.length) { s.ghQueue.push(...s.inflight.map((i) => ({ ...i, tries: 0 }))); s.inflight = []; }
   s.lock = Date.now();
+  // the 5-min timer itself was out (Cloudflare incident, import switched off …) → catch up once
+  if (s.lastRun && Date.now() - Date.parse(s.lastRun) >= CATCH_UP_AFTER && !s.recheck) {
+    s.recheck = Date.now();
+    log(s, 'info', `Auto import did not run for ${Math.round((Date.now() - Date.parse(s.lastRun)) / 60_000)} min — catching up: the last ${RECHECK_DAYS} days of every site are checked once more.`);
+  }
   if (s.rules !== RULES) {
     const drop = new Set(Object.entries(UNSEE).filter(([v]) => +v > (s.rules || 1) && +v <= RULES).flatMap(([, h]) => h));
     if (drop.size) s.seen = s.seen.filter((h) => !drop.has(h));
@@ -615,7 +670,8 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
     }
     let pending = await listPending(env);
     const known = await siteIndex(env, origin, s, pending);
-    const due = (!s.lastCommit || Date.now() - Date.parse(s.lastCommit) >= s.gapMin * 60_000 - 60_000) && !(s.pubNext && s.pubNext > Date.now());
+    const gap = pending.length >= FAST_BACKLOG ? Math.min(s.gapMin, FAST_GAP_MIN) : s.gapMin; // backlog → fast posting
+    const due = (!s.lastCommit || Date.now() - Date.parse(s.lastCommit) >= gap * 60_000 - 60_000) && !(s.pubNext && s.pubNext > Date.now());
 
     // publishing is the heaviest step → a cron run that publishes does nothing else
     if (mode === 'cron' && pending.length && due) {
@@ -631,6 +687,16 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       // 2) short posts: built here from the small API body; anything bigger goes to GitHub
       // (~1 ms CPU per 10 KB of HTML → stop after CF_BYTES; what is left stays queued for the next run)
       const batch = s.queue.splice(0, CF_BUILD[mode]);
+      // GitHub down: Cloudflare also takes a few waiting long posts whose site shares the post body in its data
+      // feed (newest first). Too big for the Worker → back to the GitHub queue, not tried again until GitHub is back.
+      if ((s.ghFails || 0) >= GH_DOWN) {
+        const tried = new Set(s.cfTried || []);
+        const take = s.ghQueue
+          .filter((it) => srcOf(it.src)?.body === 'api' && !tried.has(keyOf(it)) && !s.off.includes(it.src))
+          .sort((a, b) => (b.modified || '').localeCompare(a.modified || ''))
+          .slice(0, CF_TAKEOVER);
+        if (take.length) { s.ghQueue = s.ghQueue.filter((x) => !take.includes(x)); batch.push(...take); }
+      }
       s.inflight = [...batch];
       if (batch.length) await saveState(env, s); // saved first: a cut-off run is noticed next time
       let bytes = 0;
@@ -643,6 +709,7 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
         s.inflight = s.inflight.filter((x) => x !== item);
         if ('big' in r && r.big) {
           if (r.body) { await env.MEDIA!.put(bodyKey(item.src, item.id), JSON.stringify({ link: item.url, content: { rendered: r.body } }), JSON_META); s.bodies = true; }
+          if ((s.ghFails || 0) >= GH_DOWN) s.cfTried = [...(s.cfTried || []), k].slice(-500);
           s.ghQueue.push(item);
           continue;
         }
@@ -683,8 +750,10 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
   const today = todayIst();
   const picked: { p: Pending; data: Record<string, unknown> }[] = [];
   const builtTitles = known.titles.filter((x) => !pending.some((p) => p.cat === x.c && p.title === x.t)); // site + recent only
+  const perCommit = pending.length >= FAST_BACKLOG ? FAST_PER_COMMIT : MAX_PER_COMMIT; // one site build either way
+  if (perCommit > MAX_PER_COMMIT) log(s, 'info', `${pending.length} posts waiting — fast posting: ${FAST_PER_COMMIT} per publish, every ${Math.min(s.gapMin, FAST_GAP_MIN)} min`);
   for (const p of pending) {
-    if (picked.length >= MAX_PER_COMMIT) break;
+    if (picked.length >= perCommit) break;
     const data = (await (await env.MEDIA!.get(p.key))?.json().catch(() => null)) as Record<string, unknown> | null;
     // re-check with today's rules: drops posts whose form closed meanwhile, or that the site got another way
     const drop =
