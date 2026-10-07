@@ -27,7 +27,7 @@ import { buildStatus, commitChanges, dispatchWorkflow, emptyCommit, type Change,
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 import { queueIndexNow } from './indexnow';
 import { queuePush, type PushEnv } from './push';
-import { SOURCES, fetchSource, listNewest, srcOf, type SourceDef } from './import/sources';
+import { SOURCES, fetchSource, listNewest, srcOf, type Listed, type SourceDef } from './import/sources';
 import { classify, cleanTitle, slugOf, tidyTitle, todayIst, type Cat } from './import/build';
 import { isDup, keyOf, pathOf, processShort, validPost, type Built, type Item } from './import/process';
 
@@ -39,7 +39,7 @@ type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: st
 // lastNew / quiet = last time the list had a new post / "no new posts for a day" already logged
 // downSince = first failed read of an outage (back after a long one → automatic catch-up re-check)
 // gap = last list was all newer than the cursor (site posted more than one list holds) → next read takes 100
-type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean; downSince?: number; gap?: boolean };
+type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean; downSince?: number; gap?: boolean; focusAt?: string; focusMsg?: string };
 type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[]; rc?: boolean }; // lists = sources the Worker could not read → GitHub reads them; rc = re-check run
 export interface ImportState {
   v: 3;
@@ -68,6 +68,10 @@ export interface ImportState {
   recheck?: number; // asked: GitHub re-reads the last RECHECK_DAYS of every site (once)
   ghFails?: number; // GitHub runs in a row that failed / never reported → at GH_DOWN Cloudflare takes over what it can
   cfTried?: string[]; // keys Cloudflare already tried while GitHub was down (too big for it → they wait for GitHub)
+  focus?: { id: string; back: number; runs: number }; // focus check in progress (see focusStep)
+  focusIdx?: number; // next site in turn for a focus check
+  focusAt?: number; // last focus check started
+  tried?: string[]; // hashes of key + source edit date: finished with nothing to publish (form closed …)
   fails: Record<string, number>;
   log: Log[];
 }
@@ -99,6 +103,9 @@ const GH_DOWN = 2; // failed GitHub runs in a row = "GitHub is down" → Cloudfl
 const CF_TAKEOVER = 2; // … at most this many waiting long posts per 5-min run (10 ms CPU)
 const CATCH_UP_AFTER = 30 * 60_000; // a site / GitHub / the cron itself out this long → catch-up re-check once it is back
 const MAX_PER_COMMIT = 10;
+// focus check: one site in turn gets a deep look every 40 min (7 sites → each about every 4-5 h)
+const FOCUS_EVERY = 40 * 60_000;
+const FOCUS_MAX_RUNS = 6; // a deep look spread over at most this many 5-min runs (CPU budget)
 // fast posting: a big backlog (after an outage) goes out in bigger batches and shorter gaps — the number of
 // site builds (Cloudflare build minutes) stays the same or drops, posts just wait less
 const FAST_BACKLOG = 20;
@@ -209,6 +216,7 @@ export async function getImportState(env: ImportEnv): Promise<ImportState> {
 function trim(s: ImportState) {
   s.seen = [...new Set(s.seen)].slice(-5000);
   s.made = [...new Set(s.made)].slice(-500);
+  if (s.tried) s.tried = [...new Set(s.tried)].slice(-3000);
   const old = Date.now() - 3 * 86_400_000;
   s.recent = s.recent.filter((r) => r.at > old).slice(-200);
   if (s.queue.length > 40) s.ghQueue.push(...s.queue.splice(40)); // too many for Cloudflare → GitHub does the rest
@@ -303,7 +311,7 @@ export async function importStatus(env: ImportEnv) {
       gh: [...(s.gh?.items || []), ...s.ghQueue].map((i) => ({ t: i.title2 || i.title, c: i.cat, s: srcOf(i.src)?.name || '', u: i.url })),
       published: [...s.recent].reverse().map((r) => ({ t: r.t, c: r.c, at: new Date(r.at).toISOString() })),
     },
-    sources: SOURCES.map((x) => ({ id: x.id, name: x.name, on: !s.off.includes(x.id), lane: x.body === 'api' ? 'both' : 'github', ...s.sources[x.id] })),
+    sources: SOURCES.map((x) => ({ id: x.id, name: x.name, on: !s.off.includes(x.id), lane: x.body === 'api' ? 'both' : 'github', ...s.sources[x.id], focusNow: s.focus?.id === x.id })),
   };
 }
 
@@ -344,11 +352,21 @@ function dueSources(s: ImportState, n: number): SourceDef[] {
   return out;
 }
 
-/** Read one source's newest list and queue what is new for this site (no post page is opened here). */
-async function refill(s: ImportState, src: SourceDef, known: Known, budget: { left: number }) {
+/**
+ * Read one source's newest list and queue what is new for this site (no post page is opened here).
+ * `deep` (focus check): its 100 newest are looked at again, not only what changed since the last look, so a
+ * post lost on the way (failed reads, a run cut off, an outage) comes back. Returns null if the list failed;
+ * `done` = every listed post was looked at (false = the CPU budget ran out, the next run goes on).
+ */
+async function refill(s: ImportState, src: SourceDef, known: Known, budget: { left: number }, deep = false): Promise<{ done: boolean; back: number } | null> {
   const h: Health = (s.sources[src.id] ??= {});
-  h.at = new Date().toISOString();
   let list: Awaited<ReturnType<typeof listNewest>>;
+  if (deep) {
+    try { list = await listNewest(src, 100); }
+    catch { return null; } // the normal reads keep track of a site that is down
+    return lookAt(s, src, list.items.slice().reverse(), known, budget, true);
+  }
+  h.at = new Date().toISOString();
   const size = h.gap ? 100 : 30;
   try { list = await listNewest(src, size); }
   catch (e) {
@@ -358,7 +376,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
     h.error = (e as Error).message.slice(0, 200);
     h.next = Date.now() + Math.min(6 * 60, 10 * 2 ** (h.fails - 1)) * 60_000; // 10 min, 20, 40 … max 6 h
     log(s, 'error', `${src.name} could not be read — will try again later (${h.error})`);
-    return;
+    return null;
   }
   if (h.ok === false) {
     // out for a while: GitHub reads its lists meanwhile, but a catch-up re-check makes sure nothing slipped through
@@ -367,14 +385,8 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
     log(s, 'info', `${src.name} is reachable again${long ? ` — catching up: its last ${RECHECK_DAYS} days are checked once more` : ''}`);
   }
   Object.assign(h, { ok: true, fails: 0, error: '', next: 0, via: list.via, downSince: undefined });
-  const year = +todayIst().slice(0, 4);
-  const seen = new Set(s.seen);
-  const queued = new Set([...s.queue, ...s.ghQueue, ...(s.gh?.items || [])].map(keyOf));
   const ck = `${src.id}:${list.via}`;
   const cur = s.cursor[ck] || '';
-  let newest = cur;
-  let found = 0;
-  let checks = 0;
   // anything not changed since the last look was handled then; the rest oldest first, so a run that stops
   // early (MAX_CHECKS) leaves the cursor right before what is left
   const fresh = list.items.filter((it) => !(cur && it.modified && it.modified <= cur)).reverse();
@@ -385,26 +397,9 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
   h.gap = allNew && size < 100;
   if (h.gap && !wasGap) log(s, 'info', `${src.name} posted a lot since the last look — reading its 100 newest next time`);
   if (allNew && size >= 100) s.recheck ??= Date.now(); // even 100 is not enough → GitHub reads its last days
-  for (const it of fresh) {
-    if (checks >= MAX_CHECKS || budget.left <= 0) break;
-    if (it.modified > newest) newest = it.modified;
-    const title = src.messy ? tidyTitle(it.title) : it.title;
-    const cat = classify(title);
-    if (!cat) continue; // schemes, admissions, news … not for this site
-    found++;
-    const k = keyOf({ ...it, cat });
-    if (seen.has(hash(k)) || queued.has(k)) continue;
-    const title2 = cleanTitle(title, cat);
-    const years = (title2.match(/\b20\d\d\b/g) || []).map(Number);
-    if (years.length && Math.max(...years) < year) continue; // old exam cycle
-    checks++;
-    budget.left--;
-    if (known.paths.has(pathOf(cat, slugOf(title2))) || isDup(known.titles, cat, title2)) { s.seen.push(hash(k)); continue; }
-    const item: Item = { ...it, title, cat, title2 };
-    (laneOf(item) === 'cf' ? s.queue : s.ghQueue).push(item);
-    queued.add(k);
-  }
-  s.cursor[ck] = newest;
+  const r = lookAt(s, src, fresh, known, budget, false);
+  if (r.newest > cur) s.cursor[ck] = r.newest;
+  const found = r.found;
   h.found = found;
   // a reachable site that lists nothing new for a whole day: maybe it changed how it lists posts
   const now = new Date().toISOString();
@@ -419,6 +414,82 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
       log(s, 'error', `${src.name}: no new job posts for 24 h — the site may be quiet, or it changed how it lists posts. Other sites keep importing.`);
     }
   }
+  return { done: r.done, back: r.back };
+}
+
+/** Listed posts (oldest first) → the ones this site needs go to a queue. `deep`: also posts looked at before. */
+function lookAt(s: ImportState, src: SourceDef, items: Listed[], known: Known, budget: { left: number }, deep: boolean) {
+  const year = +todayIst().slice(0, 4);
+  const seen = new Set(s.seen);
+  const tried = new Set(s.tried || []);
+  const queued = new Set([...s.queue, ...s.ghQueue, ...s.inflight, ...(s.gh?.items || [])].map(keyOf));
+  let newest = '';
+  let found = 0;
+  let checks = 0;
+  let back = 0;
+  let done = true;
+  for (const it of items) {
+    if ((!deep && checks >= MAX_CHECKS) || budget.left <= 0) { done = false; break; }
+    if (it.modified > newest) newest = it.modified;
+    const title = src.messy ? tidyTitle(it.title) : it.title;
+    const cat = classify(title);
+    if (!cat) continue; // schemes, admissions, news … not for this site
+    found++;
+    const k = keyOf({ ...it, cat });
+    // tried = finished before with "nothing to publish" (form closed, exam over …) and not edited since
+    if (seen.has(hash(k)) || queued.has(k) || tried.has(triedKey(k, it.modified))) continue;
+    const title2 = cleanTitle(title, cat);
+    const years = (title2.match(/\b20\d\d\b/g) || []).map(Number);
+    if (years.length && Math.max(...years) < year) continue; // old exam cycle
+    checks++;
+    budget.left--;
+    if (known.paths.has(pathOf(cat, slugOf(title2))) || isDup(known.titles, cat, title2)) { s.seen.push(hash(k)); continue; }
+    const item: Item = { ...it, title, cat, title2 };
+    (laneOf(item) === 'cf' ? s.queue : s.ghQueue).push(item);
+    queued.add(k);
+    if (deep) back++;
+  }
+  return { newest, found, back, done };
+}
+const triedKey = (k: string, modified: string) => hash(`${k} ${modified || ''}`);
+/** A post finished with "nothing to publish" → a focus check skips it until the source edits it. */
+function noteTried(s: ImportState, it: { src: string; id: string; cat: Cat; modified: string } | undefined, reason: string) {
+  if (!it || UNREAD.has(reason) || /needs github|did not open|moved|unknown source/i.test(reason)) return; // unread / failed reads get another chance
+  (s.tried ??= []).push(triedKey(keyOf(it), it.modified));
+}
+
+/**
+ * Focus check: every FOCUS_EVERY one site (in turn) gets a deep look — its 100 newest posts checked again
+ * against this site. The normal 5-min reads stay as they are (every site every ~15-20 min); this only
+ * catches posts lost on the way. Spread over a few runs when the CPU budget runs out.
+ */
+async function focusStep(s: ImportState, known: Known, budget: { left: number }) {
+  const usable = (id: string) => !s.off.includes(id) && s.sources[id]?.ok !== false;
+  if (!s.focus) {
+    if (s.focusAt && Date.now() - s.focusAt < FOCUS_EVERY) return;
+    for (let i = 0; i < SOURCES.length; i++) {
+      const idx = ((s.focusIdx || 0) + i) % SOURCES.length;
+      if (!usable(SOURCES[idx].id)) continue;
+      s.focus = { id: SOURCES[idx].id, back: 0, runs: 0 };
+      s.focusIdx = idx + 1;
+      break;
+    }
+    s.focusAt = Date.now();
+    if (!s.focus) return;
+  }
+  if (budget.left <= 0) return;
+  const f = s.focus;
+  const src = srcOf(f.id);
+  if (!src || !usable(f.id)) { s.focus = undefined; return; }
+  const r = await refill(s, src, known, budget, true);
+  f.runs++;
+  if (r) f.back += r.back;
+  if (r && !r.done && f.runs < FOCUS_MAX_RUNS) return; // goes on next run
+  const h = (s.sources[src.id] ??= {});
+  h.focusAt = new Date().toISOString();
+  h.focusMsg = !r ? 'list could not be read' : f.back ? `${f.back} missed post(s) brought back` : 'nothing missed';
+  if (f.back) log(s, 'info', `Focus check ${src.name}: ${f.back} post(s) missed earlier are being imported now`);
+  s.focus = undefined;
 }
 
 /* ---------------- GitHub lane ---------------- */
@@ -470,6 +541,7 @@ async function readInbox(env: ImportEnv, s: ImportState) {
     if (!rep) continue;
     const mine = s.gh?.nonce === rep.nonce;
     for (const x of rep.results) {
+      if (mine && x.reason && !x.retry) noteTried(s, s.gh!.items.find((i) => keyOf(i) === x.key), x.reason);
       if (mine) s.gh!.items = s.gh!.items.filter((i) => keyOf(i) !== x.key);
       const ok = x.added || x.dup ? true : x.reason ? readOk(x.reason) : null;
       if (ok !== null) noteRead(s, x.key.split(' ')[0], ok, x.added || x.dup ? !!x.fb : undefined);
@@ -685,6 +757,8 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
       // 1) read the next sites' newest lists (small JSON each)
       const budget = { left: RUN_CHECKS[mode] };
       for (const src of dueSources(s, POLL[mode])) await refill(s, src, known, budget);
+      // 1b) focus check: one site in turn gets a deep look (whatever CPU budget the normal reads left)
+      await focusStep(s, known, budget);
 
       // 2) short posts: built here from the small API body; anything bigger goes to GitHub
       // (~1 ms CPU per 10 KB of HTML → stop after CF_BYTES; what is left stays queued for the next run)
@@ -715,7 +789,7 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
           s.ghQueue.push(item);
           continue;
         }
-        if ('reason' in r) { why(r.reason); const ok = readOk(r.reason); if (ok !== null) noteRead(s, item.src, ok); continue; } // looked at again only if the source edits it
+        if ('reason' in r) { why(r.reason); const ok = readOk(r.reason); if (ok !== null) noteRead(s, item.src, ok); noteTried(s, item, r.reason); continue; } // looked at again only if the source edits it
         noteRead(s, item.src, true, false);
         const { slug, data } = r.post;
         const title = data.title as string;
