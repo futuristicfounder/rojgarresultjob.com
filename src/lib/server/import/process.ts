@@ -85,15 +85,16 @@ export async function fromHtml(html: string, item: Item, full = false): Promise<
  * Worker version: only the small API body is used. Anything else (site hides the body, body too big,
  * site hiccup) comes back as `big` → handed to GitHub, which has no CPU limit.
  */
-export async function processShort(item: Item, maxBytes: number): Promise<Outcome & { bytes?: number }> {
+export async function processShort(item: Item, maxBytes: number): Promise<Outcome & { bytes?: number; body?: string }> {
   const src = srcOf(item.src);
   if (!src) return { reason: 'unknown source' };
   let html: string | null = null;
   try { html = await apiBody(src, item); } catch { /* → GitHub reads the page */ }
-  if (!html || html.length > maxBytes) return { reason: 'needs GitHub', big: true, bytes: html?.length || 0 };
+  // `body`: the API body the Worker already has → kept for GitHub (some sites block GitHub's servers)
+  if (!html || html.length > maxBytes) return { reason: 'needs GitHub', big: true, bytes: html?.length || 0, ...(html ? { body: html } : {}) };
   const r = await fromHtml(html, item);
   // too little in the API body → GitHub reads the full page, with the backup reader too (no CPU limit there)
-  if ('reason' in r ? RECOVER.has(r.reason) : thin(r.post)) return { reason: 'needs GitHub', big: true, bytes: html.length };
+  if ('reason' in r ? RECOVER.has(r.reason) : thin(r.post)) return { reason: 'needs GitHub', big: true, bytes: html.length, body: html };
   return { ...r, bytes: html.length };
 }
 

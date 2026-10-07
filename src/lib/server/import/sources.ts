@@ -174,8 +174,15 @@ export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ it
 /** API post body (null when the site does not share it there). */
 export async function apiBody(src: SourceDef, item: Listed): Promise<string | null> {
   if (!/^\d+$/.test(item.id) || src.feed !== 'api') return null;
-  const r = await get(`${src.base}/wp-json/wp/v2/posts/${item.id}?_fields=link,content`, 'application/json');
-  const j = (await r.json().catch(() => null)) as { link?: string; content?: { rendered?: string } } | null;
+  const url = `${src.base}/wp-json/wp/v2/posts/${item.id}?_fields=link,content`;
+  type Body = { link?: string; content?: { rendered?: string } } | null;
+  let j = (await (await get(url, 'application/json')).json().catch(() => null)) as Body;
+  // GitHub: a site may answer its servers with a block/challenge page instead of the post → ask the Worker,
+  // which keeps the body it already read (and can reach the site itself)
+  if (!j?.content?.rendered && relay) {
+    const via = await relay(url, AbortSignal.timeout(20_000)).catch(() => null);
+    if (via?.ok) j = (await via.json().catch(() => null)) as Body;
+  }
   if (j?.link) item.url = j.link; // newest URL
   const html = j?.content?.rendered || '';
   return html.length > 800 ? html : null;

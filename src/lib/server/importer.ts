@@ -61,6 +61,7 @@ export interface ImportState {
   built?: { sha: string; at: number; retried?: boolean }; // last publish commit, until its site build is seen to succeed
   lock?: number;
   rules?: number; // RULES this state last ran with
+  bodies?: boolean; // saved API bodies are waiting in BODY (cleared once GitHub has nothing left to read)
   recheck?: number; // asked: GitHub re-reads the last RECHECK_DAYS of every site (once)
   fails: Record<string, number>;
   log: Log[];
@@ -70,6 +71,9 @@ const KEY = '_import/state.json';
 const GONE = '_import/gone.json';
 const PENDING = '_import/pending/';
 const INBOX = '_import/inbox/';
+// API bodies the Worker read for a long post → GitHub gets them through the relay (the source may block GitHub)
+const BODY = '_import/body/';
+const bodyKey = (src: string, id: string) => `${BODY}${src}-${id}.json`;
 const SHORT = new Set<Cat>(['result', 'admit-card', 'answer-key']);
 const POLL = { cron: 2, manual: SOURCES.length }; // lists read per run
 const CF_BUILD = { cron: 4, manual: 8 }; // short posts claimed per run …
@@ -94,7 +98,7 @@ const QUIET_MS = 24 * 3600_000; // a reachable site with no new post for this lo
 const MAX_CHECKS = 25; // new list items checked per site per run (title match vs all posts ≈ 0.2 ms each, CPU limit)
 // Bump when the reader / same-exam rules change: the last RECHECK_DAYS of every site are then read once more,
 // so posts an old rule missed still come in (posts already on the site are skipped before any page is opened).
-const RULES = 2; // 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title
+const RULES = 3; // 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title; 3 = long posts GitHub could not open (source blocks it) read again
 const RECHECK_DAYS = 4;
 // moving to a RULES version: posts an old rule wrongly marked "done" (hashes of keyOf) get another chance
 const UNSEE: Record<number, string[]> = {
@@ -535,6 +539,11 @@ export async function importFetch(env: ImportEnv, nonce: string, url: string) {
   if (u.protocol !== 'https:' || !SOURCES.some((x) => new URL(x.base).hostname.replace(/^www\./, '') === host)) return deny(400, 'Not a source page');
   const s = await getImportState(env);
   if (!nonce || !s.gh || s.gh.nonce !== nonce || Date.now() - s.gh.at > GH_TIMEOUT) return deny(403, 'Unknown or expired run');
+  // the post's API body, kept when the Worker read it → GitHub never needs the source site itself
+  const id = u.pathname.match(/^\/wp-json\/wp\/v2\/posts\/(\d+)$/)?.[1];
+  const src = id && SOURCES.find((x) => new URL(x.base).hostname.replace(/^www\./, '') === host);
+  const kept = src && id ? await env.MEDIA.get(bodyKey(src.id, id)) : null;
+  if (kept) return new Response(kept.body, { headers: { 'content-type': 'application/json', 'x-final-url': u.href } });
   const r = await fetchSource(u.href);
   return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/html', 'x-final-url': r.url || u.href } });
 }
@@ -593,6 +602,12 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
   const why = (r: string) => (reasons[r] = (reasons[r] || 0) + 1);
   try {
     await readInbox(env, s);
+    // GitHub has nothing left to read → the kept API bodies go
+    if (s.bodies && !s.gh && !s.ghQueue.length) {
+      const old = await env.MEDIA!.list({ prefix: BODY, limit: 500 });
+      if (old.objects.length) await env.MEDIA!.delete(old.objects.map((o) => o.key));
+      if (!old.truncated) s.bodies = undefined;
+    }
     let pending = await listPending(env);
     const known = await siteIndex(env, origin, s, pending);
     const due = (!s.lastCommit || Date.now() - Date.parse(s.lastCommit) >= s.gapMin * 60_000 - 60_000) && !(s.pubNext && s.pubNext > Date.now());
@@ -620,7 +635,11 @@ export async function runImport(env: ImportEnv, mode: 'cron' | 'manual') {
         const r = await processShort(item, CF_MAX_BYTES);
         bytes += r.bytes || 0;
         s.inflight = s.inflight.filter((x) => x !== item);
-        if ('big' in r && r.big) { s.ghQueue.push(item); continue; }
+        if ('big' in r && r.big) {
+          if (r.body) { await env.MEDIA!.put(bodyKey(item.src, item.id), JSON.stringify({ link: item.url, content: { rendered: r.body } }), JSON_META); s.bodies = true; }
+          s.ghQueue.push(item);
+          continue;
+        }
         if ('reason' in r) { why(r.reason); const ok = readOk(r.reason); if (ok !== null) noteRead(s, item.src, ok); continue; } // looked at again only if the source edits it
         noteRead(s, item.src, true, false);
         const { slug, data } = r.post;
