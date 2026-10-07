@@ -1,0 +1,73 @@
+{
+  "title": "Calicut University Result 2026",
+  "category": "result",
+  "shortDesc": "**Calicut University** has declared the **Calicut University** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Calicut University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-07",
+  "updateDate": "2026-10-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "Calicut University has declared the Calicut University result. Candidates can check it with their roll number / registration details using the official link…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Calicut University** has declared the **Calicut University** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "7 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (uoc.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Website",
+          "url": "https://results.uoc.ac.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Calicut University Official Website",
+          "url": "https://uoc.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Calicut University result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [uoc.ac.in](https://uoc.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-07T17:10:14.386Z"
+}
