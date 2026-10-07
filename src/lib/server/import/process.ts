@@ -50,7 +50,7 @@ export function validPost(d: Record<string, any> | null, cat: Cat) {
 
 function build(facts: Parsed, item: Item): Outcome {
   try {
-    const post = buildPost(facts, item.cat, item.title, item.modified);
+    const post = buildPost(facts, item.cat, item.title, item.modified, item.created);
     return typeof post === 'string' ? { reason: post } : { post };
   } catch (e) {
     console.error('import build', item.url, (e as Error).message);

@@ -33,8 +33,11 @@ export const SOURCES: SourceDef[] = [
 ];
 export const srcOf = (id: string) => SOURCES.find((s) => s.id === id);
 
-/** A post seen in a source's newest list. `id` = WordPress post id: stays the same even if they rename the URL. */
-export type Listed = { src: string; id: string; url: string; title: string; modified: string };
+/**
+ * A post seen in a source's newest list. `id` = WordPress post id: stays the same even if they rename the URL.
+ * `modified` = their last edit (any edit), `created` = when they first posted it (→ the launch day, build.ts).
+ */
+export type Listed = { src: string; id: string; url: string; title: string; modified: string; created?: string };
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const LIST_SIZE = 30;
@@ -127,12 +130,12 @@ export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ it
   let apiErr = '';
   if (src.feed === 'api') {
     try {
-      const r = await get(`${src.base}/wp-json/wp/v2/posts?per_page=${Math.min(100, size)}&orderby=modified&order=desc&_fields=id,link,title,modified`, 'application/json');
-      const data = (await r.json().catch(() => null)) as { id: number; link: string; title?: { rendered?: string }; modified?: string }[] | null;
+      const r = await get(`${src.base}/wp-json/wp/v2/posts?per_page=${Math.min(100, size)}&orderby=modified&order=desc&_fields=id,link,title,modified,date`, 'application/json');
+      const data = (await r.json().catch(() => null)) as { id: number; link: string; title?: { rendered?: string }; modified?: string; date?: string }[] | null;
       if (!Array.isArray(data)) throw new SourceError('data feed did not send a post list');
       const items = data
         .filter((p) => p && p.id && p.link)
-        .map((p) => ({ src: src.id, id: String(p.id), url: p.link, title: decode(p.title?.rendered || ''), modified: p.modified || '' }));
+        .map((p) => ({ src: src.id, id: String(p.id), url: p.link, title: decode(p.title?.rendered || ''), modified: p.modified || '', created: p.date || '' }));
       if (items.length) return { items, via: 'api' };
       apiErr = 'data feed was empty';
     } catch (e) { apiErr = (e as Error).message; }
@@ -160,8 +163,10 @@ export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ it
       const tag = (n: string) => decode((x.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`)) || [])[1] || '');
       const url = tag('link');
       const id = (tag('guid').match(/[?&]p=(\d+)/) || [])[1] || (url.match(/-(\d{5,})\/?$/) || [])[1] || url;
+      // pubDate = when they first posted it (news feeds have no edit date); `created` in India time like WordPress dates
       const when = Date.parse(tag('pubDate'));
-      if (url) items.push({ src: src.id, id, url, title: tag('title'), modified: Number.isFinite(when) ? new Date(when).toISOString().slice(0, 19) : '' });
+      const ok = Number.isFinite(when);
+      if (url) items.push({ src: src.id, id, url, title: tag('title'), modified: ok ? new Date(when).toISOString().slice(0, 19) : '', created: ok ? new Date(when + 330 * 60_000).toISOString().slice(0, 19) : '' });
       if (items.length >= size) break;
     }
     if (!items.length) throw new SourceError('feed had no posts');

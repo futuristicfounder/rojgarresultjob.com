@@ -258,11 +258,13 @@ export async function setPublishGap(env: ImportEnv, min: number) {
 }
 
 /* ---------------- finished posts waiting to go live ---------------- */
-type Pending = { key: string; path: string; title: string; cat: Cat; src: string; at: number };
+// d = launch day (the post's publishDate) → today's launches go live first
+type Pending = { key: string; path: string; title: string; cat: Cat; src: string; at: number; d: string };
 async function putPending(env: ImportEnv, path: string, title: string, src: string, k: string, data: unknown) {
+  const d = String((data as { publishDate?: unknown })?.publishDate || '');
   await env.MEDIA!.put(PENDING + path.replace(/^posts\//, ''), JSON.stringify(data), {
     ...JSON_META,
-    customMetadata: { t: encodeURIComponent(title), s: src, k: encodeURIComponent(k) },
+    customMetadata: { t: encodeURIComponent(title), s: src, k: encodeURIComponent(k), d },
   });
 }
 async function listPending(env: ImportEnv): Promise<Pending[]> {
@@ -271,7 +273,7 @@ async function listPending(env: ImportEnv): Promise<Pending[]> {
   for (const o of r.objects) {
     const path = 'posts/' + o.key.slice(PENDING.length);
     const m = o.customMetadata || {};
-    out.push({ key: o.key, path, cat: path.split('/')[1] as Cat, title: decodeURIComponent(m.t || ''), src: m.s || '', at: +o.uploaded });
+    out.push({ key: o.key, path, cat: path.split('/')[1] as Cat, title: decodeURIComponent(m.t || ''), src: m.s || '', at: +o.uploaded, d: m.d || '' });
   }
   // oldest-found first → the newest-found post gets the latest liveAt and lists on top
   return out.sort((a, b) => a.at - b.at);
@@ -420,7 +422,7 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
 }
 
 /* ---------------- GitHub lane ---------------- */
-const slim = ({ src, id, url, title, modified, cat, title2, tries, miss }: Item): Item => ({ src, id, url, title, modified, cat, title2, ...(tries ? { tries } : {}), ...(miss ? { miss } : {}) });
+const slim = ({ src, id, url, title, modified, created, cat, title2, tries, miss }: Item): Item => ({ src, id, url, title, modified, ...(created ? { created } : {}), cat, title2, ...(tries ? { tries } : {}), ...(miss ? { miss } : {}) });
 
 async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pending: Pending[], force: boolean) {
   // sources whose list the Worker could not read (blocked / down for Cloudflare) → GitHub tries them itself
@@ -752,7 +754,9 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
   const builtTitles = known.titles.filter((x) => !pending.some((p) => p.cat === x.c && p.title === x.t)); // site + recent only
   const perCommit = pending.length >= FAST_BACKLOG ? FAST_PER_COMMIT : MAX_PER_COMMIT; // one site build either way
   if (perCommit > MAX_PER_COMMIT) log(s, 'info', `${pending.length} posts waiting — fast posting: ${FAST_PER_COMMIT} per publish, every ${Math.min(s.gapMin, FAST_GAP_MIN)} min`);
-  for (const p of pending) {
+  // more waiting than one publish takes → the newest launches go first (today's news never waits behind old notices)
+  const order = [...pending].sort((a, b) => b.d.localeCompare(a.d) || a.at - b.at);
+  for (const p of order) {
     if (picked.length >= perCommit) break;
     const data = (await (await env.MEDIA!.get(p.key))?.json().catch(() => null)) as Record<string, unknown> | null;
     // re-check with today's rules: drops posts whose form closed meanwhile, or that the site got another way

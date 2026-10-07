@@ -243,8 +243,8 @@ const BRAND = /rojgar\s*result|rojgarresult|sarkari\s*result|sarkariresult|sarka
 const bad = (s: string) => BRAND.test(s);
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-/** Last calendar date found in a text → YYYY-MM-DD (or ''). */
-export function lastDate(s: string) {
+/** Every calendar date found in a text → YYYY-MM-DD, earliest first. */
+function datesIn(s: string) {
   s = (s || '').toLowerCase();
   const found: number[][] = [];
   for (const m of s.matchAll(/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d)/g)) found.push([+m[3], +m[2], +m[1]]);
@@ -252,10 +252,47 @@ export function lastDate(s: string) {
     const mo = MONTHS.indexOf(m[3]);
     if (mo >= 0) found.push([+m[4], mo + 1, +(m[2] || m[1])]);
   }
-  const ok = found.filter(([, mo, d]) => mo >= 1 && mo <= 12 && d >= 1 && d <= 31);
-  if (!ok.length) return '';
-  const [y, mo, d] = ok.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).at(-1)!;
-  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  return found
+    .filter(([, mo, d]) => mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2])
+    .map(([y, mo, d]) => `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+}
+/** Last calendar date found in a text → YYYY-MM-DD (or ''). */
+export const lastDate = (s: string) => datesIn(s).at(-1) || '';
+/** First calendar date found in a text → YYYY-MM-DD (or ''). "16/01/2026 to 25/01/2026" → the 16th. */
+export const firstDate = (s: string) => datesIn(s)[0] || '';
+
+const isoDay = (s: string) => (/^\d{4}-\d\d-\d\d/.test(s || '') ? s.slice(0, 10) : '');
+const addDays = (iso: string, n: number) => new Date(Date.parse(iso) + n * 86_400_000).toISOString().slice(0, 10);
+// rows that say when a recruitment came out (never exam / admit / result / fee / last-date rows)
+const LAUNCH_ROW = /begin|start|notif|advt|advertisement|publish|release/i;
+const NOT_LAUNCH_ROW = /exam|admit|result|answer|correction|fee|last|clos|end|slot|interview|document|merit|city/i;
+/**
+ * The day a notice really came out. Lists sort on it, so only TODAY's launches sit on top and the rest
+ * follow by launch day. (Source sites edit old posts all the time: their "modified" date made weeks-old
+ * notices look new.)
+ *  • Job form: the notification / application start date from its Important Dates once that day has come,
+ *    or the day the source posted it if that was earlier (notice out first, form opens later).
+ *  • Admit card / result / answer key: the day the source first posted it — their date tables list every
+ *    stage of the exam, so a "Result" row can be an older round.
+ *  • A source post written long ago and edited lately = news added to an old post → the day of that edit.
+ * `created` / `modified` = the source's own post dates; never later than today.
+ */
+export function launchDay(cat: Cat, dates: [string, string][], created: string, modified: string, today = todayIst()) {
+  const c = isoDay(created);
+  const m = isoDay(modified);
+  let day = (c && (!m || c >= addDays(m, -7)) ? c : m) || today;
+  if (cat === 'latest-jobs') {
+    // a start date more than ~6 months back is a misread or an older cycle's row, not this form's launch
+    const floor = addDays(today, -180);
+    const official = dates
+      .filter(([k]) => LAUNCH_ROW.test(k) && !NOT_LAUNCH_ROW.test(k))
+      .map(([, v]) => firstDate(v))
+      .filter((d) => d && d >= floor && d <= today)
+      .sort()[0];
+    if (official && official < day) day = official;
+  }
+  return day > today ? today : day;
 }
 const dmy = (iso: string) => (iso ? iso.split('-').reverse().join('/') : '');
 
@@ -458,7 +495,7 @@ export function withFallback(p: Parsed, html: string, cat: Cat): { parsed: Parse
 }
 
 /** Returns the post, or a string = why it was skipped. */
-export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: string): { slug: string; data: Record<string, unknown> } | string {
+export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: string, sourceCreated = ''): { slug: string; data: Record<string, unknown> } | string {
   const TODAY = todayIst();
   const title = cleanTitle(sourceTitle, cat);
   const ovT = p.tables.find((t) => /overview|short detail|summary/i.test(t.head) && kv(t).length) || p.tables.find((t) => kv(t).some(([k]) => /organi[sz]ation/i.test(k)));
@@ -590,7 +627,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   if (siteHost && !SKIP_LINK.test(siteHost)) faqs.push({ q: `What is the official website?`, a: `The official website is [${siteHost}](https://${siteHost}).` });
 
   const plain = short.replace(/\*\*|==/g, '');
-  const pub = /^\d{4}-\d\d-\d\d/.test(sourceDate) && sourceDate.slice(0, 10) < TODAY ? sourceDate.slice(0, 10) : TODAY;
+  const pub = launchDay(cat, dates, sourceCreated, sourceDate, TODAY);
   const slug = slugOf(title);
   if (slug.length < 8) return 'title too short';
   return {
