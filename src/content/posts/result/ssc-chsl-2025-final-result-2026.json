@@ -1,0 +1,146 @@
+{
+  "title": "SSC CHSL 2025 Final Result 2026",
+  "category": "result",
+  "shortDesc": "**SSC** has declared the **SSC CHSL 2025 Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "SSC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-07",
+  "updateDate": "2026-10-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ssc",
+    "chsl"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "SSC has declared the SSC CHSL 2025 Final result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**SSC** has declared the **SSC CHSL 2025 Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "23/06/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "18/07/2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "19/07/2025"
+        ],
+        [
+          "Correction Window",
+          "23-24 July 2025"
+        ],
+        [
+          "Self Slot Selection",
+          "22-28 October 2025"
+        ],
+        [
+          "Exam City Slip",
+          "05/11/2025"
+        ],
+        [
+          "Exam Date",
+          "12/11/2025"
+        ],
+        [
+          "Admit Card Available",
+          "07/04/2026"
+        ],
+        [
+          "Skill Test Exam Date",
+          "22/04/2026"
+        ],
+        [
+          "Result Declared",
+          "27/02/2026"
+        ],
+        [
+          "Final Vacancy Details Available",
+          "18/06/2026"
+        ],
+        [
+          "Preference Form Last Date",
+          "25/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/List_07102026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Final Result",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_final_chsl_2025_07102026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result Provisionally shortlisted for First Round of Tentative Allocatio",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/ROLL_17082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result Provisionally shortlisted for First Round of Tentative Allocatio",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/FRTA_CHSLE_2025_17082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Preference Form Date Extended Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_22062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Preference Form Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/option_preference_form_19062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Final Vacancy Details",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/final_vacancies_18062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Tier II Answer Key Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Write%20Up%20for%20CHSLE%202025%20Tier-II.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SSC CHSL 2025 Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-07T14:20:17.013Z"
+}
