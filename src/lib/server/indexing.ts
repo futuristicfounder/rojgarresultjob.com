@@ -58,5 +58,5 @@ export async function notifyGoogle(env: IndexEnv, items: { url: string; type: In
 /** Content path "posts/latest-jobs/foo.json" → public job URL (null for non-job posts). */
 export function jobUrl(path: string, origin: string) {
   const m = path.match(/^posts\/latest-jobs\/(.+)\.json$/);
-  return m ? `${origin}/latest-jobs/${m[1]}` : null;
+  return m ? `${origin}/latest-jobs/${m[1]}/` : null; // the page's real address (no redirect for Google)
 }

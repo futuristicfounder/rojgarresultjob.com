@@ -710,7 +710,10 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     if (skipped.size) log(s, 'info', `${skipped.size} post(s) skipped — a file with the same name is already on your site`);
     const live = changes.filter((c) => !skipped.has(c.path));
     // same follow-ups as an admin publish (never fail the import)
-    await notifyGoogle(env, live.flatMap((c) => { const u = jobUrl(c.path, origin); return u ? [{ url: u, type: 'URL_UPDATED' as const }] : []; })).catch(() => []);
+    const told = await notifyGoogle(env, live.flatMap((c) => { const u = jobUrl(c.path, origin); return u ? [{ url: u, type: 'URL_UPDATED' as const }] : []; })).catch(() => []);
+    const refused = told.filter((t) => t.status !== 200);
+    if (refused.length) log(s, 'error', `Google Indexing API refused ${refused.length} job page(s) (HTTP ${refused[0].status}) — check GOOGLE_SA_KEY and that the service account is an Owner in Search Console`);
+    else if (told.length) log(s, 'info', `Google told about ${told.length} new job page(s) (Indexing API)`);
     await queuePush(env, origin, live).catch(() => 0);
     return done.length;
   } catch (e) {
