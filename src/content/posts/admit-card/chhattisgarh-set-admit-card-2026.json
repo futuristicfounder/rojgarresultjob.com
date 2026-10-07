@@ -1,0 +1,73 @@
+{
+  "title": "Chhattisgarh SET Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**CHHATTISGARH STAFF SELECTION BOARD (CGSSB)** has issued the admit card / exam details for **Chhattisgarh SET**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "CHHATTISGARH STAFF SELECTION BOARD (CGSSB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-09-28",
+  "updateDate": "2026-09-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "CHHATTISGARH STAFF SELECTION BOARD (CGSSB) has issued the admit card / exam details for Chhattisgarh SET. Download it from the official link below and carry…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**CHHATTISGARH STAFF SELECTION BOARD (CGSSB)** has issued the admit card / exam details for **Chhattisgarh SET**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://vyapamprofile.cgstate.gov.in/online/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://cgssb.cgstate.gov.in/uploads/pdfs/db6e35f9-6c55-4b88-b2a1-6416fcdc9f66_3874.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official CGSSB Website",
+          "url": "https://cgssb.cgstate.gov.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Chhattisgarh SET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ],
+  "liveAt": "2026-10-07T21:55:43.372Z"
+}
