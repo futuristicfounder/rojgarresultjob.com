@@ -1,0 +1,133 @@
+{
+  "title": "RPSC APO Marks 2026",
+  "category": "result",
+  "shortDesc": "**RPSC** has declared the **RPSC APO Marks 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "RPSC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-05",
+  "updateDate": "2026-10-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "RPSC has declared the RPSC APO Marks 2026 result. Candidates can check it with their roll number / registration details using the official link below.",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**RPSC** has declared the **RPSC APO Marks 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "08 June 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "07 July 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "07 July 2026"
+        ],
+        [
+          "Exam Date",
+          "02 September 2026"
+        ],
+        [
+          "Mains Exam Date",
+          "27 December 2026"
+        ],
+        [
+          "Exam City Slip",
+          "26 August 2026"
+        ],
+        [
+          "Admit Card Available",
+          "30 August 2026"
+        ],
+        [
+          "Answer Key",
+          "07 September 2026"
+        ],
+        [
+          "Result Declared",
+          "01 October 2026 Available Now"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Marks",
+          "url": "https://rpsc.rajasthan.gov.in/resultsearch?Frm=TYPE1B&Pie=APO_PRE_2026_05102026",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://rpsc.rajasthan.gov.in/Static/AnswerKeys/28221967-BFFD-4D76-95EE-F780D67F0775.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://rpsc.rajasthan.gov.in/results",
+          "style": "primary"
+        },
+        {
+          "label": "Check Answer Key Notice",
+          "url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/FA7C2C7D-B9CE-4108-A45D-7C4F8A8B5FC2.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Exam City & Admit Card Notice",
+          "url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/3D38E43A-CCB7-4415-B543-61D93575E0E1.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Mains Exam Date Notice",
+          "url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/D431D6FF-37AD-426C-B91C-0CB97216E45F.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://rpsc.rajasthan.gov.in/Static/PressNotes/F43AF661-DFB0-4C98-B978-2879660E8C46.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Official Notification",
+          "url": "https://rpsc.rajasthan.gov.in/Static/RecruitmentAdvertisements/3ABD11DA80374279A39F1BF78AAB0950.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RPSC APO Marks 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-07T19:55:09.453Z"
+}
