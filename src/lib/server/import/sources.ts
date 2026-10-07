@@ -37,7 +37,8 @@ export const srcOf = (id: string) => SOURCES.find((s) => s.id === id);
  * A post seen in a source's newest list. `id` = WordPress post id: stays the same even if they rename the URL.
  * `modified` = their last edit (any edit), `created` = when they first posted it (→ the launch day, build.ts).
  */
-export type Listed = { src: string; id: string; url: string; title: string; modified: string; created?: string };
+export type Listed = { src: string; id: string; url: string; title: string; modified: string; created?: string; guess?: boolean };
+// guess = title made from the post address (sitemap) → the real title is taken from the post page (process.ts)
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const LIST_SIZE = 30;
@@ -95,7 +96,7 @@ async function capped(r: Response, max: number) {
   return out;
 }
 
-const decode = (s: string) =>
+export const decode = (s: string) =>
   s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;|&#038;/g, '&').replace(/&#8211;|&ndash;/g, '–').replace(/&#8217;/g, '’')
     .replace(/&#8220;|&#8221;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;|&#160;/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/\s+/g, ' ').trim();
@@ -108,7 +109,8 @@ const decode = (s: string) =>
 async function homeLinks(src: SourceDef, size: number): Promise<Listed[]> {
   const r = await get(`${src.base}/`, 'text/html');
   const html = await capped(r, 600_000);
-  const host = new URL(src.base).hostname;
+  // their home page may redirect to a new domain (site moved) → post links live there now
+  const host = new URL(r.url || src.base).hostname;
   const items: Listed[] = [];
   const ids = new Set<string>();
   for (const m of html.matchAll(/<a\s[^>]*?href=["']([^"'#?]+)["'][^>]*>([\s\S]{10,300}?)<\/a>/gi)) {
@@ -125,8 +127,56 @@ async function homeLinks(src: SourceDef, size: number): Promise<Listed[]> {
   return items;
 }
 
+const xmlTag = (x: string, n: string) => decode((x.match(new RegExp(`<${n}[^>]*>([\\s\\S]*?)</${n}>`, 'i')) || [])[1] || '');
+/** "ssc-cgl-recruitment-2026" → "Ssc Cgl Recruitment 2026" (good enough to sort it into a category; the page gives the real title) */
+export const slugWords = (url: string) => {
+  let path = '';
+  try { path = new URL(url).pathname; } catch { return ''; }
+  const last = path.split('/').filter(Boolean).filter((p) => !/^\d+$/.test(p)).at(-1) || '';
+  return last.replace(/\.html?$/i, '').replace(/[-_]+/g, ' ').replace(/\s\d{5,}$/, '').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
+};
+
+/**
+ * Newest posts from a site's sitemap (robots.txt "Sitemap:" lines, else the usual WordPress / Yoast / Rank Math
+ * names). Post sitemaps only — never pages, categories, tags or authors.
+ */
+export async function sitemapItems(src: SourceDef, size: number): Promise<Listed[]> {
+  const cands: string[] = [];
+  try { cands.push(...[...(await capped(await get(`${src.base}/robots.txt`, 'text/plain'), 50_000)).matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1])); } catch {}
+  cands.push(`${src.base}/wp-sitemap.xml`, `${src.base}/sitemap_index.xml`, `${src.base}/post-sitemap.xml`, `${src.base}/sitemap.xml`);
+  const NOT_POST = /page|categor|tag|author|user|taxonom|attachment|image|video|news-sitemap/i;
+  const urls = async (u: string, depth = 0): Promise<{ loc: string; mod: string }[]> => {
+    const xml = await capped(await get(u, 'application/xml,text/xml'), 1_500_000);
+    if (/<sitemapindex/i.test(xml) && depth === 0) {
+      const kids = [...xml.matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/gi)]
+        .map((m, i) => ({ loc: xmlTag(m[1], 'loc'), mod: xmlTag(m[1], 'lastmod'), i }))
+        .filter((k) => /post/i.test(k.loc) && !NOT_POST.test(k.loc.replace(/posts?/gi, '')));
+      // newest file first: latest lastmod, else the highest number (WordPress puts new posts in the last file)
+      kids.sort((a, b) => b.mod.localeCompare(a.mod) || b.i - a.i);
+      const out: { loc: string; mod: string }[] = [];
+      for (const k of kids.slice(0, 2)) out.push(...(await urls(k.loc, 1).catch(() => [])));
+      return out;
+    }
+    return [...xml.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map((m) => ({ loc: xmlTag(m[1], 'loc'), mod: xmlTag(m[1], 'lastmod') }));
+  };
+  for (const u of [...new Set(cands)].slice(0, 6)) {
+    let list: { loc: string; mod: string }[];
+    try { list = await urls(u); } catch { continue; }
+    list = list.filter((x) => /^https?:\/\//.test(x.loc) && slugWords(x.loc).split(' ').length >= 3);
+    if (list.length < 5) continue;
+    // newest first (no dates → the end of the file is the newest)
+    const ordered = list.some((x) => x.mod) ? list.sort((a, b) => b.mod.localeCompare(a.mod)) : list.reverse();
+    return ordered.slice(0, size).map((x) => {
+      let id = x.loc;
+      try { id = new URL(x.loc).pathname; } catch {}
+      return { src: src.id, id, url: x.loc, title: slugWords(x.loc), modified: x.mod.slice(0, 19), guess: true };
+    });
+  }
+  return [];
+}
+
 /** Newest posts of a source (recently changed first, so a job that moves on to "Admit Card" shows up again). */
-export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ items: Listed[]; via: 'api' | 'rss' | 'home' }> {
+export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ items: Listed[]; via: 'api' | 'rss' | 'sitemap' | 'home' }> {
   let apiErr = '';
   if (src.feed === 'api') {
     try {
@@ -173,13 +223,21 @@ export async function listNewest(src: SourceDef, size = LIST_SIZE): Promise<{ it
     return { items, via: 'rss' };
   } catch (e) { feedErr = (e as Error).message; }
 
-  // both feeds gone (site moved off WordPress, feeds switched off …) → the links on their home page
+  // both feeds gone → their sitemap (search engines need it, so it survives redesigns and plugin changes)
+  let mapErr = '';
+  try {
+    const items = await sitemapItems(src, size);
+    if (items.length >= 5) return { items, via: 'sitemap' };
+    throw new SourceError('had no post addresses');
+  } catch (e) { mapErr = (e as Error).message; }
+
+  // nothing else left (site moved off WordPress, feeds switched off …) → the links on their home page
   try {
     const items = await homeLinks(src, size);
     if (items.length >= 5) return { items, via: 'home' };
     throw new SourceError('had no post links');
   } catch (e) {
-    throw new SourceError(`${src.name}: ${apiErr ? `${apiErr}; ` : ''}feed ${feedErr}; home page ${(e as Error).message}`);
+    throw new SourceError(`${src.name}: ${apiErr ? `${apiErr}; ` : ''}feed ${feedErr}; sitemap ${mapErr}; home page ${(e as Error).message}`);
   }
 }
 

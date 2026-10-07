@@ -27,7 +27,7 @@ import { buildStatus, commitChanges, dispatchWorkflow, emptyCommit, type Change,
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
 import { queueIndexNow } from './indexnow';
 import { queuePush, type PushEnv } from './push';
-import { SOURCES, fetchSource, listNewest, srcOf, type Listed, type SourceDef } from './import/sources';
+import { SOURCES, fetchSource, listNewest, slugWords, srcOf, type Listed, type SourceDef } from './import/sources';
 import { classify, cleanTitle, slugOf, tidyTitle, todayIst, type Cat } from './import/build';
 import { isDup, keyOf, pathOf, processShort, validPost, type Built, type Item } from './import/process';
 
@@ -39,7 +39,9 @@ type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: st
 // lastNew / quiet = last time the list had a new post / "no new posts for a day" already logged
 // downSince = first failed read of an outage (back after a long one → automatic catch-up re-check)
 // gap = last list was all newer than the cursor (site posted more than one list holds) → next read takes 100
-type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean; downSince?: number; gap?: boolean; focusAt?: string; focusMsg?: string };
+type Health = { ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; lastNew?: string; quiet?: boolean; downSince?: number; gap?: boolean; focusAt?: string; focusMsg?: string; unknown?: number; host?: string };
+// unknown = reads in a row where none of many new titles fit a category (their title style changed?) → alarm,
+//   and from then on the post address is used as a second hint; host = the site moved to this domain
 type GhRun = { nonce: string; at: number; items: Item[]; lists?: string[]; rc?: boolean }; // lists = sources the Worker could not read → GitHub reads them; rc = re-check run
 export interface ImportState {
   v: 3;
@@ -117,6 +119,8 @@ const BUILD_GIVE_UP = 90 * 60_000; // status still unknown / running after this 
 const UNREAD = new Set(['no official link', 'page layout not recognised', 'no last date']);
 const UNREAD_ALARM = 6; // posts in a row
 const FB_ALARM = 3; // posts in a row that only the backup reader could read
+const UNKNOWN_ALARM = 3; // reads in a row with ≥ UNKNOWN_MIN new titles and none recognised
+const UNKNOWN_MIN = 8;
 const QUIET_MS = 24 * 3600_000; // a reachable site with no new post for this long → its list may have changed
 const MAX_CHECKS = 25; // new list items checked per site per run (title match vs all posts ≈ 0.2 ms each, CPU limit)
 // … and for ALL sites of one run together: with 7 sites, two brand-new lists in one run must not pass the 10 ms
@@ -399,6 +403,21 @@ async function refill(s: ImportState, src: SourceDef, known: Known, budget: { le
   if (allNew && size >= 100) s.recheck ??= Date.now(); // even 100 is not enough → GitHub reads its last days
   const r = lookAt(s, src, fresh, known, budget, false);
   if (r.newest > cur) s.cursor[ck] = r.newest;
+  // many new titles and not one fits a category, again and again → they changed how they word titles
+  if (fresh.length >= UNKNOWN_MIN && !r.found && r.done) {
+    h.unknown = (h.unknown || 0) + 1;
+    if (h.unknown === UNKNOWN_ALARM) log(s, 'error', `${src.name}: its new post titles are no longer recognised (job / admit card / result …) — their title style may have changed. Using the post addresses as a backup hint; tell Claude to check this site.`);
+  } else if (r.found) {
+    if ((h.unknown || 0) >= UNKNOWN_ALARM) log(s, 'info', `${src.name}: post titles are recognised again`);
+    h.unknown = 0;
+  }
+  // most post links on another domain → the site moved: follow it (also allowed for the GitHub page relay)
+  const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+  const base = hostOf(src.base);
+  const hosts = list.items.map((i) => hostOf(i.url)).filter(Boolean);
+  const moved = hosts.filter((x) => x !== base);
+  const to = moved.length * 2 > hosts.length ? moved.sort((a, b) => moved.filter((x) => x === b).length - moved.filter((x) => x === a).length)[0] : undefined;
+  if (to !== h.host) { log(s, 'info', to ? `${src.name} moved to ${to} — following it automatically` : `${src.name} is back on its own domain`); h.host = to; }
   const found = r.found;
   h.found = found;
   // a reachable site that lists nothing new for a whole day: maybe it changed how it lists posts
@@ -428,11 +447,14 @@ function lookAt(s: ImportState, src: SourceDef, items: Listed[], known: Known, b
   let checks = 0;
   let back = 0;
   let done = true;
+  const byUrl = (s.sources[src.id]?.unknown || 0) >= UNKNOWN_ALARM;
   for (const it of items) {
     if ((!deep && checks >= MAX_CHECKS) || budget.left <= 0) { done = false; break; }
     if (it.modified > newest) newest = it.modified;
-    const title = src.messy ? tidyTitle(it.title) : it.title;
-    const cat = classify(title);
+    let title = src.messy || it.guess ? tidyTitle(it.title) : it.title;
+    let cat = classify(title);
+    // their title style changed (alarm on) → the post address often still says what it is ("…-admit-card-2026")
+    if (!cat && byUrl) { const t = slugWords(it.url); cat = classify(t); if (cat) title = /\b20\d\d\b/.test(title) ? title : t; }
     if (!cat) continue; // schemes, admissions, news … not for this site
     found++;
     const k = keyOf({ ...it, cat });
@@ -665,8 +687,9 @@ export async function importFetch(env: ImportEnv, nonce: string, url: string) {
   let u: URL;
   try { u = new URL(url); } catch { return deny(400, 'Bad URL'); }
   const host = u.hostname.replace(/^www\./, '');
-  if (u.protocol !== 'https:' || !SOURCES.some((x) => new URL(x.base).hostname.replace(/^www\./, '') === host)) return deny(400, 'Not a source page');
   const s = await getImportState(env);
+  const moved = Object.values(s.sources).map((h) => h.host).filter(Boolean);
+  if (u.protocol !== 'https:' || !(SOURCES.some((x) => new URL(x.base).hostname.replace(/^www\./, '') === host) || moved.includes(host))) return deny(400, 'Not a source page');
   if (!nonce || !s.gh || s.gh.nonce !== nonce || Date.now() - s.gh.at > GH_TIMEOUT) return deny(403, 'Unknown or expired run');
   // the post's API body, kept when the Worker read it → GitHub never needs the source site itself
   const id = u.pathname.match(/^\/wp-json\/wp\/v2\/posts\/(\d+)$/)?.[1];

@@ -5,7 +5,7 @@ import { api, DEV } from './api';
 import { Btn, Card, Ico, Toggle, inputCls, useLockScroll } from './ui';
 
 type Log = { at: string; type: 'added' | 'published' | 'error' | 'info'; msg: string; n?: number };
-type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; quiet?: boolean; focusAt?: string; focusMsg?: string; focusNow?: boolean };
+type Src = { id: string; name: string; on: boolean; lane: 'both' | 'github'; ok?: boolean; at?: string; error?: string; fails?: number; next?: number; via?: string; found?: number; unread?: number; fb?: number; quiet?: boolean; focusAt?: string; focusMsg?: string; focusNow?: boolean; unknown?: number; host?: string };
 type St = {
   enabled: boolean; lastRun?: string; lastCommit?: string; gapMin: number; gapChoices: number[];
   queued: number; ghQueued: number; gh: { at: string; items: number } | null; ghLast?: { at: string; ok: boolean; msg: string; next?: number }; recheck?: boolean;
@@ -125,13 +125,15 @@ export function AutoImport() {
                 <span class="rounded bg-sunk px-1.5 py-0.5 text-[11px] text-mute">{x.lane === 'both' ? '⚡ + 🐙' : '🐙 only'}</span>
                 <span class="text-xs text-mute">
                   {!x.on ? 'off' : x.ok === undefined ? 'not checked yet' : x.ok
-                    ? `✅ working · checked ${ago(x.at)}${x.via === 'rss' ? ' (news feed)' : x.via === 'home' ? ' (home page)' : ''}`
+                    ? `✅ working · checked ${ago(x.at)}${x.via === 'rss' ? ' (news feed)' : x.via === 'home' ? ' (home page)' : x.via === 'sitemap' ? ' (sitemap)' : ''}`
                     : `⚠️ not answering · next try in ${inMin(x.next)} min`}
                 </span>
                 {x.on && (x.focusNow || x.focusAt) && <span class="w-full text-xs text-mute">🔍 {x.focusNow ? 'Deep check running now (100 newest posts checked again)…' : `Deep check ${ago(x.focusAt)}: ${x.focusMsg}`}</span>}
                 {x.on && x.ok === false && x.error && <span class="w-full text-xs text-mute">{x.error}</span>}
                 {x.on && (x.unread || 0) >= 6 && <span class="w-full text-xs text-red-600">⚠️ Last {x.unread} posts from this site had no readable facts/official links — their page layout may have changed. Other sites keep importing.</span>}
                 {x.on && (x.fb || 0) >= 3 && <span class="w-full text-xs text-amber-700">⚠️ Their page layout changed — posts still come in through the backup reader (a few details like vacancy tables may be missing). Tell Claude to update the reader for this site.</span>}
+                {x.on && (x.unknown || 0) >= 3 && <span class="w-full text-xs text-amber-700">⚠️ Their new post titles are no longer recognised — their title style may have changed. Posts are sorted by their web address meanwhile. Tell Claude to check this site.</span>}
+                {x.on && x.host && <span class="w-full text-xs text-mute">↪️ Site moved to {x.host} — followed automatically.</span>}
                 {x.on && x.ok && x.quiet && <span class="w-full text-xs text-amber-700">⚠️ No new job posts from this site for over a day — it may be quiet, or it changed how it lists posts.</span>}
               </li>
             ))}

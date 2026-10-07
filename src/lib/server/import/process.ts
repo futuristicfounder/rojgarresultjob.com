@@ -1,9 +1,9 @@
 // One source post → one post for this site (or the reason it was skipped).
 // Shared by the Cloudflare Worker (short posts) and GitHub Actions (long posts, scripts/gh-import.ts),
 // so both follow exactly the same rules.
-import { apiBody, postHtml, srcOf, type Listed } from './sources';
+import { apiBody, decode, postHtml, srcOf, type Listed } from './sources';
 import { articleOnly, parseFacts, type Parsed } from './parse';
-import { buildPost, sameItem, withFallback, type Cat } from './build';
+import { buildPost, classify, sameItem, tidyTitle, withFallback, type Cat } from './build';
 
 export type Item = Listed & { cat: Cat; title2: string; tries?: number; miss?: number }; // miss = GitHub runs that never reported (outage)
 export type Built = { slug: string; data: Record<string, unknown> };
@@ -108,6 +108,14 @@ export async function processFull(item: Item): Promise<Outcome> {
     const moved = /moved/.test((e as Error).message);
     console.error('import page', item.url, (e as Error).message);
     return { reason: moved ? 'source page moved' : 'source page did not open', retry: !moved };
+  }
+  // found through the sitemap: the list only had the address → the page's own title (same category only)
+  if (item.guess) {
+    const t = tidyTitle(decode(
+      got.html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i)?.[1]
+      || got.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
+      || got.html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || ''));
+    if (t.length >= 12 && classify(t) === item.cat) item = { ...item, title: t };
   }
   return fromHtml(got.page ? articleOnly(got.html) : got.html, item, true);
 }
