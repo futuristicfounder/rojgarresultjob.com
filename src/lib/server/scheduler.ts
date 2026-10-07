@@ -5,6 +5,7 @@
 // At most one heavy job per tick keeps each run inside the free 10 ms CPU limit.
 import { runDailyCleanup } from './cron';
 import { flushPush } from './push';
+import { flushIndexNow } from './indexnow';
 import { runImport, type ImportEnv } from './importer';
 
 type Env = ImportEnv;
@@ -21,6 +22,8 @@ export async function runScheduled(now: number, env: Env) {
   // light: phone alerts (does nothing when the queue is empty)
   await flushPush(env).then((r) => r.sent && console.log('push', JSON.stringify(r))).catch((e) => console.error('push failed', e.message));
   if (!env.MEDIA) return;
+  // light: Bing / IndexNow pings for posts that went live since the last tick
+  await flushIndexNow(env, now).then((r) => r.sent && console.log('indexnow', JSON.stringify(r))).catch((e) => console.error('indexnow failed', e.message));
 
   let last: Last = {};
   try { last = ((await (await env.MEDIA.get(KEY))?.json()) as Last) ?? {}; } catch {}

@@ -25,6 +25,7 @@
 // live), _import/inbox/* (reports from GitHub runs), _import/gone.json (posts you deleted).
 import { buildStatus, commitChanges, dispatchWorkflow, emptyCommit, type Change, type GhEnv } from './github';
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
+import { queueIndexNow } from './indexnow';
 import { queuePush, type PushEnv } from './push';
 import { SOURCES, fetchSource, listNewest, srcOf, type SourceDef } from './import/sources';
 import { classify, cleanTitle, slugOf, tidyTitle, todayIst, type Cat } from './import/build';
@@ -714,6 +715,7 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     const refused = told.filter((t) => t.status !== 200);
     if (refused.length) log(s, 'error', `Google Indexing API refused ${refused.length} job page(s) (HTTP ${refused[0].status}) — check GOOGLE_SA_KEY and that the service account is an Owner in Search Console`);
     else if (told.length) log(s, 'info', `Google told about ${told.length} new job page(s) (Indexing API)`);
+    await queueIndexNow(env, live.map((c) => c.path));
     await queuePush(env, origin, live).catch(() => 0);
     return done.length;
   } catch (e) {

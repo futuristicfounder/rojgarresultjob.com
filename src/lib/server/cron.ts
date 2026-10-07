@@ -2,6 +2,7 @@
 // and touch a heartbeat file so the static site rebuilds (expired posts drop out of lists/sitemap).
 import { commitChanges, type Change, type GhEnv } from './github';
 import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
+import { queueIndexNow } from './indexnow';
 import { rememberGone } from './importer';
 
 interface Env extends GhEnv, IndexEnv { ASSETS: Fetcher; MEDIA?: R2Bucket; MEDIA_BASE?: string }
@@ -53,5 +54,6 @@ export async function runDailyCleanup(env: Env, origin = 'https://rojgarresultjo
     ...closed.flatMap((f) => (jobUrl(f.path, origin) ? [{ url: jobUrl(f.path, origin)!, type: 'URL_UPDATED' as const }] : [])),
     ...purge.flatMap((f) => (jobUrl(f.path, origin) ? [{ url: jobUrl(f.path, origin)!, type: 'URL_DELETED' as const }] : [])),
   ]);
+  await queueIndexNow(env, [...closed, ...purge].map((f) => f.path));
   return { purged: purge.map((f) => f.path), mediaDeleted };
 }

@@ -6,6 +6,7 @@ import { commitChanges, buildStatus, checkGitHub, type Change } from '../../lib/
 import { runDailyCleanup } from '../../lib/server/cron';
 import { notifyGoogle, jobUrl } from '../../lib/server/indexing';
 import { queuePush } from '../../lib/server/push';
+import { queueIndexNow } from '../../lib/server/indexnow';
 import { sendTelegram, validChat } from '../../lib/server/telegram';
 import { importFetch, importHook, importStatus, rememberGone, requestRecheck, runImport, setImportEnabled, setPublishGap, setSourceEnabled, type HookBody } from '../../lib/server/importer';
 
@@ -111,6 +112,8 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
           const gone = c.delete || (c.data as { status?: string })?.status === 'draft';
           return [{ url: u, type: gone ? ('URL_DELETED' as const) : ('URL_UPDATED' as const) }];
         }));
+        // Bing / IndexNow: every changed post (sent by the 5-min cron once the build is live)
+        await queueIndexNow(env, changes.map((c) => c.path));
         // Phone alerts for brand-new posts (sent by the 5-min cron once the page is live)
         const alerts = await queuePush(env, url.origin, changes).catch(() => 0);
         return json({ ok: true, ...r, indexed, alerts });
