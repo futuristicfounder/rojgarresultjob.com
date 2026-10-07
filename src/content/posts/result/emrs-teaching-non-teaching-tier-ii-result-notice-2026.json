@@ -1,0 +1,83 @@
+{
+  "title": "EMRS Teaching/ Non Teaching Tier-II Result Notice 2026",
+  "category": "result",
+  "shortDesc": "**EMRS** has declared the **EMRS Teaching/ Non Teaching Tier-II** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "EMRS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-07",
+  "updateDate": "2026-10-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "EMRS has declared the EMRS Teaching/ Non Teaching Tier-II result. Candidates can check it with their roll number / registration details using the official…",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**EMRS** has declared the **EMRS Teaching/ Non Teaching Tier-II** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nests.tribal.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Notice for Tier-2 Result (Dt: 07-010-2026)",
+          "url": "https://nests.tribal.gov.in/WriteReadData/RTF1984/1791380093.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Tier-II (Principal Post) Result Notice",
+          "url": "https://nests.tribal.gov.in/WriteReadData/RTF1984/1788444339.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Tier II Exam Date Notice",
+          "url": "https://examinationservices.nic.in/AdmitCard/AuthForCity/Login?enc=DJ8reokIYhe/x0Hlb6GKa+Ca/EDLWeJC1iBcsgW0q6s=",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://nests.tribal.gov.in/show_content.php?lang=1&level=1&ls_id=974&lid=571",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://examinationservices.nic.in/recsys2025/root/CandidateLogin.aspx?enc=Ei4cajBkK1gZSfgr53ImFZ5JDNNIP7I8JbNwGOl976uPeIvr9X7G7iVESmo7y1L6",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nests.tribal.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the EMRS Teaching/ Non Teaching Tier-II result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nests.tribal.gov.in](https://nests.tribal.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-07T16:50:10.866Z"
+}
