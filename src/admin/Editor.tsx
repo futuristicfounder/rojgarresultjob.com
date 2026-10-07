@@ -122,9 +122,11 @@ export function Editor({
                     <div class="mt-3 grid gap-3 sm:grid-cols-2">
                       <Field label="Official website" hint="e.g. https://rrbcdg.gov.in"><Input value={j.orgUrl ?? ''} onValue={(v) => uj({ orgUrl: v })} /></Field>
                       <Field label="Organisation logo URL" hint="Upload in Media, paste link"><Input value={j.orgLogo ?? ''} onValue={(v) => uj({ orgLogo: v })} /></Field>
-                      <Field label="State" hint="Empty = All India"><Input value={j.state ?? ''} onValue={(v) => uj({ state: v })} /></Field>
+                      <Field label="State" hint="Empty = read from the post (Job Location row / board name), else All India"><Input value={j.state ?? ''} onValue={(v) => uj({ state: v })} /></Field>
                       <Field label="City (optional)"><Input value={j.city ?? ''} onValue={(v) => uj({ city: v })} /></Field>
-                      <Field label="Salary from (₹)" hint="e.g. 18000"><Input value={j.salaryMin?.toString() ?? ''} onValue={(v) => uj({ salaryMin: num(v) })} /></Field>
+                      <Field label="Office address (optional)" hint="Only if the notice gives the workplace address"><Input value={j.street ?? ''} onValue={(v) => uj({ street: v })} /></Field>
+                      <Field label="PIN code (optional)" hint="e.g. 226001"><Input value={j.pin ?? ''} onValue={(v) => uj({ pin: v.replace(/\D/g, '').slice(0, 6) })} /></Field>
+                      <Field label="Salary from (₹)" hint="Empty = read from the post's Pay Scale row"><Input value={j.salaryMin?.toString() ?? ''} onValue={(v) => uj({ salaryMin: num(v) })} /></Field>
                       <Field label="Salary to (₹)" hint="e.g. 56900 (optional)"><Input value={j.salaryMax?.toString() ?? ''} onValue={(v) => uj({ salaryMax: num(v) })} /></Field>
                       <Field label="Salary per">
                         <select class={`${inputCls} h-10`} value={j.salaryUnit ?? 'MONTH'} onChange={(e) => uj({ salaryUnit: (e.target as HTMLSelectElement).value })}>

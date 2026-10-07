@@ -12,8 +12,8 @@ type NavItem = { key: string; href: string; label: string; emoji: string; specia
 const nav: NavItem[] = [
   { key: '', href: '/', label: 'Home', emoji: '🏠' },
   // Highlighted tools sit right after Home so phones see them without scrolling the menu
-  { key: 'govt-job-eligibility-checker', href: '/govt-job-eligibility-checker', label: 'Am I Eligible?', emoji: '🎯', special: true, badge: 'NEW' },
-  ...CATEGORIES.map((c) => ({ key: c.key, href: `/${c.key}`, label: c.label, emoji: c.emoji })),
+  { key: 'govt-job-eligibility-checker', href: '/govt-job-eligibility-checker/', label: 'Am I Eligible?', emoji: '🎯', special: true, badge: 'NEW' },
+  ...CATEGORIES.map((c) => ({ key: c.key, href: `/${c.key}/`, label: c.label, emoji: c.emoji })),
   { key: 'tools', href: '/tools', label: 'Free Tools', emoji: '🧰', special: true },
 ];
 const isActive = (k: string) => (k === '' ? path === '/' : path === `/${k}` || path.startsWith(`/${k}/`));

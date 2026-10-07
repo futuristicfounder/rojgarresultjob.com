@@ -17,7 +17,7 @@ const cat = CATEGORY_MAP[category];
       <span class="truncate">{title || cat.label}</span>
       <span class="shrink-0 rounded-full bg-white/60 px-1.5 py-px text-[10.5px] font-semibold tabular-nums leading-4 ring-1 ring-on-box-head/15">{posts.length}</span>
     </h2>
-    <a href={`/${category}`} class="chip h-7 shrink-0 gap-1 whitespace-nowrap !px-2.5 text-[11.5px] font-semibold bg-white/70 text-on-box-head ring-1 ring-on-box-head/20 transition-colors hover:bg-white dark:bg-white/5 dark:ring-on-box-head/30 dark:hover:bg-white/10">
+    <a href={`/${category}/`} class="chip h-7 shrink-0 gap-1 whitespace-nowrap !px-2.5 text-[11.5px] font-semibold bg-white/70 text-on-box-head ring-1 ring-on-box-head/20 transition-colors hover:bg-white dark:bg-white/5 dark:ring-on-box-head/30 dark:hover:bg-white/10">
       <T en="View All" hg={HG.viewAll} /> <Icon name="arrow-right" />
     </a>
   </header>
@@ -25,7 +25,7 @@ const cat = CATEGORY_MAP[category];
     {posts.map((p) => <PostRow post={p} compact bold />)}
     {posts.length === 0 && <li class="px-3 py-8 text-center text-sm text-mute"><T en="No updates yet — check back soon." hg={HG.boxEmpty} /></li>}
   </ul>
-  <a href={`/${category}`} class="block border-t border-hairline bg-elevated py-2 text-center text-xs font-semibold text-primary hover:bg-sunk">
+  <a href={`/${category}/`} class="block border-t border-hairline bg-elevated py-2 text-center text-xs font-semibold text-primary hover:bg-sunk">
     <T en={`See all ${cat.label} →`} hg={HG.seeAll(cat.label)} />
   </a>
 </section>

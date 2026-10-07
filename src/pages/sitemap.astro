@@ -7,7 +7,7 @@ import { livePosts, urlOf } from '../lib/posts';
 
 const live = await livePosts();
 const tools = [
-  { href: '/govt-job-eligibility-checker', label: '🎯 Govt Job Eligibility Checker' },
+  { href: '/govt-job-eligibility-checker/', label: '🎯 Govt Job Eligibility Checker' },
   { href: '/age-calculator', label: '🎂 Age Calculator for Govt Exams' },
   { href: '/tools', label: '🧰 Free Photo, Signature & PDF Tools' },
 ];
@@ -41,7 +41,7 @@ const link = 'link-u text-ink hover:text-primary';
       return (
         <section class="card p-5">
           <h2 class="mb-3 flex items-center gap-2 text-lg font-semibold">
-            <a class={link} href={`/${c.key}`}>{c.emoji} {c.label}</a>
+            <a class={link} href={`/${c.key}/`}>{c.emoji} {c.label}</a>
             <span class="font-mono text-xs text-mute">({posts.length})</span>
           </h2>
           {posts.length > 0 && (

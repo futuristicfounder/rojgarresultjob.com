@@ -22,7 +22,7 @@ const { code, title, text, emoji } = Astro.props;
       </div>
     )}
     <div class="mt-8 flex flex-wrap justify-center gap-2">
-      {CATEGORIES.map((c) => <a href={`/${c.key}`} class="chip lift border border-hairline bg-elevated !px-3 !py-1.5 text-xs text-ink">{c.emoji} {c.label}</a>)}
+      {CATEGORIES.map((c) => <a href={`/${c.key}/`} class="chip lift border border-hairline bg-elevated !px-3 !py-1.5 text-xs text-ink">{c.emoji} {c.label}</a>)}
     </div>
   </div>
 </section>

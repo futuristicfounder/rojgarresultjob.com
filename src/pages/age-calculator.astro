@@ -34,7 +34,7 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Age Calculator for Govt Exams',
-    url: `${site}/age-calculator`,
+    url: `${site}/age-calculator/`,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
@@ -79,7 +79,7 @@ const jsonld = [
 
     <div id="age-out" hidden class="scroll-mt-4 space-y-4" aria-live="polite"></div>
 
-    <a href="/govt-job-eligibility-checker" class="elig-cta block">
+    <a href="/govt-job-eligibility-checker/" class="elig-cta block">
       <span class="flex items-center gap-3 rounded-[14px] bg-elevated p-4 text-ink">
         <span class="text-2xl">🎯</span>
         <span class="flex-1 text-sm"><b class="text-base"><T en="Check qualification too" hg="Padhai bhi check karo" /></b><br />
@@ -125,7 +125,7 @@ const jsonld = [
 
   // Prefill from link (?dob=&c=&job=) or the user's saved profile
   const q = new URLSearchParams(location.search);
-  const focusJob = q.get('job') || '';
+  const focusJob = (q.get('job') || '').replace(/^(\/[^?#]*[^/?#])$/, '$1/'); // old links: no trailing slash
   let saved: { dob?: string; cat?: Cat; pwd?: boolean } = {};
   try { saved = JSON.parse(localStorage.getItem('rrj-profile') || localStorage.getItem('rrj-age') || '{}'); } catch {}
   const el = (n: string) => f.elements.namedItem(n) as HTMLInputElement;

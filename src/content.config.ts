@@ -46,6 +46,8 @@ const posts = defineCollection({
       orgLogo: z.string().default(''), // absolute logo URL
       state: z.string().default(''), // e.g. Uttar Pradesh; empty = All India
       city: z.string().default(''),
+      street: z.string().default(''), // office / workplace address line (only when the notice gives it)
+      pin: z.string().default(''), // PIN code of that address
       salaryMin: z.number().optional(),
       salaryMax: z.number().optional(),
       salaryUnit: z.enum(['MONTH', 'YEAR', 'HOUR', 'DAY', 'WEEK']).default('MONTH'),

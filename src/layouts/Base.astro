@@ -25,6 +25,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
 const imageAlt = title.includes(settings.siteName) ? title : `${title} – ${settings.siteName}`;
 const ownImage = image === '/og.png' || image.startsWith('/card/'); // our own 1200×630 images
+// Google Analytics Measurement ID (admin Settings) — only a well-formed ID is ever put on the page
+const gaId = /^G-[A-Z0-9]{4,20}$/.test(settings.gaId?.trim() ?? '') ? settings.gaId.trim() : '';
 ---
 <!doctype html>
 <html lang="en" data-theme="light" class={admin ? 'admin notranslate' : undefined} translate={admin ? 'no' : undefined}>
@@ -74,6 +76,24 @@ const ownImage = image === '/og.png' || image.startsWith('/card/'); // our own 1
     {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
     {settings.analyticsToken && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: settings.analyticsToken })}></script>
+    )}
+    {/* Google Analytics 4 — public pages only. The page view is queued at once; gtag.js (~150 KB) is fetched
+        after the page has loaded, so it never slows the first paint. */}
+    {gaId && !admin && (
+      <script is:inline define:vars={{ gaId }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', gaId);
+        function loadGa() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+          document.head.appendChild(s);
+        }
+        function afterLoad() { 'requestIdleCallback' in window ? requestIdleCallback(loadGa, { timeout: 2000 }) : setTimeout(loadGa, 1); }
+        document.readyState === 'complete' ? afterLoad() : addEventListener('load', afterLoad);
+      </script>
     )}
   </head>
   <body class="min-h-dvh">

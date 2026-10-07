@@ -163,6 +163,9 @@ export function SettingsEditor({ settings, onSave }: { settings: any; onSave: (s
           <Field label="Cloudflare Web Analytics token" class="sm:col-span-2" hint="Cloudflare dashboard → Web Analytics → Add site → copy the token. Free & cookie-less.">
             <Input value={s.analyticsToken} onValue={(v) => up({ analyticsToken: v })} placeholder="e.g. 3f2a…" />
           </Field>
+          <Field label="Google Analytics Measurement ID" class="sm:col-span-2" hint="Google Analytics → Admin → Data streams → your site → copy the ID that starts with G-. Empty = off.">
+            <Input value={s.gaId ?? ''} onValue={(v) => up({ gaId: v.trim().toUpperCase() })} placeholder="e.g. G-C73H8PRD0L" />
+          </Field>
         </div>
       </Card>
       <Card title="📱 Social links">

@@ -79,7 +79,11 @@ renderDays();
 
 /* ---------- 4. Bookmarks (saved jobs, per device) ---------- */
 const BK = 'rrj-saved';
-const getSaved = (): { url: string; title: string }[] => { try { return JSON.parse(localStorage.getItem(BK) || '[]'); } catch { return []; } };
+// older saves were stored without the trailing slash → read them as "/cat/slug/" so they still match
+const slashed = (u: string) => u.replace(/^(\/[^?#]*[^/?#])$/, '$1/');
+const getSaved = (): { url: string; title: string }[] => {
+  try { return (JSON.parse(localStorage.getItem(BK) || '[]') as { url: string; title: string }[]).map((s) => ({ ...s, url: slashed(s.url) })); } catch { return []; }
+};
 const setSaved = (v: unknown) => { try { localStorage.setItem(BK, JSON.stringify(v)); } catch {} };
 $$('[data-save]').forEach((b) => {
   const url = b.dataset.save!;

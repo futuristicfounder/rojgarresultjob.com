@@ -2,7 +2,7 @@
   "title": "Privacy Policy",
   "emoji": "🔒",
   "description": "How Rojgar Result Job collects, uses and protects your information — cookies, analytics, contact form data and your rights. Read our privacy policy.",
-  "updated": "2026-10-04",
+  "updated": "2026-10-07",
   "sections": [
     {
       "heading": "Overview",
@@ -10,11 +10,11 @@
     },
     {
       "heading": "Information we collect",
-      "body": "• **No account needed** — you can use the whole website without signing up.\n• **Contact form** — if you contact us, we receive the name, email and message you submit.\n• **Analytics** — we use privacy-friendly, cookie-less analytics (Cloudflare Web Analytics) to count page views. It does not track you across websites.\n• **Saved jobs & theme** — stored only in your own browser (localStorage) and never sent to us."
+      "body": "• **No account needed** — you can use the whole website without signing up.\n• **Contact form** — if you contact us, we receive the name, email and message you submit.\n• **Analytics** — we use Google Analytics to count visits and see which pages are useful (pages viewed, rough location, device and browser). We do not send your name, email or any other personal details to it, and we use it only for statistics, not for ads.\n• **Saved jobs & theme** — stored only in your own browser (localStorage) and never sent to us."
     },
     {
       "heading": "Cookies",
-      "body": "We do not use advertising cookies. If you switch to Hindi, a `googtrans` cookie is set so Google Translate can translate the page. Google’s own privacy policy applies to the translation service."
+      "body": "We do not use advertising cookies. Google Analytics sets its own cookies (named `_ga…`) to tell new and returning visitors apart; you can block them in your browser settings or with Google’s opt-out add-on (tools.google.com/dlpage/gaoptout). If you switch to Hindi, a `googtrans` cookie is set so Google Translate can translate the page. Google’s own privacy policy applies to Google Analytics and the translation service."
     },
     {
       "heading": "Third-party links",

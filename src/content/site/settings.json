@@ -5,6 +5,7 @@
   "contactEmail": "contact@rojgarresultjob.com",
   "mediaBase": "https://media.rojgarresultjob.com",
   "analyticsToken": "",
+  "gaId": "G-C73H8PRD0L",
   "alertBanner": {
     "show": true,
     "text": "",

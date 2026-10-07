@@ -117,7 +117,7 @@ function renderPost(box: HTMLElement, p: Profile) {
        <p class="mt-1 text-sm">${t(`Your age on ${dmy(e.asOn)}: <b>${v.age}</b>${v.max !== undefined ? ` (limit ${v.max})` : ''}. Apply before the last date.`, `${dmy(e.asOn)} ko aapki umar: <b>${v.age}</b>${v.max !== undefined ? ` (limit ${v.max})` : ''}. Last date se pehle apply karo.`)}</p>`
     : `<p class="text-lg font-semibold text-danger">❌ ${t('Not eligible for this post', 'Is post ke liye eligible nahi')}</p>
        <ul class="mt-1 space-y-0.5 text-sm">${reasons(v, e).map((r) => `<li>• ${r}</li>`).join('')}</ul>`;
-  out.insertAdjacentHTML('beforeend', `<a href="/govt-job-eligibility-checker?${params(p)}" class="mt-3 inline-block text-sm font-semibold text-primary underline">${t('See all jobs you can apply for →', 'Aap kin-kin naukri ke liye eligible ho, dekho →')}</a>`);
+  out.insertAdjacentHTML('beforeend', `<a href="/govt-job-eligibility-checker/?${params(p)}" class="mt-3 inline-block text-sm font-semibold text-primary underline">${t('See all jobs you can apply for →', 'Aap kin-kin naukri ke liye eligible ho, dekho →')}</a>`);
   out.hidden = false;
   box.querySelector<HTMLElement>('[data-elig-edit]')!.hidden = false;
   box.querySelector('form')!.hidden = true;

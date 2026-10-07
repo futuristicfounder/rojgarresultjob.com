@@ -17,7 +17,7 @@ export interface PostData {
   shortDesc: string;
   org: string;
   vacancy: string;
-  job?: { orgUrl?: string; orgLogo?: string; state?: string; city?: string; salaryMin?: number; salaryMax?: number; salaryUnit?: string; employmentType?: string };
+  job?: { orgUrl?: string; orgLogo?: string; state?: string; city?: string; street?: string; pin?: string; salaryMin?: number; salaryMax?: number; salaryUnit?: string; employmentType?: string };
   keyDate: string;
   expiryDate: string;
   publishDate: string;

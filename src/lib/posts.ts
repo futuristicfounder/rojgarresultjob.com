@@ -6,7 +6,8 @@ export type Post = CollectionEntry<'posts'>;
 
 /** slug = file name without folder/extension */
 export const slugOf = (p: Post) => p.id.split('/').pop()!;
-export const urlOf = (p: Post) => `/${p.data.category}/${slugOf(p)}`;
+/** Page address — always with the trailing slash the page really lives at (no redirect hop for Google). */
+export const urlOf = (p: Post) => `/${p.data.category}/${slugOf(p)}/`;
 
 const DAY = 86_400_000;
 // India date (IST), same as the admin and nightly cleanup
