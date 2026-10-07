@@ -1,0 +1,166 @@
+{
+  "title": "MGU Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**MGU** has invited online applications for **MGU**. Interested candidates can apply till ==16/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "MGU",
+  "vacancy": "",
+  "keyDate": "2026-10-16",
+  "expiryDate": "2026-10-16",
+  "publishDate": "2026-10-06",
+  "updateDate": "2026-10-06",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "MGU has invited online applications for MGU. Interested candidates can apply till 16/10/2026. Check eligibility, fee and age limit below before filling the…",
+  "job": {
+    "orgUrl": "https://mgu.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**MGU** has invited online applications for **MGU**. Interested candidates can apply till ==16/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Application Mode",
+          "Email and Post"
+        ],
+        [
+          "Job Location",
+          "Kottayam, Kerala"
+        ],
+        [
+          "Official Website",
+          "mgu.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "06.10.2026"
+        ],
+        [
+          "Application Begin",
+          "06.10.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!16.10.2026!!"
+        ],
+        [
+          "Interview Date",
+          "To be notified to shortlisted candidates"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Post",
+          "Age Limit"
+        ],
+        [
+          "Junior Software Developer",
+          "21-45 years as on 01.01.2026"
+        ],
+        [
+          "Senior Software Developer",
+          "Not below 23 years and not more than 45 years as on 01.01.2026"
+        ],
+        [
+          "Hardware Engineer",
+          "Not below 18 years and not more than 40 years as on 01.01.2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Post Name",
+          "#Vacancies"
+        ],
+        [
+          "Junior Software Developer",
+          "5"
+        ],
+        [
+          "Senior Software Developer",
+          "2"
+        ],
+        [
+          "Hardware Engineer",
+          "1"
+        ],
+        [
+          "Total",
+          "8"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (mgu.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.mgu.ac.in/uploads/2026/10/46650-AD_A4-3-2026-AD_A_4-1.pdf?x94802",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.mgu.ac.in/uploads/2026/10/46650-AD_A4-3-2026-AD_A_4-3.pdf?x94802",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.mgu.ac.in/uploads/2026/10/46650-AD_A4-3-2026-AD_A_4-2.pdf?x94802",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.mgu.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for MGU?",
+      "a": "The last date to apply online is **16/10/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mgu.ac.in](https://mgu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-07T22:16:05.443Z"
+}
