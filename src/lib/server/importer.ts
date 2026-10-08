@@ -602,7 +602,9 @@ async function readInbox(env: ImportEnv, s: ImportState) {
       const why = Object.entries(rep.reasons || {}).map(([k, n]) => `${n} ${k}`).join(', ');
       const added = rep.added || 0;
       s.ghLast = { ...s.ghLast!, at: new Date().toISOString(), ok: !rep.error, msg: rep.error ? `GitHub run failed: ${rep.error}` : `GitHub finished: ${added} new post(s)${why ? ` · skipped: ${why}` : ''}` };
-      log(s, rep.error ? 'error' : 'info', s.ghLast.msg);
+      // many posts that never opened = posts are being missed → red, not a grey info line
+      const shut = Number(rep.reasons?.['source page did not open'] || 0);
+      log(s, rep.error || shut >= 5 ? 'error' : 'info', s.ghLast.msg + (shut >= 5 && !rep.error ? ` — ${shut} posts could not be opened (site blocking GitHub?); they are tried once more with Cloudflare's copy` : ''));
       for (const it of s.gh!.items) if (!it.tries) s.ghQueue.push({ ...it, tries: 1 }); // never reported → once more
       if (rep.error) ghFailed(s);
       else ghWorks(s);
