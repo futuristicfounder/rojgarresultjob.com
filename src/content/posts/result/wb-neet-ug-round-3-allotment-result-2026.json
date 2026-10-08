@@ -1,0 +1,95 @@
+{
+  "title": "WB NEET UG Round 3 Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **WB NEET UG Round 3 Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **WB NEET UG Round 3 Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "wbmcc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Round 3 Seat Matrix Release",
+          "October 1, 2026"
+        ],
+        [
+          "Choice Filling and Locking",
+          "October 1 to 4, 2026"
+        ],
+        [
+          "Result Declared",
+          "October 8, 2026, after 4 PM"
+        ],
+        [
+          "Reporting and Admission",
+          "October 12 to 14, 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (wbmcc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://wbmcc.nic.in",
+          "style": "secondary"
+        },
+        {
+          "label": "WBMCC Official Website",
+          "url": "https://wbmcc.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the WB NEET UG Round 3 Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [wbmcc.nic.in](https://wbmcc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T12:05:07.261Z"
+}
