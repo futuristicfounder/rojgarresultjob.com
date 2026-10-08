@@ -1,0 +1,83 @@
+{
+  "title": "KUHS UG Result 2026",
+  "category": "result",
+  "shortDesc": "**KUHS** has declared the **KUHS UG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KUHS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KUHS** has declared the **KUHS UG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "kuhs.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "08 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kuhs.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to Check KUHS UG Result 2026",
+          "url": "https://kuhs.ac.in/kuhs_new/index.php?view=article&id=6624",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://kuhs.ac.in/kuhs_new/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KUHS UG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kuhs.ac.in](https://kuhs.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T08:25:41.571Z"
+}
