@@ -744,7 +744,6 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   }
   if (siteHost && !SKIP_LINK.test(siteHost)) faqs.push({ q: `What is the official website?`, a: `The official website is [${siteHost}](https://${siteHost}).` });
 
-  const plain = short.replace(/\*\*|==/g, '');
   const pub = launchDay(cat, dates, sourceCreated, sourceDate, TODAY);
   const slug = slugOf(title);
   if (slug.length < 8) return 'title too short';
@@ -754,7 +753,9 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
       title, category: cat, shortDesc: short, org, vacancy, keyDate, expiryDate,
       publishDate: pub, updateDate: pub, status: 'published', featured: false, ticker: true,
       tags: tagsOf(title), banner: '', seoTitle: '',
-      seoDesc: plain.length > 160 ? plain.slice(0, 157).replace(/\s+\S*$/, '') + '…' : plain,
+      // empty: the page builds its snippet from the facts (seo.ts); a copy of the intro here went stale
+      // whenever the intro was edited and then counted as a hand-written description
+      seoDesc: '',
       ...(cat === 'latest-jobs' && siteHost && !SKIP_LINK.test(siteHost) ? { job: { orgUrl: `https://${siteHost}` } } : {}),
       hinglish: '', blocks, faqs,
     },

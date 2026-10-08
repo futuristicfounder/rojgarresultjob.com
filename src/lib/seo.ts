@@ -64,7 +64,7 @@ function fitDesc(s: string) {
 }
 
 export function postDescription(d: Data) {
-  // Importer copies the short intro into seoDesc; only a hand-written one (different text) is kept as-is
+  // Older imports copied the short intro into seoDesc; only a hand-written one (different text) is kept as-is
   const intro = plain(d.shortDesc).replace(/\s+/g, ' ').trim();
   const own = (d.seoDesc || '').replace(/…$/, '').trim();
   if (own && !intro.startsWith(own.slice(0, 60))) return fitDesc(own);
