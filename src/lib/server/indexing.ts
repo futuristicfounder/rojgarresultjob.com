@@ -13,7 +13,8 @@ let cached: { token: string; exp: number } | null = null;
 
 async function accessToken(env: IndexEnv) {
   if (cached && cached.exp > Date.now() + 60_000) return cached.token;
-  const sa = JSON.parse(env.GOOGLE_SA_KEY!) as { client_email: string; private_key: string };
+  // a key saved from a Windows editor starts with an invisible BOM (U+FEFF) → JSON.parse fails on it
+  const sa = JSON.parse(env.GOOGLE_SA_KEY!.replace(/^﻿/, '').trim()) as { client_email: string; private_key: string };
   const now = Math.floor(Date.now() / 1000);
   const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({
     iss: sa.client_email,

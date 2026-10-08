@@ -13,6 +13,7 @@ const Q = '_indexnow/';
 const MIN = 60_000;
 const WAIT = 4 * MIN; // let Workers Builds finish + deploy first
 const GIVE_UP = 24 * 60 * MIN; // engine down a whole day → drop (they still find it via sitemap)
+const ENDPOINTS = ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow', 'https://yandex.com/indexnow'];
 
 /** Called after a publish / cleanup commit: remember the changed post paths ("posts/<cat>/<slug>.json"). */
 export async function queueIndexNow(env: IndexNowEnv, paths: string[]) {
@@ -45,15 +46,21 @@ export async function flushIndexNow(env: IndexNowEnv, now = Date.now()) {
   }
 
   let status = 0;
-  try {
-    const r = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({ host: new URL(site).host, key: INDEXNOW_KEY, keyLocation: `${site}/${INDEXNOW_KEY}.txt`, urlList: [...urls] }),
-    });
-    status = r.status;
-  } catch (e) {
-    console.error('indexnow send', (e as Error).message);
+  // api.indexnow.org often answers 429 to Cloudflare's shared IPs → the engines' own endpoints take the same
+  // request (one engine shares it with all the others)
+  for (const ep of ENDPOINTS) {
+    try {
+      const r = await fetch(ep, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({ host: new URL(site).host, key: INDEXNOW_KEY, keyLocation: `${site}/${INDEXNOW_KEY}.txt`, urlList: [...urls] }),
+      });
+      status = r.status;
+    } catch (e) {
+      status = 0;
+      console.error('indexnow send', ep, (e as Error).message);
+    }
+    if (status >= 200 && status < 300) break;
   }
   // 200/202 = accepted; other 4xx = our request is wrong, retrying won't help; 429/5xx/network = try next tick
   const done = (status >= 200 && status < 300) || (status >= 400 && status < 500 && status !== 429);

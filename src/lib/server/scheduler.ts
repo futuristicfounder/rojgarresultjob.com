@@ -10,7 +10,7 @@ import { googleCatchUp } from './indexing';
 import { runImport, type ImportEnv } from './importer';
 
 type Env = ImportEnv;
-type Last = { import?: number; cleanup?: string; google?: string };
+type Last = { import?: number; cleanup?: string; google?: string; googleRetry?: number };
 
 const KEY = '_cron/last.json';
 const MIN = 60_000;
@@ -34,7 +34,7 @@ export async function runScheduled(now: number, env: Env) {
   const job =
     last.cleanup !== today ? 'cleanup'
     // daily, after cleanup: open job pages Google was never told about
-    : last.google !== today ? 'google'
+    : last.google !== today && now >= (last.googleRetry ?? 0) ? 'google'
     : now - (last.import ?? 0) >= IMPORT_EVERY - slack ? 'import'
     : null;
   if (!job) return;
@@ -49,6 +49,11 @@ export async function runScheduled(now: number, env: Env) {
       : job === 'google' ? await googleCatchUp(env, (env.SITE_URL || 'https://rojgarresultjob.com').replace(/\/$/, ''))
       : await runImport(env, 'cron');
     console.log(`cron ${job}`, JSON.stringify(r).slice(0, 500));
+    // Google refused everything (key / quota problem): try again in an hour instead of tomorrow
+    const g = r as { sent?: number; failed?: number };
+    if (job === 'google' && g.failed && !g.sent) {
+      await env.MEDIA.put(KEY, JSON.stringify({ ...next, google: last.google, googleRetry: now + 60 * MIN }), { httpMetadata: { contentType: 'application/json' } });
+    }
   } catch (e) {
     console.error(`cron ${job} failed`, (e as Error).message);
   }

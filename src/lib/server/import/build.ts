@@ -366,6 +366,8 @@ const DATES: [RegExp, string][] = [
   [/city/i, 'Exam City Slip'],
   [/answer key/i, 'Answer Key'],
   [/result/i, 'Result Declared'],
+  // walk-in jobs have no online form: the interview day is their last date
+  [/walk[\s-]?in|interview/i, 'Interview Date'],
   [/exam date/i, 'Exam Date'],
 ];
 const AGE: [RegExp, string][] = [
@@ -617,7 +619,8 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   // a date over a year away is a misread (a year typo on their page, a phone number …), not a deadline
   const far = new Date(Date.parse(TODAY) + 400 * 86_400_000).toISOString().slice(0, 10);
   const sane = (d: string) => (d && d <= far ? d : '');
-  const lastApply = sane([lastDate(get(dates, 'Last Date for Apply Online') || ovLast), ...reopen].sort().at(-1) || '');
+  const walkIn = cat === 'latest-jobs' && !get(dates, 'Last Date for Apply Online') && !ovLast && !reopen.length && !!lastDate(get(dates, 'Interview Date'));
+  const lastApply = sane([lastDate(get(dates, 'Last Date for Apply Online') || ovLast || (walkIn ? get(dates, 'Interview Date') : '')), ...reopen].sort().at(-1) || '');
   // exam held over many days ("30/11/2026 to 31/12/2026"): lists show the first day while it is ahead,
   // the page stays up till the last day, and the text shows the whole range
   const examRow = get(dates, 'Exam Date');
@@ -644,7 +647,9 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
     const lo = org.toLowerCase(), nl = name.toLowerCase();
     const posts = get(ov, 'Post Name').replace(/\s+/g, ' ').trim();
     const what = org && (lo === nl || lo.startsWith(nl) || lo.includes(`(${nl})`)) ? (posts.length <= 90 ? posts : '') : name;
-    short = `${orgB} has invited online applications${what ? ` for **${what}**` : ''}${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
+    short = walkIn
+      ? `${orgB} will hold a walk-in interview on ==${dmy(lastApply)}==${what ? ` for **${what}**` : ''}${vacancy ? ` (**${vacancy}**)` : ''}. No online form: eligible candidates go to the venue with their documents. Check eligibility and details below.`
+      : `${orgB} has invited online applications${what ? ` for **${what}**` : ''}${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
   } else if (cat === 'admit-card') {
     if (examEnd && examEnd < TODAY) return 'exam over';
     keyDate = examDate;
@@ -706,7 +711,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
 
   const where = siteHost && !SKIP_LINK.test(siteHost) ? `the official website (${siteHost})` : 'the official website';
   const steps = {
-    'latest-jobs': [`Read the full notification and confirm you meet the age and qualification rules.`, `Open ${where} or use the Apply Online button below.`, `Register with your mobile number and email, then fill in the application form.`, `Upload photo, signature and documents in the required size.`, `Pay the application fee (if any) and submit the form.`, `Download and keep a printout of the final submitted form.`],
+    'latest-jobs': walkIn ? [`Read the full notification and confirm you meet the age and qualification rules.`, `Fill in the application form given in the notification (if any) and attach self-attested copies of your certificates.`, `Reach the interview venue on ${dmy(lastApply)} before the reporting time.`, `Carry original documents, a photo ID and recent passport-size photographs for verification.`] : [`Read the full notification and confirm you meet the age and qualification rules.`, `Open ${where} or use the Apply Online button below.`, `Register with your mobile number and email, then fill in the application form.`, `Upload photo, signature and documents in the required size.`, `Pay the application fee (if any) and submit the form.`, `Download and keep a printout of the final submitted form.`],
     'admit-card': [`Open ${where} or the Download Admit Card button below.`, `Enter your Registration / Roll Number and Date of Birth or password.`, `Check your name, photo, exam centre and timing carefully.`, `Download and take a clear colour printout.`],
     result: [`Open ${where} or the Check Result button below.`, `Enter your Roll Number / Registration Number and Date of Birth.`, `Submit and check your status, marks and qualifying details.`, `Download the result / score card and keep it for document verification.`],
     'answer-key': [`Open ${where} or the Download Answer Key button below.`, `Log in with your registration details to view your response sheet.`, `Match each answer with the official key and count correct and wrong answers.`, `Raise an objection online within the given time if you find a mistake.`],
@@ -718,7 +723,9 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
 
   const faqs: { q: string; a: string }[] = [];
   if (cat === 'latest-jobs') {
-    faqs.push({ q: `What is the last date to apply for ${name}?`, a: `The last date to apply online is **${dmy(lastApply)}**.` });
+    faqs.push(walkIn
+      ? { q: `When is the ${name} walk-in interview?`, a: `The walk-in interview is on **${dmy(lastApply)}**. There is no online form — reach the venue with your documents.` }
+      : { q: `What is the last date to apply for ${name}?`, a: `The last date to apply online is **${dmy(lastApply)}**.` });
     if (vacancy) faqs.push({ q: `How many vacancies are there in ${name}?`, a: `There are **${vacancy}** in total.` });
     const gen = fees.find(([k]) => /gen|ur|obc/i.test(k));
     if (gen) faqs.push({ q: `What is the application fee?`, a: `${gen[0]}: **${gen[1]}**. See the fee table above for other categories.` });
