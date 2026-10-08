@@ -24,7 +24,7 @@
 // R2 (no database): _import/state.json (small), _import/pending/<cat>/<slug>.json (finished posts waiting to go
 // live), _import/inbox/* (reports from GitHub runs), _import/gone.json (posts you deleted).
 import { buildStatus, commitChanges, dispatchWorkflow, emptyCommit, type Change, type GhEnv } from './github';
-import { notifyGoogle, jobUrl, type IndexEnv } from './indexing';
+import { notifyGoogle, rememberTold, jobUrl, type IndexEnv } from './indexing';
 import { queueIndexNow } from './indexnow';
 import { queuePush, type PushEnv } from './push';
 import { SOURCES, fetchSource, listNewest, slugWords, srcOf, type Listed, type SourceDef } from './import/sources';
@@ -917,8 +917,9 @@ async function publish(env: ImportEnv, s: ImportState, origin: string, pending: 
     // same follow-ups as an admin publish (never fail the import)
     const told = await notifyGoogle(env, live.flatMap((c) => { const u = jobUrl(c.path, origin); return u ? [{ url: u, type: 'URL_UPDATED' as const }] : []; })).catch(() => []);
     const refused = told.filter((t) => t.status !== 200);
-    if (refused.length) log(s, 'error', `Google Indexing API refused ${refused.length} job page(s) (HTTP ${refused[0].status}) — check GOOGLE_SA_KEY and that the service account is an Owner in Search Console`);
+    if (refused.length) log(s, 'error', `Google Indexing API refused ${refused.length} job page(s) (${refused[0].status ? `HTTP ${refused[0].status}` : 'no answer'}${refused[0].error ? `: ${refused[0].error}` : ''}) — check GOOGLE_SA_KEY and that the service account is an Owner in Search Console`);
     else if (told.length) log(s, 'info', `Google told about ${told.length} new job page(s) (Indexing API)`);
+    await rememberTold(env, told).catch(() => undefined);
     await queueIndexNow(env, live.map((c) => c.path));
     await queuePush(env, origin, live).catch(() => 0);
     return done.length;

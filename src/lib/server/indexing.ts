@@ -36,23 +36,84 @@ async function accessToken(env: IndexEnv) {
   return cached.token;
 }
 
-/** Notify Google about job URLs. Never throws — indexing must not break publishing. */
-export async function notifyGoogle(env: IndexEnv, items: { url: string; type: IndexType }[]) {
-  if (!env.GOOGLE_SA_KEY || !items.length) return [];
+/**
+ * Notify Google about job URLs. Never throws — indexing must not break publishing.
+ * A failure comes back as status 0 + `error` on every item, so callers can show WHY (it used to vanish in a console line).
+ */
+export type Told = { url: string; type: IndexType; status: number; error?: string };
+export async function notifyGoogle(env: IndexEnv, items: { url: string; type: IndexType }[]): Promise<Told[]> {
+  if (!items.length) return [];
+  if (!env.GOOGLE_SA_KEY) return items.map((i) => ({ ...i, status: 0, error: 'GOOGLE_SA_KEY is not set' }));
   try {
     const token = await accessToken(env);
-    return await Promise.all(items.map(async ({ url, type }) => {
-      const r = await fetch('https://indexing.googleapis.com/v3/urlNotifications:publish', {
-        method: 'POST',
-        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ url, type }),
-      });
-      return { url, type, status: r.status };
-    }));
+    const out: Told[] = [];
+    // ONE batch request per 100 URLs (the free Worker plan allows only 50 outside calls per run)
+    for (let i = 0; i < items.length; i += 100) out.push(...(await batch(token, items.slice(i, i + 100))));
+    return out;
   } catch (e) {
-    console.log('indexing error', (e as Error).message);
-    return [];
+    const error = (e as Error).message.slice(0, 160);
+    console.log('indexing error', error);
+    return items.map((i) => ({ ...i, status: 0, error }));
   }
+}
+
+/** Google batch endpoint: many publish calls in one multipart request; each part answers with its own HTTP status. */
+async function batch(token: string, items: { url: string; type: IndexType }[]): Promise<Told[]> {
+  const b = `b${crypto.randomUUID().replace(/-/g, '')}`;
+  const body =
+    items
+      .map((it, n) => `--${b}\r\nContent-Type: application/http\r\nContent-ID: <i${n}>\r\n\r\nPOST /v3/urlNotifications:publish\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(it)}\r\n`)
+      .join('') + `--${b}--`;
+  const r = await fetch('https://indexing.googleapis.com/batch', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': `multipart/mixed; boundary=${b}` },
+    body,
+  });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`batch HTTP ${r.status}: ${text.slice(0, 120)}`);
+  const parts = new Map<number, { status: number; error?: string }>();
+  for (const part of text.split(/\r?\n--[^\r\n]+/)) {
+    const id = part.match(/Content-ID:\s*<response-i(\d+)>/i);
+    const st = part.match(/HTTP\/1\.1 (\d{3})/);
+    if (!id || !st) continue;
+    const error = st[1] === '200' ? undefined : part.match(/"message":\s*"([^"]{0,160})/)?.[1];
+    parts.set(+id[1], { status: +st[1], ...(error && { error }) });
+  }
+  return items.map((it, n) => ({ ...it, ...(parts.get(n) ?? { status: 0, error: 'no answer in batch' }) }));
+}
+
+const TOLD_KEY = '_indexing/told.json';
+const CATCH_UP_MAX = 120; // per day; Google's default quota is 200 publish calls/day, new posts need the rest
+
+/** Remember job URLs Google accepted, so the daily catch-up does not send them again. */
+export async function rememberTold(env: IndexEnv & { MEDIA?: R2Bucket }, told: Told[]) {
+  const ok = told.filter((t) => t.status === 200 && t.type === 'URL_UPDATED').map((t) => t.url);
+  if (!env.MEDIA || !ok.length) return;
+  const map = ((await (await env.MEDIA.get(TOLD_KEY))?.json().catch(() => null)) ?? {}) as Record<string, string>;
+  const day = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+  for (const u of ok) map[u] = day;
+  await env.MEDIA.put(TOLD_KEY, JSON.stringify(map), { httpMetadata: { contentType: 'application/json' } });
+}
+
+/**
+ * Daily: every open job page Google was never told about (older posts, failed pings, a key set up late)
+ * gets one URL_UPDATED. Reads the small public search index, not the full content dump.
+ */
+export async function googleCatchUp(env: IndexEnv & { ASSETS: Fetcher; MEDIA?: R2Bucket }, origin: string) {
+  if (!env.MEDIA || !env.GOOGLE_SA_KEY) return { sent: 0 };
+  const list = (await (await env.ASSETS.fetch(new Request(`${origin}/search.json`))).json()) as { u: string; c: string; e?: string }[];
+  const today = new Date(Date.now() + 330 * 60_000).toISOString().slice(0, 10);
+  const open = list.filter((p) => p.c === 'latest-jobs' && (!p.e || p.e >= today)).map((p) => origin + p.u);
+  const map = ((await (await env.MEDIA.get(TOLD_KEY))?.json().catch(() => null)) ?? {}) as Record<string, string>;
+  const todo = open.filter((u) => !map[u]).slice(0, CATCH_UP_MAX);
+  // forget pages that are gone (keeps the file small)
+  const live = new Set(open);
+  const kept = Object.fromEntries(Object.entries(map).filter(([u]) => live.has(u)));
+  const told = await notifyGoogle(env, todo.map((url) => ({ url, type: 'URL_UPDATED' as const })));
+  for (const t of told) if (t.status === 200) kept[t.url] = today;
+  await env.MEDIA.put(TOLD_KEY, JSON.stringify(kept), { httpMetadata: { contentType: 'application/json' } });
+  const bad = told.filter((t) => t.status !== 200);
+  return { open: open.length, sent: told.length - bad.length, failed: bad.length, ...(bad[0] && { error: `${bad[0].status} ${bad[0].error ?? ''}`.trim() }) };
 }
 
 /** Content path "posts/latest-jobs/foo.json" → public job URL (null for non-job posts). */

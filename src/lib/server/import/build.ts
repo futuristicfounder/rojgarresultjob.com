@@ -435,6 +435,40 @@ export function orgFromTitle(title: string) {
   return '';
 }
 
+/**
+ * Source "Organization" rows → a plain board name:
+ * "Conducted By : IIT Madras" → "IIT Madras", "Exim Bank Recruitment 2026: Post-Wise …" → "Exim Bank",
+ * "CHHATTISGARH STAFF SELECTION BOARD (CGSSB)" → "Chhattisgarh Staff Selection Board (CGSSB)",
+ * "C-DAC, a Scientific Society of …" → "C-DAC", "Staff Selection Commission SSC" → "… (SSC)".
+ */
+export function tidyOrg(s: string) {
+  let o = (s || '').replace(/\s+/g, ' ').replace(/^(conducted|organi[sz]ed|issued)\s+by\s*:?\s*/i, '').trim();
+  const heading = /\s(recruitment|online form|notification|vacancy)\s*(20\d\d|:)/i.test(o);
+  o = o.replace(/\s+(recruitment|online form|notification|vacancy)\s*(20\d\d|:).*$/i, '').replace(/\s*:.*$/, '');
+  // a page heading ("Delhi High Court SPA & PA Recruitment 2026") still names the posts → keep the board part
+  if (heading) o = orgFromTitle(o) || o;
+  o = o.replace(/,\s+(an?|under)\s.*$/i, '').replace(/,\s+(ministry of|government of india|govt\.? of india).*$/i, '');
+  o = o.replace(/\bPersonal Selection\b/i, 'Personnel Selection');
+  // ALL CAPS → Title Case; short forms (CSIR, MPHC) and one-word brackets stay as they are
+  if (o === o.toUpperCase() && /[A-Z]{4,} [A-Z]{4,}/.test(o)) {
+    const tc = (w: string, first: boolean) =>
+      w.replace(/[A-Z][A-Z.]*/g, (p) => {
+        const k = p.replace(/\./g, '');
+        if (k.length <= 4 && !CAPS_WORD.test(k)) return p;
+        return SMALL_WORD.test(k) && !first ? p.toLowerCase() : p[0] + p.slice(1).toLowerCase();
+      });
+    o = o.replace(/\(([^()]*)\)|[^\s()]+/g, (m, inner: string | undefined, at: number) =>
+      inner === undefined ? tc(m, at === 0) : /\s/.test(inner.trim()) ? `(${inner.split(' ').map((w) => tc(w, false)).join(' ')})` : m,
+    );
+  }
+  // "Staff Selection Commission SSC" → "Staff Selection Commission (SSC)" (only after a board word: "Kerala PSC" stays)
+  const m = /^(.*\b(?:board|commission|council|force|organi[sz]ation|parishad|bureau|institute|university|bank|corporation|limited|department)) (\S+)$/i.exec(o);
+  return (m && /^[A-Z]{2,7}$/.test(m[2]) ? `${m[1]} (${m[2]})` : o).trim();
+}
+const SMALL_WORD = /^(OF|AND|FOR|THE|IN|AT|ON|TO|BY)$/;
+// short words that are plain words, not short forms
+const CAPS_WORD = /^(OF|AND|FOR|THE|IN|AT|ON|TO|BY|NEW|HIGH|WEST|EAST|CITY|POST|BANK|LAND|ROAD|GOVT|JOIN|ARMY|AIR|NAVY|OIL|GAS|COAL|FOOD|ZONE|WING|UNIT|CELL|HOME|LAW|SEA|PORT|DOCK|GRID|MINE|RAIL|INDO|GOA|JI|PUNE|AGRA|GAYA|UNA|MAU)$/;
+
 function tagsOf(title: string) {
   const KNOWN = ['ssc', 'rrb', 'railway', 'ibps', 'sbi', 'upsc', 'uppsc', 'upsssc', 'bpsc', 'rpsc', 'mppsc', 'hpsc', 'dsssb', 'ctet', 'army', 'navy', 'air force', 'police', 'bank', 'teacher', 'aiims', 'isro', 'drdo', 'nta', 'cgl', 'chsl', 'mts', 'gd', 'ntpc', 'je', 'po', 'clerk', 'apprentice', 'bihar', 'up', 'rajasthan', 'mp', 'haryana', 'delhi', 'jharkhand', 'uttarakhand', 'cg'];
   const words = ' ' + title.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ';
@@ -565,11 +599,14 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const ages = ageT ? relabel(kv(ageT), AGE) : [];
   const asOn = ageT?.head.match(/as\s+on\s*:?\s*([0-9][^|]{5,30}?\d{4})/i)?.[1];
   if (asOn && !ages.some(([k]) => k === 'Age as on')) ages.unshift(['Age as on', asOn.trim()]);
-  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib|overview|summary|notification|result|admit|answer key|syllabus|mode of selection|selection process|faculty|:|\b20\d\d\b/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
+  const org = tidyOrg(clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib|overview|summary|notification|result|admit|answer key|syllabus|mode of selection|selection process|faculty|:|\b20\d\d\b/i.test(h)) || '').replace(/\n/g, ' ')) || orgFromTitle(title);
   const links = officialLinks(p, cat);
   const site = get(ov, 'Official Website') || links.find((l) => /official website/i.test(l.label))?.url || '';
   const siteHost = host(site.startsWith('http') ? site : 'https://' + site);
   let vacancy = get(ov, 'Total Vacancy').replace(/\bpost\b/i, 'Posts');
+  // "NA" / "Notify Soon" is no count; "844 across all centres combined (see …)" → "844 Posts"
+  if (!/\d/.test(vacancy)) vacancy = '';
+  else if (vacancy.length > 30) vacancy = `${vacancy.match(/\d[\d,]*/)![0]} Posts`;
   if (!vacancy) { const m = title.match(/(\d[\d,]*)\s*posts?/i); if (m) vacancy = `${m[1]} Posts`; }
   if (!links.length && siteHost && !SKIP_LINK.test(siteHost) && cat !== 'latest-jobs') links.push({ label: 'Official Website', url: `https://${siteHost}`, style: 'secondary' });
   if (!links.length) return 'no official link';
@@ -602,8 +639,12 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
     if (!lastApply) return 'no last date';
     if (lastApply < TODAY) return 'form closed';
     keyDate = expiryDate = lastApply;
-    // "Kerala PSC has invited online applications for Kerala PSC" → no repeat
-    short = `${orgB} has invited online applications${org && org.toLowerCase() === name.toLowerCase() ? '' : ` for **${name}**`}${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
+    // "Kerala PSC has invited online applications for Kerala PSC" → no repeat;
+    // "JSAC (JSAC) … for JSAC" → the post names from the overview instead
+    const lo = org.toLowerCase(), nl = name.toLowerCase();
+    const posts = get(ov, 'Post Name').replace(/\s+/g, ' ').trim();
+    const what = org && (lo === nl || lo.startsWith(nl) || lo.includes(`(${nl})`)) ? (posts.length <= 90 ? posts : '') : name;
+    short = `${orgB} has invited online applications${what ? ` for **${what}**` : ''}${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
   } else if (cat === 'admit-card') {
     if (examEnd && examEnd < TODAY) return 'exam over';
     keyDate = examDate;
