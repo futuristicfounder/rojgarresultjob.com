@@ -1,0 +1,115 @@
+{
+  "title": "AIIMS Bathinda Cutoff Result 2026",
+  "category": "result",
+  "shortDesc": "**AIIMS** has declared the **AIIMS Bathinda Cutoff** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AIIMS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "aiims"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AIIMS** has declared the **AIIMS Bathinda Cutoff** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Registration Window Reported by Source",
+          "22 to 27 September 2026"
+        ],
+        [
+          "Result Declared",
+          "26 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Round 1 Closing Rank",
+          "#Round 2 Closing Rank"
+        ],
+        [
+          "General",
+          "1,630",
+          "1,746"
+        ],
+        [
+          "OBC",
+          "2,190",
+          "2,185"
+        ],
+        [
+          "EWS",
+          "2,910",
+          "2,928"
+        ],
+        [
+          "SC",
+          "18,819",
+          "18,819"
+        ],
+        [
+          "ST",
+          "26,664",
+          "28,998"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mcc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Counselling Website",
+          "url": "https://mcc.nic.in/",
+          "style": "primary"
+        },
+        {
+          "label": "MCC Official Website",
+          "url": "https://mcc.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AIIMS Bathinda Cutoff result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mcc.nic.in](https://mcc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T06:15:52.655Z"
+}
