@@ -128,7 +128,9 @@ const MAX_CHECKS = 25; // new list items checked per site per run (title match v
 const RUN_CHECKS = { cron: 12, manual: 25 }; // ~0.4 ms each when the Worker starts cold → ~5 ms; 144 checks an hour is plenty
 // Bump when the reader / same-exam rules change: the last RECHECK_DAYS of every site are then read once more,
 // so posts an old rule missed still come in (posts already on the site are skipped before any page is opened).
-const RULES = 3; // 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title; 3 = long posts GitHub could not open (source blocks it) read again
+// 2 = backup reader for redesigned pages; "UPCAR 2026" no longer matches every "UP …" title; 3 = long posts GitHub could not open (source blocks it) read again;
+// 4 = walk-in jobs + "last date for receipt of applications" (skipped before as "no last date"), "Categories" = "Category"
+const RULES = 4;
 const RECHECK_DAYS = 4;
 // moving to a RULES version: posts an old rule wrongly marked "done" (hashes of keyOf) get another chance
 const UNSEE: Record<number, string[]> = {
