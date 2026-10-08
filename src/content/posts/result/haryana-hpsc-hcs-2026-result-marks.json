@@ -1,0 +1,71 @@
+{
+  "title": "Haryana HPSC HCS 2026 Result & Marks",
+  "category": "result",
+  "shortDesc": "**Haryana Public Service Commission (HPSC)** has declared the **Haryana HPSC HCS 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Haryana Public Service Commission (HPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "hpsc",
+    "haryana"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Haryana Public Service Commission (HPSC)** has declared the **Haryana HPSC HCS 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (hpsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Marksheet",
+          "url": "https://hpsc.gov.in/Portals/0/Rollwise_Int_Marks_HCS_08_10_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://hpsc.gov.in/Portals/0/Mains_Result_HCS_17_09_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://hpsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Haryana HPSC HCS 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hpsc.gov.in](https://hpsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T12:45:04.230Z"
+}
