@@ -1,0 +1,89 @@
+{
+  "title": "Anna University Revaluation Results 2026",
+  "category": "result",
+  "shortDesc": "**Anna University** has declared the **Anna University Revaluation** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Anna University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Anna University** has declared the **Anna University Revaluation** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "9 May 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to Check Anna University Revaluation Results 2026",
+          "url": "https://coe.annauniv.edu/home/index.php",
+          "style": "primary"
+        },
+        {
+          "label": "Official Websites",
+          "url": "https://coe.annauniv.edu",
+          "style": "secondary"
+        },
+        {
+          "label": "Official Websites",
+          "url": "https://coe1.annauniv.edu",
+          "style": "secondary"
+        },
+        {
+          "label": "Official Websites",
+          "url": "https://www.annauniv.edu",
+          "style": "secondary"
+        },
+        {
+          "label": "Anna University Official Website",
+          "url": "https://www.annauniv.edu/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Anna University Revaluation result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-08T13:05:09.473Z"
+}
