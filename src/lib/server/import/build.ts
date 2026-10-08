@@ -362,7 +362,7 @@ const DATES: [RegExp, string][] = [
   [/(start|begin)/i, 'Application Begin'],
   [/^(?!.*(start|begin|commence)).*fee/i, 'Last Date Pay Exam Fee'],
   [/correction/i, 'Correction Window'],
-  [/(last|close).*(apply|registration|online|form)|(registration|application|apply)\b.*\b(end|closing|close)\b|^last date$|apply online last|online apply last|^(online\s+)?(application|apply|registration|form)( form)?\s+last\b/i, 'Last Date for Apply Online'],
+  [/(last|close).*(apply|registration|online|form|receipt|submission|applications?\b)|(registration|application|apply)\b.*\b(end|closing|close)\b|^last date$|apply online last|online apply last|^(online\s+)?(application|apply|registration|form)( form)?\s+last\b/i, 'Last Date for Apply Online'],
   [/admit/i, 'Admit Card Available'],
   [/city/i, 'Exam City Slip'],
   [/answer key/i, 'Answer Key'],
