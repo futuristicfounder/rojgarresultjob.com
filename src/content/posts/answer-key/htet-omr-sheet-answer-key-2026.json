@@ -1,8 +1,8 @@
 {
   "title": "HTET OMR Sheet Answer Key 2026",
   "category": "answer-key",
-  "shortDesc": "The board has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score.",
-  "org": "",
+  "shortDesc": "**HTET** has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score.",
+  "org": "HTET",
   "vacancy": "",
   "keyDate": "",
   "expiryDate": "",
@@ -14,13 +14,13 @@
   "tags": [],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has published the HTET OMR Sheet answer key. Match your responses and calculate your expected score.",
+  "seoDesc": "HTET has published the HTET OMR Sheet answer key. Match your responses and calculate your expected score.",
   "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Answer Key Status",
-      "body": "The board has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score."
+      "body": "**HTET** has published the **HTET OMR Sheet** answer key. Match your responses and calculate your expected score."
     },
     {
       "type": "table",

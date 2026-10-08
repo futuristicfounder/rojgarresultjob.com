@@ -37,11 +37,6 @@
       "title": "Important Links",
       "items": [
         {
-          "label": "Download Final Result",
-          "url": "https://tinyurl.com/y5sdpsnd",
-          "style": "primary"
-        },
-        {
           "label": "Download Mains Result",
           "url": "https://www.nabard.org/auth/writereaddata/CareerNotices/150251483Grade%20A%20(RDBS)%20-%202025%20-%20List%20of%20Roll%20Nos%20of%20Shortlisted%20Candidates.pdf?csrt=350253959644818011",
           "style": "pdf"

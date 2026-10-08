@@ -10,7 +10,7 @@
   "updateDate": "2026-08-15",
   "status": "published",
   "featured": false,
-  "ticker": false,
+  "ticker": true,
   "tags": [
     "rajasthan"
   ],
@@ -163,6 +163,16 @@
           "label": "Apply Online",
           "url": "https://sso.rajasthan.gov.in/",
           "style": "primary"
+        },
+        {
+          "label": "Check Date Extend Notice",
+          "url": "https://jankalyanfile.rajasthan.gov.in/WebMyWayFiles/OrderEntry/LSG/2026/Recruitment_Related/O_240926_6a746c53-115a-43f1-a3e5-9472bb3da353.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Official Notification",
+          "url": "https://jankalyanfile.rajasthan.gov.in/WebMyWayFiles/OrderEntry/LSG/2026/Recruitment_Related/O_270726_b3f2c06b-6021-49a2-9661-14cdb0f93dd0.pdf",
+          "style": "pdf"
         },
         {
           "label": "Official Website",

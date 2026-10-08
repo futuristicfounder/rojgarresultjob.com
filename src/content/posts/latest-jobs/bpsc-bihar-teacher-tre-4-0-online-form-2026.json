@@ -1,9 +1,9 @@
 {
   "title": "BPSC Bihar Teacher TRE 4.0 Online Form 2026",
   "category": "latest-jobs",
-  "shortDesc": "The board has invited online applications for **BPSC Bihar Teacher TRE 4.0**. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form.",
-  "org": "",
-  "vacancy": "",
+  "shortDesc": "**BPSC** has invited online applications for **BPSC Bihar Teacher TRE 4.0**. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "BPSC",
+  "vacancy": "33,320 Posts",
   "keyDate": "2026-10-25",
   "expiryDate": "2026-10-25",
   "publishDate": "2026-09-25",
@@ -18,7 +18,7 @@
   ],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has invited online applications for BPSC Bihar Teacher TRE 4.0. Interested candidates can apply till 25/10/2026. Check eligibility, fee and age…",
+  "seoDesc": "BPSC has invited online applications for BPSC Bihar Teacher TRE 4.0. Interested candidates can apply till 25/10/2026. Check eligibility, fee and age…",
   "job": {
     "orgUrl": "https://bpsc.bihar.gov.in"
   },
@@ -27,7 +27,7 @@
     {
       "type": "notice",
       "title": "Short Information",
-      "body": "The board has invited online applications for **BPSC Bihar Teacher TRE 4.0**. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form."
+      "body": "**BPSC** has invited online applications for **BPSC Bihar Teacher TRE 4.0**. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form."
     },
     {
       "type": "table",
@@ -629,6 +629,26 @@
         {
           "label": "Download Full Notification PDF",
           "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Advertisement-152026-TRE-4.0_BPSC-20260922-dbsf04.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Vacancy Increased Notice",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-cum-Corrigendum-152026-School-Teacher-Class-9-10-11-12-remaining-vacancies_BPSC-20260929-qxkdgl.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check District Wise Roster Vacancy Notice (Class 9 To 10)",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Class-9-to-10-Districtwise-Roster-Vacancies-7-subjects-9-Special-Teacher_BPSC-20260929-lja86g.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check District Wise Roster Vacancy Notice (Class 11 To 12)",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Class-11-to-12-Districtwise-Roster-Vacancies-8-subjects_BPSC-20260929-0j3qpt.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Postponed Notice",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Important-Notice-142026-TRE-4.0-Online-Application-Postponed_BPSC-20260831-yldqfj.pdf",
           "style": "pdf"
         },
         {

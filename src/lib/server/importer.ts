@@ -515,6 +515,27 @@ async function focusStep(s: ImportState, known: Known, budget: { left: number })
 }
 
 /* ---------------- GitHub lane ---------------- */
+const GH_PREFETCH = 8; // posts per GitHub run whose data the Worker fetches first (one small request each)
+/** One post's API body through the list feed (?include=id) — some sites block the single-post address. */
+async function bodyViaList(src: SourceDef, id: string) {
+  if (src.feed !== 'api' || src.body !== 'api' || !/^\d+$/.test(id)) return null;
+  const r = await fetchSource(`${src.base}/wp-json/wp/v2/posts?include=${id}&_fields=link,content`, 'application/json', AbortSignal.timeout(10_000));
+  if (!r.ok) return null;
+  const p = ((await r.json().catch(() => null)) as { link?: string; content?: { rendered?: string } }[] | null)?.[0];
+  return p?.content?.rendered ? { link: p.link || '', content: { rendered: p.content.rendered } } : null;
+}
+async function keepBody(env: ImportEnv, it: Item) {
+  // best effort: a failure here only means GitHub reads the site itself, as before
+  try {
+    const src = srcOf(it.src);
+    if (!src || (await env.MEDIA!.get(bodyKey(src.id, it.id)))) return false;
+    const b = await bodyViaList(src, it.id);
+    if (!b) return false;
+    await env.MEDIA!.put(bodyKey(src.id, it.id), JSON.stringify({ ...b, link: b.link || it.url }), JSON_META);
+    return true;
+  } catch { return false; }
+}
+
 const slim = ({ src, id, url, title, modified, created, cat, title2, tries, miss }: Item): Item => ({ src, id, url, title, modified, ...(created ? { created } : {}), cat, title2, ...(tries ? { tries } : {}), ...(miss ? { miss } : {}) });
 
 async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pending: Pending[], force: boolean) {
@@ -525,6 +546,9 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
   if (s.gh || (!s.ghQueue.length && !lists.length)) return;
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
   const items = takeBatch(s).map(slim);
+  // a post GitHub could not open last time (the site blocks GitHub's servers): the Worker reads its data
+  // from the site's list feed (which answers Cloudflare) and keeps it → the retry reads our copy (relay)
+  for (const it of items.filter((i) => i.tries).slice(0, GH_PREFETCH)) if (await keepBody(env, it)) s.bodies = true;
   const nonce = crypto.randomUUID();
   s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}), ...(rc ? { rc } : {}) };
   await saveState(env, s); // the code must be saved before GitHub can answer
@@ -696,6 +720,9 @@ export async function importFetch(env: ImportEnv, nonce: string, url: string) {
   const src = id && SOURCES.find((x) => new URL(x.base).hostname.replace(/^www\./, '') === host);
   const kept = src && id ? await env.MEDIA.get(bodyKey(src.id, id)) : null;
   if (kept) return new Response(kept.body, { headers: { 'content-type': 'application/json', 'x-final-url': u.href } });
+  // not kept: the list feed form first (some sites answer it but block the single-post address)
+  const viaList = src && id ? await bodyViaList(src, id).catch(() => null) : null;
+  if (viaList) return new Response(JSON.stringify(viaList), { headers: { 'content-type': 'application/json', 'x-final-url': u.href } });
   const r = await fetchSource(u.href);
   return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/html', 'x-final-url': r.url || u.href } });
 }

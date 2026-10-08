@@ -68,7 +68,11 @@ async function get(url: string, accept: string, ms = 15_000) {
         const final = via.headers.get('x-final-url') || url;
         r = new Response(via.body, { status: 200, headers: { 'content-type': via.headers.get('content-type') || '' } });
         Object.defineProperty(r, 'url', { value: final });
-      } else r = via;
+      } else {
+        // our relay refused (run expired / not a source page) vs. the site refused the Worker too
+        const why = via.headers.get('content-type')?.includes('json') ? ((await via.clone().json().catch(() => null)) as { error?: string } | null)?.error : '';
+        throw new SourceError(`answered ${r?.status ?? 'nothing'}, relay ${via.status}${why ? ` (${why})` : ''}`);
+      }
     }
     if (!r!.ok) throw new SourceError(`answered ${r!.status}`);
     return r!;

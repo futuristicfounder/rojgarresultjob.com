@@ -8,7 +8,7 @@ const { code, title, text, emoji } = Astro.props;
   <div class="mesh" aria-hidden="true"></div>
   <div class="wrap relative flex min-h-[70vh] flex-col items-center justify-center py-16 text-center">
     <div class="text-6xl" aria-hidden="true">{emoji}</div>
-    <p class="grad-text mt-4 font-mono text-[96px] font-bold leading-none tracking-[-.06em] sm:text-[140px]">{code}</p>
+    <p class="grad-text mt-4 font-mono text-[min(96px,20vw)] font-bold break-words leading-none tracking-[-.06em] sm:text-[140px]">{code}</p>
     <h1 class="mt-2 text-2xl tracking-[-.04em] sm:text-3xl">{title}</h1>
     <p class="mt-3 max-w-md">{text}</p>
     <div class="mt-6 flex flex-wrap justify-center gap-2">

@@ -1,8 +1,8 @@
 {
   "title": "SSB Constable Tradesman PET / PST Admit Card 2026 for 827 Post",
   "category": "admit-card",
-  "shortDesc": "The board has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre.",
-  "org": "",
+  "shortDesc": "**SSB** has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "SSB",
   "vacancy": "827 Posts",
   "keyDate": "",
   "expiryDate": "",
@@ -14,13 +14,13 @@
   "tags": [],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has issued the admit card / exam details for SSB Constable Tradesman PET / PST. Download it from the official link below and carry a valid photo…",
+  "seoDesc": "SSB has issued the admit card / exam details for SSB Constable Tradesman PET / PST. Download it from the official link below and carry a valid photo…",
   "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Admit Card Status",
-      "body": "The board has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre."
+      "body": "**SSB** has issued the admit card / exam details for **SSB Constable Tradesman PET / PST**. Download it from the official link below and carry a valid photo ID to the centre."
     },
     {
       "type": "table",
@@ -87,11 +87,6 @@
           "label": "Download PET / PST Admit Card",
           "url": "https://applyssb.com/ssb_ct_si_pet_admitcards_26_v2/applicationAfterIndex",
           "style": "primary"
-        },
-        {
-          "label": "Download Notification",
-          "url": "https://tinyurl.com/yc4jbra5",
-          "style": "pdf"
         },
         {
           "label": "Official Website",

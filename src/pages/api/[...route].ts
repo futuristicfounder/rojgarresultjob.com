@@ -35,6 +35,7 @@ const MAX_UPLOAD = 15 * 1024 * 1024;
 
 // naive in-memory login throttle (per isolate)
 const tries = new Map<string, { n: number; t: number }>();
+const sent = new Map<string, { n: number; t: number }>();
 
 export const ALL: APIRoute = async ({ request, params, url }) => {
   const route = params.route || '';
@@ -42,9 +43,16 @@ export const ALL: APIRoute = async ({ request, params, url }) => {
 
   /* ---------- public ---------- */
   if (route === 'contact' && method === 'POST') {
+    if (Number(request.headers.get('content-length') || 0) > 10_000) return json({ error: 'Too big' }, 413);
     const b = (await request.json().catch(() => ({}))) as Record<string, string>;
     if (b.website) return json({ ok: true }); // honeypot
-    if (!b.name || !b.email || !b.message || String(b.message).length > 2000) return json({ error: 'Invalid' }, 400);
+    if (typeof b.name !== 'string' || typeof b.message !== 'string' || !b.name.trim() || !b.message.trim() || b.message.length > 2000 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(b.email || ''))) return json({ error: 'Invalid' }, 400);
+    // max 5 messages per visitor per hour (stops bots filling storage)
+    const ip = request.headers.get('cf-connecting-ip') || 'x';
+    const s = sent.get(ip);
+    if (s && s.n >= 5 && Date.now() - s.t < 60 * 60_000) return json({ error: 'Too many messages. Please try again later.' }, 429);
+    sent.set(ip, s && Date.now() - s.t < 60 * 60_000 ? { n: s.n + 1, t: s.t } : { n: 1, t: Date.now() });
+    if (sent.size > 5000) sent.clear();
     if (!env.MEDIA) return json({ error: 'Storage not configured' }, 503);
     const msg = { name: String(b.name).slice(0, 80), email: String(b.email).slice(0, 120), subject: String(b.subject || '').slice(0, 60), message: String(b.message), at: new Date().toISOString(), ip: request.headers.get('cf-connecting-ip') || '' };
     await env.MEDIA.put(`_contact/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.json`, JSON.stringify(msg), { httpMetadata: { contentType: 'application/json' } });

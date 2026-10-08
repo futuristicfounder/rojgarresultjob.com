@@ -1,8 +1,8 @@
 {
   "title": "Indian Navy MR Musician Admit Card 2026",
   "category": "admit-card",
-  "shortDesc": "The board has issued the admit card / exam details for **Indian Navy MR Musician**. Download it from the official link below and carry a valid photo ID to the centre.",
-  "org": "",
+  "shortDesc": "**Indian Navy** has issued the admit card / exam details for **Indian Navy MR Musician**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Indian Navy",
   "vacancy": "",
   "keyDate": "",
   "expiryDate": "",
@@ -16,13 +16,13 @@
   ],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has issued the admit card / exam details for Indian Navy MR Musician. Download it from the official link below and carry a valid photo ID to the…",
+  "seoDesc": "Indian Navy has issued the admit card / exam details for Indian Navy MR Musician. Download it from the official link below and carry a valid photo ID to the…",
   "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Admit Card Status",
-      "body": "The board has issued the admit card / exam details for **Indian Navy MR Musician**. Download it from the official link below and carry a valid photo ID to the centre."
+      "body": "**Indian Navy** has issued the admit card / exam details for **Indian Navy MR Musician**. Download it from the official link below and carry a valid photo ID to the centre."
     },
     {
       "type": "table",
@@ -81,16 +81,6 @@
           "label": "Download Admit Card",
           "url": "https://www.joinindiannavy.gov.in/en/account/account/register",
           "style": "primary"
-        },
-        {
-          "label": "Download Notification in English",
-          "url": "https://tinyurl.com/bddx8afw",
-          "style": "pdf"
-        },
-        {
-          "label": "Download Notification in Hindi",
-          "url": "https://tinyurl.com/mvwe7euk",
-          "style": "pdf"
         },
         {
           "label": "Official Website",

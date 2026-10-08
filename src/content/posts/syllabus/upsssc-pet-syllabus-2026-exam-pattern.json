@@ -153,11 +153,6 @@
       "title": "Important Links",
       "items": [
         {
-          "label": "Download Syllabus",
-          "url": "https://tinyurl.com/yc7cx8hp",
-          "style": "pdf"
-        },
-        {
           "label": "Official Website",
           "url": "https://upsssc.gov.in/",
           "style": "secondary"

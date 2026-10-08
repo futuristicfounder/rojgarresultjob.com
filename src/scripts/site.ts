@@ -111,9 +111,23 @@ $$('[data-share]').forEach((b) =>
   b.addEventListener('click', async () => {
     const data = { title: document.title, url: location.href };
     if (navigator.share) return navigator.share(data).catch(() => {});
-    await navigator.clipboard?.writeText(location.href);
+    // no share sheet (most desktop browsers) → copy the link; old/blocked clipboard → hidden textarea copy
+    let ok = false;
+    try { await navigator.clipboard.writeText(location.href); ok = true; } catch {
+      const t = document.createElement('textarea');
+      t.value = location.href;
+      t.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(t);
+      t.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      t.remove();
+    }
+    if (!ok) return void window.prompt('Copy this link:', location.href);
+    // "Share" → "Link copied" for a moment (English + Hinglish labels)
+    const labels = [...b.querySelectorAll<HTMLElement>('.l-en, .l-hg')].map((el) => [el, el.textContent] as const);
+    for (const [el] of labels) el.textContent = el.classList.contains('l-hg') ? 'Link copy ho gaya' : 'Link copied';
     b.dataset.copied = '1';
-    setTimeout(() => delete b.dataset.copied, 1500);
+    setTimeout(() => { delete b.dataset.copied; for (const [el, was] of labels) el.textContent = was; }, 1800);
   }),
 );
 $$('[data-print]').forEach((b) => b.addEventListener('click', () => print()));

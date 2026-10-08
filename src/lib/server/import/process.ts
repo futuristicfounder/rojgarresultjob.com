@@ -58,11 +58,60 @@ function build(facts: Parsed, item: Item): Outcome {
   }
 }
 
+/* ---------- short links ("tinyurl.com/…") → the real address ---------- */
+// readers can't see where a short link goes and its owner can point it anywhere later
+const SHORTENER = /^(?:www\.)?(?:tinyurl\.com|bit\.ly|shorturl\.at|rb\.gy|cutt\.ly|is\.gd|v\.gd|t\.ly|tiny\.cc|goo\.gl|ow\.ly|rebrand\.ly|shorturl\.asia|bitly\.ws|surl\.li)$/i;
+// never where a link of ours may end up: the source sites, social apps, app stores
+const NOT_OFFICIAL = /sarkari|rojgarresult|freejobalert|(^|\.)t\.me$|telegram|whatsapp|youtube|youtu\.be|instagram|facebook|twitter|(^|\.)x\.com$|play\.google|apps\.apple/i;
+const hostOf = (u: string) => { try { return new URL(u).hostname; } catch { return ''; } };
+const isShort = (u: string) => SHORTENER.test(hostOf(u));
+/** Where a short link really goes ('' = nowhere usable). Up to 3 hops, never downloads the page. */
+async function realUrl(url: string) {
+  for (let hop = 0; hop < 3 && isShort(url); hop++) {
+    let loc: string | null = null;
+    try {
+      const r = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(6000) });
+      loc = r.status >= 300 && r.status < 400 ? r.headers.get('location') : null;
+    } catch { return ''; }
+    if (!loc) return '';
+    url = new URL(loc, url).href;
+  }
+  return /^https?:\/\//.test(url) && !isShort(url) && !NOT_OFFICIAL.test(hostOf(url)) ? url : '';
+}
+/**
+ * Every short link in the post → its real address; dead / non-official ones are dropped.
+ * `max` = how many may be looked up (Worker: few, GitHub: all). False = some are left (→ GitHub).
+ */
+export async function unshorten(post: Built, max: number) {
+  const blocks = (post.data.blocks || []) as { type: string; items?: { label: string; url: string; style?: string }[] }[];
+  for (const b of blocks) {
+    if (b.type !== 'links' || !b.items) continue;
+    const keep: typeof b.items = [];
+    for (const l of b.items) {
+      if (!isShort(l.url)) { keep.push(l); continue; }
+      if (max-- <= 0) return false;
+      const real = await realUrl(l.url);
+      if (!real) continue;
+      if (keep.some((k) => k.url === real)) continue;
+      keep.push({ ...l, url: real, ...(/\.pdf(\?|$)/i.test(real) && l.style === 'primary' ? { style: 'pdf' } : {}) });
+    }
+    b.items = keep;
+  }
+  post.data.blocks = blocks.filter((b) => b.type !== 'links' || b.items?.length);
+  return true;
+}
+const hasShort = (post: Built) => ((post.data.blocks || []) as { type: string; items?: { url: string }[] }[]).some((b) => b.type === 'links' && b.items?.some((l) => isShort(l.url)));
+
 /**
  * Page → post. `full` (GitHub, no CPU limit): when the normal reader finds too little, the backup reader
  * (any layout, see parse.ts backupFacts) fills the gaps — `fb` marks such posts.
  */
 export async function fromHtml(html: string, item: Item, full = false): Promise<Outcome> {
+  const r = await fromHtmlRaw(html, item, full);
+  if ('post' in r && hasShort(r.post) && !(await unshorten(r.post, full ? Infinity : 2))) return { reason: 'needs GitHub', big: true };
+  return r;
+}
+async function fromHtmlRaw(html: string, item: Item, full: boolean): Promise<Outcome> {
   let facts: Parsed | null = null;
   try { facts = await parseFacts(html); }
   catch (e) { console.error('import parse', item.url, (e as Error).message); }
@@ -94,7 +143,8 @@ export async function processShort(item: Item, maxBytes: number): Promise<Outcom
   if (!html || html.length > maxBytes) return { reason: 'needs GitHub', big: true, bytes: html?.length || 0, ...(html ? { body: html } : {}) };
   const r = await fromHtml(html, item);
   // too little in the API body → GitHub reads the full page, with the backup reader too (no CPU limit there)
-  if ('reason' in r ? RECOVER.has(r.reason) : thin(r.post)) return { reason: 'needs GitHub', big: true, bytes: html.length, body: html };
+  // (also: more short links than the Worker may look up)
+  if ('reason' in r ? RECOVER.has(r.reason) || r.big : thin(r.post)) return { reason: 'needs GitHub', big: true, bytes: html.length, body: html };
   return { ...r, bytes: html.length };
 }
 

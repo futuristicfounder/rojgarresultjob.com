@@ -10,7 +10,7 @@
   "updateDate": "2026-10-01",
   "status": "published",
   "featured": false,
-  "ticker": false,
+  "ticker": true,
   "tags": [
     "bank",
     "apprentice"
@@ -164,6 +164,11 @@
           "label": "Apply Online",
           "url": "https://ibpsreg.ibps.in/cabgasep26/",
           "style": "primary"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://www.canarabank.bank.in/documents/d/guest/apprenticeship-advertisement-2026-27",
+          "style": "pdf"
         },
         {
           "label": "Official Website",

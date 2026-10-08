@@ -4,3 +4,32 @@
 
 # Common sitemap address used by SEO tools → real sitemap
 /sitemap.xml /sitemap-index.xml 301
+
+# Same notice imported twice (merged 2026-10-08)
+/admit-card/ssc-cgl-tier-1-admit-card-2026 /admit-card/ssc-cgl-admit-card-2026/ 301
+/admit-card/ssc-cgl-tier-1-admit-card-2026/ /admit-card/ssc-cgl-admit-card-2026/ 301
+/admit-card/ssc-combined-graduate-level-cgl-exam-city-admit-card-2026 /admit-card/ssc-cgl-admit-card-2026/ 301
+/admit-card/ssc-combined-graduate-level-cgl-exam-city-admit-card-2026/ /admit-card/ssc-cgl-admit-card-2026/ 301
+/latest-jobs/assam-rifles-rally-recruitment-online-form-2026 /latest-jobs/assam-rifle-rally-online-form-2026/ 301
+/latest-jobs/assam-rifles-rally-recruitment-online-form-2026/ /latest-jobs/assam-rifle-rally-online-form-2026/ 301
+/latest-jobs/bpsc-school-teacher-tre-4-0-online-form-2026 /latest-jobs/bpsc-bihar-teacher-tre-4-0-online-form-2026/ 301
+/latest-jobs/bpsc-school-teacher-tre-4-0-online-form-2026/ /latest-jobs/bpsc-bihar-teacher-tre-4-0-online-form-2026/ 301
+/latest-jobs/canara-bank-apprentices-online-form-2026 /latest-jobs/canara-bank-apprentice-online-form-2026/ 301
+/latest-jobs/canara-bank-apprentices-online-form-2026/ /latest-jobs/canara-bank-apprentice-online-form-2026/ 301
+/latest-jobs/nwr-rrc-jaipur-apprentices-online-form-2026 /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/nwr-rrc-jaipur-apprentices-online-form-2026/ /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/railway-rrc-nwr-apprentice-online-form-2026 /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/railway-rrc-nwr-apprentice-online-form-2026/ /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/rrc-nwr-jaipur-apprentice-online-form-2026 /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/rrc-nwr-jaipur-apprentice-online-form-2026/ /latest-jobs/north-western-railway-rrc-nwr-apprentices-online-form-2026/ 301
+/latest-jobs/punjab-courts-clerk-online-form-2026 /latest-jobs/punjab-and-haryana-high-court-clerk-recruitment-2026/ 301
+/latest-jobs/punjab-courts-clerk-online-form-2026/ /latest-jobs/punjab-and-haryana-high-court-clerk-recruitment-2026/ 301
+/latest-jobs/rrb-ntpc-graduate-recruitment-06-2026 /latest-jobs/rrb-ntpc-graduate-level-online-form-2026/ 301
+/latest-jobs/rrb-ntpc-graduate-recruitment-06-2026/ /latest-jobs/rrb-ntpc-graduate-level-online-form-2026/ 301
+/result/ssc-10-2-chsl-2025-final-result-2026 /result/ssc-chsl-2025-final-result-2026/ 301
+/result/ssc-10-2-chsl-2025-final-result-2026/ /result/ssc-chsl-2025-final-result-2026/ 301
+
+/latest-jobs/rajasthan-safai-karmchari-online-form-2026 /latest-jobs/rajasthan-safai-karamchari-online-form-2026/ 301
+/latest-jobs/rajasthan-safai-karmchari-online-form-2026/ /latest-jobs/rajasthan-safai-karamchari-online-form-2026/ 301
+/result/upsssc-havaldar-instructor-eligibility-result-2026 /result/upsssc-havildar-instructor-result-2026/ 301
+/result/upsssc-havaldar-instructor-eligibility-result-2026/ /result/upsssc-havildar-instructor-result-2026/ 301

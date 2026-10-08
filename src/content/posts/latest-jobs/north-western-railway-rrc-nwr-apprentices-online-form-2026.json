@@ -10,7 +10,7 @@
   "updateDate": "2026-10-04",
   "status": "published",
   "featured": false,
-  "ticker": false,
+  "ticker": true,
   "tags": [
     "railway"
   ],
@@ -159,6 +159,11 @@
           "label": "Apply Online",
           "url": "https://www.rrcjaipur.in/",
           "style": "primary"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://rrcjaipur.in/storeWebFiles/1005_12061494.PDF",
+          "style": "pdf"
         }
       ]
     }

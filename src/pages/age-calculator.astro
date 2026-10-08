@@ -167,8 +167,8 @@ const jsonld = [
         </div>
         <div class="mt-2 grid grid-cols-3 gap-2 text-[12px]">
           <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t(`Age on ${dmy(j.on)}`, `${dmy(j.on)} ko umar`)}</p><p class="font-semibold text-ink">${ymd(age)}</p></div>
-          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Age limit', 'Age limit')}</p><p class="font-semibold text-ink">${j.min ?? '–'} – ${max ?? '–'}${relax && j.max !== undefined ? ` <span class="font-normal text-mute">(+${relax})</span>` : ''}</p></div>
-          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Last date', 'Last date')}</p><p class="font-semibold ${left !== null && left <= 7 ?'text-danger' : 'text-ink'}">${j.last ? dmy(j.last) : '–'}${left !== null && left >= 0 ? ` <span class="font-normal">(${left}${t('d', 'd')})</span>` : ''}</p></div>
+          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Age limit', 'Age limit')}</p><p class="font-semibold text-ink">${j.min !== undefined && max !== undefined ? `${j.min} – ${max}` : max !== undefined ? t(`Up to ${max}`, `${max} tak`) : j.min !== undefined ? `${j.min}+` : t('See notice', 'Notice dekho')}${relax && j.max !== undefined ? ` <span class="font-normal text-mute">(+${relax})</span>` : ''}</p></div>
+          <div class="rounded-lg bg-sunk px-2 py-1.5"><p class="text-mute">${t('Last date', 'Last date')}</p><p class="font-semibold ${left !== null && left <= 7 ?'text-danger' : 'text-ink'}">${j.last ? dmy(j.last) : '–'}${left !== null && left >= 0 ? ` <span class="font-normal">(${left === 0 ? t('today', 'aaj') : `${left}${t('d', 'd')}`})</span>` : ''}</p></div>
         </div>
       </li>`;
     };

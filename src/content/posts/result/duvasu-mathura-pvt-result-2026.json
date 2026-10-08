@@ -1,8 +1,8 @@
 {
   "title": "DUVASU Mathura PVT Result 2026",
   "category": "result",
-  "shortDesc": "The board has declared the **DUVASU Mathura PVT** result. Candidates can check it with their roll number / registration details using the official link below.",
-  "org": "",
+  "shortDesc": "**DUVASU** has declared the **DUVASU Mathura PVT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "DUVASU",
   "vacancy": "",
   "keyDate": "",
   "expiryDate": "",
@@ -14,13 +14,13 @@
   "tags": [],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has declared the DUVASU Mathura PVT result. Candidates can check it with their roll number / registration details using the official link below.",
+  "seoDesc": "DUVASU has declared the DUVASU Mathura PVT result. Candidates can check it with their roll number / registration details using the official link below.",
   "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Result Status",
-      "body": "The board has declared the **DUVASU Mathura PVT** result. Candidates can check it with their roll number / registration details using the official link below."
+      "body": "**DUVASU** has declared the **DUVASU Mathura PVT** result. Candidates can check it with their roll number / registration details using the official link below."
     },
     {
       "type": "table",
@@ -82,11 +82,6 @@
         {
           "label": "Download Admit Card Notice",
           "url": "https://upvetuniv.edu.in/wp-content/uploads/2026/05/Notice-for-Admit-Card.pdf",
-          "style": "pdf"
-        },
-        {
-          "label": "Date Extended Notice",
-          "url": "https://tinyurl.com/47ce8837",
           "style": "pdf"
         },
         {

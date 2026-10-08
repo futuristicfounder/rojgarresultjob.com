@@ -132,6 +132,11 @@
           "label": "Download Tier II Answer Key Notice",
           "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Write%20Up%20for%20CHSLE%202025%20Tier-II.pdf",
           "style": "pdf"
+        },
+        {
+          "label": "Download Option Form Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Important_Notice_19062026.pdf",
+          "style": "pdf"
         }
       ]
     }

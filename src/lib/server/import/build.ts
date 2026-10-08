@@ -104,6 +104,8 @@ const ROMAN: Record<string, string> = { i: '1', ii: '2', iii: '3', iv: '4', v: '
 const SAME_WORD: Record<string, string> = { prelims: 'pre', preliminary: 'pre', main: 'mains', jr: 'junior', sr: 'senior', gr: 'grade', asst: 'assistant' };
 const FILLER = new Set('online form forms apply recruitment notification notice out released download check link active declared available for the of and in to on post posts various vacancy vacancies new latest update updated level details railway cen advt no exam india'.split(' '));
 // words that make it a DIFFERENT update of the same exam (Tier 1 vs Tier 2, Final vs Pre, Exam City vs Admit Card …)
+// joining words a short form skips: "Institute of Banking Personnel Selection" = IBPS
+const CONNECT = new Set('of and the for in to on at by'.split(' '));
 const STAGE = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview revised re cbt stage part paper round waiting second third provisional city admit date schedule supplementary compartment improvement 1 2 3 4 5'.split(' '));
 // stage words that say WHICH round (not what kind of update) …
 const LEVEL = new Set('final mains main pre prelims preliminary tier phase typing skill pet pst pmt dv dme medical interview cbt stage part paper round waiting second third supplementary compartment improvement 1 2 3 4 5'.split(' '));
@@ -111,7 +113,7 @@ const LEVEL = new Set('final mains main pre prelims preliminary tier phase typin
 const FIRST = new Set('pre prelims preliminary tier phase cbt stage paper 1'.split(' '));
 // one title is compared with hundreds of others → its words are worked out once (Worker CPU limit)
 // adv = advertisement numbers ("04/2026"): when both titles give one, they must share it
-type Tok = { set: Set<string>; list: string[]; runs: Map<string, [number, number]>; adv: string[] };
+type Tok = { set: Set<string>; list: string[]; runs: Map<string, [number, number]>; adv: string[]; count: number };
 const TOK = new Map<string, Tok>();
 const ACRO = /^[a-z]{2,6}$/;
 /** initials of every 2–6 word run → where it is ("junior court assistant" → jca) */
@@ -136,29 +138,50 @@ function tokens(title: string): Tok {
   if (hit) return hit;
   if (TOK.size > 3000) TOK.clear();
   const low = mainTitle(title).toLowerCase();
+  const count = +((low.match(/\b(\d[\d,]*)\s*(?:posts?|vacanc(?:y|ies)|seats?)\b/) || [])[1] || '').replace(/,/g, '');
   const adv = [...low.matchAll(/(?<![\d/])\b(\d{1,3})\s*\/\s*(20\d\d)\b/g)].map((m) => `${+m[1]}/${m[2]}`);
   const t = low
+    .replace(/\b\d[\d,]*\s*(?:posts?|vacanc(?:y|ies)|seats?)\b/g, ' ') // "for 2008 Posts" / "1,270 Posts": a count, never a year or round
     .replace(/(?<![\d/])\b\d{1,3}\s*\/\s*20\d\d\b/g, ' ') // advt. no. "CEN 01/2025" — one site writes it, another not
     .replace(/\b10\s*\+\s*2\b/g, ' ') // "SSC CHSL 10+2" = "SSC CHSL" (a qualification, not a round number)
     .replace(/\b(20\d\d)\s*[-–]\s*\d{2}\b/g, '$1') // session "2027-28" = 2027
     .replace(/\bre-?\s?open(ed)?\b/g, ' ') // a re-opened form is the same post
     .replace(/\b(\d{1,2})\.0\b/g, '$1'); // "TRE 4.0" = "TRE 4"
   let list: string[] = [];
+  // every name word, fillers too ("Railway Recruitment Board" = RRB, "Combined Graduate Level" = CGL);
+  // at[k] = where raw word k sits in list (-1 = a filler, not in list)
+  const raw: string[] = [], at: number[] = [];
   for (let w of t.replace(/[^a-z0-9]+/g, ' ').split(' ')) {
     if (!w) continue;
     w = ROMAN[w] ?? SAME_WORD[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
+    // plural = singular: "Apprentices" = "Apprentice", "Officers" = "Officer" (short words / acronyms left alone)
+    if (w.length >= 6 && /[a-z]s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
     if (/^\d{3,}$/.test(w) && !/^20\d\d$/.test(w)) continue; // post counts differ between sites
-    if (!FILLER.has(w)) list.push(w);
+    if (CONNECT.has(w)) continue;
+    raw.push(w);
+    at.push(FILLER.has(w) ? -1 : list.push(w) - 1);
   }
   // "Junior Engineer JE" / "Junior Court Assistant (JCA)": the long name and its short form are one word
   const runs = runsOf(list);
   const drop = new Set<number>();
+  let rawRuns: Map<string, [number, number]> | undefined;
   for (const w of new Set(list)) {
-    const r = ACRO.test(w) ? runs.get(w) : undefined;
+    if (!ACRO.test(w)) continue;
+    const r = runs.get(w);
     if (r && !list.slice(r[0], r[0] + r[1]).includes(w)) for (let k = r[0]; k < r[0] + r[1]; k++) drop.add(k);
+    else if (!r) {
+      rawRuns ??= runsOf(raw);
+      // the long name holds a filler word: drop its real words (at least 2 letters of the short form)
+      const q = rawRuns.get(w);
+      if (!q || raw.slice(q[0], q[0] + q[1]).includes(w)) continue;
+      const ks = at.slice(q[0], q[0] + q[1]).filter((k) => k >= 0);
+      if (ks.length >= 2) for (const k of ks) drop.add(k);
+    }
   }
+  // "Exam City / Admit Card" is the admit card post
+  if (list.includes('city') && list.includes('admit')) drop.add(list.indexOf('city'));
   if (drop.size) list = list.filter((_, k) => !drop.has(k));
-  const out: Tok = { set: new Set(list), list, runs: drop.size ? runsOf(list) : runs, adv };
+  const out: Tok = { set: new Set(list), list, runs: drop.size ? runsOf(list) : runs, adv, count };
   TOK.set(title, out);
   return out;
 }
@@ -181,6 +204,14 @@ function foldTo(x: Tok, y: Tok) {
   }
   return used ? new Set([...x.list.filter((_, k) => !used!.has(k)), ...add]) : x.set;
 }
+/** a and b differ by one added, removed or changed letter */
+function oneEdit(a: string, b: string) {
+  if (Math.abs(a.length - b.length) > 1 || b.length < 6) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
 /** True when two titles (same category) are the same item, written differently by different sites. */
 export function sameItem(a: string, b: string) {
   const ta = tokens(a), tb = tokens(b);
@@ -189,6 +220,8 @@ export function sameItem(a: string, b: string) {
   const advBoth = ta.adv.length > 0 && tb.adv.length > 0;
   const advSame = advBoth && ta.adv.some((a) => tb.adv.includes(a));
   if (advBoth && !advSame) return false;
+  // both give a post count: sites round a little (32388 vs 33,320), a different notice differs a lot (16 vs 37)
+  if (ta.count && tb.count && Math.abs(ta.count - tb.count) > 0.1 * Math.max(ta.count, tb.count)) return false;
   if (!advSame && (x.size < 2 || y.size < 2)) return false;
   // board short/long name as first word: "CG" vs "CGSSB", "MP" vs "MPESB" → same board
   const fx = x.values().next().value!, fy = y.values().next().value!;
@@ -198,6 +231,11 @@ export function sameItem(a: string, b: string) {
   // "Admit Card 2026 Exam Date" is the admit card post (the date is part of it)
   const fold = (s: Set<string>) => (s.has('admit') && (s.has('date') || s.has('schedule')) ? new Set([...s].filter((w) => w !== 'date' && w !== 'schedule')) : s);
   x = fold(x); y = fold(y);
+  // one letter spelled differently: "Karmchari" = "Karamchari", "Kerala" = "Kerela" (long words only)
+  for (const w of x) {
+    if (y.has(w) || w.length < 6 || !/^[a-z]+$/.test(w)) continue;
+    for (const v of y) if (!x.has(v) && v[0] === w[0] && oneEdit(w, v)) { y = new Set([...y].map((q) => (q === v ? w : q))); break; }
+  }
   let common = 0;
   for (const w of x) if (y.has(w)) common++;
   let contained = common === Math.min(x.size, y.size); // one title holds every word of the other
@@ -247,10 +285,18 @@ const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', '
 function datesIn(s: string) {
   s = (s || '').toLowerCase();
   const found: number[][] = [];
-  for (const m of s.matchAll(/(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d)/g)) found.push([+m[3], +m[2], +m[1]]);
-  for (const m of s.matchAll(/(\d{1,2})(?:\s*(?:-|to|–|&|and)\s*(\d{1,2}))?\s*(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s*(20\d\d)/g)) {
+  for (const m of s.matchAll(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](20\d\d)/g)) found.push([+m[3], +m[2], +m[1]]);
+  // "25 Oct 2026", "21 to 26 October 2026", "27, 28 October 2026" → every day named (\b: never the "26" of a year)
+  for (const m of s.matchAll(/\b(\d{1,2})(?:\s*(?:st|nd|rd|th)?\s*(?:-|to|–|&|and|,)\s*(\d{1,2}))?\s*(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s*(20\d\d)/g)) {
     const mo = MONTHS.indexOf(m[3]);
-    if (mo >= 0) found.push([+m[4], mo + 1, +(m[2] || m[1])]);
+    if (mo < 0) continue;
+    found.push([+m[4], mo + 1, +m[1]]);
+    if (m[2]) found.push([+m[4], mo + 1, +m[2]]);
+  }
+  // "30 Nov to 2 Dec 2026": the first day borrows the year of the second
+  for (const m of s.matchAll(/\b(\d{1,2})\s*(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*\s*(?:-|to|–)\s*\d{1,2}\s*(?:st|nd|rd|th)?\s+([a-z]{3})[a-z]*,?\s*(20\d\d)/g)) {
+    const mo = MONTHS.indexOf(m[2]), mo2 = MONTHS.indexOf(m[3]);
+    if (mo >= 0 && mo2 >= 0) found.push([+m[4] - (mo > mo2 ? 1 : 0), mo + 1, +m[1]]);
   }
   return found
     .filter(([, mo, d]) => mo >= 1 && mo <= 12 && d >= 1 && d <= 31)
@@ -361,7 +407,7 @@ function officialLinks(p: Parsed, cat: Cat) {
   return [...out.filter((l) => l.style !== 'secondary'), ...out.filter((l) => l.style === 'secondary')].slice(0, 8);
 }
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
-const ORG = /board|commission|department|bank|railway|university|council|authority|corporation|ministry|service|police|army|navy|air force|institute|agency|committee|limited|\bltd\b|directorate|court|society|organi[sz]ation|vidyalaya|sangathan|office|nigam|mandal|parishad|aayog|bureau/i;
+const ORG = /board|commission|department|bank|railway|university|council|authority|corporation|ministry|service|police|army|navy|air force|institute|agency|committee|limited|\bltd\b|directorate|court|society|organi[sz]ation|vidyalaya|sangathan|\boffices?\b|nigam|mandal|parishad|aayog|bureau/i;
 
 /**
  * No "Organization" row on the source → the board named at the start of the title
@@ -374,9 +420,19 @@ export function orgFromTitle(title: string) {
   const w = title.split(/\b(?:recruitment|online form|notification|apprentice|vacancy|exam|admit|result|answer key|syllabus)\b|\b\d{4}\b|[–—|:(]/i)[0].trim().split(/\s+/).filter(Boolean);
   if (!w.length) return '';
   if (/^[A-Z][A-Z&]{2,9}$/.test(w[0])) return w[0];
-  let end = -1;
-  w.forEach((x, i) => { if (ORG_WORD.test(x) || (i > 0 && /^[A-Z]{2,6}$/.test(x))) end = i; });
-  return end >= 0 ? w.slice(0, end + 1).join(' ') : '';
+  // up to the FIRST board word or short form: "MP Police ASI and Head Constable" → "MP Police",
+  // "Bank of Baroda BOB" → "Bank of Baroda", "Jharkhand SSC JSSC ANM" → "Jharkhand SSC"
+  const acro = (x: string) => /^[A-Z]{2,6}$/.test(x);
+  for (let i = 0; i < Math.min(w.length, 5); i++) {
+    if (ORG_WORD.test(w[i])) {
+      if (/^of$/i.test(w[i + 1] || '') && w[i + 2]) return w.slice(0, i + 3).join(' ');
+      // a lone "Railway" before its board's short form: "Railway RRB ALP" → "RRB"
+      if (i === 0) return w[1] && acro(w[1]) ? w[1] : '';
+      return w.slice(0, i + 1).join(' ');
+    }
+    if (i > 0 && acro(w[i])) return w.slice(0, i + 1).join(' ');
+  }
+  return '';
 }
 
 function tagsOf(title: string) {
@@ -509,7 +565,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const ages = ageT ? relabel(kv(ageT), AGE) : [];
   const asOn = ageT?.head.match(/as\s+on\s*:?\s*([0-9][^|]{5,30}?\d{4})/i)?.[1];
   if (asOn && !ages.some(([k]) => k === 'Age as on')) ages.unshift(['Age as on', asOn.trim()]);
-  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib|overview|summary|notification|\b20\d\d\b/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
+  const org = clean(get(ov, 'Organization') || p.tables.map((t) => t.head).find((h) => h.length < 90 && ORG.test(h) && !bad(h) && !/date|fee|age|vacanc|link|how to|eligib|overview|summary|notification|result|admit|answer key|syllabus|mode of selection|selection process|faculty|:|\b20\d\d\b/i.test(h)) || '').replace(/\n/g, ' ') || orgFromTitle(title);
   const links = officialLinks(p, cat);
   const site = get(ov, 'Official Website') || links.find((l) => /official website/i.test(l.label))?.url || '';
   const siteHost = host(site.startsWith('http') ? site : 'https://' + site);
@@ -525,7 +581,16 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
   const far = new Date(Date.parse(TODAY) + 400 * 86_400_000).toISOString().slice(0, 10);
   const sane = (d: string) => (d && d <= far ? d : '');
   const lastApply = sane([lastDate(get(dates, 'Last Date for Apply Online') || ovLast), ...reopen].sort().at(-1) || '');
-  const examDate = sane(lastDate(get(dates, 'Exam Date')));
+  // exam held over many days ("30/11/2026 to 31/12/2026"): lists show the first day while it is ahead,
+  // the page stays up till the last day, and the text shows the whole range
+  const examRow = get(dates, 'Exam Date');
+  const examEnd = sane(lastDate(examRow));
+  const examStart = sane(firstDate(examRow)) || examEnd;
+  const examDate = examStart >= TODAY ? examStart : examEnd;
+  const examText = examStart && examStart !== examEnd ? `${dmy(examStart)} to ${dmy(examEnd)}` : dmy(examEnd);
+  // "Admit Card Available: Notified Later" = only the exam date is out
+  const admitRow = (dates.find(([k]) => /admit|hall ticket|call letter/i.test(k)) || [])[1] || '';
+  const admitLater = /later|soon|shortly|notif|await|update|will be|coming|tba|tbd/i.test(admitRow) && !datesIn(admitRow).some((d) => d <= TODAY);
   const blocks: Record<string, unknown>[] = [];
   const orgB = org ? `**${org}**` : 'The board';
   const name = title.replace(/\s+(online form|offline form|admit card|exam city|exam date|result|answer key|syllabus|recruitment).*$/i, '').trim() || title;
@@ -537,11 +602,15 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
     if (!lastApply) return 'no last date';
     if (lastApply < TODAY) return 'form closed';
     keyDate = expiryDate = lastApply;
-    short = `${orgB} has invited online applications for **${name}**${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
+    // "Kerala PSC has invited online applications for Kerala PSC" → no repeat
+    short = `${orgB} has invited online applications${org && org.toLowerCase() === name.toLowerCase() ? '' : ` for **${name}**`}${vacancy ? ` — **${vacancy}** in total` : ''}. Interested candidates can apply till ==${dmy(lastApply)}==. Check eligibility, fee and age limit below before filling the form.`;
   } else if (cat === 'admit-card') {
-    if (examDate && examDate < TODAY) return 'exam over';
-    keyDate = expiryDate = examDate;
-    short = `${orgB} has issued the admit card / exam details for **${name}**.${examDate ? ` Exam date: ==${dmy(examDate)}==.` : ''} Download it from the official link below and carry a valid photo ID to the centre.`;
+    if (examEnd && examEnd < TODAY) return 'exam over';
+    keyDate = examDate;
+    expiryDate = examEnd;
+    short = admitLater
+      ? `${orgB} has announced the exam date for **${name}**.${examText ? ` Exam date: ==${examText}==.` : ''} The admit card will be released soon — use the official link below to download it once it is out.`
+      : `${orgB} has issued the admit card / exam details for **${name}**.${examText ? ` Exam date: ==${examText}==.` : ''} Download it from the official link below and carry a valid photo ID to the centre.`;
   } else if (cat === 'result') {
     short = `${orgB} has declared the **${name}** result. Candidates can check it with their roll number / registration details using the official link below.`;
   } else if (cat === 'answer-key') {
@@ -615,7 +684,7 @@ export function buildPost(p: Parsed, cat: Cat, sourceTitle: string, sourceDate: 
     const mn = get(ages, 'Minimum Age'), mx = get(ages, 'Maximum Age');
     if (mn || mx) faqs.push({ q: `What is the age limit?`, a: `${mn ? `Minimum **${mn}**` : ''}${mn && mx ? ', ' : ''}${mx ? `maximum **${mx}**` : ''}${get(ages, 'Age as on') ? ` as on ${get(ages, 'Age as on')}` : ''}. Age relaxation applies as per rules.` });
   } else if (cat === 'admit-card') {
-    if (examDate) faqs.push({ q: `When is the ${name} exam?`, a: `The exam is scheduled on **${dmy(examDate)}**.` });
+    if (examDate) faqs.push({ q: `When is the ${name} exam?`, a: examStart !== examEnd ? `The exam is scheduled from **${dmy(examStart)}** to **${dmy(examEnd)}**.` : `The exam is scheduled on **${dmy(examDate)}**.` });
     faqs.push({ q: `How can I download the ${name} admit card?`, a: `Use the Download Admit Card link on this page and log in with your registration number and date of birth.` });
   } else if (cat === 'result') {
     faqs.push({ q: `How can I check the ${name} result?`, a: `Use the Check Result link on this page and enter your roll number / registration details.` });

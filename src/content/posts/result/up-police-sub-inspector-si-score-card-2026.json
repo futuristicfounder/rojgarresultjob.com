@@ -1,8 +1,8 @@
 {
   "title": "UP Police Sub Inspector SI Score Card 2026",
   "category": "result",
-  "shortDesc": "The board has declared the **UP Police Sub Inspector SI Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
-  "org": "",
+  "shortDesc": "**UP Police** has declared the **UP Police Sub Inspector SI Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "UP Police",
   "vacancy": "",
   "keyDate": "",
   "expiryDate": "",
@@ -17,13 +17,13 @@
   ],
   "banner": "",
   "seoTitle": "",
-  "seoDesc": "The board has declared the UP Police Sub Inspector SI Score Card 2026 result. Candidates can check it with their roll number / registration details using…",
+  "seoDesc": "UP Police has declared the UP Police Sub Inspector SI Score Card 2026 result. Candidates can check it with their roll number / registration details using…",
   "hinglish": "",
   "blocks": [
     {
       "type": "notice",
       "title": "Result Status",
-      "body": "The board has declared the **UP Police Sub Inspector SI Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+      "body": "**UP Police** has declared the **UP Police Sub Inspector SI Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below."
     },
     {
       "type": "table",
@@ -122,11 +122,6 @@
         {
           "label": "Download Result Through Login Candidate",
           "url": "https://www.siupexam25.com/si2025writtentestresults/loginpage.aspx",
-          "style": "primary"
-        },
-        {
-          "label": "Download Result DV/PST",
-          "url": "https://tinyurl.com/4h52h8em",
           "style": "primary"
         }
       ]
