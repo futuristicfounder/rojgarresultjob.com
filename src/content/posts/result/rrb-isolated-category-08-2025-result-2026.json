@@ -1,8 +1,8 @@
 {
   "title": "RRB Isolated Category 08/2025 Result 2026 For 312 Posts",
   "category": "result",
-  "shortDesc": "**RRB** has declared the **RRB Isolated Category 08/2025** result. Candidates can check it with their roll number / registration details using the official link below.",
-  "org": "RRB",
+  "shortDesc": "**Railway Recruitment Board (RRB)** has declared the **RRB Isolated Category 08/2025** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Railway Recruitment Board (RRB)",
   "vacancy": "312 Posts",
   "keyDate": "",
   "expiryDate": "",
@@ -22,7 +22,33 @@
     {
       "type": "notice",
       "title": "Result Status",
-      "body": "**RRB** has declared the **RRB Isolated Category 08/2025** result. Candidates can check it with their roll number / registration details using the official link below."
+      "body": "**Railway Recruitment Board (RRB)** has declared the **RRB Isolated Category 08/2025** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Railway Recruitment Board"
+        ],
+        [
+          "Post Name",
+          "Isolated Categories"
+        ],
+        [
+          "Total Vacancy",
+          "312"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "indianrailways.gov.in"
+        ]
+      ]
     },
     {
       "type": "table",
@@ -213,6 +239,16 @@
           "label": "Download Application Status Notice",
           "url": "https://rrbsecunderabad.gov.in/wp-content/uploads/2026/05/Application_Status_08_2025.pdf",
           "style": "pdf"
+        },
+        {
+          "label": "Download Zone Wise Result",
+          "url": "https://rrb.indianrailways.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://indianrailways.gov.in/",
+          "style": "secondary"
         }
       ]
     }

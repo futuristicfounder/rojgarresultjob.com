@@ -155,7 +155,8 @@ function tokens(title: string): Tok {
     if (!w) continue;
     w = ROMAN[w] ?? SAME_WORD[w] ?? w.replace(/^(\d+)(st|nd|rd|th)$/, '$1');
     // plural = singular: "Apprentices" = "Apprentice", "Officers" = "Officer" (short words / acronyms left alone)
-    if (w.length >= 6 && /[a-z]s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
+    if (w.length >= 7 && /[^aeiou]ies$/.test(w)) w = w.slice(0, -3) + 'y'; // "Categories" = "Category", "Deputies" = "Deputy"
+    else if (w.length >= 6 && /[a-z]s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
     if (/^\d{3,}$/.test(w) && !/^20\d\d$/.test(w)) continue; // post counts differ between sites
     if (CONNECT.has(w)) continue;
     raw.push(w);
