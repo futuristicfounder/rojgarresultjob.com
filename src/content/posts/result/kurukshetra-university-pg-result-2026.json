@@ -1,0 +1,73 @@
+{
+  "title": "Kurukshetra University PG Result 2026",
+  "category": "result",
+  "shortDesc": "**Kurukshetra University** has declared the **Kurukshetra University PG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Kurukshetra University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Kurukshetra University** has declared the **Kurukshetra University PG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "07-Oct-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kuk.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official result page",
+          "url": "https://kuk.ac.in/results/index.html",
+          "style": "primary"
+        },
+        {
+          "label": "Kurukshetra University Official Website",
+          "url": "https://kuk.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Kurukshetra University PG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kuk.ac.in](https://kuk.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T07:05:57.021Z"
+}
