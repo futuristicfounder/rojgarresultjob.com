@@ -545,10 +545,18 @@ async function startGitHub(env: ImportEnv, s: ImportState, origin: string, pendi
   const lists = SOURCES.filter((x) => !s.off.includes(x.id) && (rc || s.sources[x.id]?.ok === false)).map((x) => x.id);
   if (s.gh || (!s.ghQueue.length && !lists.length)) return;
   if (!force && s.ghLast?.next && s.ghLast.next > Date.now()) return;
-  const items = takeBatch(s).map(slim);
+  let items = takeBatch(s).map(slim);
   // a post GitHub could not open last time (the site blocks GitHub's servers): the Worker reads its data
   // from the site's list feed (which answers Cloudflare) and keeps it → the retry reads our copy (relay)
-  for (const it of items.filter((i) => i.tries).slice(0, GH_PREFETCH)) if (await keepBody(env, it)) s.bodies = true;
+  const retry = items.filter((i) => i.tries);
+  for (const it of retry.slice(0, GH_PREFETCH)) if (await keepBody(env, it)) s.bodies = true;
+  // more retries than one run can fetch (CPU limit): the rest wait for the next run instead of failing again
+  // without our copy (a second failure would drop them)
+  const later = new Set(retry.slice(GH_PREFETCH));
+  if (later.size) {
+    s.ghQueue.unshift(...items.filter((i) => later.has(i)));
+    items = items.filter((i) => !later.has(i));
+  }
   const nonce = crypto.randomUUID();
   s.gh = { nonce, at: Date.now(), items, ...(lists.length ? { lists } : {}), ...(rc ? { rc } : {}) };
   await saveState(env, s); // the code must be saved before GitHub can answer
