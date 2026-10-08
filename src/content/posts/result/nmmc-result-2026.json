@@ -1,0 +1,111 @@
+{
+  "title": "NMMC Result 2026",
+  "category": "result",
+  "shortDesc": "**Navi Mumbai Municipal Corporation (NMMC)** has declared the **NMMC** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Navi Mumbai Municipal Corporation (NMMC)",
+  "vacancy": "668 posts across 30 cadres",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Navi Mumbai Municipal Corporation (NMMC)** has declared the **NMMC** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Navi Mumbai Municipal Corporation (NMMC)"
+        ],
+        [
+          "Advt. No.",
+          "Aastha/01/2025"
+        ],
+        [
+          "Total Vacancy",
+          "668 posts across 30 cadres"
+        ],
+        [
+          "Official Website",
+          "nmmc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Original advertisement",
+          "27 March 2025"
+        ],
+        [
+          "Online written examination",
+          "16 to 19 July 2026"
+        ],
+        [
+          "Bombay High Court direction not to publish the marksheet",
+          "25 August"
+        ],
+        [
+          "NMMC Group C and D scorecard release",
+          "11 September 2026"
+        ],
+        [
+          "NMMC merit list release",
+          "7 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nmmc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NMMC Merit List 2026",
+          "url": "https://www.nmmc.gov.in/information/admin-merit-list",
+          "style": "primary"
+        },
+        {
+          "label": "NMMC Official Website",
+          "url": "https://www.nmmc.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NMMC result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nmmc.gov.in](https://nmmc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T13:45:13.914Z"
+}

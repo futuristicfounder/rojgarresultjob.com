@@ -1,0 +1,63 @@
+{
+  "title": "Andhra University Revaluation Results 2026",
+  "category": "result",
+  "shortDesc": "**Andhra University** has declared the **Andhra University Revaluation** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Andhra University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-08",
+  "updateDate": "2026-10-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Andhra University** has declared the **Andhra University Revaluation** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (andhrauniversity.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Results Website",
+          "url": "https://results.andhrauniversity.edu.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Andhra University Official Website",
+          "url": "https://www.andhrauniversity.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Andhra University Revaluation result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [andhrauniversity.edu.in](https://andhrauniversity.edu.in)."
+    }
+  ],
+  "liveAt": "2026-10-08T13:45:13.919Z"
+}
