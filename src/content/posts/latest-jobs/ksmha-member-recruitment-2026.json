@@ -1,0 +1,124 @@
+{
+  "title": "KSMHA Member Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Keralam State Mental Health Authority (KSMHA)** has invited online applications for **KSMHA Member**. Interested candidates can apply till ==23/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Keralam State Mental Health Authority (KSMHA)",
+  "vacancy": "",
+  "keyDate": "2026-10-23",
+  "expiryDate": "2026-10-23",
+  "publishDate": "2026-10-06",
+  "updateDate": "2026-10-06",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://ksmha.org"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Keralam State Mental Health Authority (KSMHA)** has invited online applications for **KSMHA Member**. Interested candidates can apply till ==23/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Keralam State Mental Health Authority (KSMHA)"
+        ],
+        [
+          "Post Name",
+          "Member - Medical Practitioner"
+        ],
+        [
+          "Application Mode",
+          "Offline"
+        ],
+        [
+          "Job Location",
+          "Kannur"
+        ],
+        [
+          "Official Website",
+          "ksmha.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "06.10.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!23.10.2026 (Friday) before 5.15 PM!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Member - Medical Practitioner (As per section 74(1)(c) of Mental Healthcare Act, 2017)",
+          "Kannur",
+          "1"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (ksmha.org) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://arogyakeralam.gov.in/wp-content/uploads/2026/10/SMD-letter-2-4.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.ksmha.org",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for KSMHA Member?",
+      "a": "The last date to apply online is **23/10/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ksmha.org](https://ksmha.org)."
+    }
+  ],
+  "liveAt": "2026-10-08T11:25:41.732Z"
+}
