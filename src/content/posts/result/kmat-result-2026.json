@@ -1,0 +1,100 @@
+{
+  "title": "KMAT Result 2026",
+  "category": "result",
+  "shortDesc": "**Karnataka Private Post Graduate Colleges Association (KPPGCA)** has declared the **KMAT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Karnataka Private Post Graduate Colleges Association (KPPGCA)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Karnataka Private Post Graduate Colleges Association (KPPGCA)** has declared the **KMAT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Karnataka Management Aptitude Test (KMAT) 2026"
+        ],
+        [
+          "Organization",
+          "Karnataka Private Post Graduate Colleges Association (KPPGCA)"
+        ],
+        [
+          "Official Website",
+          "kmatindia.com"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          "20/09/2026"
+        ],
+        [
+          "Result Declared",
+          "08/10/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kmatindia.com) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KMAT Result 2026 Login (Scorecard Download)",
+          "url": "https://kmatindia26.cbrt.co.in/form-submission/kmat-login",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://kmatindia.com",
+          "style": "secondary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://kmatindia.com",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KMAT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kmatindia.com](https://kmatindia.com)."
+    }
+  ],
+  "liveAt": "2026-10-09T06:25:43.772Z"
+}
