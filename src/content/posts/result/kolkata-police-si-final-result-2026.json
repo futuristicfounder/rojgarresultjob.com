@@ -1,0 +1,124 @@
+{
+  "title": "Kolkata Police SI Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Kolkata Police** has declared the **Kolkata Police SI Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Kolkata Police",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Kolkata Police** has declared the **Kolkata Police SI Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Sub-Inspector/Sub-Inspectress (Unarmed Branch), Sub-Inspector (Armed Branch), Sergeant"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Sub-Inspector (UB)",
+          "#Sub-Inspectress (UB)",
+          "#Sub-Inspector (AB)",
+          "#Sergeant"
+        ],
+        [
+          "UR",
+          "159.17",
+          "144.33",
+          "154.17",
+          "152"
+        ],
+        [
+          "SC",
+          "148.17",
+          "132.83",
+          "144.33",
+          "144"
+        ],
+        [
+          "ST",
+          "124.17",
+          "130.5",
+          "146.83",
+          "131"
+        ],
+        [
+          "OBC",
+          "155.83",
+          "142.17",
+          "150.67",
+          "151"
+        ],
+        [
+          "EWS",
+          "152.67",
+          "142.33",
+          "149.5",
+          "146"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Kolkata Police SI Final Result 2026 PDF - Official Link",
+          "url": "https://prb.wb.gov.in/uploads/recruitment/179145865213990.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Visit the official website prb.wb.gov.in or wbpolice.gov.in",
+          "url": "https://prb.wb.gov.in",
+          "style": "secondary"
+        },
+        {
+          "label": "Visit the official website prb.wb.gov.in or wbpolice.gov.in",
+          "url": "https://wbpolice.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Kolkata Police SI Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-09T05:55:42.603Z"
+}

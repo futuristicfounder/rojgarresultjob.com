@@ -1,0 +1,109 @@
+{
+  "title": "RPSC SO Result 2026",
+  "category": "result",
+  "shortDesc": "**Rajasthan Public Service Commission (RPSC)** has declared the **RPSC SO** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Rajasthan Public Service Commission (RPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Rajasthan Public Service Commission (RPSC)** has declared the **RPSC SO** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Rajasthan Public Service Commission (RPSC)"
+        ],
+        [
+          "Post Name",
+          "Statistical Officer Exam 2025 (Statistics Department)"
+        ],
+        [
+          "Advt. No.",
+          "11/2025-26"
+        ],
+        [
+          "Official Website",
+          "rpsc.rajasthan.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Online Registration Opened",
+          "28 October 2025"
+        ],
+        [
+          "Online Registration Closed",
+          "26 November 2025"
+        ],
+        [
+          "Written Exam",
+          "30 August 2026"
+        ],
+        [
+          "Result Declared",
+          "8 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rpsc.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RPSC Statistical Officer Result 2026 PDF (Official Link)",
+          "url": "https://rpsc.rajasthan.gov.in/Static/Result/141CA96B97C544DCA0EC3A021A5C7247.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://rpsc.rajasthan.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RPSC SO result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rpsc.rajasthan.gov.in](https://rpsc.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T05:55:42.604Z"
+}
