@@ -1,0 +1,149 @@
+{
+  "title": "JNKVV Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**JNKVV** has invited online applications. Interested candidates can apply till ==15/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "JNKVV",
+  "vacancy": "",
+  "keyDate": "2026-10-15",
+  "expiryDate": "2026-10-15",
+  "publishDate": "2026-10-01",
+  "updateDate": "2026-10-01",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://jnkvv.org"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**JNKVV** has invited online applications. Interested candidates can apply till ==15/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Application Mode",
+          "Offline application form with walk-in interview"
+        ],
+        [
+          "Job Location",
+          "Jabalpur (Madhya Pradesh)"
+        ],
+        [
+          "Official Website",
+          "jnkvv.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "01/10/2026"
+        ],
+        [
+          "Interview Date",
+          "15/10/2026 at 10:00 AM"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General and other candidates",
+          "₹100/-"
+        ],
+        [
+          "SC / ST candidates",
+          "Exempted"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Name of Post",
+          "#No. of Post",
+          "#Funding Agency",
+          "#Date of Interview"
+        ],
+        [
+          "Senior Research Fellow (SRF)",
+          "01",
+          "Not specified",
+          "15-10-2026"
+        ],
+        [
+          "Young Professional - 1",
+          "01",
+          "National Mission on High Yielding Seeds (NMHYS)",
+          "15-10-2026"
+        ],
+        [
+          "Field Assistant",
+          "01",
+          "National Mission on High Yielding Seeds (NMHYS)",
+          "15-10-2026"
+        ],
+        [
+          "Lab Assistant cum Computer Operator",
+          "01",
+          "National Mission on High Yielding Seeds (NMHYS)",
+          "15-10-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (jnkvv.org) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://www.jnkvv.org/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for JNKVV?",
+      "a": "The last date to apply online is **15/10/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General and other candidates: **₹100/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jnkvv.org](https://jnkvv.org)."
+    }
+  ],
+  "liveAt": "2026-10-09T09:45:37.779Z"
+}
