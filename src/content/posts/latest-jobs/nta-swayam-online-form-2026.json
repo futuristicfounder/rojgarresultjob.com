@@ -1,0 +1,135 @@
+{
+  "title": "NTA SWAYAM Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**NTA** has invited online applications for **NTA SWAYAM**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2026-10-31",
+  "expiryDate": "2026-10-31",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://exams.nta.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NTA** has invited online applications for **NTA SWAYAM**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "09 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31 October 2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "01 November 2026"
+        ],
+        [
+          "Correction Window",
+          "02 – 03 November 2026"
+        ],
+        [
+          "Exam Date",
+          "08, 09, 10, 11 and 12 December 2026"
+        ],
+        [
+          "Exam City Slip",
+          "Before Exam"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General",
+          "₹750/- (Add Course : ₹600/-)"
+        ],
+        [
+          "OBC, NCL, EWS",
+          "₹500/- (Add Course : ₹400/-)"
+        ],
+        [
+          "SC/ ST/PH",
+          "₹500/- (Add Course : ₹400/-)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (exams.nta.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online Link",
+          "url": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFT241Ywt085kwtQgupnjkGhqDKUPnNZqqfO/dSykZ5jP",
+          "style": "primary"
+        },
+        {
+          "label": "Check Information Bulletin",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610091111708423.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "NTA Official Website",
+          "url": "https://exams.nta.nic.in/swayam/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NTA SWAYAM?",
+      "a": "The last date to apply online is **31/10/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General: **₹750/- (Add Course : ₹600/-)**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T09:05:38.048Z"
+}
