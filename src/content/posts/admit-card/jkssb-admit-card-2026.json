@@ -1,0 +1,73 @@
+{
+  "title": "JKSSB Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**JKSSB** has issued the admit card / exam details for **JKSSB**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "JKSSB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**JKSSB** has issued the admit card / exam details for **JKSSB**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Admit Card Download Website",
+          "url": "http://www.jkssb.nic.in",
+          "style": "primary"
+        },
+        {
+          "label": "Visit the official JKSSB website, www.jkssb.nic.in",
+          "url": "https://jkssb.nic.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Admit Card Notice (PDF, dated 08.10.2026)",
+          "url": "https://jkssb.nic.in/Pdf/AdmitCard_Notice_08102026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the JKSSB admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ],
+  "liveAt": "2026-10-09T14:36:02.008Z"
+}

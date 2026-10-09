@@ -1,0 +1,98 @@
+{
+  "title": "UPSC CDS II Result 2026",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission (UPSC)** has declared the **UPSC CDS II** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission (UPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission (UPSC)** has declared the **UPSC CDS II** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "20/05/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "11/06/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "11/06/2026"
+        ],
+        [
+          "Correction Window",
+          "As per Schedule"
+        ],
+        [
+          "Exam Date",
+          "13/09/2026"
+        ],
+        [
+          "Admit Card Available",
+          "03/09/2026"
+        ],
+        [
+          "Answer Key",
+          "16/09/2026"
+        ],
+        [
+          "Result Declared",
+          "As per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC CDS II result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T14:36:02.011Z"
+}
