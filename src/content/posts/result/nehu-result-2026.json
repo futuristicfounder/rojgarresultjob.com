@@ -1,0 +1,77 @@
+{
+  "title": "NEHU Result 2026",
+  "category": "result",
+  "shortDesc": "**NEHU** has declared the **NEHU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "NEHU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**NEHU** has declared the **NEHU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "BArch 2nd and 4th Semester exams",
+          "June 2026"
+        ],
+        [
+          "Result Declared",
+          "October 9, 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nehu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the official NEHU PG results page",
+          "url": "http://exams.nehu.ac.in/PGresults",
+          "style": "primary"
+        },
+        {
+          "label": "Check Official Website",
+          "url": "https://nehu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NEHU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nehu.ac.in](https://nehu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T10:25:37.423Z"
+}
