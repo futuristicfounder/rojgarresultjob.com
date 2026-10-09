@@ -1,0 +1,101 @@
+{
+  "title": "TN NHM Staff Nurse Result 2026 for 4,724 Posts",
+  "category": "result",
+  "shortDesc": "**TN NHM** has declared the **TN NHM Staff Nurse** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "TN NHM",
+  "vacancy": "4,724 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**TN NHM** has declared the **TN NHM Staff Nurse** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Released",
+          "12.09.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "25.09.2026 (5:00 PM)"
+        ],
+        [
+          "Result Declared",
+          "06.10.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nhm.tn.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Coimbatore Result PDF",
+          "url": "https://cdn.s3waas.gov.in/s3d9fc5b73a8d78fad3d6dffe419384e70/uploads/2026/10/17912174187945.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Ariyalur Result PDF",
+          "url": "https://cdn.s3waas.gov.in/s319f3cd308f1455b3fa09a282e0d496f4/uploads/2026/10/17912746765266.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Karur Result PDF",
+          "url": "https://cdn.s3waas.gov.in/s3bbf94b34eb32268ada57a3be5062fe7d/uploads/2026/10/17912734548803.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Vellore Result PDF",
+          "url": "https://cdn.s3waas.gov.in/s31651cf0d2f737d7adeab84d339dbabd3/uploads/2026/10/17912782049930.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Chennai Result PDF",
+          "url": "https://chennaicorporation.gov.in/gcc/pdf/Selection%20list_Contractual%20Staff%20Nurses.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nhm.tn.gov.in/en",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the TN NHM Staff Nurse result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nhm.tn.gov.in](https://nhm.tn.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T07:45:44.746Z"
+}
