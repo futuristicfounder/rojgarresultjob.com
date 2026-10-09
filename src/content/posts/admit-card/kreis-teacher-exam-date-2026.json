@@ -1,0 +1,109 @@
+{
+  "title": "KREIS Teacher Exam Date 2026",
+  "category": "admit-card",
+  "shortDesc": "**KREIS** has issued the admit card / exam details for **KREIS Teacher**. Exam date: ==09/10/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "KREIS",
+  "vacancy": "",
+  "keyDate": "2026-10-09",
+  "expiryDate": "2026-10-09",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**KREIS** has issued the admit card / exam details for **KREIS Teacher**. Exam date: ==09/10/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "KREIS Teacher Examination 2026"
+        ],
+        [
+          "Official Website",
+          "cetonline.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          "9 October 2026"
+        ],
+        [
+          "KREIS Paper 1 exam date",
+          "26 October 2026"
+        ],
+        [
+          "KREIS Paper 2 exam date",
+          "27 October 2026"
+        ],
+        [
+          "Admit Card Available",
+          "5 to 7 days before the exam"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (cetonline.karnataka.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official website",
+          "url": "http://cetonline.karnataka.gov.in/kea",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the KREIS Teacher exam?",
+      "a": "The exam is scheduled on **09/10/2026**."
+    },
+    {
+      "q": "How can I download the KREIS Teacher admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cetonline.karnataka.gov.in](https://cetonline.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-09T13:36:02.157Z"
+}
