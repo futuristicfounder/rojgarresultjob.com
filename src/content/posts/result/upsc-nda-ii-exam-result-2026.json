@@ -1,0 +1,56 @@
+{
+  "title": "UPSC NDA II Exam Result 2026",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission (UPSC)** has declared the **UPSC NDA II Exam** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission (UPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-09",
+  "updateDate": "2026-10-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission (UPSC)** has declared the **UPSC NDA II Exam** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam Schedule Notice",
+          "url": "https://upsc.gov.in",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC NDA II Exam result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-09T14:15:55.676Z"
+}
