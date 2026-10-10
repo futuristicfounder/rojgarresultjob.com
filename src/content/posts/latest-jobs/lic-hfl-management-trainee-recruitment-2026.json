@@ -1,0 +1,104 @@
+{
+  "title": "LIC HFL Management Trainee Recruitment 2026 for 50 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**LIC** has invited online applications for **LIC HFL Management Trainee** — **50 Posts** in total. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "LIC",
+  "vacancy": "50 Posts",
+  "keyDate": "2026-10-25",
+  "expiryDate": "2026-10-25",
+  "publishDate": "2026-10-10",
+  "updateDate": "2026-10-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://lichousing.com"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**LIC** has invited online applications for **LIC HFL Management Trainee** — **50 Posts** in total. Interested candidates can apply till ==25/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!25/10/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Experience",
+          "none required; 0 to 1 year in sales and negotiation is preferred. Candidates with more experience are not excluded by the listing, but it is addressed to freshers"
+        ],
+        [
+          "Language",
+          "fluency in the local language of the city applied for"
+        ],
+        [
+          "Residence",
+          "applicants must be from one of the 35 cities listed below; the listing does not accept applications from elsewhere"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (lichousing.com) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Link",
+          "url": "https://www.lichousing.com/careers",
+          "style": "primary"
+        },
+        {
+          "label": "LIC Housing Finance Limited official website",
+          "url": "https://www.lichousing.com",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for LIC HFL Management Trainee?",
+      "a": "The last date to apply online is **25/10/2026**."
+    },
+    {
+      "q": "How many vacancies are there in LIC HFL Management Trainee?",
+      "a": "There are **50 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [lichousing.com](https://lichousing.com)."
+    }
+  ],
+  "liveAt": "2026-10-10T07:55:28.626Z"
+}
