@@ -1,0 +1,99 @@
+{
+  "title": "MPPGCL Recruitment 2026 for 10 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**MPPGCL** has invited online applications — **10 Posts** in total. Interested candidates can apply till ==30/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "MPPGCL",
+  "vacancy": "10 Posts",
+  "keyDate": "2026-10-30",
+  "expiryDate": "2026-10-30",
+  "publishDate": "2026-09-28",
+  "updateDate": "2026-09-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**MPPGCL** has invited online applications — **10 Posts** in total. Interested candidates can apply till ==30/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "28/09/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!30/10/2026 (midnight 11:59 PM)!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age Limit",
+          "Minimum 18 years as of 01/01/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online / Application Form",
+          "url": "https://www.apprenticeshipindia.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://mppgcl.mp.gov.in/CAREER/APPRENTICE_ADVT_RABSHPS_MPPGCL_678_DATED_28092026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://mppgcl.mp.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for MPPGCL?",
+      "a": "The last date to apply online is **30/10/2026**."
+    },
+    {
+      "q": "How many vacancies are there in MPPGCL?",
+      "a": "There are **10 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-10-12T14:31:30.626Z"
+}
