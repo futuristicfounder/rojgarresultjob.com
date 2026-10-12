@@ -11,7 +11,9 @@
   "status": "published",
   "featured": false,
   "ticker": true,
-  "tags": [],
+  "tags": [
+    "niser-job-sarkariresult"
+  ],
   "banner": "",
   "seoTitle": "",
   "seoDesc": "",
