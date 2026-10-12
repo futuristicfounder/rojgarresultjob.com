@@ -1,0 +1,100 @@
+{
+  "title": "KSET Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "**Karnataka Examinations Authority (KEA)** has published the **KSET** answer key. Match your responses and calculate your expected score.",
+  "org": "Karnataka Examinations Authority (KEA)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-12",
+  "updateDate": "2026-10-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "**Karnataka Examinations Authority (KEA)** has published the **KSET** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Karnataka Examinations Authority (KEA)"
+        ],
+        [
+          "Post Name",
+          "Karnataka State Eligibility Test (KSET) 2026"
+        ],
+        [
+          "Official Website",
+          "cetonline.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          "11 October 2026"
+        ],
+        [
+          "Answer Key",
+          "12 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (cetonline.karnataka.gov.in) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KSET 2026 Answer Key PDF",
+          "url": "https://cetonline.karnataka.gov.in/keawebentry456/kset2026/20261012134152kannada.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://cetonline.karnataka.gov.in/kea",
+          "style": "secondary"
+        },
+        {
+          "label": "KEA Official Website",
+          "url": "https://cetonline.karnataka.gov.in/kea",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the KSET answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cetonline.karnataka.gov.in](https://cetonline.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-12T13:10:31.212Z"
+}
