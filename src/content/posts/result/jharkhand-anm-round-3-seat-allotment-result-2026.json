@@ -1,0 +1,97 @@
+{
+  "title": "Jharkhand ANM Round 3 Seat Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "**Jharkhand ANM** has declared the **Jharkhand ANM Round 3 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Jharkhand ANM",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-12",
+  "updateDate": "2026-10-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "jharkhand"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Jharkhand ANM** has declared the **Jharkhand ANM Round 3 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "anm.jceceb.co.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Round 3 Choice Editing",
+          "11 October 2026"
+        ],
+        [
+          "Round 3 Provisional Seat Allotment Letter",
+          "12 October 2026 (expected)"
+        ],
+        [
+          "Application Begin",
+          "13 October 2026"
+        ],
+        [
+          "Last Date for Document Verification and Admission",
+          "16 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (anm.jceceb.co.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://anm.jceceb.co.in/Public/Home",
+          "style": "secondary"
+        },
+        {
+          "label": "JCECEB Official Website",
+          "url": "https://jceceb.jharkhand.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Jharkhand ANM Round 3 Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [anm.jceceb.co.in](https://anm.jceceb.co.in)."
+    }
+  ],
+  "liveAt": "2026-10-12T08:06:14.264Z"
+}
