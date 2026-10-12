@@ -1,0 +1,91 @@
+{
+  "title": "GNDU Result 2026 Guru Nanak Dev University UG & PG Results",
+  "category": "result",
+  "shortDesc": "**GNDU** has declared the **GNDU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "GNDU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-12",
+  "updateDate": "2026-10-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**GNDU** has declared the **GNDU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Job Location",
+          "Amritsar, Punjab"
+        ],
+        [
+          "Post Name",
+          "UG & PG Semester/Annual Examination"
+        ],
+        [
+          "Official Website",
+          "online.gndu.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (online.gndu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Submit the details to view your result",
+          "url": "https://mjpruresult.net/",
+          "style": "primary"
+        },
+        {
+          "label": "GNDU Result Links 2026 (Semester/Annual UG & PG)",
+          "url": "https://collegeadmissions.gndu.ac.in/studentArea/GNDUEXAMRESULT.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "GNDU Other Results",
+          "url": "https://collegeadmissions.gndu.ac.in/mics/rpcard.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "GNDU Official Website",
+          "url": "https://digital.gndu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GNDU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [online.gndu.ac.in](https://online.gndu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-12T06:06:00.729Z"
+}
