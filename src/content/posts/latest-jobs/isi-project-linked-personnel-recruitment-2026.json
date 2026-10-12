@@ -1,0 +1,92 @@
+{
+  "title": "ISI Project Linked Personnel Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**ISI** will hold a walk-in interview on ==14/10/2026== for **ISI Project Linked Personnel**. No online form: eligible candidates go to the venue with their documents. Check eligibility and details below.",
+  "org": "ISI",
+  "vacancy": "",
+  "keyDate": "2026-10-14",
+  "expiryDate": "2026-10-14",
+  "publishDate": "2026-10-12",
+  "updateDate": "2026-10-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**ISI** will hold a walk-in interview on ==14/10/2026== for **ISI Project Linked Personnel**. No online form: eligible candidates go to the venue with their documents. Check eligibility and details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "14 October 2026 (Wednesday)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Essential Qualifications",
+          "B.E./B.Tech. in CS/IT/Electronics/Elec. Engg. or M.Sc. in CS/IT/Electronics/Math./Stat. or equivalent or MCA or equivalent"
+        ],
+        [
+          "Desirable Qualifications",
+          "M.E./M.Tech. in CS/IT/Electronics/Elec. Engg. or equivalent. Strong programming skills in Python, knowledge and/or experience in Statistical Learning"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Fill in the application form given in the notification (if any) and attach self-attested copies of your certificates.",
+        "Reach the interview venue on 14/10/2026 before the reporting time.",
+        "Carry original documents, a photo ID and recent passport-size photographs for verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.isical.ac.in/isical_web/admin/uploads/jobs/20261002_170349_95aa04_Document_261001_135619.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.isical.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the ISI Project Linked Personnel walk-in interview?",
+      "a": "The walk-in interview is on **14/10/2026**. There is no online form — reach the venue with your documents."
+    }
+  ],
+  "liveAt": "2026-10-12T08:56:22.894Z"
+}
