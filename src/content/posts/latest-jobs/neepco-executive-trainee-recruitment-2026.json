@@ -1,0 +1,98 @@
+{
+  "title": "NEEPCO Executive Trainee Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**NEEPCO** has invited online applications for **NEEPCO Executive Trainee**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NEEPCO",
+  "vacancy": "",
+  "keyDate": "2026-10-31",
+  "expiryDate": "2026-10-31",
+  "publishDate": "2026-10-12",
+  "updateDate": "2026-10-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NEEPCO** has invited online applications for **NEEPCO Executive Trainee**. Interested candidates can apply till ==31/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Online Application Commencement",
+          "11-10-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31-10-2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "UR",
+          "30 Years"
+        ],
+        [
+          "SC",
+          "35 Years"
+        ],
+        [
+          "OBC (NCL)",
+          "33 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://neepco.co.in/neepco/sites/default/files/2026-10/advtneepco042026ets_111026_hin.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://neepco.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NEEPCO Executive Trainee?",
+      "a": "The last date to apply online is **31/10/2026**."
+    }
+  ],
+  "liveAt": "2026-10-12T04:40:59.692Z"
+}
