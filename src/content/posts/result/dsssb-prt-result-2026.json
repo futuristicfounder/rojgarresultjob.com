@@ -1,0 +1,156 @@
+{
+  "title": "DSSSB PRT Result 2026",
+  "category": "result",
+  "shortDesc": "**Delhi Subordinate Services Selection Board (DSSSB)** has declared the **DSSSB PRT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Delhi Subordinate Services Selection Board (DSSSB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-13",
+  "updateDate": "2026-10-13",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "dsssb"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Delhi Subordinate Services Selection Board (DSSSB)** has declared the **DSSSB PRT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Delhi Subordinate Services Selection Board (DSSSB)"
+        ],
+        [
+          "Post Name",
+          "Assistant Teacher (Primary)"
+        ],
+        [
+          "Advt. No.",
+          "05/2025 / 802/25"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Computer-based test dates",
+          "16 to 20 February, 23 February, 26 March, 31 March, 3 April and 10 April 2026"
+        ],
+        [
+          "Result Declared",
+          "13 October 2026"
+        ],
+        [
+          "e-dossier link active",
+          "16 October 2026 to 30 October 2026"
+        ],
+        [
+          "Technical issue reports accepted",
+          "Up to 48 hours after the e-dossier window ends"
+        ],
+        [
+          "Extra time if a glitch is confirmed",
+          "3 additional days"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Shortlisted for e-dossier",
+          "#Cut off (out of 200)"
+        ],
+        [
+          "UR",
+          "1012",
+          "172.06"
+        ],
+        [
+          "EWS",
+          "373 (113 in UR)",
+          "160.95"
+        ],
+        [
+          "OBC",
+          "874 (254 in UR)",
+          "160.09"
+        ],
+        [
+          "SC",
+          "394 (54 in UR)",
+          "158.01"
+        ],
+        [
+          "ST",
+          "148 (2 in UR)",
+          "139.64"
+        ],
+        [
+          "PwBD (Category a)",
+          "55",
+          "149.73"
+        ],
+        [
+          "PwBD (Category b)",
+          "38",
+          "132.47"
+        ],
+        [
+          "PwBD (Category c)",
+          "45",
+          "152.75"
+        ],
+        [
+          "PwBD (Category c and d)",
+          "35",
+          "118.81"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit Official Website",
+          "url": "https://dsssb.delhi.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DSSSB PRT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-13T13:05:36.514Z"
+}
