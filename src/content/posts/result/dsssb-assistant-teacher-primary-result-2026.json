@@ -1,0 +1,100 @@
+{
+  "title": "DSSSB Assistant Teacher (Primary) Result 2026",
+  "category": "result",
+  "shortDesc": "**Delhi Subordinate Service Selection Board (DSSSB)** has declared the **DSSSB Assistant Teacher (Primary)** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Delhi Subordinate Service Selection Board (DSSSB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-13",
+  "updateDate": "2026-10-13",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "dsssb",
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Delhi Subordinate Service Selection Board (DSSSB)** has declared the **DSSSB Assistant Teacher (Primary)** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "10 September 2025"
+        ],
+        [
+          "Application Begin",
+          "17 September 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "16 October 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "14 October 2025"
+        ],
+        [
+          "Exam Date",
+          "16-23 February 2026, 26 & 31 March 206 and 03,10 April 2026"
+        ],
+        [
+          "Admit Card Available",
+          "13 February 2026"
+        ],
+        [
+          "Result Declared",
+          "13 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (dsssb.delhi.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://dsssbonline.nic.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://dsssb.delhi.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DSSSB Assistant Teacher (Primary) result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dsssb.delhi.gov.in](https://dsssb.delhi.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-13T12:25:39.346Z"
+}
