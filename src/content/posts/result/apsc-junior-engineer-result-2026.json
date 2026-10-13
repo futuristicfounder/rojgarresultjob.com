@@ -1,0 +1,115 @@
+{
+  "title": "APSC Junior Engineer Result 2026",
+  "category": "result",
+  "shortDesc": "**Assam Public Service Commission (APSC)** has declared the **APSC Junior Engineer** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Assam Public Service Commission (APSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-13",
+  "updateDate": "2026-10-13",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Assam Public Service Commission (APSC)** has declared the **APSC Junior Engineer** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Assam Public Service Commission (APSC)"
+        ],
+        [
+          "Advt. No.",
+          "03/2026, dated 5 May 2026"
+        ],
+        [
+          "Official Website",
+          "apsc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Advertisement (Advt. No. 03/2026) dated",
+          "5 May 2026"
+        ],
+        [
+          "Application Begin",
+          "11 May 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10 June 2026"
+        ],
+        [
+          "Candidate list upload date",
+          "13 October 2026"
+        ],
+        [
+          "Last date for PwBD scribe request",
+          "16 October 2026"
+        ],
+        [
+          "e-Admission Certificate upload",
+          "26 October 2026"
+        ],
+        [
+          "Screening Test (OMR-based)",
+          "1 November 2026 (Sunday)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (apsc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the APSC latest notices page",
+          "url": "https://apsc.nic.in/latest_page.php",
+          "style": "pdf"
+        },
+        {
+          "label": "Official website",
+          "url": "http://apsc.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the APSC Junior Engineer result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [apsc.nic.in](https://apsc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-10-13T13:25:51.690Z"
+}
