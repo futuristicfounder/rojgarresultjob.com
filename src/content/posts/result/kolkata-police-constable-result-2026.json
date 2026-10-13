@@ -1,0 +1,93 @@
+{
+  "title": "Kolkata Police Constable Result 2026",
+  "category": "result",
+  "shortDesc": "**West Bengal Police Recruitment Board (WBPRB)** has declared the **Kolkata Police Constable** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "West Bengal Police Recruitment Board (WBPRB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-13",
+  "updateDate": "2026-10-13",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**West Bengal Police Recruitment Board (WBPRB)** has declared the **Kolkata Police Constable** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "West Bengal Police Recruitment Board (WBPRB)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "12 October 2026"
+        ],
+        [
+          "Result and shortlisted lists uploaded",
+          "13 October 2026"
+        ],
+        [
+          "Admit Card Available",
+          "15 October 2026"
+        ],
+        [
+          "Application Begin",
+          "28 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Preliminary Written Test result",
+          "url": "https://prb.wb.gov.in/result/31702772bbeb637f",
+          "style": "primary"
+        },
+        {
+          "label": "WBPRB official website",
+          "url": "https://prb.wb.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Kolkata Police Constable result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-13T10:55:39.823Z"
+}
