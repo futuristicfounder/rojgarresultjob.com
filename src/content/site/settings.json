@@ -43,7 +43,7 @@
     {
       "category": "latest-jobs",
       "title": "Latest Jobs",
-      "limit": 15,
+      "limit": 19,
       "show": true
     },
     {
