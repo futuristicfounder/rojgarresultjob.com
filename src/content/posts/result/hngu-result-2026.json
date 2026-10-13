@@ -1,0 +1,74 @@
+{
+  "title": "HNGU Result 2026",
+  "category": "result",
+  "shortDesc": "**HNGU** has declared the **HNGU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "HNGU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-13",
+  "updateDate": "2026-10-13",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**HNGU** has declared the **HNGU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "13 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Results Page",
+          "url": "https://www.ngu.ac.in/Results.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to Check HNGU UG & PG Result 2026",
+          "url": "https://ngu.ac.in/ExamResult.Aspx",
+          "style": "primary"
+        },
+        {
+          "label": "HNGU Official Wesbite",
+          "url": "https://www.ngu.ac.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HNGU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-13T08:35:42.692Z"
+}
