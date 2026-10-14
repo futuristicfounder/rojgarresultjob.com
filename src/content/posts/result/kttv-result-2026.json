@@ -1,0 +1,73 @@
+{
+  "title": "KTTV Result 2026",
+  "category": "result",
+  "shortDesc": "**KTTV** has declared the **KTTV** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KTTV",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KTTV** has declared the **KTTV** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "13/10/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kttv.mponline.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Result Portal",
+          "url": "https://kttvonline.com/",
+          "style": "primary"
+        },
+        {
+          "label": "KTTV Official Website",
+          "url": "https://kttv.mponline.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KTTV result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kttv.mponline.gov.in](https://kttv.mponline.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-14T09:01:42.550Z"
+}
