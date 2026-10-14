@@ -1,0 +1,65 @@
+{
+  "title": "UP D.El.Ed Result 2026 Out at btcresult.in",
+  "category": "result",
+  "shortDesc": "The board has declared the **UP D.El.Ed** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **UP D.El.Ed** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (updeledexam.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Website",
+          "url": "https://btcresult.in/",
+          "style": "primary"
+        },
+        {
+          "label": "UP D.El.Ed Official Website",
+          "url": "https://www.updeledexam.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UP D.El.Ed result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [updeledexam.in](https://updeledexam.in)."
+    }
+  ],
+  "liveAt": "2026-10-14T07:41:16.291Z"
+}
