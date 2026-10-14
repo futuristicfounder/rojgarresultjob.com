@@ -1,0 +1,81 @@
+{
+  "title": "Maharashtra B.Pharma Round 3 Seat Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **Maharashtra B.Pharma Round 3 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **Maharashtra B.Pharma Round 3 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Date and Time"
+        ],
+        [
+          "CAP Round 3 Provisional Seat Allotment",
+          "14 October 2026 (expected)"
+        ],
+        [
+          "Online Seat Acceptance and Self-Verification",
+          "14 to 16 October 2026, up to 3 PM"
+        ],
+        [
+          "Physical Reporting to Allotted Institute",
+          "14 to 16 October 2026, up to 5 PM"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Admission Portal",
+          "url": "https://ph2026.mahacet.org/",
+          "style": "primary"
+        },
+        {
+          "label": "State CET Cell Official Wesbite",
+          "url": "https://cetcell.mahacet.org/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Maharashtra B.Pharma Round 3 Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-14T05:36:12.496Z"
+}
