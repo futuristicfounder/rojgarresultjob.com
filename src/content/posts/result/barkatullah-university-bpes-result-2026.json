@@ -1,0 +1,77 @@
+{
+  "title": "Barkatullah University BPES Result 2026",
+  "category": "result",
+  "shortDesc": "**Barkatullah University** has declared the **Barkatullah University BPES** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Barkatullah University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Barkatullah University** has declared the **Barkatullah University BPES** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "14-10-2026"
+        ],
+        [
+          "BPES NEP Year 1 (December 2025, Regular) result date",
+          "14-10-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bubhopal.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Page",
+          "url": "https://www.bubhopal.ac.in/1594/Online-Result",
+          "style": "primary"
+        },
+        {
+          "label": "Barkatullah University Official Website",
+          "url": "https://bubhopal.ac.in/1068/Home",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Barkatullah University BPES result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bubhopal.ac.in](https://bubhopal.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-14T11:01:37.339Z"
+}
