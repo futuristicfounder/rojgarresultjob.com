@@ -1,0 +1,115 @@
+{
+  "title": "BHEL Artisan Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **BHEL Artisan** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "Bharat Heavy Electricals Limited (BHEL)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **BHEL Artisan** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bharat Heavy Electricals Limited (BHEL)"
+        ],
+        [
+          "Post Name",
+          "Artisan Grade IV"
+        ],
+        [
+          "Advt. No.",
+          "01/2026"
+        ],
+        [
+          "Official Website",
+          "careers.bhel.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#Section",
+          "#Questions",
+          "#Marks",
+          "#Duration"
+        ],
+        [
+          "Trade Related Questions (Trade Theory)",
+          "70",
+          "70",
+          "90 minutes (total)"
+        ],
+        [
+          "Engineering Calculations (Engineering Drawing & Workshop Calculation)",
+          "30",
+          "30",
+          ""
+        ],
+        [
+          "Reasoning",
+          "20",
+          "20",
+          ""
+        ],
+        [
+          "Total",
+          "120",
+          "120",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit BHEL Official Website",
+          "url": "https://careers.bhel.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the BHEL Artisan syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [careers.bhel.in](https://careers.bhel.in)."
+    }
+  ],
+  "liveAt": "2026-10-14T14:55:36.034Z"
+}
