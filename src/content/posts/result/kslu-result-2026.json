@@ -1,0 +1,83 @@
+{
+  "title": "KSLU Result 2026",
+  "category": "result",
+  "shortDesc": "**KSLU** has declared the **KSLU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KSLU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KSLU** has declared the **KSLU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "kslu.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kslu.karnataka.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Result portal",
+          "url": "https://kslu.ed-it.in",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to Check KSLU Result 2026",
+          "url": "https://kslu.ed-it.in/result1.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Official website",
+          "url": "https://kslu.karnataka.gov.in",
+          "style": "secondary"
+        },
+        {
+          "label": "KSLU Official Website",
+          "url": "https://kslu.karnataka.gov.in/en",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KSLU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kslu.karnataka.gov.in](https://kslu.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-14T14:15:36.210Z"
+}
