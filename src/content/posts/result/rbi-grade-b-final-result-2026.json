@@ -1,0 +1,58 @@
+{
+  "title": "RBI Grade B Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Reserve Bank of India (RBI)** has declared the **RBI Grade B Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Reserve Bank of India (RBI)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Reserve Bank of India (RBI)** has declared the **RBI Grade B Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (opportunities.rbi.org.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://opportunities.rbi.org.in/scripts/vacancies.aspx",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RBI Grade B Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [opportunities.rbi.org.in](https://opportunities.rbi.org.in)."
+    }
+  ],
+  "liveAt": "2026-10-15T14:20:10.483Z"
+}
