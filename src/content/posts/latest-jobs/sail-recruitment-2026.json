@@ -1,0 +1,102 @@
+{
+  "title": "SAIL Recruitment 2026 for 12 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**SAIL** will hold a walk-in interview on ==10/11/2026== (**12 Posts**). No online form: eligible candidates go to the venue with their documents. Check eligibility and details below.",
+  "org": "SAIL",
+  "vacancy": "12 Posts",
+  "keyDate": "2026-11-10",
+  "expiryDate": "2026-11-10",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**SAIL** will hold a walk-in interview on ==10/11/2026== (**12 Posts**). No online form: eligible candidates go to the venue with their documents. Check eligibility and details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "10 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification Required",
+          "#Pay"
+        ],
+        [
+          "Specialist (General Medicine)",
+          "01",
+          "MBBS with PG Degree / DNB in General Medicine from a university / institute recognized by MCI / NMC / NBE",
+          "₹1,80,000/- per month"
+        ],
+        [
+          "GDMO",
+          "11",
+          "MBBS from a university / institute recognized by MCI / NMC / NBE. Must have completed internship",
+          "₹1,00,000/- per month"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Fill in the application form given in the notification (if any) and attach self-attested copies of your certificates.",
+        "Reach the interview venue on 10/11/2026 before the reporting time.",
+        "Carry original documents, a photo ID and recent passport-size photographs for verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://aima-web-images.s3.ap-south-1.amazonaws.com/sailcareers.com/Downloads/RSP_News%20&%20Jobs_15102026_093310.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.sail.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the SAIL walk-in interview?",
+      "a": "The walk-in interview is on **10/11/2026**. There is no online form — reach the venue with your documents."
+    },
+    {
+      "q": "How many vacancies are there in SAIL?",
+      "a": "There are **12 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-10-15T07:00:17.128Z"
+}
