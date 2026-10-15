@@ -1,0 +1,114 @@
+{
+  "title": "IBPS SO XVI Pre Result 2026",
+  "category": "result",
+  "shortDesc": "**IBPS** has declared the **IBPS SO XVI Pre** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ibps"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IBPS** has declared the **IBPS SO XVI Pre** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01 July 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "26 July 2026 Extended"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "26 July 2026"
+        ],
+        [
+          "Correction Window",
+          "29 – 30 July 2026"
+        ],
+        [
+          "Exam Date",
+          "August 2026"
+        ],
+        [
+          "Admit Card Available",
+          "20 August 2026"
+        ],
+        [
+          "Result Declared",
+          "15 October 2026 Available Now"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ibps.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Pre Result",
+          "url": "https://ibpsreg.ibps.in/crpspxvimy26/presta_oct26/login.php?appid=f8a5692529ba20a12e158903a42a917c",
+          "style": "primary"
+        },
+        {
+          "label": "Check Revised Vacancy Notice",
+          "url": "https://www.ibps.in/wp-content/uploads/SPL_Annexure-I_Updated_As-on-25.08.2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Date Extend Notice",
+          "url": "https://www.ibps.in/wp-content/uploads/Corrigendum-for-extension_CRP-XVI.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Vacancy Increased Notice",
+          "url": "https://www.ibps.in/wp-content/uploads/Annexure-I_Updated_As-on-20.07.2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "IBPS SO 15th Official Website",
+          "url": "https://www.ibps.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IBPS SO XVI Pre result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-10-15T12:40:14.647Z"
+}
