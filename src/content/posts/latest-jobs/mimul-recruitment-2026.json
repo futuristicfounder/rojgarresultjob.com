@@ -1,0 +1,107 @@
+{
+  "title": "MIMUL Recruitment 2026 for 13 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**MIMUL** has invited online applications for **Vacancies** — **13 Posts** in total. Interested candidates can apply till ==06/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "MIMUL",
+  "vacancy": "13 Posts",
+  "keyDate": "2026-11-06",
+  "expiryDate": "2026-11-06",
+  "publishDate": "2026-10-14",
+  "updateDate": "2026-10-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**MIMUL** has invited online applications for **Vacancies** — **13 Posts** in total. Interested candidates can apply till ==06/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Vacancies"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "14/10/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!06 November 2026!!"
+        ],
+        [
+          "Interview Date",
+          "To be communicated to short-listed candidates"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age Limit",
+          "Maximum 40 years as on 01.01.2026 with relaxations as per Government norms"
+        ],
+        [
+          "Age",
+          "The maximum age limit is 40 years as on 01.01.2026 for all posts"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://cdn.s3waas.gov.in/s319ca14e7ea6328a42e0eb13d585e4c22/uploads/2026/10/17920502923652.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.mimulmilk.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for MIMUL?",
+      "a": "The last date to apply online is **06/11/2026**."
+    },
+    {
+      "q": "How many vacancies are there in MIMUL?",
+      "a": "There are **13 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-10-15T13:40:10.265Z"
+}
