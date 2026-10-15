@@ -1,0 +1,111 @@
+{
+  "title": "PGIMER Senior Resident Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Post Graduate Institute of Medical Education and Research** has invited online applications for **PGIMER Senior Resident** — **3 Posts** in total. Interested candidates can apply till ==17/10/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Post Graduate Institute of Medical Education and Research",
+  "vacancy": "3 Posts",
+  "keyDate": "2026-10-17",
+  "expiryDate": "2026-10-17",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Post Graduate Institute of Medical Education and Research** has invited online applications for **PGIMER Senior Resident** — **3 Posts** in total. Interested candidates can apply till ==17/10/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Post Graduate Institute of Medical Education and Research"
+        ],
+        [
+          "Total Vacancy",
+          "3 Posts"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "17 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!17/10/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Senior Resident (Non-Academic - GI Surgery, HPB & Liver Transplantation)",
+          "3",
+          "MS/DNB (General Surgery)",
+          "Level-11 as per 7th CPC"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Application Form / Details",
+          "url": "https://pgimer.edu.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/Vacancies/JSP/ViewAll.jsp?record=15823",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for PGIMER Senior Resident?",
+      "a": "The last date to apply online is **17/10/2026**."
+    },
+    {
+      "q": "How many vacancies are there in PGIMER Senior Resident?",
+      "a": "There are **3 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-10-15T12:10:11.855Z"
+}
