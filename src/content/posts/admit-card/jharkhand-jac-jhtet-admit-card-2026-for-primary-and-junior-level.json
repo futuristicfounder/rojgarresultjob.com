@@ -1,0 +1,113 @@
+{
+  "title": "Jharkhand JAC JHTET Admit Card 2026 for Primary and Junior Level",
+  "category": "admit-card",
+  "shortDesc": "**Jharkhand Academic Council, Ranchi** has issued the admit card / exam details for **Jharkhand JAC JHTET**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Jharkhand Academic Council, Ranchi",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "jharkhand"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Jharkhand Academic Council, Ranchi** has issued the admit card / exam details for **Jharkhand JAC JHTET**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "21/04/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "20/07/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "20/07/2026"
+        ],
+        [
+          "Exam Date",
+          "As per Schedule"
+        ],
+        [
+          "Admit Card Available",
+          "15/10/2026"
+        ],
+        [
+          "Answer Key",
+          "After Exam"
+        ],
+        [
+          "Result Declared",
+          "Notified Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (jacexamportal.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://jactetonline.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://jac-projects.s3.ap-south-1.amazonaws.com/JHTET_2026/PRODUCTION_CANDIDATE_DOCS/NOTICES/1782128382_d0ef1f2df4.pdf?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAYBPIGXBXP63UTJ4E%2F20260625%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260625T081039Z&X-Amz-SignedHeaders=host&X-Amz-Expires=3600&X-Amz-Signature=79a0a8ddb6c4e46bfa1015390ae6243b1230dcb36278a40eb26e47ef52360859",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://jacexamportal.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Jharkhand JAC JHTET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jacexamportal.in](https://jacexamportal.in)."
+    }
+  ],
+  "liveAt": "2026-10-15T15:00:10.047Z"
+}
