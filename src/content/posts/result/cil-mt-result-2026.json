@@ -1,0 +1,76 @@
+{
+  "title": "CIL MT Result 2026",
+  "category": "result",
+  "shortDesc": "**CIL** has declared the **CIL MT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "CIL",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**CIL** has declared the **CIL MT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Advt. No.",
+          "03/2026"
+        ],
+        [
+          "Post Name",
+          "Management Trainee"
+        ],
+        [
+          "Official Website",
+          "coalindia.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (coalindia.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Result Link",
+          "url": "https://www.coalindia.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the CIL MT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [coalindia.in](https://coalindia.in)."
+    }
+  ],
+  "liveAt": "2026-10-15T09:40:23.361Z"
+}
