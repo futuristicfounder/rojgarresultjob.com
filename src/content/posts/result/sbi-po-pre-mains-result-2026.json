@@ -1,0 +1,126 @@
+{
+  "title": "SBI PO Pre Mains Result 2026",
+  "category": "result",
+  "shortDesc": "**State Bank of India (SBI)** has declared the **SBI PO Pre Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "State Bank of India (SBI)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "sbi",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**State Bank of India (SBI)** has declared the **SBI PO Pre Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "18 June 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "08 July 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "08 July 2026"
+        ],
+        [
+          "Pre Exam Training PET",
+          "17 July 2026"
+        ],
+        [
+          "Exam Date",
+          "01-02 August 2026"
+        ],
+        [
+          "Admit Card Available",
+          "22 July 2026"
+        ],
+        [
+          "Result Declared",
+          "28 August 2026"
+        ],
+        [
+          "Pre Score Card",
+          "01 September 2026"
+        ],
+        [
+          "Mains Exam Date",
+          "12 September 2026"
+        ],
+        [
+          "Mains Admit Available",
+          "02 September 2026"
+        ],
+        [
+          "Mains Result",
+          "15 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (sbi.co.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Mains Result",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Pre Score Card / Marks",
+          "url": "https://sbi.bank.in/web/careers/popre-results-2026",
+          "style": "primary"
+        },
+        {
+          "label": "Download Pre Result",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/SBIPO2026-Prelims-WTRESULT-15_columns.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://sbi.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SBI PO Pre Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [sbi.co.in](https://sbi.co.in)."
+    }
+  ],
+  "liveAt": "2026-10-15T11:46:42.782Z"
+}

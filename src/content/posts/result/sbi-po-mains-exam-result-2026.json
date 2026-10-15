@@ -1,0 +1,82 @@
+{
+  "title": "SBI PO Mains Exam Result 2026",
+  "category": "result",
+  "shortDesc": "**State Bank of India (SBI)** has declared the **SBI PO Mains Exam** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "State Bank of India (SBI)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-15",
+  "updateDate": "2026-10-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "sbi",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**State Bank of India (SBI)** has declared the **SBI PO Mains Exam** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Mains Exam Result",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/SBIPO2026-Main-WTRESULT-15_columns.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Interview Notice",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/10/Notice.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Pre Score Card / Marks",
+          "url": "https://sbi.bank.in/web/careers/popre-results-2026",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2627/08/SBIPO2026-Prelims-WTRESULT-15_columns.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1?t=1781759726353",
+          "style": "pdf"
+        },
+        {
+          "label": "Official SBI Bank Careers Website",
+          "url": "https://sbi.bank.in/web/careers/current-openings",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SBI PO Mains Exam result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-15T11:46:42.783Z"
+}
