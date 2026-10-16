@@ -1,0 +1,98 @@
+{
+  "title": "IRCON to recruit 54 Apprentices Posts Online Form",
+  "category": "latest-jobs",
+  "shortDesc": "**IRCON** has invited online applications for **IRCON to recruit 54 Apprentices Posts**. Interested candidates can apply till ==05/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "IRCON",
+  "vacancy": "",
+  "keyDate": "2026-11-05",
+  "expiryDate": "2026-11-05",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**IRCON** has invited online applications for **IRCON to recruit 54 Apprentices Posts**. Interested candidates can apply till ==05/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16.10.2026 (Friday)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!05.11.2026 (Thursday)!!"
+        ],
+        [
+          "Last Date for Receipt of Print Out of Application Form and Documents at IRCON’s Corporate Office, New Delhi",
+          "17.11.2026 (Tuesday)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age Limit",
+          "18–30 Years"
+        ],
+        [
+          "Age",
+          "The minimum age limit is 18 years and the maximum will be 30 years as on 01.10.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "↗ Official Notification PDF",
+          "url": "https://ircon.org/sites/default/files/2026-10/Final_advt_of_apprentice_a01_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Apply Online",
+          "url": "https://ircon.org",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IRCON to recruit 54 Apprentices Posts?",
+      "a": "The last date to apply online is **05/11/2026**."
+    }
+  ],
+  "liveAt": "2026-10-16T10:55:21.978Z"
+}

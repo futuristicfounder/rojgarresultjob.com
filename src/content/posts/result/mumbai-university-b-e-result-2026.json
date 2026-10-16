@@ -1,0 +1,73 @@
+{
+  "title": "Mumbai University B.E Result 2026",
+  "category": "result",
+  "shortDesc": "**Mumbai University** has declared the **Mumbai University B.E** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Mumbai University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Mumbai University** has declared the **Mumbai University B.E** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "16 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Result Link",
+          "url": "https://www.mumresults.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Mumbai University Official Website",
+          "url": "https://mu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Mumbai University B.E result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mu.ac.in](https://mu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-16T10:55:21.984Z"
+}
