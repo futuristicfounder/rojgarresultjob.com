@@ -1,0 +1,63 @@
+{
+  "title": "Bodoland University BPT Result 2026",
+  "category": "result",
+  "shortDesc": "**Bodoland University** has declared the **Bodoland University BPT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bodoland University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bodoland University** has declared the **Bodoland University BPT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (buniv.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Where the notices are listed",
+          "url": "https://buniv.edu.in/tender/result-notice",
+          "style": "pdf"
+        },
+        {
+          "label": "Bodoland University Official Website",
+          "url": "https://buniv.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Bodoland University BPT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [buniv.edu.in](https://buniv.edu.in)."
+    }
+  ],
+  "liveAt": "2026-10-16T09:20:26.794Z"
+}

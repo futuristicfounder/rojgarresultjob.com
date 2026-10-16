@@ -1,0 +1,155 @@
+{
+  "title": "OAVS Teacher Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **OAVS Teacher** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "School and Mass Education Department, Government of Odisha",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **OAVS Teacher** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "School and Mass Education Department, Government of Odisha"
+        ],
+        [
+          "Advt. No.",
+          "01/2026"
+        ],
+        [
+          "Official Website",
+          "oav.edu.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#Part",
+          "#Subject",
+          "#Questions",
+          "#Marks"
+        ],
+        [
+          "Part I",
+          "General English and Odia Language Proficiency",
+          "40",
+          "40"
+        ],
+        [
+          "Part II",
+          "General Awareness and Computer Literacy",
+          "40",
+          "40"
+        ],
+        [
+          "Part III",
+          "Academic Knowledge and Teaching Methodology",
+          "30",
+          "30"
+        ],
+        [
+          "Part IV",
+          "Administration and Finance",
+          "70",
+          "70"
+        ],
+        [
+          "Total",
+          "180",
+          "180",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Subject-wise Syllabus",
+      "rows": [
+        [
+          "#Part",
+          "#Subjects",
+          "#Marks"
+        ],
+        [
+          "Part I",
+          "English and Odia",
+          "40"
+        ],
+        [
+          "Part II",
+          "Current Affairs and Reasoning",
+          "60"
+        ],
+        [
+          "Part III",
+          "Subject Content and Methodology",
+          "100"
+        ],
+        [
+          "Total",
+          "200",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "OAVS Principal Syllabus 2026",
+          "url": "https://oav.edu.in/invitation-of-applications.php",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://oav.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the OAVS Teacher syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [oav.edu.in](https://oav.edu.in)."
+    }
+  ],
+  "liveAt": "2026-10-16T09:20:26.791Z"
+}

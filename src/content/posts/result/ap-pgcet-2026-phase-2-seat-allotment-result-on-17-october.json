@@ -1,0 +1,97 @@
+{
+  "title": "AP PGCET 2026 Phase 2 Seat Allotment Result on 17 October",
+  "category": "result",
+  "shortDesc": "**AP PGCET** has declared the **AP PGCET 2026 Phase 2 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AP PGCET",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AP PGCET** has declared the **AP PGCET 2026 Phase 2 Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "12 October 2026"
+        ],
+        [
+          "Web Options Last Date",
+          "14 October 2026"
+        ],
+        [
+          "Web Options Modification",
+          "15 October 2026"
+        ],
+        [
+          "Online Certificate Verification Completion",
+          "15 October 2026"
+        ],
+        [
+          "Result Declared",
+          "17 October 2026 (expected)"
+        ],
+        [
+          "Self-Reporting and College Reporting Period",
+          "21 to 24 October 2026, as reported"
+        ],
+        [
+          "Commencement of Academic Classes",
+          "21 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (apsche.ap.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Counselling Portal",
+          "url": "https://cap.apcfss.in/",
+          "style": "primary"
+        },
+        {
+          "label": "APSCHE Official Website",
+          "url": "https://apsche.ap.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AP PGCET 2026 Phase 2 Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [apsche.ap.gov.in](https://apsche.ap.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-16T09:20:26.783Z"
+}
