@@ -1,0 +1,91 @@
+{
+  "title": "AMU Senior Resident Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Aligarh Muslim University (AMU)** has invited online applications for **AMU Senior Resident**. Interested candidates can apply till ==02/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Aligarh Muslim University (AMU)",
+  "vacancy": "",
+  "keyDate": "2026-11-02",
+  "expiryDate": "2026-11-02",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Aligarh Muslim University (AMU)** has invited online applications for **AMU Senior Resident**. Interested candidates can apply till ==02/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Aligarh Muslim University (AMU)"
+        ],
+        [
+          "Application Mode",
+          "Online (followed by submission of hard copy)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Department",
+          "#Post Name",
+          "#Vacancies"
+        ],
+        [
+          "Microbiology",
+          "Senior Resident",
+          "1"
+        ],
+        [
+          "Cardiothoracic Surgery",
+          "Senior Resident",
+          "1"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official Careers Portal of Aligarh Muslim University at careers.amuonl",
+          "url": "https://careers.amuonline.ac.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for AMU Senior Resident?",
+      "a": "The last date to apply online is **02/11/2026**."
+    }
+  ],
+  "liveAt": "2026-10-16T11:45:24.172Z"
+}
