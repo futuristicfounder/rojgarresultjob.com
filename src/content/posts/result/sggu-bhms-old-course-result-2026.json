@@ -1,0 +1,78 @@
+{
+  "title": "SGGU BHMS Old Course Result 2026",
+  "category": "result",
+  "shortDesc": "**SGGU** has declared the **SGGU BHMS Old Course** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "SGGU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-17",
+  "updateDate": "2026-10-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**SGGU** has declared the **SGGU BHMS Old Course** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "16 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (sgguerp.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Results Page",
+          "url": "https://sggu.ac.in/Results.php",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to Check SGGU BHMS Old Course Result 2026",
+          "url": "https://sggu.ac.in/uploads/circulars/6ad21d25b6f71_Notification_Report_IV_Year_B.H.M.S.%20(2).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "SGGU Official Website",
+          "url": "https://sgguerp.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SGGU BHMS Old Course result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [sgguerp.in](https://sgguerp.in)."
+    }
+  ],
+  "liveAt": "2026-10-17T09:40:19.761Z"
+}
