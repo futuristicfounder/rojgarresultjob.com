@@ -1,0 +1,95 @@
+{
+  "title": "KSOU Revaluation Result 2026",
+  "category": "result",
+  "shortDesc": "**KSOU** has declared the **KSOU Revaluation** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KSOU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-17",
+  "updateDate": "2026-10-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KSOU** has declared the **KSOU Revaluation** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "ksoumysuru.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "28.09.2026"
+        ],
+        [
+          "III Semester M.A Sociology (2024-25 July Cycle & Repeaters) - provisional result announced",
+          "28.09.2026"
+        ],
+        [
+          "I Semester M.A Sociology (2025-26 July Cycle & Repeaters) - provisional result announced",
+          "30.09.2026"
+        ],
+        [
+          "Provisional re-valuation results (M.Sc Chemistry I Sem; M.A Sociology I & III Sem) announced",
+          "17.10.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ksoumysuru.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to Check KSOU Revaluation Result 2026",
+          "url": "https://ksouportal.com/results/ksouresult.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.ksoumysuru.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KSOU Revaluation result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ksoumysuru.ac.in](https://ksoumysuru.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-17T13:40:11.101Z"
+}
