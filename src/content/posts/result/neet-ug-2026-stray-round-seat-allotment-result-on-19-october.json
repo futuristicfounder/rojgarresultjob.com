@@ -1,0 +1,68 @@
+{
+  "title": "NEET UG 2026 Stray Round Seat Allotment Result on 19 October",
+  "category": "result",
+  "shortDesc": "The board has declared the **NEET UG 2026 Stray Round Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-17",
+  "updateDate": "2026-10-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **NEET UG 2026 Stray Round Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "mcc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mcc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://mcc.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NEET UG 2026 Stray Round Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mcc.nic.in](https://mcc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-10-17T07:40:12.933Z"
+}
