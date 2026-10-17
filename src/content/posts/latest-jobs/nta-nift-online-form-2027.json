@@ -1,0 +1,168 @@
+{
+  "title": "NTA NIFT Online Form 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**NTA** has invited online applications for **NTA NIFT**. Interested candidates can apply till ==16/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2026-11-16",
+  "expiryDate": "2026-11-16",
+  "publishDate": "2026-10-16",
+  "updateDate": "2026-10-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NTA** has invited online applications for **NTA NIFT**. Interested candidates can apply till ==16/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!16 November 2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16 November 2026"
+        ],
+        [
+          "With Late Exam Fee Payment",
+          "21 November 2026"
+        ],
+        [
+          "Correction Window",
+          "22-25 January 2026"
+        ],
+        [
+          "Exam Date",
+          "10 January 2027"
+        ],
+        [
+          "Exam City Slip",
+          "21 December 2026"
+        ],
+        [
+          "Admit Card Available",
+          "04 January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General, OBC, EWS",
+          "₹2000/-"
+        ],
+        [
+          "SC, ST, PwD",
+          "₹500/-"
+        ],
+        [
+          "General, OBC, EWS",
+          "₹3000/-"
+        ],
+        [
+          "SC, ST, PwD",
+          "₹750/-"
+        ],
+        [
+          "NRI, OCI, Foreign National / SAARC",
+          "₹11100/-"
+        ],
+        [
+          "Late Fee Charge",
+          "₹5000/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Maximum Age",
+          "24 Years"
+        ],
+        [
+          "NIFT M.Des, M.F.M and M.F.Tech and PHd Courses",
+          "No Age Limit"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFeJo/GYzQNCJSjiL7nIGKIwiAxh45fzHSO4Rk3U/r1Gx",
+          "style": "primary"
+        },
+        {
+          "label": "Apply Online",
+          "url": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFWORYGrVLCbYxLXM0jkQ+02/qGM1Zsm/IURpyB0lK1Qr",
+          "style": "primary"
+        },
+        {
+          "label": "Apply Online",
+          "url": "https://exams.nta.nic.in/niftee/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Information Brochure",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610161124929715.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/20261016429881227.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NTA NIFT?",
+      "a": "The last date to apply online is **16/11/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General, OBC, EWS: **₹2000/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "maximum **24 Years**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-10-17T05:40:13.738Z"
+}

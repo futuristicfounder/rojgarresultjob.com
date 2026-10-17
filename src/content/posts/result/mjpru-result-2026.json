@@ -1,0 +1,64 @@
+{
+  "title": "MJPRU Result 2026",
+  "category": "result",
+  "shortDesc": "**MJPRU** has declared the **MJPRU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "MJPRU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-17",
+  "updateDate": "2026-10-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**MJPRU** has declared the **MJPRU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the official portal, mjpruiums.in, or go to mjpru.ac.in and follow the resu",
+          "url": "https://mjpruiums.in",
+          "style": "primary"
+        },
+        {
+          "label": "Open the official portal, mjpruiums.in, or go to mjpru.ac.in and follow the resu",
+          "url": "https://mjpru.ac.in",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to Check MJPRU Result 2026",
+          "url": "https://mjpru.ac.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the MJPRU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-17T05:40:13.735Z"
+}
