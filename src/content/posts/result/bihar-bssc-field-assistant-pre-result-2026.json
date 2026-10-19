@@ -1,0 +1,113 @@
+{
+  "title": "Bihar Bssc Field Assistant Pre Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **Bihar Bssc Field Assistant Pre** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-17",
+  "updateDate": "2026-10-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **Bihar Bssc Field Assistant Pre** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "25 April 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "21 May 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "23 May 2025"
+        ],
+        [
+          "Exam Date",
+          "11 July 2025"
+        ],
+        [
+          "Revised Exam Date",
+          "10 August 2025"
+        ],
+        [
+          "Admit Card Available",
+          "30 July 2025"
+        ],
+        [
+          "Result Declared",
+          "22 January 2026"
+        ],
+        [
+          "Mains Form Date",
+          "22 – 31 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bssc.bihar.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Mains Form Notice",
+          "url": "https://bssc.bihar.gov.in/Advertisement/4593_notice.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Pre Answer Key Notice",
+          "url": "https://bssc.bihar.gov.in/Advertisement/03_25_3535_notice.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Revised Exam Date Notice",
+          "url": "https://bssc.bihar.gov.in/Advertisement/2227_imp.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Bihar BSSC Official Website",
+          "url": "https://bssc.bihar.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Bihar Bssc Field Assistant Pre result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bssc.bihar.gov.in](https://bssc.bihar.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-19T02:25:10.663Z"
+}
