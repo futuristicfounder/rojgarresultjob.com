@@ -1,0 +1,102 @@
+{
+  "title": "NVS Class 6th Admissions Online Form 2026 Admit Card",
+  "category": "admit-card",
+  "shortDesc": "**Navodaya Vidyalaya Samiti (NVS)** has issued the admit card / exam details for **NVS Class 6th Admissions**. Exam date: ==28/11/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Navodaya Vidyalaya Samiti (NVS)",
+  "vacancy": "",
+  "keyDate": "2026-11-28",
+  "expiryDate": "2026-11-28",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Navodaya Vidyalaya Samiti (NVS)** has issued the admit card / exam details for **NVS Class 6th Admissions**. Exam date: ==28/11/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "07/07/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10/08/2026 (Extended)"
+        ],
+        [
+          "Admit Card Available",
+          "28/10/2026"
+        ],
+        [
+          "Exam Date",
+          "28/11/2026"
+        ],
+        [
+          "Result Declared",
+          "March/April 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (cbseitms.rcil.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://cbseitms.rcil.gov.in/nvs/AdminCard/Admit2027Card",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cbseitms.rcil.gov.in/nvs/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the NVS Class 6th Admissions exam?",
+      "a": "The exam is scheduled on **28/11/2026**."
+    },
+    {
+      "q": "How can I download the NVS Class 6th Admissions admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cbseitms.rcil.gov.in](https://cbseitms.rcil.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T12:45:14.125Z"
+}

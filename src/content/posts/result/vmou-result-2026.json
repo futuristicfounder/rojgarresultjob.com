@@ -1,0 +1,91 @@
+{
+  "title": "VMOU Result 2026",
+  "category": "result",
+  "shortDesc": "**VMOU** has declared the **VMOU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "VMOU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**VMOU** has declared the **VMOU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "VMOU"
+        ],
+        [
+          "Official Website",
+          "vmou.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Examination Session",
+          "June 2026"
+        ],
+        [
+          "Result Declared",
+          "28 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (vmou.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Page",
+          "url": "https://online.vmou.ac.in/results.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "VMOU Official Website",
+          "url": "https://www.vmou.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the VMOU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [vmou.ac.in](https://vmou.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T12:45:14.123Z"
+}
