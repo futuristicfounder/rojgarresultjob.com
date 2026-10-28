@@ -1,0 +1,124 @@
+{
+  "title": "IIM CAT Admit Card 2026 Releasing November 4",
+  "category": "admit-card",
+  "shortDesc": "**IIM** has issued the admit card / exam details for **IIM CAT**. Exam date: ==29/11/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "IIM",
+  "vacancy": "",
+  "keyDate": "2026-11-29",
+  "expiryDate": "2026-11-29",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**IIM** has issued the admit card / exam details for **IIM CAT**. Exam date: ==29/11/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "iimcat.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "CAT 2026 Notification",
+          "25 July 2026"
+        ],
+        [
+          "Application Begin",
+          "3 August 2026"
+        ],
+        [
+          "Extended Registration Last Date",
+          "22 September 2026"
+        ],
+        [
+          "Correction Window",
+          "5-6 October 2026"
+        ],
+        [
+          "Admit Card Available",
+          "4 November 2026"
+        ],
+        [
+          "CAT 2026 Examination Date",
+          "29 November 2026"
+        ],
+        [
+          "Admit Card Release Date",
+          "4 November 2026"
+        ],
+        [
+          "Exam Date",
+          "29 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (iimcat.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://iimcat.ac.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "IIM - Indore Official Website",
+          "url": "https://iimidr.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the IIM CAT exam?",
+      "a": "The exam is scheduled on **29/11/2026**."
+    },
+    {
+      "q": "How can I download the IIM CAT admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iimcat.ac.in](https://iimcat.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T08:55:32.590Z"
+}

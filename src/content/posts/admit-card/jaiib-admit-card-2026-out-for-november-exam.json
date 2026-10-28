@@ -1,0 +1,82 @@
+{
+  "title": "JAIIB Admit Card 2026 Out for November Exam",
+  "category": "admit-card",
+  "shortDesc": "**JAIIB** has issued the admit card / exam details for **JAIIB**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "JAIIB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**JAIIB** has issued the admit card / exam details for **JAIIB**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "iibf.org.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (iibf.org.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to Download JAIIB Admit Card 2026",
+          "url": "https://iibf.esdsconnect.com/admitcard/jaiib",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.iibf.org.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the JAIIB admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iibf.org.in](https://iibf.org.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T08:55:32.573Z"
+}
