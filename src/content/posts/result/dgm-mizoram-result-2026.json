@@ -1,0 +1,68 @@
+{
+  "title": "DGM Mizoram Result 2026",
+  "category": "result",
+  "shortDesc": "**DGM** has declared the **DGM Mizoram** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "DGM",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**DGM** has declared the **DGM Mizoram** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "LDC list of applicants issued",
+          "28 October 2026"
+        ],
+        [
+          "JTA list of applicants issued",
+          "28 October 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the official DGM Mizoram website, dgmr.mizoram.gov.in",
+          "url": "https://dgmr.mizoram.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DGM Mizoram result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-10-28T13:25:18.038Z"
+}
