@@ -1,0 +1,85 @@
+{
+  "title": "Jammu University UG Result 2026",
+  "category": "result",
+  "shortDesc": "**Jammu University** has declared the **Jammu University UG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Jammu University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-27",
+  "updateDate": "2026-10-27",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Jammu University** has declared the **Jammu University UG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "27 October 2026"
+        ],
+        [
+          "UG 5th Semester result notification",
+          "27 October 2026"
+        ],
+        [
+          "LL.B 4th Semester result notification",
+          "27 October 2026"
+        ],
+        [
+          "LL.B 4th Semester examination held",
+          "July-August 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (jammuuniversity.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official result link",
+          "url": "https://www.coeju.com/index.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Jammu University Official Website",
+          "url": "https://www.jammuuniversity.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Jammu University UG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jammuuniversity.ac.in](https://jammuuniversity.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T06:15:23.244Z"
+}
