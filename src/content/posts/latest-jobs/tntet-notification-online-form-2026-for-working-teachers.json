@@ -1,0 +1,130 @@
+{
+  "title": "TNTET Notification Online Form 2026 for Working Teachers",
+  "category": "latest-jobs",
+  "shortDesc": "**Teachers Recruitment Board (TRB), Government of Tamil Nadu** has invited online applications for **TNTET Notification**. Interested candidates can apply till ==19/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Teachers Recruitment Board (TRB), Government of Tamil Nadu",
+  "vacancy": "",
+  "keyDate": "2026-11-19",
+  "expiryDate": "2026-11-19",
+  "publishDate": "2026-10-26",
+  "updateDate": "2026-10-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://trb.tn.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Teachers Recruitment Board (TRB), Government of Tamil Nadu** has invited online applications for **TNTET Notification**. Interested candidates can apply till ==19/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Teachers Recruitment Board (TRB), Government of Tamil Nadu"
+        ],
+        [
+          "Post Name",
+          "Tamil Nadu Teacher Eligibility Test (TNTET) for Working Teachers – October 2026"
+        ],
+        [
+          "Application Mode",
+          "Online only"
+        ],
+        [
+          "Official Website",
+          "trb.tn.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Notification",
+          "26/10/2026"
+        ],
+        [
+          "Application Begin",
+          "27/10/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!19/11/2026!!"
+        ],
+        [
+          "Edit Option",
+          "20/11/2026 to 22/11/2026"
+        ],
+        [
+          "TNTET Paper II Exam",
+          "20/12/2026, Forenoon (Tentative)"
+        ],
+        [
+          "TNTET Paper I Exam",
+          "20/12/2026, Afternoon (Tentative)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "Updated October 28, 2026 03",
+          "47 PM"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (trb.tn.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Official Notification PDF (No. 02/2026)",
+          "url": "https://trbrecruitment.s3.ap-south-1.amazonaws.com/NOTIFICATION.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Apply Online and Official Website (TRB)",
+          "url": "https://www.trb.tn.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for TNTET Notification?",
+      "a": "The last date to apply online is **19/11/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [trb.tn.gov.in](https://trb.tn.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T11:25:24.472Z"
+}
