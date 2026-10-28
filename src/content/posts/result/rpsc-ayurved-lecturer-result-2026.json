@@ -1,0 +1,84 @@
+{
+  "title": "RPSC Ayurved Lecturer Result 2026",
+  "category": "result",
+  "shortDesc": "**RPSC** has declared the **RPSC Ayurved Lecturer** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "RPSC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-28",
+  "updateDate": "2026-10-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**RPSC** has declared the **RPSC Ayurved Lecturer** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Lecturer (Ayurved Department)"
+        ],
+        [
+          "Official Website",
+          "rpsc.rajasthan.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rpsc.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RPSC Ayurved Lecturer Main Merit List 2026",
+          "url": "https://rpsc.rajasthan.gov.in/viewcommon?Slice=RL",
+          "style": "primary"
+        },
+        {
+          "label": "RPSC Ayurved Lecturer Final Answer Key 2026",
+          "url": "https://rpsc.rajasthan.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Main Merit List 2026",
+          "url": "https://rpsc.rajasthan.gov.in/news",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RPSC Ayurved Lecturer result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rpsc.rajasthan.gov.in](https://rpsc.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-28T14:45:16.216Z"
+}
