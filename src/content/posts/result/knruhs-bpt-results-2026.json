@@ -1,0 +1,93 @@
+{
+  "title": "KNRUHS BPT Results 2026",
+  "category": "result",
+  "shortDesc": "**KNRUHS** has declared the **KNRUHS BPT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KNRUHS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-29",
+  "updateDate": "2026-10-29",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KNRUHS** has declared the **KNRUHS BPT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "knruhs.telangana.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (knruhs.telangana.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KNRUHS BPT Second Year Results July 2026 - Backlog Candidates",
+          "url": "https://www.knruhs.telangana.gov.in/wp-content/uploads/notifications/20261028113721_KNRUHS-EXAMINATIONS-RESULTS-OF-BPT-SECOND-YEAR-EXAMINATIONS-JULY-2026-BACKLOG-CANDIDATES.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "KNRUHS BPT Second Year Results July 2026 - Referred Candidates",
+          "url": "https://www.knruhs.telangana.gov.in/wp-content/uploads/notifications/20261028113631_KNRUHS-EXAMINATIONS-RESULTS-OF-BPT-SECOND-YEAR-EXAMINATIONS-JULY-2026-REFERRED-CANDIDATES.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "KNRUHS BPT First Year Results July 2026 - Backlog Candidates",
+          "url": "https://www.knruhs.telangana.gov.in/wp-content/uploads/notifications/20261028113312_KNRUHS-EXAMINATIONS-RESULTS-OF-BPT-FIRST-YEAR-EXAMINATIONS-JULY-2026-BACKLOG-CANDIDATES.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Open the official KNRUHS All Notifications page",
+          "url": "https://www.knruhs.telangana.gov.in/all-notifications/",
+          "style": "pdf"
+        },
+        {
+          "label": "Official website",
+          "url": "https://knruhs.telangana.gov.in",
+          "style": "secondary"
+        },
+        {
+          "label": "KNRUHS Official Website",
+          "url": "https://www.knruhs.telangana.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KNRUHS BPT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [knruhs.telangana.gov.in](https://knruhs.telangana.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-29T07:55:13.009Z"
+}
