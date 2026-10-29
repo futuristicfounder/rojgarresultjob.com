@@ -1,0 +1,110 @@
+{
+  "title": "RSSB BCI SCI Result 2026 Date",
+  "category": "result",
+  "shortDesc": "**Rajasthan Staff Selection Board (RSSB)** has declared the **RSSB BCI SCI** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Rajasthan Staff Selection Board (RSSB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-29",
+  "updateDate": "2026-10-29",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Rajasthan Staff Selection Board (RSSB)** has declared the **RSSB BCI SCI** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Rajasthan Staff Selection Board (RSSB)"
+        ],
+        [
+          "Post Name",
+          "Basic Computer Instructor and Senior Computer Instructor"
+        ],
+        [
+          "Advt. No.",
+          "07/2026"
+        ],
+        [
+          "Official Website",
+          "rssb.rajasthan.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Recruitment Notification",
+          "22 May 2026"
+        ],
+        [
+          "Admit Card Available",
+          "19 August 2026"
+        ],
+        [
+          "BCI Written Examination",
+          "22 August 2026"
+        ],
+        [
+          "SCI Written Examination",
+          "23 August 2026"
+        ],
+        [
+          "Answer Key",
+          "18 September 2026"
+        ],
+        [
+          "Result Declared",
+          "4 November 2026 (Expected)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rssb.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://rssb.rajasthan.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RSSB BCI SCI result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rssb.rajasthan.gov.in](https://rssb.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-10-29T09:00:27.107Z"
+}
