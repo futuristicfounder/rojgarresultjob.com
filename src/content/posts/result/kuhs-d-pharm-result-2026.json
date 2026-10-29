@@ -1,0 +1,101 @@
+{
+  "title": "KUHS D.Pharm Result 2026",
+  "category": "result",
+  "shortDesc": "**Kerala University of Health Sciences (KUHS), Thrissur** has declared the **KUHS D.Pharm** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Kerala University of Health Sciences (KUHS), Thrissur",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-29",
+  "updateDate": "2026-10-29",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Kerala University of Health Sciences (KUHS), Thrissur** has declared the **KUHS D.Pharm** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Kerala University of Health Sciences (KUHS), Thrissur"
+        ],
+        [
+          "Official Website",
+          "kuhs.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "Wednesday, 28 October 2026"
+        ],
+        [
+          "Date shown in the official result link address",
+          "27-10-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kuhs.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the official KUHS notice page for this result",
+          "url": "https://www2.kuhs.ac.in/kuhs_new/index.php?view=article&id=18131",
+          "style": "pdf"
+        },
+        {
+          "label": "The link opens the KUHS result page",
+          "url": "https://kuhs.ac.in/result.php?id=18131&date=27-10-2026",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://kuhs.ac.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "KUHS Official Website",
+          "url": "https://www2.kuhs.ac.in/kuhs_new/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KUHS D.Pharm result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kuhs.ac.in](https://kuhs.ac.in)."
+    }
+  ],
+  "liveAt": "2026-10-29T06:35:20.391Z"
+}
