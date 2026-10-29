@@ -1,0 +1,80 @@
+{
+  "title": "CSIR NEIST Driver Result 2026",
+  "category": "result",
+  "shortDesc": "**Council of Scientific and Industrial Research - North-East Institute of Science and Technology (CSIR-NEIST), Jorhat** has declared the **CSIR NEIST Driver** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Council of Scientific and Industrial Research - North-East Institute of Science and Technology (CSIR-NEIST), Jorhat",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-10-29",
+  "updateDate": "2026-10-29",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Council of Scientific and Industrial Research - North-East Institute of Science and Technology (CSIR-NEIST), Jorhat** has declared the **CSIR NEIST Driver** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Council of Scientific and Industrial Research - North-East Institute of Science and Technology (CSIR-NEIST), Jorhat"
+        ],
+        [
+          "Advt. No.",
+          "01/2026-REC"
+        ],
+        [
+          "Post Name",
+          "Driver (DR)"
+        ],
+        [
+          "Official Website",
+          "neist.res.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (neist.res.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://neist.res.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the CSIR NEIST Driver result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [neist.res.in](https://neist.res.in)."
+    }
+  ],
+  "liveAt": "2026-10-29T08:35:12.936Z"
+}
