@@ -1,0 +1,140 @@
+{
+  "title": "UPSC Civil Services Mains Result 2026",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission** has declared the **UPSC Civil Services Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission",
+  "vacancy": "1013",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-05",
+  "updateDate": "2026-11-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission** has declared the **UPSC Civil Services Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Union Public Service Commission"
+        ],
+        [
+          "Post Name",
+          "Civil Service IAS & IFS"
+        ],
+        [
+          "Total Vacancy",
+          "1013"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "upsc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "04/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "27/02/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "27/02/2026"
+        ],
+        [
+          "Correction Window",
+          "28/02/2026 to 03/03/2026"
+        ],
+        [
+          "Admit Card Available",
+          "15/05/2026"
+        ],
+        [
+          "Exam Date",
+          "24/05/2026"
+        ],
+        [
+          "Result Declared",
+          "17/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Civil Service Mains Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-CSM-2026-Engl-RollList-05112026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Civil Service Mains Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-CSM-2026-Engl-NameList-05112026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result IAS Name Wise",
+          "url": "https://www.upsc.gov.in/sites/default/files/WR-NameList-CSP-2026-Engl-170626.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://www.upsc.gov.in/exams-related-info/written-result",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC Civil Services Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-05T13:55:10.440Z"
+}
