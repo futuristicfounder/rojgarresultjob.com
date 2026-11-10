@@ -1,0 +1,109 @@
+{
+  "title": "DRDO CEPTAM 11 Tier II Result 2026 for 764 Post",
+  "category": "result",
+  "shortDesc": "**Defense Research & Development Organisation (DRDO)** has declared the **DRDO CEPTAM 11 Tier II** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Defense Research & Development Organisation (DRDO)",
+  "vacancy": "764 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-10",
+  "updateDate": "2026-11-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "drdo"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Defense Research & Development Organisation (DRDO)** has declared the **DRDO CEPTAM 11 Tier II** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11/12/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "11/01/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "13/01/2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "23/03/2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ],
+        [
+          "Tier II Admit Card",
+          "12/06/2026"
+        ],
+        [
+          "Tier II Exam Date",
+          "15/06/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://www.drdo.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Tier II Admit Card Notice",
+          "url": "https://drdo.gov.in/drdo/sites/default/files/announcement/EnglishLink-Tier-II_AdmitCard_link_120626_0.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://drdo.res.in/ceptam_noticeboard/drentrystatus/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://www.drdo.gov.in/drdo/sites/default/files/vacancy/CEPTAM_Notice_05032026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DRDO CEPTAM 11 Tier II result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-11-10T05:25:10.002Z"
+}
