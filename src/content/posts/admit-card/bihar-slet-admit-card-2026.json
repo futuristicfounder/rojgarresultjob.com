@@ -1,0 +1,126 @@
+{
+  "title": "Bihar SLET Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**Bihar School Examination Board (BESB)** has issued the admit card / exam details for **Bihar SLET**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Bihar School Examination Board (BESB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-12",
+  "updateDate": "2026-11-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Bihar School Examination Board (BESB)** has issued the admit card / exam details for **Bihar SLET**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bihar School Examination Board (BESB)"
+        ],
+        [
+          "Post Name",
+          "Bihar Library Eligibility Test SLET"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "biharboardonline.com"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01/10/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "31/10/2026 (Extended)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "31/10/2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Start",
+          "23 November 2026"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (biharboardonline.com) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://sletregistration.cbrt.co.in/login",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://biharboardonline.com/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Bihar SLET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [biharboardonline.com](https://biharboardonline.com)."
+    }
+  ],
+  "liveAt": "2026-11-12T04:10:11.009Z"
+}
