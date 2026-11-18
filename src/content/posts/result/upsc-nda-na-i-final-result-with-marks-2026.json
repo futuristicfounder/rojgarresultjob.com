@@ -1,0 +1,117 @@
+{
+  "title": "UPSC NDA / NA-I Final Result with Marks 2026",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission (UPSC)** has declared the **UPSC NDA / NA-I Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission (UPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-18",
+  "updateDate": "2026-11-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission (UPSC)** has declared the **UPSC NDA / NA-I Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "10 December 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "30 December 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "30 December 2025"
+        ],
+        [
+          "Exam Date",
+          "12 April 2026"
+        ],
+        [
+          "Admit Card Available",
+          "Available Now"
+        ],
+        [
+          "Answer Key",
+          "16 April 2026"
+        ],
+        [
+          "Result Declared",
+          "08 May 2026 (Available Now)"
+        ],
+        [
+          "Final Result Available",
+          "05 November 2026"
+        ],
+        [
+          "Final Marks Available",
+          "18 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Marks",
+          "url": "https://www.upsc.gov.in/sites/default/files/MksRcdCndts-NDANA-I-2026-Engl-181126.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Name Wise Result",
+          "url": "https://upsc.gov.in/sites/default/files/WR-NameList-NDA-NA-I-2026-Engl-130526.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://upsc.gov.in/sites/default/files/WR-RollList-NDA-NA-I-2026-Engl-080526.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "UPSC Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC NDA / NA-I Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-18T23:25:39.028Z"
+}

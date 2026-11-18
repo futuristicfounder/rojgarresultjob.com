@@ -1,0 +1,160 @@
+{
+  "title": "UPTET Exam 2027 Online Form",
+  "category": "latest-jobs",
+  "shortDesc": "**UPTET** has invited online applications for **UPTET Exam 2027**. Interested candidates can apply till ==23/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "UPTET",
+  "vacancy": "",
+  "keyDate": "2026-12-23",
+  "expiryDate": "2026-12-23",
+  "publishDate": "2026-11-18",
+  "updateDate": "2026-11-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://upessc.up.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**UPTET** has invited online applications for **UPTET Exam 2027**. Interested candidates can apply till ==23/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!23 December 2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "23 December 2026"
+        ],
+        [
+          "Correction Window",
+          "27 December 2026"
+        ],
+        [
+          "Exam Date",
+          "26 – 27 February 2027"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General/ EWS/ OBC",
+          "₹1000/-"
+        ],
+        [
+          "SC/ ST",
+          "₹500/-"
+        ],
+        [
+          "PH Candidates",
+          "₹300/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "N/A"
+        ],
+        [
+          "Maximum Age",
+          "N/A"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "TET Primary Teacher (Class 1-5)",
+          "Candidates must have a Bachelor’s degree from an NCTE-recognized institution along with a valid teacher training qualification such as BTC, B.El.Ed, or equivalent. Final-year candidates are also eligible. In general, a minimum of 50% marks in graduation or the relevant training program is required"
+        ],
+        [
+          "TET Upper Primary Teacher (Class 6-8)",
+          "Candidates must have a Bachelor’s degree with at least 50% marks (45% in some cases as per rules) from an NCTE-recognized institution along with a valid teacher training qualification such as B.Ed, BTC, B.El.Ed, or equivalent. Final-year candidates of these courses are also eligible. Additionally, candidates with specialized education qualifications (like Special Education) from RCI-recognized institutes are eligible. In some cases, candidates with 50% marks in intermediate and a 4-year integrated teaching program can also apply"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (upessc.up.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Short Notice",
+          "url": "https://www.upessc.up.gov.in/Notice/58a4-ee39-4750-9f09-cc44.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "UPESSC Official Website",
+          "url": "https://www.upessc.up.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UPTET Exam 2027?",
+      "a": "The last date to apply online is **23/12/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General/ EWS/ OBC: **₹1000/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **N/A**, maximum **N/A**. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upessc.up.gov.in](https://upessc.up.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-18T23:25:39.026Z"
+}
