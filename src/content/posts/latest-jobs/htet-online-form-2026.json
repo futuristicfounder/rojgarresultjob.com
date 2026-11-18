@@ -1,0 +1,164 @@
+{
+  "title": "HTET Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**HTET** has invited online applications. Interested candidates can apply till ==27/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "HTET",
+  "vacancy": "",
+  "keyDate": "2026-11-27",
+  "expiryDate": "2026-11-27",
+  "publishDate": "2026-11-17",
+  "updateDate": "2026-11-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://bseh.org.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**HTET** has invited online applications. Interested candidates can apply till ==27/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "18/11/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!27/11/2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "As Per Schedule"
+        ],
+        [
+          "Correction Window",
+          "28,29 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "As Per Schedule"
+        ],
+        [
+          "Exam Date",
+          "26-27 December 2026"
+        ],
+        [
+          "Answer Key",
+          "As Per Schedule"
+        ],
+        [
+          "Result Declared",
+          "As Per Schedule"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "NA"
+        ],
+        [
+          "Minimum Age",
+          "NA"
+        ],
+        [
+          "Maximum Age",
+          "NA"
+        ],
+        [
+          "Age Relaxation",
+          "Age Related Query As per notification"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Level – 1 Primary Level Primary Level Class I to V",
+          "Intermediate with 50% Marks and Passed / Appearing 2 Year Diploma in Elementary Education / Special Education / B.E.Ed OR\nIntermediate with 45% Marks and Passed / Appearing 2 Year Diploma in Elementary Education / Special Education / B.E.Ed OR\nGraduation Degree in Any Stream and Passed / Appearing 2 Year Diploma in Elementary Education / Special Education / B.E.Ed.\nFor More / Full Eligibility Details As per notification / Advertisement"
+        ],
+        [
+          "Level-2 TGT Trained Graduate Teacher Class VI to VIII)",
+          "Degree in Any Stream with 50% Marks and 2 Year Diploma in Education / Elementary Education OR\nGraduation Degree with 50% Marks and B.Ed / Special B.Ed Degree OR\nIntermediate with 50% Marks and 4 Year BA B.Ed / B.Com B.Ed Degree.\nFor More / Full Eligibility Details As per notification / Advertisement"
+        ],
+        [
+          "Level-3 PGT Post Graduate Teacher",
+          "Post Graduation Degree in Concerned Subject with 50% Marks and B.Ed Degree.\nFor More / Full Eligibility Details As per notification / Advertisement"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (bseh.org.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://htet2026.org/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Start Date Notice",
+          "url": "https://htet2026.org/htet2023/Information_Bulletin%20HTET-2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Notice",
+          "url": "https://bseh.org.in/uploads/files/ca4d5721ceac080d7bc160f37ec6967e.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bseh.org.in/home",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for HTET?",
+      "a": "The last date to apply online is **27/11/2026**."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **NA**, maximum **NA** as on NA. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bseh.org.in](https://bseh.org.in)."
+    }
+  ],
+  "liveAt": "2026-11-18T10:40:10.164Z"
+}
