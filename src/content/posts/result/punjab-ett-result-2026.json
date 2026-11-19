@@ -1,0 +1,113 @@
+{
+  "title": "Punjab ETT Result 2026",
+  "category": "result",
+  "shortDesc": "**Punjab ETT** has declared the **Punjab ETT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Punjab ETT",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Punjab ETT** has declared the **Punjab ETT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "1 November 2026, 5:00 PM"
+        ],
+        [
+          "Correction Window",
+          "2 November 2026, 5:00 PM"
+        ],
+        [
+          "Admit Card Available",
+          "12 November 2026"
+        ],
+        [
+          "Punjab ETT Entrance Examination",
+          "15 November 2026"
+        ],
+        [
+          "Answer Key",
+          "15 November 2026, after 5:00 PM"
+        ],
+        [
+          "Answer Key Objection Last Date",
+          "16 November 2026, 5:00 PM"
+        ],
+        [
+          "Scheduled Final Answer Key",
+          "18 November 2026"
+        ],
+        [
+          "Result Declared",
+          "18 November 2026"
+        ],
+        [
+          "First Merit List",
+          "November 2026 (Expected)"
+        ],
+        [
+          "Counselling",
+          "November 2026 (Expected)"
+        ],
+        [
+          "Seat Allotment",
+          "December 2026 (Expected)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (digital.gndu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official SCERT Punjab examination portal at ps.ctestservices.com/etade",
+          "url": "https://ps.ctestservices.com/etadee/",
+          "style": "primary"
+        },
+        {
+          "label": "GNDU Official Website",
+          "url": "https://digital.gndu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Punjab ETT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [digital.gndu.ac.in](https://digital.gndu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T08:10:08.859Z"
+}
