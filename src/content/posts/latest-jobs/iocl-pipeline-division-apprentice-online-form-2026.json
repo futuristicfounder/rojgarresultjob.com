@@ -1,0 +1,105 @@
+{
+  "title": "IOCL Pipeline Division Apprentice Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Indian Oil Corporation Limited (IOCL)** has invited online applications for **IOCL Pipeline Division Apprentice**. Interested candidates can apply till ==05/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Indian Oil Corporation Limited (IOCL)",
+  "vacancy": "",
+  "keyDate": "2026-12-05",
+  "expiryDate": "2026-12-05",
+  "publishDate": "2026-11-06",
+  "updateDate": "2026-11-06",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Indian Oil Corporation Limited (IOCL)** has invited online applications for **IOCL Pipeline Division Apprentice**. Interested candidates can apply till ==05/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "06/11/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!05/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "18 Years"
+        ],
+        [
+          "Maximum Age",
+          "24 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online (IOCL Pipelines Portal)",
+          "url": "https://plapps.indianoilpipelines.in/",
+          "style": "primary"
+        },
+        {
+          "label": "NATS 2.0 Portal Registration",
+          "url": "https://nats.education.gov.in/student_register.php",
+          "style": "primary"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://iocl.com/admin/img/Apprenticeships/Files/c1ee9de273284203b8546936356b9787.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official IOCL Website",
+          "url": "https://iocl.com",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IOCL Pipeline Division Apprentice?",
+      "a": "The last date to apply online is **05/12/2026**."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **18 Years**, maximum **24 Years**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-11-19T05:05:09.682Z"
+}
