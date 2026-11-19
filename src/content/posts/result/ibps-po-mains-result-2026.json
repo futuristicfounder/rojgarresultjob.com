@@ -1,0 +1,130 @@
+{
+  "title": "IBPS PO Mains Result 2026",
+  "category": "result",
+  "shortDesc": "**IBPS** has declared the **IBPS PO Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ibps",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IBPS** has declared the **IBPS PO Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Probationary Officer / Management Trainee"
+        ],
+        [
+          "Official Website",
+          "ibps.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Date / Status"
+        ],
+        [
+          "Online Registration",
+          "1–21 July 2026"
+        ],
+        [
+          "Prelims Examination",
+          "22–23 August 2026"
+        ],
+        [
+          "Result Declared",
+          "September 2026"
+        ],
+        [
+          "Mains Examination",
+          "4 October 2026"
+        ],
+        [
+          "Mains Result",
+          "19 November 2026 (Expected)"
+        ],
+        [
+          "Mains Scorecard",
+          "To Be Announced"
+        ],
+        [
+          "Mains Cut Off Marks",
+          "To Be Announced"
+        ],
+        [
+          "Personality Test",
+          "November 2026 (Tentative)"
+        ],
+        [
+          "Interview Date",
+          "November–December 2026 (Tentative)"
+        ],
+        [
+          "Provisional Allotment",
+          "January 2027 (Tentative)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ibps.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check IBPS PO Mains Result 2026",
+          "url": "https://www.ibps.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ibps.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IBPS PO Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T12:35:25.379Z"
+}

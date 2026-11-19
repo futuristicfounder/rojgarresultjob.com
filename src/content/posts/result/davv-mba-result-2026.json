@@ -1,0 +1,78 @@
+{
+  "title": "DAVV MBA Result 2026",
+  "category": "result",
+  "shortDesc": "**DAVV** has declared the **DAVV MBA** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "DAVV",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**DAVV** has declared the **DAVV MBA** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "19-11-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (dauniv.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Results Page",
+          "url": "https://www.dauniv.ac.in/results",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to Check DAVV MBA Result 2026",
+          "url": "https://davv.mponline.gov.in/Portal/Services/DAVV/OrgUser/result.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "DAVV Official Website",
+          "url": "https://www.dauniv.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the DAVV MBA result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dauniv.ac.in](https://dauniv.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T12:35:25.371Z"
+}
