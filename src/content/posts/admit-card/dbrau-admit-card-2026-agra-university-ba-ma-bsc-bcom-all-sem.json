@@ -1,0 +1,86 @@
+{
+  "title": "DBRAU Admit Card 2026 Agra University BA MA Bsc Bcom All Sem",
+  "category": "admit-card",
+  "shortDesc": "**DBRAU** has issued the admit card / exam details for **DBRAU**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "DBRAU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-09",
+  "updateDate": "2026-11-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**DBRAU** has issued the admit card / exam details for **DBRAU**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Job Location",
+          "Paliwal Park, Agra (U.P.) 282004"
+        ],
+        [
+          "Official Website",
+          "dbrau.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (dbrau.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download DBRAU Admit Card 2026 (Samarth Portal)",
+          "url": "https://dbrau.ac.in/samarth-portal/",
+          "style": "primary"
+        },
+        {
+          "label": "DBRAU Official Website",
+          "url": "https://dbrau.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the DBRAU admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dbrau.ac.in](https://dbrau.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T01:05:25.924Z"
+}
