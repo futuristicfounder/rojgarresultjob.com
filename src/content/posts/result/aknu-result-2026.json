@@ -1,0 +1,63 @@
+{
+  "title": "AKNU Result 2026",
+  "category": "result",
+  "shortDesc": "**AKNU** has declared the **AKNU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AKNU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AKNU** has declared the **AKNU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (aknu.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Results Page",
+          "url": "https://aknu.edu.in/results",
+          "style": "primary"
+        },
+        {
+          "label": "AKNU Official Website",
+          "url": "https://aknu.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AKNU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [aknu.edu.in](https://aknu.edu.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T06:25:13.807Z"
+}
