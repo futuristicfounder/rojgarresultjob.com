@@ -1,0 +1,116 @@
+{
+  "title": "NIOS Vocational Exam Date Sheet 2026",
+  "category": "admit-card",
+  "shortDesc": "**NIOS** has issued the admit card / exam details for **NIOS Vocational**. Exam date: ==22/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "NIOS",
+  "vacancy": "",
+  "keyDate": "2026-12-22",
+  "expiryDate": "2026-12-22",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**NIOS** has issued the admit card / exam details for **NIOS Vocational**. Exam date: ==22/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "voc.nios.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date Sheet Document Date",
+          "6 November 2026"
+        ],
+        [
+          "Official Portal Listing Date",
+          "18 November 2026"
+        ],
+        [
+          "Application Begin",
+          "14 December 2026"
+        ],
+        [
+          "Exam Last Date",
+          "22 December 2026"
+        ],
+        [
+          "NIOS has scheduled the IT Essentials",
+          "PC Hardware and Software Collaboration with CISCO examination, subject code 651, in online mode on 22 December 2026"
+        ],
+        [
+          "Exam Date",
+          "22 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (voc.nios.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official NIOS website at nios.ac.in",
+          "url": "https://www.nios.ac.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://voc.nios.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the NIOS Vocational exam?",
+      "a": "The exam is scheduled on **22/12/2026**."
+    },
+    {
+      "q": "How can I download the NIOS Vocational admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [voc.nios.ac.in](https://voc.nios.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T09:30:15.100Z"
+}
