@@ -1,0 +1,118 @@
+{
+  "title": "Indian Bank SO Result 2026",
+  "category": "result",
+  "shortDesc": "**Indian Bank** has declared the **Indian Bank SO** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Indian Bank",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-02",
+  "updateDate": "2026-11-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bank"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Indian Bank** has declared the **Indian Bank SO** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Indian Bank"
+        ],
+        [
+          "Post Name",
+          "Specialist Officer"
+        ],
+        [
+          "Official Website",
+          "indianbank.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "08 April 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "28 April 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "28 April 2026"
+        ],
+        [
+          "Admit Card Available",
+          "21 May 2026"
+        ],
+        [
+          "Exam Date",
+          "31 May 2026"
+        ],
+        [
+          "Result Declared",
+          "02 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (indianbank.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://indianbank.bank.in/documents/20117/34414/List%20of%20Provisionally%20selected%20candidates2026_10_29_14_08_27.pdf/7d3d36ab-bb42-9667-65ce-e92bf3ac0bfd",
+          "style": "primary"
+        },
+        {
+          "label": "Download Score Card",
+          "url": "https://ibpsreg.ibps.in/ibsofeb26/scda_oct26/login.php?appid=8c8a87eff9edf6423f89352999e0965b",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.indianbank.in/career/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Indian Bank SO result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [indianbank.in](https://indianbank.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T03:45:13.361Z"
+}

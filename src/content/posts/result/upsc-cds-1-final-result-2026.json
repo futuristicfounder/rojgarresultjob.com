@@ -1,0 +1,131 @@
+{
+  "title": "UPSC CDS 1 Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Union Public Service Commission (UPSC)** has declared the **UPSC CDS 1 Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Union Public Service Commission (UPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-02",
+  "updateDate": "2026-11-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Union Public Service Commission (UPSC)** has declared the **UPSC CDS 1 Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Union Public Service Commission (UPSC)"
+        ],
+        [
+          "Post Name",
+          "CDS 1"
+        ],
+        [
+          "Official Website",
+          "upsc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "10 December 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "30 December 2025 (06:00 PM)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "30 December 2025"
+        ],
+        [
+          "Admit Card Available",
+          "02 April 2026"
+        ],
+        [
+          "Exam Date",
+          "12 April 2026"
+        ],
+        [
+          "Answer Key",
+          "16 April 2026"
+        ],
+        [
+          "Result Declared",
+          "08 May 2026"
+        ],
+        [
+          "Download Final Result",
+          "02 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://www.upsc.gov.in/sites/default/files/FR-CDSE-I-2026-Engl-021126.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://upsc.gov.in/sites/default/files/WR-RollList-CDSE-I-2026-Engl-080526.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Exam Schedule Notice",
+          "url": "https://upsc.gov.in/sites/default/files/TimeTable-CDSE-I-2026-Engl-070126.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC CDS 1 Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T03:45:13.360Z"
+}
