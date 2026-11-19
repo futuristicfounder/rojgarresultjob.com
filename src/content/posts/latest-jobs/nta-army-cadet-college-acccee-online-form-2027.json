@@ -1,0 +1,141 @@
+{
+  "title": "NTA Army Cadet College ACCCEE Online Form 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**NTA** has invited online applications for **NTA Army Cadet College ACCCEE**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2026-11-30",
+  "expiryDate": "2026-11-30",
+  "publishDate": "2026-11-06",
+  "updateDate": "2026-11-06",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "army",
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://exams.nta.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NTA** has invited online applications for **NTA Army Cadet College ACCCEE**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "06/11/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!30/11/2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "30/11/2026"
+        ],
+        [
+          "Last Date with Late Fees",
+          "01-03 December 2026"
+        ],
+        [
+          "Correction Window",
+          "05-06 December 2026"
+        ],
+        [
+          "Exam Date",
+          "04/01/2027"
+        ],
+        [
+          "Exam City Slip",
+          "21/12/2026"
+        ],
+        [
+          "Admit Card Available",
+          "28/12/2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "1150/-"
+        ],
+        [
+          "ST / SC",
+          "950/-"
+        ],
+        [
+          "Late Fees",
+          "500/-"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (exams.nta.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFfIReqOof7MN8tkaESfXyg/s7G78rXRxW2Yu2swQwi3h",
+          "style": "primary"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/202611062089835428.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Short Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026110611596802.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://exams.nta.nic.in/acccee/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NTA Army Cadet College ACCCEE?",
+      "a": "The last date to apply online is **30/11/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **1150/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T01:45:13.980Z"
+}
