@@ -1,0 +1,92 @@
+{
+  "title": "RRI Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Raman Research Institute (RRI)** has invited online applications for **Quantum Scientist / Quantum Engineer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Raman Research Institute (RRI)",
+  "vacancy": "",
+  "keyDate": "2026-12-31",
+  "expiryDate": "2026-12-31",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Raman Research Institute (RRI)** has invited online applications for **Quantum Scientist / Quantum Engineer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Raman Research Institute (RRI)"
+        ],
+        [
+          "Advt. No.",
+          "NQM/QuiC/US-04 dt. 19 November 2026"
+        ],
+        [
+          "Post Name",
+          "Quantum Scientist / Quantum Engineer"
+        ],
+        [
+          "Application Mode",
+          "Online, at https://safal2.rri.res.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of notice (Advt. No. NQM/QuiC/US-04)",
+          "19 November 2026"
+        ],
+        [
+          "Closing date for receiving applications",
+          "31 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply only through the online form at https",
+          "url": "https://safal2.rri.res.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RRI?",
+      "a": "The last date to apply online is **31/12/2026**."
+    }
+  ],
+  "liveAt": "2026-11-19T19:55:07.988Z"
+}
