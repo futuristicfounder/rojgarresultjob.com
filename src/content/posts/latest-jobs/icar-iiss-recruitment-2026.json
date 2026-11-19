@@ -1,0 +1,127 @@
+{
+  "title": "ICAR-IISS Recruitment 2026 for 2 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **ICAR-IISS** — **2 Posts** in total. Interested candidates can apply till ==11/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "2 Posts",
+  "keyDate": "2026-12-11",
+  "expiryDate": "2026-12-11",
+  "publishDate": "2026-11-18",
+  "updateDate": "2026-11-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://iiss.res.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **ICAR-IISS** — **2 Posts** in total. Interested candidates can apply till ==11/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!11-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "09.12.2026 (Senior Research Fellow); 11.12.2026 (Young Professional-II)"
+        ],
+        [
+          "Notice No. and Date",
+          "F. No. 12-327/2026-Estt., 17.11.2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "21 - 45 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Age Limit",
+          "#Pay"
+        ],
+        [
+          "Senior Research Fellow (वरिष्ठ अनुसंधान अध्येता)",
+          "01",
+          "M.Sc. in Soil Science or related disciplines (details below)",
+          "21 to 35 years",
+          "₹37000/- per month + HRA"
+        ],
+        [
+          "Young Professional-II (युवा पेशेवर-II)",
+          "01",
+          "M.Sc. in Soil Science/Soil Science and Agricultural Chemistry/Agronomy",
+          "21 to 45 years",
+          "₹42,000/- per month (Fixed)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (iiss.res.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "ICAR IISS Walk in Notification PDF (F. No. 12 327/2026 Estt.)",
+          "url": "https://iiss.res.in/Recruitment/2026/181126B.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "ICAR IISS Official Website",
+          "url": "https://iiss.res.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ICAR-IISS?",
+      "a": "The last date to apply online is **11/12/2026**."
+    },
+    {
+      "q": "How many vacancies are there in ICAR-IISS?",
+      "a": "There are **2 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iiss.res.in](https://iiss.res.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T00:05:22.778Z"
+}
