@@ -1,0 +1,68 @@
+{
+  "title": "MSDU Result 2026",
+  "category": "result",
+  "shortDesc": "**MSDU** has declared the **MSDU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "MSDU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-19",
+  "updateDate": "2026-11-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**MSDU** has declared the **MSDU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (msdu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to MSDU Result 2026",
+          "url": "https://msduexam.co.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Result Portal",
+          "url": "https://msduexam.co.in",
+          "style": "primary"
+        },
+        {
+          "label": "MSDU Official Website",
+          "url": "https://msdu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the MSDU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [msdu.ac.in](https://msdu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T15:40:13.243Z"
+}
