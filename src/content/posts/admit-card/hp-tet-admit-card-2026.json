@@ -1,0 +1,141 @@
+{
+  "title": "HP TET Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **HP TET**. Exam date: ==06/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-06",
+  "expiryDate": "2026-12-06",
+  "publishDate": "2026-11-18",
+  "updateDate": "2026-11-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **HP TET**. Exam date: ==06/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "hpbose.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11 September 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "3 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "8 October 2026"
+        ],
+        [
+          "Correction Window",
+          "9 to 12 October 2026"
+        ],
+        [
+          "Hall Ticket Release",
+          "18 November 2026"
+        ],
+        [
+          "TGT Arts and JBT TET",
+          "22 November 2026"
+        ],
+        [
+          "TGT Non-Medical, Sanskrit and Special Educator TET",
+          "29 November 2026"
+        ],
+        [
+          "TGT Medical, Punjabi, Urdu and Hindi TET",
+          "6 December 2026"
+        ],
+        [
+          "Result Declared",
+          "To Be Announced"
+        ],
+        [
+          "Admit Card Available",
+          "18 November 2026"
+        ],
+        [
+          "Exam Date",
+          "22, 29 November and 6 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (hpbose.org) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download HP TET Admit Card 2026",
+          "url": "https://www.hpbose.org/OnlineServices/CET/TET/DownloadAdmitCard.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Visit the official HPBOSE website at hpbose.org",
+          "url": "https://www.hpbose.org/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://hpbose.org",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the HP TET exam?",
+      "a": "The exam is scheduled on **06/12/2026**."
+    },
+    {
+      "q": "How can I download the HP TET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hpbose.org](https://hpbose.org)."
+    }
+  ],
+  "liveAt": "2026-11-19T00:25:23.214Z"
+}
