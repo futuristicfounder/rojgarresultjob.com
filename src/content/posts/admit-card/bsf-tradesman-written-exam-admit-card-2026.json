@@ -1,0 +1,111 @@
+{
+  "title": "BSF Tradesman Written Exam Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**BSF** has issued the admit card / exam details for **BSF Tradesman Written Exam**. Exam date: ==02/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "BSF",
+  "vacancy": "",
+  "keyDate": "2026-12-02",
+  "expiryDate": "2026-12-02",
+  "publishDate": "2026-11-17",
+  "updateDate": "2026-11-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**BSF** has issued the admit card / exam details for **BSF Tradesman Written Exam**. Exam date: ==02/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "25 July 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "23 August 2025"
+        ],
+        [
+          "PET / PST Examination Start",
+          "December 2025"
+        ],
+        [
+          "Admit Card Available",
+          "12 December 2025"
+        ],
+        [
+          "Result Declared",
+          "10 June 2026"
+        ],
+        [
+          "Exam Date",
+          "02 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (rectt.bsf.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://rectt.bsf.gov.in/login?redirect=%2Fdashboard",
+          "style": "primary"
+        },
+        {
+          "label": "Download PET / PST Admit Card",
+          "url": "https://rectt.bsf.gov.in/auth/login",
+          "style": "primary"
+        },
+        {
+          "label": "BSF Official Website Portal",
+          "url": "https://rectt.bsf.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the BSF Tradesman Written Exam exam?",
+      "a": "The exam is scheduled on **02/12/2026**."
+    },
+    {
+      "q": "How can I download the BSF Tradesman Written Exam admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rectt.bsf.gov.in](https://rectt.bsf.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-19T00:45:29.978Z"
+}
