@@ -1,0 +1,104 @@
+{
+  "title": "OSSC CHSL Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **OSSC CHSL** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "OSSC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "chsl"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **OSSC CHSL** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "ossc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#Stage",
+          "#Examination",
+          "#Maximum Marks",
+          "#Duration"
+        ],
+        [
+          "Stage I",
+          "Preliminary Examination",
+          "150",
+          "2 Hours"
+        ],
+        [
+          "Stage II",
+          "Main Examination",
+          "200",
+          "3 Hours"
+        ],
+        [
+          "Stage III",
+          "Certificate Verification",
+          "Not Applicable",
+          "As Notified"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official Odisha Staff Selection Commission website at ossc.gov.in",
+          "url": "https://www.ossc.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://ossc.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the OSSC CHSL syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ossc.gov.in](https://ossc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-20T12:25:13.190Z"
+}
