@@ -1,0 +1,102 @@
+{
+  "title": "ni-msme Mentor Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**National Institute for Micro, Small and Medium Enterprises (ni-msme)** has invited online applications for **ni-msme Mentor**. Interested candidates can apply till ==23/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "National Institute for Micro, Small and Medium Enterprises (ni-msme)",
+  "vacancy": "",
+  "keyDate": "2026-11-23",
+  "expiryDate": "2026-11-23",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://nimsme.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**National Institute for Micro, Small and Medium Enterprises (ni-msme)** has invited online applications for **ni-msme Mentor**. Interested candidates can apply till ==23/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "National Institute for Micro, Small and Medium Enterprises (ni-msme)"
+        ],
+        [
+          "Job Location",
+          "Kanksa Block, Paschim Bardhaman District; Kaliachak - III Block, Malda District (West Bengal)"
+        ],
+        [
+          "Official Website",
+          "nimsme.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Mentor",
+          "01",
+          "Kanksa Block, Paschim Bardhaman District, West Bengal"
+        ],
+        [
+          "Mentor",
+          "01",
+          "Kaliachak - III Block, Malda District, West Bengal"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (nimsme.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "ni-msme Official Website",
+          "url": "https://www.nimsme.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ni-msme Mentor?",
+      "a": "The last date to apply online is **23/11/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nimsme.gov.in](https://nimsme.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-20T13:25:13.128Z"
+}
