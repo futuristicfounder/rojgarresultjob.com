@@ -1,0 +1,94 @@
+{
+  "title": "NIT Agartala Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**NIT** has issued the admit card / exam details for **NIT Agartala**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "NIT",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**NIT** has issued the admit card / exam details for **NIT Agartala**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notice issued",
+          "19 November 2026"
+        ],
+        [
+          "Application Begin",
+          "20 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "25 November 2026"
+        ],
+        [
+          "End Term Odd Semester Examination begins",
+          "26 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (nita.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to NIT Agartala Admit Card 2026 Notice",
+          "url": "https://nita.ac.in/SN_20-11-2026_AdmitCard-Nov2026_admin.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "NITA Official Website",
+          "url": "https://www.nita.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the NIT Agartala admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nita.ac.in](https://nita.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-20T08:05:13.192Z"
+}
