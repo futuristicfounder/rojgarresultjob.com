@@ -1,0 +1,94 @@
+{
+  "title": "HPSC FSL SKT Result 2026",
+  "category": "result",
+  "shortDesc": "**HPSC** has declared the **HPSC FSL SKT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "HPSC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "hpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**HPSC** has declared the **HPSC FSL SKT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Advt. No.",
+          "07/2025, 08/2025, 09/2025, 11/2025, 12/2025, 13/2025, 14/2025 & 16/2025"
+        ],
+        [
+          "Official Website",
+          "hpsc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "20.11.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (hpsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download HPSC Assistant Director and Senior Scientific Officer SKT Result 2026 P",
+          "url": "https://hpsc.gov.in/Portals/0/SKT_Result_AD_SSO_08_20_11_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "HPSC Marks / Results Page",
+          "url": "https://hpsc.gov.in/en-us/Marks",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://hpsc.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HPSC FSL SKT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hpsc.gov.in](https://hpsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-20T12:45:13.554Z"
+}
