@@ -1,0 +1,109 @@
+{
+  "title": "PPU Semester 5 Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**PPU** has issued the admit card / exam details for **PPU Semester 5**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "PPU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**PPU** has issued the admit card / exam details for **PPU Semester 5**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "ppup.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Semester 5 Examination Programme Issued",
+          "5 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "19 November 2026"
+        ],
+        [
+          "Application Begin",
+          "25 November 2026"
+        ],
+        [
+          "Semester 5 Examination Ends",
+          "28 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (ppup.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download PPU Semester 5 Admit Card 2026",
+          "url": "https://ppuponline.in/Search-Admit-Card-UGRNs.php",
+          "style": "primary"
+        },
+        {
+          "label": "Visit the official student services portal at ppuponline.in",
+          "url": "https://ppuponline.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ppup.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the PPU Semester 5 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ppup.ac.in](https://ppup.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-20T07:25:14.692Z"
+}
