@@ -1,0 +1,111 @@
+{
+  "title": "WRD Member Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Department of Water Resources (WRD), Chandigarh, Punjab** has invited online applications for **WRD Member**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Department of Water Resources (WRD), Chandigarh, Punjab",
+  "vacancy": "",
+  "keyDate": "2026-11-30",
+  "expiryDate": "2026-11-30",
+  "publishDate": "2026-11-20",
+  "updateDate": "2026-11-20",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Department of Water Resources (WRD), Chandigarh, Punjab** has invited online applications for **WRD Member**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Department of Water Resources (WRD), Chandigarh, Punjab"
+        ],
+        [
+          "Post Name",
+          "Member"
+        ],
+        [
+          "Application Mode",
+          "Offline"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!30 November 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "Persons of ability, integrity and standing who have an adequate experience and capacity in dealing with the management of Water Resources; Or experts in the fields of Water Resources Engineering, Environment, Agriculture, Law, Finance, Management, Administration or Economics"
+        ],
+        [
+          "Experience",
+          "Adequate experience and capacity in dealing with the management of Water Resources"
+        ],
+        [
+          "Age limit",
+          "Maximum 65 years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://wrd.punjab.gov.in/attachments/noticeboard/1795147191.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Application Form",
+          "url": "https://wrd.punjab.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for WRD Member?",
+      "a": "The last date to apply online is **30/11/2026**."
+    }
+  ],
+  "liveAt": "2026-11-20T10:45:14.041Z"
+}
