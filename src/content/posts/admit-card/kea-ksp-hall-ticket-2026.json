@@ -1,0 +1,96 @@
+{
+  "title": "KEA KSP Hall Ticket 2026",
+  "category": "admit-card",
+  "shortDesc": "**KEA** has issued the admit card / exam details for **KEA KSP Hall Ticket 2026**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "KEA",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-21",
+  "updateDate": "2026-11-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**KEA** has issued the admit card / exam details for **KEA KSP Hall Ticket 2026**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Civil Police Constable"
+        ],
+        [
+          "Official Website",
+          "cetonline.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (cetonline.karnataka.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KEA KSP Hall Ticket 2026",
+          "url": "https://cetonline.karnataka.gov.in/KSP_ETPST_MDNominalRoll_call/Forms/Candidates/MedicalDVCallLetter",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cetonline.karnataka.gov.in",
+          "style": "secondary"
+        },
+        {
+          "label": "KEA Official Website",
+          "url": "https://cetonline.karnataka.gov.in/kea/",
+          "style": "secondary"
+        },
+        {
+          "label": "Karnataka State Police Official Website",
+          "url": "https://ksp.karnataka.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the KEA KSP Hall Ticket 2026 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cetonline.karnataka.gov.in](https://cetonline.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-21T10:05:13.206Z"
+}
