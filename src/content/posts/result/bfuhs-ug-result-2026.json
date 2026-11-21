@@ -1,0 +1,73 @@
+{
+  "title": "BFUHS UG Result 2026",
+  "category": "result",
+  "shortDesc": "**BFUHS** has declared the **BFUHS UG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "BFUHS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-21",
+  "updateDate": "2026-11-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**BFUHS** has declared the **BFUHS UG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "20 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bfuhs.ggsmch.org) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Link",
+          "url": "https://bfuhs.ggsmch.org/university-regular-exam/",
+          "style": "primary"
+        },
+        {
+          "label": "BFUHS Official Website",
+          "url": "https://bfuhs.ggsmch.org/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the BFUHS UG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bfuhs.ggsmch.org](https://bfuhs.ggsmch.org)."
+    }
+  ],
+  "liveAt": "2026-11-21T05:55:12.644Z"
+}
