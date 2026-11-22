@@ -1,0 +1,105 @@
+{
+  "title": "AEES Teacher Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Atomic Energy Education Society (AEES), Mumbai** has invited online applications for **AEES Teacher**. Interested candidates can apply till ==29/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Atomic Energy Education Society (AEES), Mumbai",
+  "vacancy": "",
+  "keyDate": "2026-11-29",
+  "expiryDate": "2026-11-29",
+  "publishDate": "2026-11-02",
+  "updateDate": "2026-11-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Atomic Energy Education Society (AEES), Mumbai** has invited online applications for **AEES Teacher**. Interested candidates can apply till ==29/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "02/11/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!29/11/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "Post Wise"
+        ],
+        [
+          "Maximum Age",
+          "Post Wise"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official online application portal at aees.onlineregistrationforms.com",
+          "url": "https://aees.onlineregistrationforms.com",
+          "style": "primary"
+        },
+        {
+          "label": "Apply Online",
+          "url": "https://aees.onlineregistrationforms.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Subject Wise Syllabus",
+          "url": "https://www.aees.gov.in/recruitment.html",
+          "style": "pdf"
+        },
+        {
+          "label": "Official AEES Website",
+          "url": "https://aees.gov.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for AEES Teacher?",
+      "a": "The last date to apply online is **29/11/2026**."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **Post Wise**, maximum **Post Wise**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-11-22T12:45:13.589Z"
+}
