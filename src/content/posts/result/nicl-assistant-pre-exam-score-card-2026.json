@@ -1,0 +1,68 @@
+{
+  "title": "NICL Assistant Pre Exam Score Card 2026",
+  "category": "result",
+  "shortDesc": "**National Insurance Company Limited (NICL)** has declared the **NICL Assistant Pre Exam Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "National Insurance Company Limited (NICL)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**National Insurance Company Limited (NICL)** has declared the **NICL Assistant Pre Exam Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nationalinsurance.nic.co.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Pre Exam Scorecard",
+          "url": "https://ibpsreg.ibps.in/nicljul26/scddb_nov26/login.php?appid=89dab2b8f5b52942ff792b773cb40eaf",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://nationalinsurance.nic.co.in/sites/default/files/2026-10/List%20of%20Roll%20Numbers%20of%20Provisionally%20Shortlisted%20Candidates.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nationalinsurance.nic.co.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NICL Assistant Pre Exam Score Card 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nationalinsurance.nic.co.in](https://nationalinsurance.nic.co.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T13:05:13.444Z"
+}

@@ -1,0 +1,96 @@
+{
+  "title": "BPSC DSO Assistant Director Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Bihar Public Service Commission** has declared the **BPSC DSO Assistant Director Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bihar Public Service Commission",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bpsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bihar Public Service Commission** has declared the **BPSC DSO Assistant Director Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bihar Public Service Commission"
+        ],
+        [
+          "Post Name",
+          "BPSC DSO"
+        ],
+        [
+          "Pay Scale",
+          "Post Wise"
+        ],
+        [
+          "Job Location",
+          "Bihar"
+        ],
+        [
+          "Official Website",
+          "bpsc.bihar.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bpsc.bihar.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://bpsc.bihar.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Mains Result",
+          "url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/Results-Written-382025-Dist.-Statistical-Officer_BPSC-20260810-bfsp83.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bpsc.bihar.gov.in/Default.htm",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the BPSC DSO Assistant Director Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bpsc.bihar.gov.in](https://bpsc.bihar.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T13:05:13.452Z"
+}
