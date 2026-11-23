@@ -1,0 +1,136 @@
+{
+  "title": "UGC NET 2026 Exam City Slip",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **UGC NET 2026**. Exam date: ==18/12/2026 to 21/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-18",
+  "expiryDate": "2026-12-21",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **UGC NET 2026**. Exam date: ==18/12/2026 to 21/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "ugcnet.nta.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Subject-Wise Exam Schedule Released",
+          "19 November 2026"
+        ],
+        [
+          "Exam City Slip",
+          "23 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "From 7 December 2026"
+        ],
+        [
+          "Application Begin",
+          "14 December 2026"
+        ],
+        [
+          "UGC NET December Examination Ends",
+          "21 December 2026"
+        ],
+        [
+          "Answer Key",
+          "To Be Announced"
+        ],
+        [
+          "Result Declared",
+          "To Be Announced"
+        ],
+        [
+          "Scheduled City Slip Release Date",
+          "23 November 2026 (expected)"
+        ],
+        [
+          "Exam Date",
+          "14, 15, 16, 17, 18 and 21 December 2026"
+        ],
+        [
+          "Admit Card Release Date",
+          "Scheduled from 7 December 2026"
+        ],
+        [
+          "The examinations are scheduled on six dates",
+          "14, 15, 16, 17, 18 and 21 December 2026. No examinations are listed for 19 or 20 December in the latest official subject-wise schedule"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (ugcnet.nta.nic.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://ugcnet.nta.nic.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "NTA Official Website",
+          "url": "https://nta.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the UGC NET 2026 exam?",
+      "a": "The exam is scheduled from **18/12/2026** to **21/12/2026**."
+    },
+    {
+      "q": "How can I download the UGC NET 2026 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ugcnet.nta.nic.in](https://ugcnet.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T06:05:23.124Z"
+}
