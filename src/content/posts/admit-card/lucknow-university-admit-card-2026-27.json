@@ -1,0 +1,128 @@
+{
+  "title": "Lucknow University Admit Card 2026-27",
+  "category": "admit-card",
+  "shortDesc": "**Lucknow University** has issued the admit card / exam details for **Lucknow University**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Lucknow University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Lucknow University** has issued the admit card / exam details for **Lucknow University**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "lkouniv.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Date or Status"
+        ],
+        [
+          "Academic Session",
+          "2026-27"
+        ],
+        [
+          "5th, 7th and 9th Semester Examination Forms Opened",
+          "22 September 2026"
+        ],
+        [
+          "Tentative UG/PG Odd-Semester Centre List Published",
+          "7 November 2026"
+        ],
+        [
+          "Odd-Semester Examination Notice Published",
+          "14 November 2026"
+        ],
+        [
+          "Selected Course Examination Centre Lists Published",
+          "17 and 19 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "Active as of 23 November 2026"
+        ],
+        [
+          "Common Admit Card Release Date",
+          "Not Confirmed"
+        ],
+        [
+          "Examination Dates",
+          "According to Course-Wise Timetable"
+        ],
+        [
+          "Result Declared",
+          "Not Announced for All Courses"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (lkouniv.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Admit Card Portal",
+          "url": "https://exam.lkouniv.ac.in/apps/Public/AdmitCardList",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.lkouniv.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Lucknow University admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [lkouniv.ac.in](https://lkouniv.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T07:25:14.458Z"
+}
