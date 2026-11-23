@@ -1,0 +1,130 @@
+{
+  "title": "UP Super TET Exam City Out See",
+  "category": "admit-card",
+  "shortDesc": "**Uttar Pradesh Education Services Selection Commission (UPESSC)** has issued the admit card / exam details for **UP Super TET**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Uttar Pradesh Education Services Selection Commission (UPESSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Uttar Pradesh Education Services Selection Commission (UPESSC)** has issued the admit card / exam details for **UP Super TET**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Release Date",
+          "15/09/2026"
+        ],
+        [
+          "Application Begin",
+          "16/09/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "04/11/2026 (Extended)"
+        ],
+        [
+          "Correction Window",
+          "07/11/2026"
+        ],
+        [
+          "Portal Reopen Date (NIOS D.El.Ed-ODL Teachers)",
+          "06/11/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "11/11/2026"
+        ],
+        [
+          "Last Date for Correction (NIOS D.El.Ed-ODL Teachers)",
+          "13/11/2026"
+        ],
+        [
+          "Exam City Slip",
+          "23/11/2026"
+        ],
+        [
+          "Written Examination Date",
+          "03 & 04 December 2026"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (upessc.up.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Exam City Details",
+          "url": "https://apply.upessc.org/login",
+          "style": "primary"
+        },
+        {
+          "label": "Download Form Re-Open Notice",
+          "url": "https://www.upessc.up.gov.in/Notice/2f5b-2b53-4364-eeff-c38d.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Date Extended Notice",
+          "url": "https://upessc.up.gov.in/Notice/4b1f-907a-4508-5c3a-0c65.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.upessc.up.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the UP Super TET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upessc.up.gov.in](https://upessc.up.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T11:45:23.242Z"
+}

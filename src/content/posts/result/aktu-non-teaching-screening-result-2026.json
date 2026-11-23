@@ -1,0 +1,95 @@
+{
+  "title": "AKTU Non Teaching Screening Result 2026",
+  "category": "result",
+  "shortDesc": "**AKTU** has declared the **AKTU Non Teaching Screening** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AKTU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AKTU** has declared the **AKTU Non Teaching Screening** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Assistant Registrar, Deputy Registrar, Registrar, Medical Officer, Programmer Grade-1, Workshop Superintendent"
+        ],
+        [
+          "Official Website",
+          "aktu.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "21-11-2026"
+        ],
+        [
+          "Objection on Marks",
+          "Within seven days from the date the result is declared"
+        ],
+        [
+          "Written Examination (Proposed)",
+          "15.12.2026 to 20.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (aktu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download AKTU REC Non Teaching Post Screening Result 2026 PDF",
+          "url": "https://fms.aktu.ac.in/Resources/aktu/pdf/Career/REC%20result%2023112026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://aktu.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AKTU Non Teaching Screening result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [aktu.ac.in](https://aktu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T11:45:23.248Z"
+}
