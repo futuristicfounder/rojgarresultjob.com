@@ -1,0 +1,137 @@
+{
+  "title": "AILET Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**AILET** has issued the admit card / exam details for **AILET**. Exam date: ==13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "AILET",
+  "vacancy": "",
+  "keyDate": "2026-12-13",
+  "expiryDate": "2026-12-13",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**AILET** has issued the admit card / exam details for **AILET**. Exam date: ==13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "nationallawuniversitydelhi.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "7 August 2026"
+        ],
+        [
+          "Extended Registration Last Date",
+          "13 November 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "14 November 2026, 8:00 AM"
+        ],
+        [
+          "Correction Window",
+          "15 November 2026, 8:00 AM"
+        ],
+        [
+          "Admit Card Available",
+          "30 November 2026"
+        ],
+        [
+          "AILET 2027 Examination",
+          "13 December 2026"
+        ],
+        [
+          "Examination Timing",
+          "2:00 PM to 4:00 PM"
+        ],
+        [
+          "Exam Date",
+          "13 December 2026"
+        ],
+        [
+          "Exam Date",
+          "13 December 2026"
+        ],
+        [
+          "Admit Card Download Date",
+          "From 30 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (nationallawuniversitydelhi.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "View AILET 2027 Official Instructions",
+          "url": "https://nationallawuniversitydelhi.in/faq.html",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nationallawuniversitydelhi.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "NLUs Official Website",
+          "url": "https://nludelhi.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the AILET exam?",
+      "a": "The exam is scheduled on **13/12/2026**."
+    },
+    {
+      "q": "How can I download the AILET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nationallawuniversitydelhi.in](https://nationallawuniversitydelhi.in)."
+    }
+  ],
+  "liveAt": "2026-11-23T08:45:08.182Z"
+}
