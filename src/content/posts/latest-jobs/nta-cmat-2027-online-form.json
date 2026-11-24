@@ -1,0 +1,144 @@
+{
+  "title": "NTA CMAT 2027 Online Form",
+  "category": "latest-jobs",
+  "shortDesc": "**NTA** has invited online applications for **NTA CMAT 2027**. Interested candidates can apply till ==20/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2026-12-20",
+  "expiryDate": "2026-12-20",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://cmat.nta.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NTA** has invited online applications for **NTA CMAT 2027**. Interested candidates can apply till ==20/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "23 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!20 December 2026!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "21 December 2026"
+        ],
+        [
+          "Correction Window",
+          "26 – 28 December 2026"
+        ],
+        [
+          "Exam Date",
+          "11 February 2027"
+        ],
+        [
+          "Exam City Slip",
+          "21 January 2027"
+        ],
+        [
+          "Admit Card Available",
+          "04 February 2027"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General",
+          "₹2500/-"
+        ],
+        [
+          "OBC, EWS NCL",
+          "₹1250/-"
+        ],
+        [
+          "SC / ST, PH",
+          "₹1250/-"
+        ],
+        [
+          "All Category Female",
+          "₹1250/-"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (cmat.nta.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://examinationservices.nic.in/ExamSys27/root/Home.aspx?enc=Ei4cajBkK1gZSfgr53ImFU3Rihn/LCw46teQC5bcj4oiu/CnFSdpnIlae3eSeer3",
+          "style": "primary"
+        },
+        {
+          "label": "Check Bulletin Information",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611231540740915.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Official Notification",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/20261123570110228.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "NTA Official Website",
+          "url": "https://cmat.nta.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NTA CMAT 2027?",
+      "a": "The last date to apply online is **20/12/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General: **₹2500/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cmat.nta.nic.in](https://cmat.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-24T07:15:13.536Z"
+}

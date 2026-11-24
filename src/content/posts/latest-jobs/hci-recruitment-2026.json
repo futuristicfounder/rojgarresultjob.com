@@ -1,0 +1,138 @@
+{
+  "title": "HCI Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**HCI** has invited online applications. Interested candidates can apply till ==01/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "HCI",
+  "vacancy": "",
+  "keyDate": "2026-12-01",
+  "expiryDate": "2026-12-01",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**HCI** has invited online applications. Interested candidates can apply till ==01/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!01-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "01/12/2026 (all three posts)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Post",
+          "Age Limit"
+        ],
+        [
+          "Junior Sous Chef",
+          "Upper age limit 50 years"
+        ],
+        [
+          "Commis-I (Indian); Commis-I (Bakery & Confectionery)",
+          "Upper age limit 45 years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Junior Sous Chef, CHDA",
+          "1 (GEN)",
+          "Graduate with a certification in Food Production",
+          "₹47,500/-"
+        ],
+        [
+          "Commis-I (Indian), CHDA",
+          "1 (GEN)",
+          "Diploma/ Graduate with a certification in Food Production",
+          "₹35,000/-"
+        ],
+        [
+          "Commis-I (Bakery & Confectionery), CHDA",
+          "1 (GEN)",
+          "Diploma/ Graduate with a certification in Bakery & Confectionery OR Food Production",
+          "₹35,000/-"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "The notice lists these websites for updates",
+          "url": "http://www.centaurhotels.com",
+          "style": "pdf"
+        },
+        {
+          "label": "The notice lists these websites for updates",
+          "url": "https://www.aiahl.in",
+          "style": "pdf"
+        },
+        {
+          "label": "The notice lists these websites for updates",
+          "url": "https://www.aiesl.in",
+          "style": "pdf"
+        },
+        {
+          "label": "The notice lists these websites for updates",
+          "url": "https://www.allianceair.in",
+          "style": "pdf"
+        },
+        {
+          "label": "The notice lists these websites for updates",
+          "url": "https://www.aiasl.in",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for HCI?",
+      "a": "The last date to apply online is **01/12/2026**."
+    }
+  ],
+  "liveAt": "2026-11-24T07:15:13.534Z"
+}
