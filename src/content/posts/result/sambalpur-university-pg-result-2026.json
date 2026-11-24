@@ -1,0 +1,81 @@
+{
+  "title": "Sambalpur University PG Result 2026",
+  "category": "result",
+  "shortDesc": "**Sambalpur University** has declared the **Sambalpur University PG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Sambalpur University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Sambalpur University** has declared the **Sambalpur University PG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Examination session",
+          "April 2026"
+        ],
+        [
+          "Notices listed on the notice board",
+          "23/11/2026"
+        ],
+        [
+          "Window to report mistakes",
+          "Within 15 days from the date of publication of results, as stated in the notices"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (suniv.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official notice board",
+          "url": "https://www.suniv.ac.in/notice-board.php",
+          "style": "pdf"
+        },
+        {
+          "label": "Sambalpur University Official Website",
+          "url": "https://www.suniv.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Sambalpur University PG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [suniv.ac.in](https://suniv.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-24T06:35:18.032Z"
+}
