@@ -1,0 +1,54 @@
+{
+  "title": "PSSSB Punjab Jail Warder PST PMT Result 2026",
+  "category": "result",
+  "shortDesc": "**Punjab Subordinate Services Selection Board (PSSSB)** has declared the **PSSSB Punjab Jail Warder PST PMT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Punjab Subordinate Services Selection Board (PSSSB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Punjab Subordinate Services Selection Board (PSSSB)** has declared the **PSSSB Punjab Jail Warder PST PMT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download PMT PET Result",
+          "url": "https://sssb.punjab.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the PSSSB Punjab Jail Warder PST PMT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-11-24T12:15:12.207Z"
+}
