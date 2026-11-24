@@ -1,0 +1,119 @@
+{
+  "title": "ICAR Technical Assistant Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **ICAR Technical Assistant** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "Indian Council of Agricultural Research (ICAR)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **ICAR Technical Assistant** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Indian Council of Agricultural Research (ICAR)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#Particulars",
+          "#Prelims",
+          "#Mains"
+        ],
+        [
+          "Exam Type",
+          "Objective CBT",
+          "Objective CBT"
+        ],
+        [
+          "Questions",
+          "100",
+          "100"
+        ],
+        [
+          "Maximum Marks",
+          "100",
+          "300"
+        ],
+        [
+          "Duration",
+          "60 Minutes",
+          "120 Minutes"
+        ],
+        [
+          "Marks Per Question",
+          "1",
+          "3"
+        ],
+        [
+          "Negative Marking",
+          "0.25 Mark",
+          "1 Mark"
+        ],
+        [
+          "Subjects",
+          "Four General Sections",
+          "Selected Functional Group"
+        ],
+        [
+          "Examination Role",
+          "Qualifying and Shortlisting",
+          "Final Merit"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official ICAR website at icar.gov.in",
+          "url": "https://icar.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "ICAR T-3 and T-4 Exam Pattern 2026",
+          "url": "https://circot.icar.gov.in/sites/default/files/Notification_of_Centralized_Examination_2026_for_the_posts_of_T3_T4_in_ICAR.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the ICAR Technical Assistant syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    }
+  ],
+  "liveAt": "2026-11-24T11:35:22.787Z"
+}
