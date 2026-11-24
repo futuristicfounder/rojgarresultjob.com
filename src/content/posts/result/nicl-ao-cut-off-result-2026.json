@@ -1,0 +1,124 @@
+{
+  "title": "NICL AO Cut Off Result 2026",
+  "category": "result",
+  "shortDesc": "**NICL** has declared the **NICL AO Cut Off** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "NICL",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**NICL** has declared the **NICL AO Cut Off** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Detailed Advertisement",
+          "10-06-2025"
+        ],
+        [
+          "Interview Date",
+          "05-11-2025"
+        ],
+        [
+          "PEMT Shortlist Notice",
+          "05-01-2026"
+        ],
+        [
+          "Phase II Cut Off Notice",
+          "23-11-2026"
+        ],
+        [
+          "Final Cut Off for PEMT Notice",
+          "23-11-2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#Reasoning Ability (50)",
+          "#English Language (50)",
+          "#General Awareness (50)",
+          "#Computer Knowledge (50)",
+          "#Quantitative Aptitude (50)"
+        ],
+        [
+          "SC, ST, OBC, PwBD",
+          "14.25",
+          "21.75",
+          "1.00",
+          "27.00",
+          "13.25"
+        ],
+        [
+          "EWS, UR",
+          "17.25",
+          "25.00",
+          "2.50",
+          "29.75",
+          "15.75"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nationalinsurance.nic.co.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NICL AO Final Cut Off for PEMT PDF",
+          "url": "https://nationalinsurance.nic.co.in/sites/default/files/2026-11/Notice%20-%20Cut-Off%20Marks%20for%20Shortlisting%20Candidates%20Pre-Employment%20Medical%20Examination%20(Recruitment%20of%20266%20AOs%202024-25).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "NICL AO Phase II Cut Off PDF",
+          "url": "https://nationalinsurance.nic.co.in/sites/default/files/2026-11/Notice%20-%20Cut-Off%20Marks%20for%20Phase%20II%20Examination%20(Recruitment%20of%20266%20AOs%202024-25).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nationalinsurance.nic.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NICL AO Cut Off result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nationalinsurance.nic.co.in](https://nationalinsurance.nic.co.in)."
+    }
+  ],
+  "liveAt": "2026-11-24T09:55:18.775Z"
+}
