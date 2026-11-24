@@ -1,0 +1,105 @@
+{
+  "title": "GSSC Provisional Result 2026",
+  "category": "result",
+  "shortDesc": "**Goa Staff Selection Commission (GSSC)** has declared the **GSSC Provisional** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Goa Staff Selection Commission (GSSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-24",
+  "updateDate": "2026-11-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Goa Staff Selection Commission (GSSC)** has declared the **GSSC Provisional** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Goa Staff Selection Commission (GSSC)"
+        ],
+        [
+          "Post Name",
+          "Desktop Publishing Operator, Lower Division Clerk/Recovery Clerk, Data Entry Operator, Junior Assistant"
+        ],
+        [
+          "Official Website",
+          "gssc.goa.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "CBT Dates",
+          "07th, 14th, 15th, 21st and 22nd November, 2026"
+        ],
+        [
+          "Result Declared",
+          "23.11.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gssc.goa.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download GSSC Desktop Publishing Operator, LDC, DEO Provisional Result 2026 PDF ",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-07th-14th-15th-21st-and-22nd-november-2026-desktop-publishing-operator-lower-division-clerk-recovery-clerk-data-entry-operator-.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Provisional Result PDF",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-07-14-15-21-22-nov-2026-dpo-ldc-recovery-clerk-deo-ja.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "GSSC Results Page",
+          "url": "https://gssc.goa.gov.in/recruitment/candidates/results/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gssc.goa.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GSSC Provisional result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gssc.goa.gov.in](https://gssc.goa.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-24T08:35:08.589Z"
+}
