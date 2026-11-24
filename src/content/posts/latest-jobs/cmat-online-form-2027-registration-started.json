@@ -1,0 +1,183 @@
+{
+  "title": "CMAT Online Form 2027 Registration Started",
+  "category": "latest-jobs",
+  "shortDesc": "**CMAT** has invited online applications. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "CMAT",
+  "vacancy": "",
+  "keyDate": "2026-12-25",
+  "expiryDate": "2026-12-25",
+  "publishDate": "2026-11-23",
+  "updateDate": "2026-11-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://cmat.nta.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**CMAT** has invited online applications. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "cmat.nta.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "23 November 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "20 December 2026, 11:50 PM"
+        ],
+        [
+          "Last Date for Regular Fee Payment",
+          "21 December 2026, 11:50 PM"
+        ],
+        [
+          "Late Application Submission Starts",
+          "22 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!25 December 2026, 11:50 PM!!"
+        ],
+        [
+          "Last Date for Fee Payment With Late Fee",
+          "25 December 2026, 11:50 PM"
+        ],
+        [
+          "Correction Window",
+          "26 to 28 December 2026, 11:50 PM"
+        ],
+        [
+          "Exam City Slip",
+          "21 January 2027"
+        ],
+        [
+          "Admit Card Available",
+          "4 February 2027"
+        ],
+        [
+          "Exam Date",
+          "11 February 2027"
+        ],
+        [
+          "Answer Key",
+          "19 to 21 February 2027"
+        ],
+        [
+          "Result Declared",
+          "25 February 2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "Third Gender",
+          "₹1,250"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Educational Qualification",
+          "Bachelor's Degree in Any Discipline"
+        ],
+        [
+          "Final-Year Students",
+          "Eligible if Their Bachelor's Degree Result Is Declared Before Commencement of Admission for Academic Year 2027-28"
+        ],
+        [
+          "Age Limit",
+          "No Age Restriction"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (cmat.nta.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online for CMAT 2027",
+          "url": "https://cmat.nta.nic.in/cmat-2027-application-form-is-live/",
+          "style": "primary"
+        },
+        {
+          "label": "Download CMAT 2027 Notification",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261123210726.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "CMAT 2027 Information Bulletin PDF",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3a381c2c35c9157f6b67fd07d5a200ae1/uploads/2026/11/202611231540740915.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cmat.nta.nic.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "NTA Official Website",
+          "url": "https://nta.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CMAT?",
+      "a": "The last date to apply online is **25/12/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "Third Gender: **₹1,250**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cmat.nta.nic.in](https://cmat.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-24T07:55:14.406Z"
+}
