@@ -1,0 +1,96 @@
+{
+  "title": "BCECEB Seat Allotment Result 2026",
+  "category": "result",
+  "shortDesc": "**Bihar Combined Entrance Competitive Examination Board (BCECEB)** has declared the **BCECEB Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bihar Combined Entrance Competitive Examination Board (BCECEB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-25",
+  "updateDate": "2026-11-25",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bihar Combined Entrance Competitive Examination Board (BCECEB)** has declared the **BCECEB Seat Allotment** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bihar Combined Entrance Competitive Examination Board (BCECEB)"
+        ],
+        [
+          "Official Website",
+          "bceceboard.bihar.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "24 November 2026"
+        ],
+        [
+          "PGMAC [Ayurveda]-2026 Round 1 result",
+          "24 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (bceceboard.bihar.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Seat Allotment Result of PGDAC-2026 Stray Vacancy Round",
+          "url": "https://bceceboard.bihar.gov.in/pdf_Result/PGDAC26_ALT_R4.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Seat Allotment Result of PGMAC [Ayurveda]-2026 Round 1",
+          "url": "https://bceceboard.bihar.gov.in/pdf_Result/PGAAC26_AYUR_ALT_R1.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://bceceboard.bihar.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the BCECEB Seat Allotment result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [bceceboard.bihar.gov.in](https://bceceboard.bihar.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-25T07:10:27.608Z"
+}
