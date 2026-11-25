@@ -1,0 +1,97 @@
+{
+  "title": "SBI Junior Associates Clerk Mains Result 2026",
+  "category": "result",
+  "shortDesc": "**SBI** has declared the **SBI Junior Associates Clerk Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "SBI",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-25",
+  "updateDate": "2026-11-25",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "sbi",
+    "clerk"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**SBI** has declared the **SBI Junior Associates Clerk Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "06/08/2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "26/08/2025"
+        ],
+        [
+          "Complete Form Last Date",
+          "26/08/2025"
+        ],
+        [
+          "Exam Date",
+          "20,21, 27 September 2025"
+        ],
+        [
+          "Result Declared",
+          "04-11-2025"
+        ],
+        [
+          "Mains Exam Date",
+          "21-11-2025"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Marks / Score Card",
+          "url": "https://sbi.bank.in/web/careers/clk-mains-2025-rs",
+          "style": "primary"
+        },
+        {
+          "label": "Download Pre Result",
+          "url": "https://sbi.bank.in/web/careers/clk-prephase-2025",
+          "style": "primary"
+        },
+        {
+          "label": "Download Pre Result",
+          "url": "https://sbi.bank.in/web/careers/current-openings",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SBI Junior Associates Clerk Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-11-25T15:35:08.564Z"
+}
