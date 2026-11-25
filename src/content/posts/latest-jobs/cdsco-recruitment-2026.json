@@ -1,0 +1,115 @@
+{
+  "title": "CDSCO Recruitment 2026 for 14 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**CDSCO** has invited online applications — **14 Posts** in total. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "CDSCO",
+  "vacancy": "14 Posts",
+  "keyDate": "2026-12-25",
+  "expiryDate": "2026-12-25",
+  "publishDate": "2026-11-25",
+  "updateDate": "2026-11-25",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**CDSCO** has invited online applications — **14 Posts** in total. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Vacancy Circular",
+          "21 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!25 December 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Additional Drugs Controller (I)",
+          "1",
+          "Level 13A (₹131100 – 216600)"
+        ],
+        [
+          "Joint Drugs Controller (I)",
+          "4",
+          "Level 13 (₹123100 – 215900)"
+        ],
+        [
+          "Deputy Drugs Controller (I)",
+          "9",
+          "Level 12 (₹78800 – 209200)"
+        ],
+        [
+          "Total",
+          "14",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/vacancy-circular.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Detailed Notification PDF",
+          "url": "https://mohfw-dohfw.gov.in/static/uploads/2026/11/d40a9d63d62c135562627676edac980e.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Application Form",
+          "url": "https://cdsco.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CDSCO?",
+      "a": "The last date to apply online is **25/12/2026**."
+    },
+    {
+      "q": "How many vacancies are there in CDSCO?",
+      "a": "There are **14 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-11-25T12:30:12.691Z"
+}
