@@ -1,0 +1,117 @@
+{
+  "title": "OU PhD Hall Ticket 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **OU PhD Hall Ticket 2026**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-25",
+  "updateDate": "2026-11-25",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **OU PhD Hall Ticket 2026**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Job Location",
+          "Hyderabad, Telangana"
+        ],
+        [
+          "Official Website",
+          "osmania.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Official Examination Press Note",
+          "23 November 2026"
+        ],
+        [
+          "Originally Announced Hall Ticket Download Date",
+          "24 November 2026"
+        ],
+        [
+          "Latest Announced Hall Ticket Release Date",
+          "25 November 2026"
+        ],
+        [
+          "Application Begin",
+          "2 December 2026"
+        ],
+        [
+          "PhD Entrance Examination Last Date",
+          "4 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (osmania.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "OU PhD Hall Ticket Download 2026 - Direct Link",
+          "url": "https://myapplication.in/OUPHD/OUPHD/OUPHD_GetPrintHallTicket.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Official Admission Website",
+          "url": "https://www.ouadmissions.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Osmania University Official Website",
+          "url": "https://www.osmania.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the OU PhD Hall Ticket 2026 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [osmania.ac.in](https://osmania.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-25T12:55:32.263Z"
+}
