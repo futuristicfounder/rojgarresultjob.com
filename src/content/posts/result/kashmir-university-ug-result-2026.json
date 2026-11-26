@@ -1,0 +1,89 @@
+{
+  "title": "Kashmir University UG Result 2026",
+  "category": "result",
+  "shortDesc": "**Kashmir University** has declared the **Kashmir University UG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Kashmir University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-26",
+  "updateDate": "2026-11-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Kashmir University** has declared the **Kashmir University UG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "26 November 2026"
+        ],
+        [
+          "B.Tech/B.E 8th Semester (Regular/Backlog) exam session",
+          "July 2025"
+        ],
+        [
+          "BUMS 1st Prof exam session (re-evaluated)",
+          "April 2026"
+        ],
+        [
+          "B.Tech/B.E 8th Semester exam session",
+          "June-July 2026"
+        ],
+        [
+          "B.Tech 4th Semester exam session",
+          "July-August 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kashmiruniversity.net) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Link",
+          "url": "https://egov.uok.edu.in/results/",
+          "style": "primary"
+        },
+        {
+          "label": "Kashmir University Official Website",
+          "url": "https://www.kashmiruniversity.net/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Kashmir University UG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kashmiruniversity.net](https://kashmiruniversity.net)."
+    }
+  ],
+  "liveAt": "2026-11-26T13:40:12.517Z"
+}
