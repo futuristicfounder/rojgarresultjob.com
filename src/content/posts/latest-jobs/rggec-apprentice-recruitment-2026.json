@@ -1,0 +1,83 @@
+{
+  "title": "RGGEC Apprentice Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**RGGEC** has invited online applications for **RGGEC Apprentice**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "RGGEC",
+  "vacancy": "",
+  "keyDate": "2026-11-30",
+  "expiryDate": "2026-11-30",
+  "publishDate": "2026-11-26",
+  "updateDate": "2026-11-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://rggec.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**RGGEC** has invited online applications for **RGGEC Apprentice**. Interested candidates can apply till ==30/11/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!30-11-2026!!"
+        ],
+        [
+          "Interview Date",
+          "30-11-2026"
+        ],
+        [
+          "Notice No. and Date",
+          "9471, dated 25-11-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (rggec.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RGGEC Official Website",
+          "url": "https://rggec.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RGGEC Apprentice?",
+      "a": "The last date to apply online is **30/11/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rggec.ac.in](https://rggec.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-26T06:15:17.999Z"
+}
