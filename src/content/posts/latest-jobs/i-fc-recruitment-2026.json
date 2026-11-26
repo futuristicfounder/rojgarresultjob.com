@@ -1,0 +1,110 @@
+{
+  "title": "I&FC Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Irrigation and Flood Control Department (I&FC), Delhi** has invited online applications. Interested candidates can apply till ==27/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Irrigation and Flood Control Department (I&FC), Delhi",
+  "vacancy": "",
+  "keyDate": "2026-12-27",
+  "expiryDate": "2026-12-27",
+  "publishDate": "2026-11-26",
+  "updateDate": "2026-11-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://delhi.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Irrigation and Flood Control Department (I&FC), Delhi** has invited online applications. Interested candidates can apply till ==27/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Irrigation and Flood Control Department (I&FC), Delhi"
+        ],
+        [
+          "Post Name",
+          "Assistant Engineer (Civil)/Assistant Surveyor of Works (Civil), Assistant Engineer (Mech.)/Assistant Surveyor of Works (Mech.)"
+        ],
+        [
+          "Application Mode",
+          "Offline"
+        ],
+        [
+          "Official Website",
+          "delhi.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!27 December 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Total",
+          "28"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (delhi.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://delhi.gov.in/sites/default/files/marquee-files/advertisement_to_be_upload_to_website.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://delhi.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for I&FC?",
+      "a": "The last date to apply online is **27/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [delhi.gov.in](https://delhi.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-26T14:40:18.212Z"
+}
