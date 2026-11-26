@@ -1,0 +1,63 @@
+{
+  "title": "MKBU UG Result 2026",
+  "category": "result",
+  "shortDesc": "**MKBU** has declared the **MKBU UG** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "MKBU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-26",
+  "updateDate": "2026-11-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**MKBU** has declared the **MKBU UG** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (mkbhavuni.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Page",
+          "url": "https://www.mkbhavuni.edu.in/mkbhavuniweb/result.php",
+          "style": "primary"
+        },
+        {
+          "label": "MKBU Official Website",
+          "url": "https://www.mkbhavuni.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the MKBU UG result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [mkbhavuni.edu.in](https://mkbhavuni.edu.in)."
+    }
+  ],
+  "liveAt": "2026-11-26T15:20:28.808Z"
+}
