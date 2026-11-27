@@ -1,0 +1,63 @@
+{
+  "title": "NIT Kurukshetra Re-evaluation Result 2026",
+  "category": "result",
+  "shortDesc": "**NIT** has declared the **NIT Kurukshetra Re-evaluation** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "NIT",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-27",
+  "updateDate": "2026-11-27",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**NIT** has declared the **NIT Kurukshetra Re-evaluation** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nitkkr.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official source",
+          "url": "https://nitkkr.ac.in/resultnotifications/",
+          "style": "primary"
+        },
+        {
+          "label": "NIT Kurukshetra Official Website",
+          "url": "https://nitkkr.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NIT Kurukshetra Re-evaluation result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nitkkr.ac.in](https://nitkkr.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-27T08:50:12.880Z"
+}
