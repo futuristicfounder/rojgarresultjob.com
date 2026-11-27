@@ -1,0 +1,153 @@
+{
+  "title": "CTET December Exam City Details 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **CTET December**. Exam date: ==12/12/2026 to 13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-12",
+  "expiryDate": "2026-12-13",
+  "publishDate": "2026-11-27",
+  "updateDate": "2026-11-27",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ctet"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **CTET December**. Exam date: ==12/12/2026 to 13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "11 May 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10 June 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "10 June 2026"
+        ],
+        [
+          "Re-Open Online Apply Start Date",
+          "25 August 2026"
+        ],
+        [
+          "Re-Open Online Apply Last Date",
+          "01 September 2026"
+        ],
+        [
+          "Last Date for Fee Payment",
+          "01 September 2026"
+        ],
+        [
+          "Correction Window",
+          "07 – 10 September 2026"
+        ],
+        [
+          "Exam Date",
+          "12 – 13 December 2026"
+        ],
+        [
+          "Exam City Slip",
+          "27 November 2026 Available Now"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (ctet.nic.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam City Details",
+          "url": "https://examinationservices.nic.in/ExamSysCTET/downloadadmitcard/frmAuthforCity.aspx?enc=Ei4cajBkK1gZSfgr53ImFfEytN2I3LFrLvNrMJcZJNmO/XE3+xNuu3rFt9agQvt0",
+          "style": "primary"
+        },
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/09/20260914325514446.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Correction Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/09/20260907461266783.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Form Correction Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/06/202606151389616278.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Short Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/2026051163782266.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "CTET Official Notification",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "CTET Official Website",
+          "url": "https://ctet.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the CTET December exam?",
+      "a": "The exam is scheduled from **12/12/2026** to **13/12/2026**."
+    },
+    {
+      "q": "How can I download the CTET December admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ctet.nic.in](https://ctet.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-27T12:55:12.012Z"
+}
