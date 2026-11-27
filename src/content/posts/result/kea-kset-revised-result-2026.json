@@ -1,0 +1,131 @@
+{
+  "title": "KEA KSET Revised Result 2026",
+  "category": "result",
+  "shortDesc": "**KEA** has declared the **KEA KSET Revised** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "KEA",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-27",
+  "updateDate": "2026-11-27",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**KEA** has declared the **KEA KSET Revised** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "cetonline.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "KSET Examination Date",
+          "11 October 2026"
+        ],
+        [
+          "Result Declared",
+          "20 November 2026"
+        ],
+        [
+          "Revised Result Notification Date",
+          "26 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Subject",
+          "#Earlier Cut Off",
+          "#Revised Cut Off",
+          "#Change"
+        ],
+        [
+          "Commerce",
+          "166",
+          "148",
+          "Reduced by 18 marks"
+        ],
+        [
+          "Kannada",
+          "144",
+          "140",
+          "Reduced by 4 marks"
+        ],
+        [
+          "Sociology",
+          "142",
+          "130",
+          "Reduced by 12 marks"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (cetonline.karnataka.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KEA KSET Revised Result 2026 PDF",
+          "url": "https://cetonline.karnataka.gov.in/keawebentry456/kset2026/kset_2025_cutoff_repo_26112026english.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "KSET 2026 Official Result Portal",
+          "url": "https://cetonline.karnataka.gov.in/kea/kset2026",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://cetonline.karnataka.gov.in",
+          "style": "secondary"
+        },
+        {
+          "label": "KEA Official Website",
+          "url": "https://cetonline.karnataka.gov.in/kea/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KEA KSET Revised result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cetonline.karnataka.gov.in](https://cetonline.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-27T11:35:20.028Z"
+}
