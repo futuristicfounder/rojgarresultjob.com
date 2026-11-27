@@ -1,0 +1,82 @@
+{
+  "title": "IIH Consultant Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**IIH** has invited online applications for **IIH Consultant**. Interested candidates can apply till ==16/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "IIH",
+  "vacancy": "",
+  "keyDate": "2026-12-16",
+  "expiryDate": "2026-12-16",
+  "publishDate": "2026-11-27",
+  "updateDate": "2026-11-27",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://nmi.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**IIH** has invited online applications for **IIH Consultant**. Interested candidates can apply till ==16/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!16-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "16.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (nmi.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://nmi.gov.in/downloads/Academic_affairs.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nmi.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IIH Consultant?",
+      "a": "The last date to apply online is **16/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nmi.gov.in](https://nmi.gov.in)."
+    }
+  ],
+  "liveAt": "2026-11-27T15:40:20.037Z"
+}
