@@ -1,0 +1,116 @@
+{
+  "title": "BHEL Medical Officer Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Bharat Heavy Electricals Limited (BHEL)** has invited online applications for **BHEL Medical Officer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Bharat Heavy Electricals Limited (BHEL)",
+  "vacancy": "",
+  "keyDate": "2026-12-31",
+  "expiryDate": "2026-12-31",
+  "publishDate": "2026-11-28",
+  "updateDate": "2026-11-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Bharat Heavy Electricals Limited (BHEL)** has invited online applications for **BHEL Medical Officer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "472/-"
+        ],
+        [
+          "SC / ST / PwD / Ex-Servicemen",
+          "0/-"
+        ],
+        [
+          "Sr. Medical Officer (General Surgery)",
+          "03"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "GDMO",
+          "Maximum 32 Years"
+        ],
+        [
+          "Specialist",
+          "Maximum 37 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://bpl.bhel.com/bplweb_new/careers/recruitment/recruitment.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://bpl.bhel.com/bplweb_new/careers/recruitment/Advertisement_Revised.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official BHEL Website",
+          "url": "https://careers.bhel.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for BHEL Medical Officer?",
+      "a": "The last date to apply online is **31/12/2026**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **472/-**. See the fee table above for other categories."
+    }
+  ],
+  "liveAt": "2026-11-28T04:50:09.448Z"
+}
