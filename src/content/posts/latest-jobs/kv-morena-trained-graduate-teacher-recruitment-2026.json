@@ -1,0 +1,103 @@
+{
+  "title": "KV Morena Trained Graduate Teacher Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **KV Morena Trained Graduate Teacher**. Interested candidates can apply till ==02/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-02",
+  "expiryDate": "2026-12-02",
+  "publishDate": "2026-11-28",
+  "updateDate": "2026-11-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://murena.kvs.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **KV Morena Trained Graduate Teacher**. Interested candidates can apply till ==02/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "murena.kvs.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!02-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "02/12/2026"
+        ],
+        [
+          "Notice Date",
+          "27.11.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (murena.kvs.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Samvida Sathi Registration / Application Form",
+          "url": "https://samvida-sathi.kvs.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3kv036e74da7ea2cc4d3f7a5536fd2a60/uploads/2026/11/2026112796.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website of KV Morena",
+          "url": "https://murena.kvs.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for KV Morena Trained Graduate Teacher?",
+      "a": "The last date to apply online is **02/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [murena.kvs.ac.in](https://murena.kvs.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-28T08:15:08.847Z"
+}
