@@ -1,0 +1,104 @@
+{
+  "title": "Join Indian Army Agniveer Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Join Indian Army** has declared the **Join Indian Army Agniveer Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Join Indian Army",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-28",
+  "updateDate": "2026-11-28",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "army"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Join Indian Army** has declared the **Join Indian Army Agniveer Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "13/02/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "10/04/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "10/04/2026"
+        ],
+        [
+          "Admit Card Available",
+          "15/05/2026"
+        ],
+        [
+          "Exam Date",
+          "01-15 June 2026"
+        ],
+        [
+          "Result Declared",
+          "12-07-2026"
+        ],
+        [
+          "Final Result Declared Date",
+          "28/11/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (joinindianarmy.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Final Result",
+          "url": "https://www.joinindianarmy.nic.in/final-result.htm",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://www.joinindianarmy.nic.in/cee-result.htm",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://joinindianarmy.nic.in/BRAVOUserLogin.htm",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Join Indian Army Agniveer Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [joinindianarmy.nic.in](https://joinindianarmy.nic.in)."
+    }
+  ],
+  "liveAt": "2026-11-28T06:55:08.004Z"
+}
