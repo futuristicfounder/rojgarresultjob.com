@@ -1,0 +1,114 @@
+{
+  "title": "SAV Bihar Class 6 Pre Result 2027-28",
+  "category": "result",
+  "shortDesc": "**Bihar School Examination Board (BSEB)** has declared the **SAV Bihar Class 6 Pre** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bihar School Examination Board (BSEB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-29",
+  "updateDate": "2026-11-29",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bihar School Examination Board (BSEB)** has declared the **SAV Bihar Class 6 Pre** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03 August 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "28 August 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "28 September 2026"
+        ],
+        [
+          "Admit Card Available",
+          "09 September 2026"
+        ],
+        [
+          "Exam Date",
+          "24 October 2026"
+        ],
+        [
+          "Pre Admit Card Available",
+          "09 October2026"
+        ],
+        [
+          "Result Declared",
+          "29 November 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (savbihar.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Pre Result",
+          "url": "https://api.biharsimultala.com/files/others/boy-selected.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Pre Result",
+          "url": "https://api.biharsimultala.com/files/others/girl-selected.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Notice for Dummy Admit Card",
+          "url": "https://d1jc693cg4vn2g.cloudfront.net/https://d1jc693cg4vn2g.cloudfront.net/simultala-sixth/KV+-759+Advt+for+Dummy+Admit+Card+SAV+2027.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extend Notice",
+          "url": "https://d1jc693cg4vn2g.cloudfront.net/simultala-sixth/simultala-6-noti-18-08-26.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://www.savbihar.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SAV Bihar Class 6 Pre result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [savbihar.ac.in](https://savbihar.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-29T15:45:08.861Z"
+}
