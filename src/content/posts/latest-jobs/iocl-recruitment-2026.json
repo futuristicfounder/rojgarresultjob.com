@@ -1,0 +1,90 @@
+{
+  "title": "IOCL Recruitment 2026 for 20 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**IOCL** has invited online applications — **20 Posts** in total. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "IOCL",
+  "vacancy": "20 Posts",
+  "keyDate": "2026-12-31",
+  "expiryDate": "2026-12-31",
+  "publishDate": "2026-11-30",
+  "updateDate": "2026-11-30",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**IOCL** has invited online applications — **20 Posts** in total. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of notice",
+          "01-12-2026"
+        ],
+        [
+          "Opening of online application on NAPS/NATS portal and Microsoft Form",
+          "01-12-2026 (10.00 Hrs)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31-12-2026 (17.00 Hrs)!!"
+        ],
+        [
+          "Date of reckoning eligibility (qualification and age)",
+          "30-11-2026"
+        ],
+        [
+          "Tentative date of publication of list of candidates called for Document Verification",
+          "06-01-2027"
+        ],
+        [
+          "Tentative date of Document Verification",
+          "12-01-2027 to 18-01-2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply At",
+          "url": "https://www.iocl.com",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IOCL?",
+      "a": "The last date to apply online is **31/12/2026**."
+    },
+    {
+      "q": "How many vacancies are there in IOCL?",
+      "a": "There are **20 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-11-30T19:10:10.458Z"
+}
