@@ -1,0 +1,109 @@
+{
+  "title": "DU SOL Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**DU SOL** has issued the admit card / exam details for **DU SOL**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "DU SOL",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-30",
+  "updateDate": "2026-11-30",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**DU SOL** has issued the admit card / exam details for **DU SOL**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "sol.du.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "December Examination Session",
+          "December 2026"
+        ],
+        [
+          "Admit Card Available",
+          "30 November 2026"
+        ],
+        [
+          "Application Begin",
+          "4 December 2026"
+        ],
+        [
+          "Subject-Wise Examination Dates",
+          "As per Official Date Sheet"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (sol.du.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Hall Ticket Portal",
+          "url": "https://admission.sol.du.ac.in/admissionticket/",
+          "style": "primary"
+        },
+        {
+          "label": "DU SOL Examination Date Sheet and Notices",
+          "url": "https://sol.du.ac.in/exam.html",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://sol.du.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the DU SOL admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [sol.du.ac.in](https://sol.du.ac.in)."
+    }
+  ],
+  "liveAt": "2026-11-30T13:25:08.783Z"
+}

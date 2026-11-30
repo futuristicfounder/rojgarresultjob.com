@@ -1,0 +1,106 @@
+{
+  "title": "IBPS Clerk Prelims Result 2026",
+  "category": "result",
+  "shortDesc": "**IBPS** has declared the **IBPS Clerk Prelims** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-11-30",
+  "updateDate": "2026-11-30",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ibps",
+    "clerk"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IBPS** has declared the **IBPS Clerk Prelims** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Customer Service Associate (CSA)"
+        ],
+        [
+          "Official Website",
+          "ibps.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Preliminary Examination",
+          "10 and 11 October 2026"
+        ],
+        [
+          "Result Declared",
+          "30 November 2026"
+        ],
+        [
+          "Preliminary Score Card",
+          "To Be Issued Separately Following Result Declaration"
+        ],
+        [
+          "Admit Card Available",
+          "Separate Release Before Mains Examination"
+        ],
+        [
+          "Mains Examination",
+          "27 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ibps.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IBPS Clerk Prelims Result 2026",
+          "url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.ibps.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IBPS Clerk Prelims result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-11-30T13:25:08.782Z"
+}
