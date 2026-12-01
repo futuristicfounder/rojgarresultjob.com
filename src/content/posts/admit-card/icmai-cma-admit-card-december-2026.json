@@ -1,0 +1,122 @@
+{
+  "title": "ICMAI CMA Admit Card December 2026",
+  "category": "admit-card",
+  "shortDesc": "**ICMAI** has issued the admit card / exam details for **ICMAI CMA**. Exam date: ==13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "ICMAI",
+  "vacancy": "",
+  "keyDate": "2026-12-13",
+  "expiryDate": "2026-12-13",
+  "publishDate": "2026-12-01",
+  "updateDate": "2026-12-01",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**ICMAI** has issued the admit card / exam details for **ICMAI CMA**. Exam date: ==13/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Cost and Management Accountancy (CMA) Examination"
+        ],
+        [
+          "Official Website",
+          "icmai.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "1 December 2026"
+        ],
+        [
+          "Exam Date",
+          "13 December 2026"
+        ],
+        [
+          "CMA Intermediate Exam Dates",
+          "10 to 17 December 2026"
+        ],
+        [
+          "CMA Final Exam Dates",
+          "10 to 17 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (icmai.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "CMA Foundation Admit Card December 2026",
+          "url": "https://eicmai.in/CMA_Admit-Card-Dec26_47fhetzz/LoginSQL.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Official Admit Card Page",
+          "url": "https://icmai.in/ClntStudents/AdmitCard",
+          "style": "primary"
+        },
+        {
+          "label": "CMA December 2026 Exam Schedule",
+          "url": "https://icmai.in/ClntStudents/UpdateandAnnouncements",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://icmai.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the ICMAI CMA exam?",
+      "a": "The exam is scheduled on **13/12/2026**."
+    },
+    {
+      "q": "How can I download the ICMAI CMA admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [icmai.in](https://icmai.in)."
+    }
+  ],
+  "liveAt": "2026-12-01T14:00:12.422Z"
+}
