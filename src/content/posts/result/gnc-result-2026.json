@@ -1,0 +1,100 @@
+{
+  "title": "GNC Result 2026",
+  "category": "result",
+  "shortDesc": "**GNC** has declared the **GNC** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "GNC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-01",
+  "updateDate": "2026-12-01",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**GNC** has declared the **GNC** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "gujaratnursingcouncil.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Date / Status"
+        ],
+        [
+          "Result Declared",
+          "1 December 2026"
+        ],
+        [
+          "GNM / ANM Results",
+          "Check Applicable Session on Official Portal"
+        ],
+        [
+          "Marksheet Download",
+          "Through Official Result Facility"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gujaratnursingcouncil.org) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Result Portal",
+          "url": "http://result.gujaratnursingcouncil.org/",
+          "style": "primary"
+        },
+        {
+          "label": "Gujarat Nursing GNM Result 2026",
+          "url": "https://result.gujaratnursingcouncil.org/results",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gujaratnursingcouncil.org/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GNC result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gujaratnursingcouncil.org](https://gujaratnursingcouncil.org)."
+    }
+  ],
+  "liveAt": "2026-12-01T11:20:19.431Z"
+}

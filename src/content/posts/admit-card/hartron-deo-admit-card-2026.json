@@ -1,0 +1,117 @@
+{
+  "title": "HARTRON DEO Admit Card 2026 for 110 Posts",
+  "category": "admit-card",
+  "shortDesc": "**HARTRON** has issued the admit card / exam details for **HARTRON DEO**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "HARTRON",
+  "vacancy": "110 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-01",
+  "updateDate": "2026-12-01",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**HARTRON** has issued the admit card / exam details for **HARTRON DEO**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Advt. No.",
+          "Hartron/ICTET/2026-27/04"
+        ],
+        [
+          "Post Name",
+          "Data Entry Operator (DEO)"
+        ],
+        [
+          "Job Location",
+          "Gurugram, Jhajjar, Karnal, Palwal, Rewari, Sonepat and Panchkula"
+        ],
+        [
+          "Official Website",
+          "hartron.org.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "13 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "22 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "1 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (hartron.org.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "HARTRON DEO Admit Card 2026",
+          "url": "https://deployment.setchartron.in/admitcardlogin.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "HARTRON DEO Official Recruitment Advertisement",
+          "url": "https://www.hartron.org.in/wp-content/uploads/2026/11/Advertisement-1.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.hartron.org.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the HARTRON DEO admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hartron.org.in](https://hartron.org.in)."
+    }
+  ],
+  "liveAt": "2026-12-01T11:20:19.441Z"
+}
