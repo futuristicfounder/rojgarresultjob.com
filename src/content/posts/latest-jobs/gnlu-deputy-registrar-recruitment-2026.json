@@ -1,0 +1,107 @@
+{
+  "title": "GNLU Deputy Registrar Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Service Conditions** has invited online applications for **GNLU Deputy Registrar**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Service Conditions",
+  "vacancy": "",
+  "keyDate": "2026-12-21",
+  "expiryDate": "2026-12-21",
+  "publishDate": "2026-10-30",
+  "updateDate": "2026-10-30",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://gnlus.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Service Conditions** has invited online applications for **GNLU Deputy Registrar**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of advertisement",
+          "30 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!21 December 2026 by 5:00 PM!!"
+        ],
+        [
+          "Interview Date",
+          "Detailed schedule to be sent by email to eligible candidates"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Deputy Registrar",
+          "1",
+          "7th CPC Level 12, basic pay ₹78,800 to ₹2,09,200"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (gnlus.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official notification (PDF)",
+          "url": "https://gnlu.ac.in//Content/gnlu/pdf/careers/GNLU-S-RP-01-2026%20dated%2030.10.2026%20GNLU%20Silvassa%20Deputy%20Registrar%20advertisement.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Last Date Extension Notice PDF (21 Dec 2026)",
+          "url": "https://gnlu.ac.in//Content/gnlu/pdf/careers/Extension%20of%20deadline%20for%20silvassa%20dy%20registrar%20advt.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official website",
+          "url": "https://www.gnlus.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for GNLU Deputy Registrar?",
+      "a": "The last date to apply online is **21/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gnlus.ac.in](https://gnlus.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-01T06:45:09.160Z"
+}
