@@ -1,0 +1,98 @@
+{
+  "title": "VCIWU Results 2026",
+  "category": "result",
+  "shortDesc": "**VCIWU** has declared the **VCIWU** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "VCIWU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**VCIWU** has declared the **VCIWU** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "vciwu.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (vciwu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "FMC SEP-2026 Results",
+          "url": "https://ucwexb.com/result/CBCS/PG/pgd_fmc_sep2026/index_tmv.php",
+          "style": "primary"
+        },
+        {
+          "label": "PG Diploma in Child Psychology SEP-2026 Results",
+          "url": "https://ucwexb.com/result/CBCS/PG/pgd_psy_sep2026/index_tmv.php",
+          "style": "primary"
+        },
+        {
+          "label": "Aug 2026 INSTANT Exam Result (VCIWU)",
+          "url": "https://ucwexb.com/result/CBCS/vciwu_aug2026inst/index.php",
+          "style": "primary"
+        },
+        {
+          "label": "Apr/May 2026 I-VI Sem Backlog Exam Result (UCW)",
+          "url": "https://ucwexb.com/result/CBCS/ucw_apr2026/index.php",
+          "style": "primary"
+        },
+        {
+          "label": "M.A/M.Com/M.Sc/M.B.A/M.C.A FEB/MAR-2026 SEM-I & III (Reg) Result (VCIWU)",
+          "url": "https://ucwexb.com/result/CBCS/PG/pg_sem13_feb2026/indexpg.php",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to VCIWU Results 2026",
+          "url": "https://exambranch.vciwu.ac.in/notifications.php",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://vciwu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the VCIWU result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [vciwu.ac.in](https://vciwu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-02T13:05:12.991Z"
+}
