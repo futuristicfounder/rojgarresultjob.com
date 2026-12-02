@@ -1,0 +1,103 @@
+{
+  "title": "KRCL Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**KRCL** has invited online applications. Interested candidates can apply till ==09/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "KRCL",
+  "vacancy": "",
+  "keyDate": "2026-12-09",
+  "expiryDate": "2026-12-09",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**KRCL** has invited online applications. Interested candidates can apply till ==09/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!09-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "09/12/2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "35 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Junior Technical Assistant / Design & Drawing",
+          "2",
+          "Full time Degree / Diploma in Civil Engineering from recognized (AICTE) University/Institute",
+          "₹47,220 / 44,300 / 41,380 per month (A / B / C Class)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "The notice is also available on www.konkanrailway.com",
+          "url": "https://www.konkanrailway.com",
+          "style": "pdf"
+        },
+        {
+          "label": "KRCL Official Notification PDF",
+          "url": "https://konkanrailway.com/sites/default/files/2026-11/20CNOTIFICATION%20_JEDD.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for KRCL?",
+      "a": "The last date to apply online is **09/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-02T14:25:09.337Z"
+}
