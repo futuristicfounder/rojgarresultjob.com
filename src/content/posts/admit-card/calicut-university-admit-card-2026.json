@@ -1,0 +1,92 @@
+{
+  "title": "Calicut University Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**Calicut University** has issued the admit card / exam details for **Calicut University**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Calicut University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Calicut University** has issued the admit card / exam details for **Calicut University**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "uoc.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "2 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (uoc.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to Calicut University Admit Card 2026",
+          "url": "https://www.cupbonline.uoc.ac.in/CuPbOnline/online_portal/halltickets.php",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://uoc.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Calicut University admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [uoc.ac.in](https://uoc.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-02T12:25:15.148Z"
+}
