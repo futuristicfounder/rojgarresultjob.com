@@ -1,0 +1,112 @@
+{
+  "title": "KPSC Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**KPSC** has issued the admit card / exam details for **KPSC**. Exam date: ==05/12/2026 to 06/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "KPSC",
+  "vacancy": "",
+  "keyDate": "2026-12-05",
+  "expiryDate": "2026-12-06",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**KPSC** has issued the admit card / exam details for **KPSC**. Exam date: ==05/12/2026 to 06/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Group 'A' Assistant Controller, Group 'B' Audit Officer"
+        ],
+        [
+          "Official Website",
+          "kpsc.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Hall Ticket Press Note",
+          "02-12-2026"
+        ],
+        [
+          "Preliminary Exam",
+          "05-12-2026 and 06-12-2026"
+        ],
+        [
+          "Exam Date",
+          "05-12-2026 and 06-12-2026"
+        ],
+        [
+          "Preliminary Examination",
+          "05-12-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (kpsc.karnataka.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download KPSC Assistant Controller & Audit Officer Hall Ticket at kpsc.karnataka",
+          "url": "http://kpsc.karnataka.gov.in",
+          "style": "primary"
+        },
+        {
+          "label": "Download KPSC Prelims Hall Ticket Press Note PDF",
+          "url": "https://demo.karnataka.gov.in/kpsc2/public/uploads/PRESSNOTE%20SAAD%20-%202026%20PRELIM%20EXAM%20HALL%20TICKET%20ON%2002-12-2026_1796205253.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the KPSC exam?",
+      "a": "The exam is scheduled from **05/12/2026** to **06/12/2026**."
+    },
+    {
+      "q": "How can I download the KPSC admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kpsc.karnataka.gov.in](https://kpsc.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-02T18:25:27.487Z"
+}
