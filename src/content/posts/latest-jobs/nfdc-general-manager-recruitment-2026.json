@@ -1,0 +1,80 @@
+{
+  "title": "NFDC General Manager Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**NFDC** has invited online applications for **NFDC General Manager**. Interested candidates can apply till ==20/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NFDC",
+  "vacancy": "",
+  "keyDate": "2026-12-20",
+  "expiryDate": "2026-12-20",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NFDC** has invited online applications for **NFDC General Manager**. Interested candidates can apply till ==20/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!20-12-2026!!"
+        ],
+        [
+          "Update 2 Dec 2026",
+          "The last date to apply has been extended to 20 December 2026 (earlier 3 December 2026). See the notice"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "50 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "How to Apply",
+          "url": "http://www.nfdcindia.com/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NFDC General Manager?",
+      "a": "The last date to apply online is **20/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-02T09:05:24.050Z"
+}
