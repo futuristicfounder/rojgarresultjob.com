@@ -1,0 +1,102 @@
+{
+  "title": "IIM CAT Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "**IIM** has published the **IIM CAT** answer key. Match your responses and calculate your expected score.",
+  "org": "IIM",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "**IIM** has published the **IIM CAT** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03/08/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "22/09/2026 (Extended)"
+        ],
+        [
+          "Last Date Pay",
+          "22/09/2026"
+        ],
+        [
+          "Admit Card Available",
+          "04/11/2026"
+        ],
+        [
+          "Exam Date",
+          "29/11/2026"
+        ],
+        [
+          "Answer Key",
+          "03/12/2026"
+        ],
+        [
+          "Result Declared",
+          "January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (iimcat.ac.in) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Answer Key",
+          "url": "https://cdn.digialm.com/EForms/configuredHtml/32842/101262/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/7/2002639871.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://iimcat.ac.in/per/g06/pub/32842/ASM/WebPortal/1/index.html?32842@@1@@1",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the IIM CAT answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iimcat.ac.in](https://iimcat.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T11:00:15.039Z"
+}
