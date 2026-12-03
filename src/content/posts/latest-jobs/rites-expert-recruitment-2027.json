@@ -1,0 +1,104 @@
+{
+  "title": "RITES Expert Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**RITES Limited** has invited online applications for **RITES Expert**. Interested candidates can apply till ==31/12/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "RITES Limited",
+  "vacancy": "",
+  "keyDate": "2027-12-31",
+  "expiryDate": "2027-12-31",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://rites.com"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**RITES Limited** has invited online applications for **RITES Expert**. Interested candidates can apply till ==31/12/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "RITES Limited"
+        ],
+        [
+          "Advt. No.",
+          "RITES/CO/AP/Manpower/2026/01"
+        ],
+        [
+          "Post Name",
+          "Expert"
+        ],
+        [
+          "Official Website",
+          "rites.com"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notice announced",
+          "17-11-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!31-12-2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (rites.com) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RITES Expert official notification PDF",
+          "url": "https://rites.com/Career#careerId=1389",
+          "style": "pdf"
+        },
+        {
+          "label": "RITES Limited official website",
+          "url": "https://rites.com/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RITES Expert?",
+      "a": "The last date to apply online is **31/12/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rites.com](https://rites.com)."
+    }
+  ],
+  "liveAt": "2026-12-03T09:40:15.065Z"
+}

@@ -1,0 +1,104 @@
+{
+  "title": "IBPS PO Interview Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**IBPS** has issued the admit card / exam details for **IBPS PO Interview**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ibps",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**IBPS** has issued the admit card / exam details for **IBPS PO Interview**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Probationary Officer (PO) and Management Trainee (MT)"
+        ],
+        [
+          "Official Website",
+          "ibps.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (ibps.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IBPS PO Interview Admit Card 2026",
+          "url": "https://ibpsreg.ibps.in/crppoxvijun26/intcla_nove26/login.php?appid=df2c4d47a33e8a7ef438c4057fe33cc1",
+          "style": "primary"
+        },
+        {
+          "label": "Official Interview Call Letter Announcement",
+          "url": "https://www.ibps.in/index.php/interview-call-letter-for-crp-po-mts-xvi/",
+          "style": "primary"
+        },
+        {
+          "label": "IBPS PO Interview Date Notice and Shortlisted Candidates List",
+          "url": "https://www.ibps.in/wp-content/uploads/1_Notification-1.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Personality Test Notice",
+          "url": "https://www.ibps.in/wp-content/uploads/NOTICE-FOR-PERSONALITY-TEST_CRP-PO-XVI.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.ibps.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the IBPS PO Interview admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T09:40:15.070Z"
+}
