@@ -1,0 +1,86 @@
+{
+  "title": "AEES Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "**AEES** has published the **AEES** answer key. Match your responses and calculate your expected score.",
+  "org": "AEES",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "**AEES** has published the **AEES** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "AEES"
+        ],
+        [
+          "Post Name",
+          "Principal, Vice Principal"
+        ],
+        [
+          "Official Website",
+          "aees.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (aees.gov.in) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "AEES Principal Answer Key 2026",
+          "url": "https://www.aees.gov.in/DOCUMENTS/rv/Ppl-Answer%20Key.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "AEES Vice Principal Answer Key 2026",
+          "url": "https://www.aees.gov.in/DOCUMENTS/rv/VP-Answer%20Key.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.aees.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the AEES answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [aees.gov.in](https://aees.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T13:40:13.493Z"
+}
