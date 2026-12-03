@@ -1,0 +1,95 @@
+{
+  "title": "AIBE 22 Provisional Answer Key 2026",
+  "category": "answer-key",
+  "shortDesc": "The board has published the **AIBE 22 Provisional** answer key. Match your responses and calculate your expected score.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Answer Key Status",
+      "body": "The board has published the **AIBE 22 Provisional** answer key. Match your responses and calculate your expected score."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "allindiabarexamination.com"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "AIBE XXII Examination",
+          "November 29, 2026"
+        ],
+        [
+          "Answer Key",
+          "December 2, 2026"
+        ],
+        [
+          "Answer Key Objection Window Opened",
+          "December 2, 2026"
+        ],
+        [
+          "Last Date to Raise Objections",
+          "December 9, 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Answer Key",
+      "items": [
+        "Open the official website (allindiabarexamination.com) or the Download Answer Key button below.",
+        "Log in with your registration details to view your response sheet.",
+        "Match each answer with the official key and count correct and wrong answers.",
+        "Raise an objection online within the given time if you find a mistake."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "AIBE 22 Provisional Answer Key Set A",
+          "url": "https://aibe.digivarsity.online/NoticeFiles/Objection/AIBE-XXII/Provisonal_AnswerKeys.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.allindiabarexamination.com/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I calculate my score from the AIBE 22 Provisional answer key?",
+      "a": "Match your responses with the official key, add marks for correct answers and subtract the negative marking for wrong ones."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [allindiabarexamination.com](https://allindiabarexamination.com)."
+    }
+  ],
+  "liveAt": "2026-12-03T05:50:17.159Z"
+}
