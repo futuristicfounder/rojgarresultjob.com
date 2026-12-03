@@ -1,0 +1,136 @@
+{
+  "title": "BRIC-THSTI Recruitment 2026 for 3 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **BRIC-THSTI** — **3 Posts** in total. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "3 Posts",
+  "keyDate": "2026-12-21",
+  "expiryDate": "2026-12-21",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://thsti.res.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **BRIC-THSTI** — **3 Posts** in total. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!21-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "18 December 2026 (Consultant); 21 December 2026 (Project Scientist-II (Research Officer) and Junior Resident (Obs & Gynac))"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "PwBD – SC/ST",
+          "15"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "70 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Consultant",
+          "1",
+          "MD / PhD in Pharmacology from a recognized university with atleast 20 years of post-qualification expertise in the related field",
+          "₹96,000/- (consolidated)"
+        ],
+        [
+          "Project Scientist-II (Research Officer)",
+          "1",
+          "Master's degree in Psychology/ Clinical Psychology from a recognized university, atleast three (3) years of post-qualification experience in the related field",
+          "₹67,000/- plus HRA"
+        ],
+        [
+          "Junior Resident (Obs & Gynac)",
+          "1",
+          "MBBS degree from university recognized by MCI and should be registered under state medical council",
+          "₹75,000/-"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (thsti.res.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "BRIC THSTI Recruitment Notice THS/RN/26/2026 PDF",
+          "url": "https://thsti.res.in/public/upload/news/1796294488img.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "THSTI Official Website",
+          "url": "https://www.thsti.res.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for BRIC-THSTI?",
+      "a": "The last date to apply online is **21/12/2026**."
+    },
+    {
+      "q": "How many vacancies are there in BRIC-THSTI?",
+      "a": "There are **3 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [thsti.res.in](https://thsti.res.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T15:05:28.774Z"
+}
