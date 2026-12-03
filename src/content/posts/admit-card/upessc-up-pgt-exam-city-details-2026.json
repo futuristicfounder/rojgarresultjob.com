@@ -1,0 +1,75 @@
+{
+  "title": "UPESSC UP PGT Exam City Details 2026",
+  "category": "admit-card",
+  "shortDesc": "**Uttar Pradesh Education Service Selection Commission (UPESSC), Prayagraj** has issued the admit card / exam details for **UPESSC UP PGT**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Uttar Pradesh Education Service Selection Commission (UPESSC), Prayagraj",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Uttar Pradesh Education Service Selection Commission (UPESSC), Prayagraj** has issued the admit card / exam details for **UPESSC UP PGT**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Visit the official portal of UPESSC at upessc.up.gov.in",
+          "url": "https://www.upessc.up.gov.in",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam City Slip",
+          "url": "https://apply.upessc.org/login",
+          "style": "primary"
+        },
+        {
+          "label": "Official UPESSC Website",
+          "url": "https://www.upessc.up.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the UPESSC UP PGT admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ],
+  "liveAt": "2026-12-03T03:25:10.021Z"
+}
