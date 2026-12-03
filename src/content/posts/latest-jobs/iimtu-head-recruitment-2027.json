@@ -1,0 +1,117 @@
+{
+  "title": "IIMTU Head Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**IIMTU (the notice is on iimtu.edu.in)** has invited online applications for **IIMTU Head**. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "IIMTU (the notice is on iimtu.edu.in)",
+  "vacancy": "",
+  "keyDate": "2027-01-15",
+  "expiryDate": "2027-01-15",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://iimtu.edu.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**IIMTU (the notice is on iimtu.edu.in)** has invited online applications for **IIMTU Head**. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "IIMTU (the notice is on iimtu.edu.in)"
+        ],
+        [
+          "Post Name",
+          "Head – Liaisoning Department"
+        ],
+        [
+          "Application Mode",
+          "Apply Now option on the notice page"
+        ],
+        [
+          "Official Website",
+          "iimtu.edu.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Opening Date",
+          "3 December 2026"
+        ],
+        [
+          "Closing Date",
+          "15 January 2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!15-01-2027!!"
+        ],
+        [
+          "Last Date to Apply",
+          "15 January 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (iimtu.edu.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Now for Head Liaisoning Department",
+          "url": "https://iimtu.edu.in/career-application/head-liaisoning-department",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification for Head Liaisoning Department",
+          "url": "https://iimtu.edu.in/career-details/head-liaisoning-department",
+          "style": "pdf"
+        },
+        {
+          "label": "IIMTU Official Website",
+          "url": "https://iimtu.edu.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IIMTU Head?",
+      "a": "The last date to apply online is **15/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iimtu.edu.in](https://iimtu.edu.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T10:20:07.836Z"
+}

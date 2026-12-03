@@ -1,0 +1,161 @@
+{
+  "title": "IIMT University Recruitment 2027 for 5 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**IIMT University** has invited online applications — **5 Posts** in total. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "IIMT University",
+  "vacancy": "5 Posts",
+  "keyDate": "2027-01-15",
+  "expiryDate": "2027-01-15",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://iimtu.edu.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**IIMT University** has invited online applications — **5 Posts** in total. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "IIMT University"
+        ],
+        [
+          "Application Mode",
+          "Apply Now button on the notice page"
+        ],
+        [
+          "Official Website",
+          "iimtu.edu.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!15-01-2027!!"
+        ],
+        [
+          "Opening Date",
+          "3 December 2026"
+        ],
+        [
+          "Last Date to Apply",
+          "15 January 2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Sl. No",
+          "#Post",
+          "#Subject",
+          "#Vacancies"
+        ],
+        [
+          "1",
+          "Associate Professor",
+          "Swasthavritta",
+          "1"
+        ],
+        [
+          "2",
+          "Associate Professor",
+          "Rognidan",
+          "1"
+        ],
+        [
+          "3",
+          "Assistant Professor",
+          "Agad Tantra",
+          "1"
+        ],
+        [
+          "4",
+          "Assistant Professor",
+          "Padartha Vigyan",
+          "1"
+        ],
+        [
+          "5",
+          "Assistant Professor",
+          "Samhita",
+          "1"
+        ],
+        [
+          "Total",
+          "5",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (iimtu.edu.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Now IIMT University Faculty Positions",
+          "url": "https://iimtu.edu.in/career-application/faculty-positions-ayurveda",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification Faculty Positions, Ayurveda",
+          "url": "https://iimtu.edu.in/career-details/faculty-positions-ayurveda",
+          "style": "pdf"
+        },
+        {
+          "label": "IIMT University Official Website",
+          "url": "https://iimtu.edu.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IIMT University?",
+      "a": "The last date to apply online is **15/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in IIMT University?",
+      "a": "There are **5 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iimtu.edu.in](https://iimtu.edu.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T10:20:07.839Z"
+}

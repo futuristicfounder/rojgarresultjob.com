@@ -1,0 +1,124 @@
+{
+  "title": "NLC Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **NLC** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "NLC India (NLC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **NLC** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "NLC India (NLC)"
+        ],
+        [
+          "Official Website",
+          "nlcindia.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#S. No",
+          "#Specialization",
+          "#No. of Questions",
+          "#Max Marks",
+          "#Duration"
+        ],
+        [
+          "01",
+          "Pharmacist",
+          "100",
+          "100",
+          "120 mins"
+        ],
+        [
+          "02",
+          "Ophthalmic Technician",
+          "100",
+          "100",
+          "120 mins"
+        ],
+        [
+          "03",
+          "Theatre Assistant",
+          "100",
+          "100",
+          "120 mins"
+        ],
+        [
+          "04",
+          "Audiologist and Speech Therapist",
+          "100",
+          "100",
+          "120 mins"
+        ],
+        [
+          "05",
+          "Dental Mechanic",
+          "100",
+          "100",
+          "120 mins"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NLC Paramedical Staff Syllabus 2026 PDF",
+          "url": "https://www.nlcindia.in/nlcilapi/cmp/static/downloadfile/99270",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.nlcindia.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the NLC syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nlcindia.in](https://nlcindia.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T10:20:07.831Z"
+}
