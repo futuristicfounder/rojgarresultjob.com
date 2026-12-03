@@ -1,0 +1,111 @@
+{
+  "title": "Konkan Railway Exam Date 2026",
+  "category": "admit-card",
+  "shortDesc": "**Konkan Railway Corporation Limited (KRCL)** has issued the admit card / exam details for **Konkan Railway**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Konkan Railway Corporation Limited (KRCL)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "railway"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Konkan Railway Corporation Limited (KRCL)** has issued the admit card / exam details for **Konkan Railway**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Konkan Railway Corporation Limited (KRCL)"
+        ],
+        [
+          "Official Website",
+          "konkanrailway.com"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Important Notice for Candidates",
+          "25.11.2026"
+        ],
+        [
+          "Application Begin",
+          "30.11.2026"
+        ],
+        [
+          "CBT Examination Ends",
+          "05.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (konkanrailway.com) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the Current Notification page",
+          "url": "https://konkanrailway.com/en/current_notification",
+          "style": "pdf"
+        },
+        {
+          "label": "CBT Time Schedule Notice PDF (CO/P-R/02/2026)",
+          "url": "https://konkanrailway.com/sites/default/files/2026-11/Attention%20of%20All%20Candidates.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://konkanrailway.com",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Konkan Railway admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [konkanrailway.com](https://konkanrailway.com)."
+    }
+  ],
+  "liveAt": "2026-12-03T08:20:18.736Z"
+}

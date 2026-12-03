@@ -1,0 +1,95 @@
+{
+  "title": "Karnataka PSC DE Result 2026",
+  "category": "result",
+  "shortDesc": "**Karnataka Public Service Commission (KPSC)** has declared the **Karnataka PSC DE** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Karnataka Public Service Commission (KPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Karnataka Public Service Commission (KPSC)** has declared the **Karnataka PSC DE** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Karnataka Public Service Commission (KPSC)"
+        ],
+        [
+          "Official Website",
+          "kpsc.karnataka.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Departmental Examination Session",
+          "First Session 2026"
+        ],
+        [
+          "Departmental Examination Period",
+          "July and August 2026"
+        ],
+        [
+          "Result Declared",
+          "December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kpsc.karnataka.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Karnataka PSC DE Result 2026 PDF",
+          "url": "https://demo.karnataka.gov.in/kpsc2/public/uploads/DE-mkresweb_1796211268.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://kpsc.karnataka.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Karnataka PSC DE result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kpsc.karnataka.gov.in](https://kpsc.karnataka.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T08:20:18.744Z"
+}

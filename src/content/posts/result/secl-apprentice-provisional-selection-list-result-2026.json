@@ -1,0 +1,100 @@
+{
+  "title": "SECL Apprentice Provisional Selection List Result 2026",
+  "category": "result",
+  "shortDesc": "**SECL** has declared the **SECL Apprentice Provisional Selection List** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "SECL",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**SECL** has declared the **SECL Apprentice Provisional Selection List** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "SECL"
+        ],
+        [
+          "Official Website",
+          "secl-cil.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Apprentice Notification",
+          "17.03.2026"
+        ],
+        [
+          "Phase III Provisional Selection List Notice",
+          "01.12.2026"
+        ],
+        [
+          "Document Verification - Annexure I to IV",
+          "14.12.2026"
+        ],
+        [
+          "Document Verification - Annexure V to VIII",
+          "15.12.2026"
+        ],
+        [
+          "Document Verification - Annexure IX to XII",
+          "16.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (secl-cil.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://secl-cil.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SECL Apprentice Provisional Selection List result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [secl-cil.in](https://secl-cil.in)."
+    }
+  ],
+  "liveAt": "2026-12-03T08:20:18.739Z"
+}
