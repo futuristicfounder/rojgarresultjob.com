@@ -1,0 +1,101 @@
+{
+  "title": "JSOU Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**JSOU** has issued the admit card / exam details for **JSOU**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "JSOU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**JSOU** has issued the admit card / exam details for **JSOU**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "jsou.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notice Issued",
+          "04 December 2026"
+        ],
+        [
+          "Application Begin",
+          "04 December 2026 (Friday), 04:00 AM"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (jsou.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Link to JSOU Admit Card 2026",
+          "url": "https://jsou.ac.in/wp-content/uploads/2026/12/ADMIT-CARD-NOTICE.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://jsou.ac.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "JSOU Official Website",
+          "url": "https://jsou.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the JSOU admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jsou.ac.in](https://jsou.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T13:00:14.363Z"
+}
