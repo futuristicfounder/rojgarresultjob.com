@@ -1,0 +1,123 @@
+{
+  "title": "IIMA Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Indian Institute of Management Ahmedabad (IIMA)** has invited online applications for **Research Assistant / Research Associate**. Interested candidates can apply till ==22/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Indian Institute of Management Ahmedabad (IIMA)",
+  "vacancy": "",
+  "keyDate": "2026-12-22",
+  "expiryDate": "2026-12-22",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://iima.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Indian Institute of Management Ahmedabad (IIMA)** has invited online applications for **Research Assistant / Research Associate**. Interested candidates can apply till ==22/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Indian Institute of Management Ahmedabad (IIMA)"
+        ],
+        [
+          "Post Name",
+          "Research Assistant / Research Associate"
+        ],
+        [
+          "Job Location",
+          "Ahmedabad"
+        ],
+        [
+          "Application Mode",
+          "Online, through a Google form"
+        ],
+        [
+          "Official Website",
+          "iima.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!22-12-2026!!"
+        ],
+        [
+          "Last Date to Apply",
+          "22 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "35 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (iima.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IIMA Research Associate Application Form (Google form)",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdj08y5qLg6j5ak5oMjR6NG93w9DpU_MLZ-CeH31683KMyLRQ/viewform?usp=publish-editor",
+          "style": "primary"
+        },
+        {
+          "label": "IIMA Research Associate Official Notification PDF",
+          "url": "https://iima.ac.in/sites/default/files/2026-12/Advertisement%20-%20RA%20positions-%20Mattu%20Centre%20-%20Dec%202026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "IIMA Official Website",
+          "url": "https://www.iima.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IIMA?",
+      "a": "The last date to apply online is **22/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iima.ac.in](https://iima.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T10:15:14.207Z"
+}

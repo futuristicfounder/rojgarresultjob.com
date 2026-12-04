@@ -1,0 +1,101 @@
+{
+  "title": "TNPSC Recruitment 2027 for 1166 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**TNPSC** has invited online applications — **1166 Posts** in total. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "TNPSC",
+  "vacancy": "1166 Posts",
+  "keyDate": "2027-01-06",
+  "expiryDate": "2027-01-06",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**TNPSC** has invited online applications — **1166 Posts** in total. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Assistant Engineer (Mechanical/Civil/Electrical), Chemist (Chemistry) and other posts (16 posts in all)"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification released",
+          "04-12-2026"
+        ],
+        [
+          "Application Begin",
+          "08-12-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!06-01-2027!!"
+        ],
+        [
+          "Computer-based examination: date and time",
+          "To be notified on the Commission's website"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://www.tnpsc.gov.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://www.tnpsc.gov.in/Document/PressEnglish/Press%20Release.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for TNPSC?",
+      "a": "The last date to apply online is **06/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in TNPSC?",
+      "a": "There are **1166 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-12-04T10:15:14.205Z"
+}

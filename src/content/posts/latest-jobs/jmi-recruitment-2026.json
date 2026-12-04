@@ -1,0 +1,108 @@
+{
+  "title": "JMI Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Jamia Millia Islamia (A Central University)** has invited online applications for **JMI**. Interested candidates can apply till ==14/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Jamia Millia Islamia (A Central University)",
+  "vacancy": "",
+  "keyDate": "2026-12-14",
+  "expiryDate": "2026-12-14",
+  "publishDate": "2026-12-02",
+  "updateDate": "2026-12-02",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://jmi.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Jamia Millia Islamia (A Central University)** has invited online applications for **JMI**. Interested candidates can apply till ==14/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Jamia Millia Islamia (A Central University)"
+        ],
+        [
+          "Post Name",
+          "Junior Research Fellow (JRF) / Project Associate-I"
+        ],
+        [
+          "Job Location",
+          "Department of Environmental Science, Jamia Millia Islamia, New Delhi"
+        ],
+        [
+          "Application Mode",
+          "Email"
+        ],
+        [
+          "Official Website",
+          "jmi.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Advertisement",
+          "02.12.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!Before 14.12.2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (jmi.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "JMI JRF / Project Associate I Notification PDF",
+          "url": "https://jmi.ac.in/upload/advertisement/jobs_des_jrf_2026dec2.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Jamia Millia Islamia Official Website",
+          "url": "https://www.jmi.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for JMI?",
+      "a": "The last date to apply online is **14/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jmi.ac.in](https://jmi.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T10:15:14.213Z"
+}
