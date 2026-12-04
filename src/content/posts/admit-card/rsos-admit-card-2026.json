@@ -1,0 +1,112 @@
+{
+  "title": "RSOS Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**Rajasthan State Open School (RSOS), Jaipur** has issued the admit card / exam details for **RSOS**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Rajasthan State Open School (RSOS), Jaipur",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Rajasthan State Open School (RSOS), Jaipur** has issued the admit card / exam details for **RSOS**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Rajasthan State Open School (RSOS), Jaipur"
+        ],
+        [
+          "Official Website",
+          "rsosadmission.rajasthan.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "December 4, 2026"
+        ],
+        [
+          "Application Begin",
+          "December 12, 2026"
+        ],
+        [
+          "Class 10 Written Exam Ends",
+          "January 4, 2027"
+        ],
+        [
+          "Class 12 Written Exam Starts",
+          "December 12, 2026"
+        ],
+        [
+          "Class 12 Written Exam Ends",
+          "January 7, 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (rsosadmission.rajasthan.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Direct Admit Card Page",
+          "url": "https://rsosadmission.rajasthan.gov.in/rsos/admitcarddownloadforall",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://rsosadmission.rajasthan.gov.in/rsoslanding/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the RSOS admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rsosadmission.rajasthan.gov.in](https://rsosadmission.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T11:35:16.351Z"
+}
