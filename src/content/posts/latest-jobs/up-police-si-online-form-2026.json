@@ -1,0 +1,118 @@
+{
+  "title": "UP Police SI Online Form 2026 for 1668 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)** has invited online applications for **UP Police SI** — **1668 Posts** in total. Interested candidates can apply till ==04/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+  "vacancy": "1668 Posts",
+  "keyDate": "2027-01-04",
+  "expiryDate": "2027-01-04",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police",
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)** has invited online applications for **UP Police SI** — **1668 Posts** in total. Interested candidates can apply till ==04/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "05/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!04/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / EWS / OBC",
+          "500/-"
+        ],
+        [
+          "SC / ST",
+          "400/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "21 Years"
+        ],
+        [
+          "Maximum Age",
+          "28 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://uppbpb.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official UPPRPB Website",
+          "url": "https://uppbpb.gov.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UP Police SI?",
+      "a": "The last date to apply online is **04/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in UP Police SI?",
+      "a": "There are **1668 Posts** in total."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / EWS / OBC: **500/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **21 Years**, maximum **28 Years**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-12-04T08:55:12.534Z"
+}
