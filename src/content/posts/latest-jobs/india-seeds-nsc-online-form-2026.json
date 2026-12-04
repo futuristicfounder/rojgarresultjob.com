@@ -1,0 +1,115 @@
+{
+  "title": "India Seeds NSC Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**National Seeds Corporation Limited (NSC) – India Seeds** has invited online applications for **India Seeds NSC**. Interested candidates can apply till ==08/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "National Seeds Corporation Limited (NSC) – India Seeds",
+  "vacancy": "",
+  "keyDate": "2027-01-08",
+  "expiryDate": "2027-01-08",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**National Seeds Corporation Limited (NSC) – India Seeds** has invited online applications for **India Seeds NSC**. Interested candidates can apply till ==08/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "09/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!08/01/2027!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "08/01/2027"
+        ],
+        [
+          "Exam Date",
+          "21/02/2027 (Tentative)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "UR / EWS / OBC",
+          "1350/-"
+        ],
+        [
+          "SC / ST / PwBD / Ex-Servicemen / Women",
+          "500/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Management Trainee, Diploma Trainee, and Trainee",
+          "18 to 27 Years"
+        ],
+        [
+          "Junior Officer I (Official Language)",
+          "18 to 30 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://www.indiaseeds.com/",
+          "style": "primary"
+        },
+        {
+          "label": "Official India Seeds Website",
+          "url": "https://www.indiaseeds.com",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for India Seeds NSC?",
+      "a": "The last date to apply online is **08/01/2027**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "UR / EWS / OBC: **1350/-**. See the fee table above for other categories."
+    }
+  ],
+  "liveAt": "2026-12-04T14:00:08.959Z"
+}
