@@ -1,0 +1,121 @@
+{
+  "title": "Bihar Board Exam Date Sheet 2027",
+  "category": "admit-card",
+  "shortDesc": "**Bihar School Examination Board (BSEB)** has issued the admit card / exam details for **Bihar Board**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Bihar School Examination Board (BSEB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Bihar School Examination Board (BSEB)** has issued the admit card / exam details for **Bihar Board**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bihar School Examination Board (BSEB)"
+        ],
+        [
+          "Official Website",
+          "biharboardonline.bihar.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Official Date Sheet Announcement",
+          "December 3, 2026"
+        ],
+        [
+          "Admit Card Available",
+          "December 27, 2026 - January 9, 2027"
+        ],
+        [
+          "Class 10 Admit Card Availability",
+          "January 8-15, 2027"
+        ],
+        [
+          "Class 12 Practical Examination",
+          "January 11-21, 2027"
+        ],
+        [
+          "Class 12 Theory Admit Card Availability",
+          "January 16-31, 2027"
+        ],
+        [
+          "Class 10 Practical Examination and Internal Assessment",
+          "January 20-22, 2027"
+        ],
+        [
+          "Class 12 Theory Examination",
+          "February 1-12, 2027"
+        ],
+        [
+          "Class 10 Theory Examination",
+          "February 17-26, 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (biharboardonline.bihar.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://biharboardonline.bihar.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Bihar Board admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [biharboardonline.bihar.gov.in](https://biharboardonline.bihar.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T05:10:19.484Z"
+}
