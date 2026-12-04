@@ -1,0 +1,105 @@
+{
+  "title": "TSGENCO AE Syllabus 2026",
+  "category": "syllabus",
+  "shortDesc": "Latest **TSGENCO AE** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below.",
+  "org": "Telangana State Power Generation Corporation Limited (TSGENCO/TGGENCO)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "About This Syllabus",
+      "body": "Latest **TSGENCO AE** syllabus and exam pattern as per the official notification. Prepare subject-wise using the details below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Telangana State Power Generation Corporation Limited (TSGENCO/TGGENCO)"
+        ],
+        [
+          "Post Name",
+          "Assistant Engineer (AE)"
+        ],
+        [
+          "Official Website",
+          "tsgenco.co.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Exam Pattern",
+      "rows": [
+        [
+          "#Section",
+          "#Subject",
+          "#Questions",
+          "#Marks"
+        ],
+        [
+          "Section A",
+          "Core Technical Subjects (Relevant Engineering Branch)",
+          "80",
+          "80"
+        ],
+        [
+          "Section B",
+          "English, General Awareness, Analytical and Numerical Ability, Computer Knowledge and Telangana-related Topics",
+          "20",
+          "20"
+        ],
+        [
+          "Total",
+          "100",
+          "100",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Prepare",
+      "items": [
+        "Download the official syllabus PDF from the link below.",
+        "Note down the exam pattern: number of questions, marks and time.",
+        "Make a subject-wise study plan and practise previous year papers."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://tsgenco.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Where can I download the TSGENCO AE syllabus PDF?",
+      "a": "Use the official link in the Important Links section on this page."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [tsgenco.co.in](https://tsgenco.co.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T09:35:13.694Z"
+}

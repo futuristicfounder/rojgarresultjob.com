@@ -1,0 +1,79 @@
+{
+  "title": "Bihar ANM 1st Year Result 2026",
+  "category": "result",
+  "shortDesc": "**Bihar ANM** has declared the **Bihar ANM 1st Year** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Bihar ANM",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bihar"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Bihar ANM** has declared the **Bihar ANM 1st Year** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "ANM First Year Examination Reference",
+          "Examination 2024"
+        ],
+        [
+          "Result Declared",
+          "December 3, 2026"
+        ],
+        [
+          "ANM-I Result Declaration",
+          "December 3, 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Portal",
+          "url": "https://www.buhsparadiploma.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Download BUHS ANM-I Result Declaration Notice PDF",
+          "url": "https://www.buhsparadiploma.in/notice-board/pdf/MTQ%3D",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Bihar ANM 1st Year result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-12-04T09:35:13.698Z"
+}

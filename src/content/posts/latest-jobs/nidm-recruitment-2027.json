@@ -1,0 +1,119 @@
+{
+  "title": "NIDM Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**National Institute of Disaster Management (Ministry of Home Affairs** has invited online applications for **NIDM**. Interested candidates can apply till ==02/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "National Institute of Disaster Management (Ministry of Home Affairs",
+  "vacancy": "",
+  "keyDate": "2027-02-02",
+  "expiryDate": "2027-02-02",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://nidm.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**National Institute of Disaster Management (Ministry of Home Affairs** has invited online applications for **NIDM**. Interested candidates can apply till ==02/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "National Institute of Disaster Management (Ministry of Home Affairs, Govt. of India)"
+        ],
+        [
+          "Advt. No.",
+          "NIDM/Admin/rect. on deputation basis/327/2026"
+        ],
+        [
+          "Job Location",
+          "Delhi Campus (Rohini, Delhi) and Vijayawada Campus (Krishna District, Andhra Pradesh)"
+        ],
+        [
+          "Official Website",
+          "nidm.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Circular",
+          "03.12.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!2nd February, 2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Delhi Campus",
+          "#Vijayawada Campus",
+          "#Total",
+          "#Pay Level (7th CPC)"
+        ],
+        [
+          "Administrative Assistant / Junior Assistant (Group 'B')",
+          "2",
+          "1",
+          "3",
+          "6"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (nidm.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NIDM Official Website",
+          "url": "https://www.nidm.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NIDM?",
+      "a": "The last date to apply online is **02/02/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nidm.gov.in](https://nidm.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T09:35:13.700Z"
+}
