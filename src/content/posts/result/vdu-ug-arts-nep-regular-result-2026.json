@@ -1,0 +1,82 @@
+{
+  "title": "VDU UG Arts NEP Regular Result 2026",
+  "category": "result",
+  "shortDesc": "**VDU** has declared the **VDU UG Arts NEP Regular** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "VDU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-04",
+  "updateDate": "2026-12-04",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**VDU** has declared the **VDU UG Arts NEP Regular** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "03-12-2026"
+        ],
+        [
+          "Examination Held In",
+          "February 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (vikramdevuniversity.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Page",
+          "url": "https://vikramdevuniversity.ac.in/#/userResult",
+          "style": "primary"
+        },
+        {
+          "label": "Download VDU UG 1st Sem Arts NEP Regular Result PDF",
+          "url": "https://vikramdevuniversity.ac.in/API/writable/uploads/20261203/1796308683_91430a5ec69738239f95.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "VDU Official Website",
+          "url": "https://vikramdevuniversity.ac.in/#/home",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the VDU UG Arts NEP Regular result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [vikramdevuniversity.ac.in](https://vikramdevuniversity.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-04T07:35:16.860Z"
+}
