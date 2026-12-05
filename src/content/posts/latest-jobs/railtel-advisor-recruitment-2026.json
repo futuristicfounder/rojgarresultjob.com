@@ -1,0 +1,115 @@
+{
+  "title": "RailTel Advisor Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **RailTel Advisor**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-21",
+  "expiryDate": "2026-12-21",
+  "publishDate": "2026-12-05",
+  "updateDate": "2026-12-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://railtelindia.com"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **RailTel Advisor**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Notice",
+          "06-11-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!21-12-2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Post and vacancies",
+          "Advisor (Signalling) – Northern Region/ Delhi NCR, 01 post"
+        ],
+        [
+          "Eligibility",
+          "IRSSE officer retired from Level-14 or above in CDA Pay matrix (7th CPC)"
+        ],
+        [
+          "Educational qualification",
+          "The official notification does not specify the minimum educational qualification"
+        ],
+        [
+          "Experience",
+          "More than 30 years of working experience in Railway Signalling including Planning, Design, Maintenance, Construction, Training, Estimate/Tender along with EPC contract exposure pertaining to Railway Signaling Infrastructure"
+        ],
+        [
+          "Age limit",
+          "The applicant should not be more than 62 years of age as on the closing date of application"
+        ],
+        [
+          "Compensation",
+          "Consolidated lump sum payment per month will be equal to Last Pay + DA drawn minus Pension (before commutation)"
+        ],
+        [
+          "Contract duration",
+          "The engagement shall initially be for a period of one year, extendable based on organizational requirement, performance and mutual consent, subject to the maximum prescribed age limit, whichever is earlier"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (railtelindia.com) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RailTel Official Website",
+          "url": "https://www.railtelindia.com",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RailTel Advisor?",
+      "a": "The last date to apply online is **21/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [railtelindia.com](https://railtelindia.com)."
+    }
+  ],
+  "liveAt": "2026-12-05T06:05:14.862Z"
+}
