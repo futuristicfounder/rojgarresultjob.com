@@ -1,0 +1,81 @@
+{
+  "title": "GPSC Provisional Merit List 2026",
+  "category": "result",
+  "shortDesc": "**Gujarat Public Service Commission (GPSC)** has declared the **GPSC Provisional Merit List 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Gujarat Public Service Commission (GPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-05",
+  "updateDate": "2026-12-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Gujarat Public Service Commission (GPSC)** has declared the **GPSC Provisional Merit List 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Gujarat Public Service Commission (GPSC)"
+        ],
+        [
+          "Advt. No.",
+          "89/2024-25 (Anesthetist); 108/2024-25 (Assistant Director (IT))"
+        ],
+        [
+          "Official Website",
+          "gpsc.gujarat.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gpsc.gujarat.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Anesthetist Provisional Merit List (Advt 89/2024-25)",
+          "url": "https://gpsc.gujarat.gov.in/newseventdetail?NewsID=27484",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gpsc.gujarat.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GPSC Provisional Merit List 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gpsc.gujarat.gov.in](https://gpsc.gujarat.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-05T11:40:18.755Z"
+}
