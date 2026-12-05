@@ -1,0 +1,81 @@
+{
+  "title": "UOK Vice-Chancellor Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**University of Kota (UOK), Kota** has invited online applications for **UOK Vice-Chancellor**. Interested candidates can apply till ==05/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "University of Kota (UOK), Kota",
+  "vacancy": "",
+  "keyDate": "2027-01-05",
+  "expiryDate": "2027-01-05",
+  "publishDate": "2026-12-05",
+  "updateDate": "2026-12-05",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://uok.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**University of Kota (UOK), Kota** has invited online applications for **UOK Vice-Chancellor**. Interested candidates can apply till ==05/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "University of Kota (UOK), Kota"
+        ],
+        [
+          "Job Location",
+          "University of Kota, Kota (Rajasthan)"
+        ],
+        [
+          "Official Website",
+          "uok.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (uok.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "University of Kota Official Website",
+          "url": "https://www.uok.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UOK Vice-Chancellor?",
+      "a": "The last date to apply online is **05/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [uok.ac.in](https://uok.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-05T10:25:14.362Z"
+}
