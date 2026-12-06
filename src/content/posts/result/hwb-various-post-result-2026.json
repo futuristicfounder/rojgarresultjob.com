@@ -1,0 +1,68 @@
+{
+  "title": "HWB Various Post Result 2026 for 15 Post",
+  "category": "result",
+  "shortDesc": "**HWB** has declared the **HWB Various Post** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "HWB",
+  "vacancy": "15 Posts",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-06",
+  "updateDate": "2026-12-06",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**HWB** has declared the **HWB Various Post** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (hwb.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://www.hwb.gov.in/sites/default/files/recuitments_result/MT_2021_HWB_STAGE-I_QUAL_DISQUAL_24JULY_V1.0_Web.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Result",
+          "url": "https://www.hwb.gov.in/sites/default/files/recuitments_result/MT_2021_HWB_STAGE-I_QUAL_DISQUAL_25JULY_V1.0_Web.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "http://www.hwb.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HWB Various Post result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hwb.gov.in](https://hwb.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-06T07:55:08.664Z"
+}
