@@ -1,0 +1,78 @@
+{
+  "title": "ICAR-IARI Young Professional I Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**ICAR-Indian Agricultural Research Institute, New Delhi** has invited online applications for **ICAR-IARI Young Professional I**. Interested candidates can apply till ==20/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "ICAR-Indian Agricultural Research Institute, New Delhi",
+  "vacancy": "",
+  "keyDate": "2027-01-20",
+  "expiryDate": "2027-01-20",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**ICAR-Indian Agricultural Research Institute, New Delhi** has invited online applications for **ICAR-IARI Young Professional I**. Interested candidates can apply till ==20/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "ICAR-Indian Agricultural Research Institute, New Delhi"
+        ],
+        [
+          "Post Name",
+          "Young Professional-I (YP-I)"
+        ],
+        [
+          "Job Location",
+          "New Delhi"
+        ],
+        [
+          "Application Mode",
+          "Email"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download the application format from the institute website, https",
+          "url": "https://iari.res.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ICAR-IARI Young Professional I?",
+      "a": "The last date to apply online is **20/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-07T20:50:13.741Z"
+}
