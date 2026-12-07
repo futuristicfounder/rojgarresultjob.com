@@ -1,0 +1,85 @@
+{
+  "title": "NFSU Officer on Special Duty Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**NFSU** has invited online applications for **NFSU Officer on Special Duty**. Interested candidates can apply till ==03/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NFSU",
+  "vacancy": "",
+  "keyDate": "2027-01-03",
+  "expiryDate": "2027-01-03",
+  "publishDate": "2026-12-07",
+  "updateDate": "2026-12-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NFSU** has invited online applications for **NFSU Officer on Special Duty**. Interested candidates can apply till ==03/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!03-01-2027!!"
+        ],
+        [
+          "Interview Date",
+          "3 January 2027 (Sunday)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "55 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NFSU OSD application form",
+          "url": "https://www.nfsu.ac.in",
+          "style": "primary"
+        },
+        {
+          "label": "NFSU Goa OSD notification PDF",
+          "url": "https://beta.nfsu.ac.in/data/pdfs/Contarctual_Recruitment/Advertisement-NFSU%20Goa-OSD_04.12.2026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NFSU Officer on Special Duty?",
+      "a": "The last date to apply online is **03/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-07T16:00:10.795Z"
+}
