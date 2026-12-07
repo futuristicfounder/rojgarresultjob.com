@@ -1,0 +1,82 @@
+{
+  "title": "AMRU B.Sc 1st Semester Result 2026",
+  "category": "result",
+  "shortDesc": "**AMRU** has declared the **AMRU B.Sc 1st Semester** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AMRU",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-07",
+  "updateDate": "2026-12-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AMRU** has declared the **AMRU B.Sc 1st Semester** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Examination held",
+          "October 2026"
+        ],
+        [
+          "Result Declared",
+          "07 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (amruhp.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official result page",
+          "url": "https://amruhp.ac.in/result/",
+          "style": "primary"
+        },
+        {
+          "label": "Check the Examination Fee Structure page and the Result page for any retotalling",
+          "url": "https://amruhp.ac.in/examination-fee-structure/",
+          "style": "primary"
+        },
+        {
+          "label": "AMRU Official Website",
+          "url": "https://amruhp.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AMRU B.Sc 1st Semester result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [amruhp.ac.in](https://amruhp.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-07T13:00:11.127Z"
+}
