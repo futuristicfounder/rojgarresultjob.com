@@ -1,0 +1,95 @@
+{
+  "title": "GPSC ICT Officer Result 2026",
+  "category": "result",
+  "shortDesc": "**Gujarat Public Service Commission (GPSC)** has declared the **GPSC ICT Officer** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Gujarat Public Service Commission (GPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-07",
+  "updateDate": "2026-12-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Gujarat Public Service Commission (GPSC)** has declared the **GPSC ICT Officer** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Gujarat Public Service Commission (GPSC)"
+        ],
+        [
+          "Post Name",
+          "ICT Officer, Class-2 (various Municipal Corporations)"
+        ],
+        [
+          "Advt. No.",
+          "36/2026-27"
+        ],
+        [
+          "Official Website",
+          "gpsc.gujarat.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "The ICT Officer preliminary test had two papers",
+          "General Studies on 09.08.2026 and the subject paper on 31.10.2026. The scrutiny list was issued on 05.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gpsc.gujarat.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "GPSC PT / Mains Results",
+          "url": "https://gpsc.gujarat.gov.in/AdvertisementDetail?no=2363&tab=Result",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gpsc.gujarat.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GPSC ICT Officer result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gpsc.gujarat.gov.in](https://gpsc.gujarat.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-07T14:00:19.753Z"
+}
