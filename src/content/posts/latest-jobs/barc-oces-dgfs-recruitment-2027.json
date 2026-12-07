@@ -1,0 +1,337 @@
+{
+  "title": "BARC OCES DGFS Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**BARC** has invited online applications for **BARC OCES DGFS**. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "BARC",
+  "vacancy": "",
+  "keyDate": "2027-01-12",
+  "expiryDate": "2027-01-12",
+  "publishDate": "2026-12-07",
+  "updateDate": "2026-12-07",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://barc.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**BARC** has invited online applications for **BARC OCES DGFS**. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Tentative Date"
+        ],
+        [
+          "Launching of Online Application Portal",
+          "15 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!12 January 2027!!"
+        ],
+        [
+          "Correction Window",
+          "22 to 27 January 2027"
+        ],
+        [
+          "Admit Card Available",
+          "29 January to 4 February 2027"
+        ],
+        [
+          "Online Screening Examination (CBT)",
+          "13 and 14 March 2027"
+        ],
+        [
+          "GATE 2027 Score Upload",
+          "26 to 31 March 2027"
+        ],
+        [
+          "Interview Date",
+          "Second Week of April 2027"
+        ],
+        [
+          "Interview Slot Selection",
+          "21 to 26 April 2027"
+        ],
+        [
+          "Selection Interviews",
+          "11 May to 11 June 2027"
+        ],
+        [
+          "Publication of Final Selection List",
+          "Third Week of June 2027"
+        ],
+        [
+          "Submission of M.Tech Admission Details by DGFS Applicants",
+          "First Week of July 2027"
+        ],
+        [
+          "Publication of DGFS Selection List",
+          "Second Week of July 2027"
+        ],
+        [
+          "Pre-Employment Medical Examination",
+          "1 July 2027 and 20 to 29 July 2027"
+        ],
+        [
+          "Completion of Academic Requirements",
+          "Before 31 July 2027"
+        ],
+        [
+          "Age Calculation Date",
+          "1 August 2027"
+        ],
+        [
+          "DGFS Programme Commencement",
+          "July 2027"
+        ],
+        [
+          "OCES Training Commencement",
+          "August 2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "Category",
+          "Application Fee"
+        ],
+        [
+          "General and OBC Male Candidates",
+          "₹500"
+        ],
+        [
+          "Women Candidates",
+          "Exempted"
+        ],
+        [
+          "Transgender Candidates",
+          "Exempted"
+        ],
+        [
+          "SC / ST Candidates",
+          "Exempted"
+        ],
+        [
+          "Physically Challenged Candidates",
+          "Exempted"
+        ],
+        [
+          "Dependents of Defence Personnel Killed in Action (DODPKIA)",
+          "Exempted"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Category",
+          "Maximum Age Limit"
+        ],
+        [
+          "General",
+          "26 Years"
+        ],
+        [
+          "OBC (Non-Creamy Layer)",
+          "29 Years"
+        ],
+        [
+          "SC / ST",
+          "31 Years"
+        ],
+        [
+          "Dependents of Persons Who Died in the 1984 Riots",
+          "31 Years"
+        ],
+        [
+          "Eligible Persons Domiciled in Kashmir Division During the Specified Period",
+          "31 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Total Post",
+          "#Eligibility"
+        ],
+        [
+          "Engineering",
+          "Mechanical Engineering",
+          "ME (21)"
+        ],
+        [
+          "Engineering",
+          "Chemical Engineering",
+          "CH (22)"
+        ],
+        [
+          "Engineering",
+          "Metallurgical Engineering",
+          "MT (23)"
+        ],
+        [
+          "Engineering",
+          "Electrical Engineering",
+          "EE (24)"
+        ],
+        [
+          "Engineering",
+          "Electronics Engineering",
+          "EC (25)"
+        ],
+        [
+          "Engineering",
+          "Computer Science Engineering",
+          "CS (26)"
+        ],
+        [
+          "Engineering",
+          "Instrumentation Engineering",
+          "IN (27)"
+        ],
+        [
+          "Engineering",
+          "Civil Engineering",
+          "CE (28)"
+        ],
+        [
+          "Science",
+          "Physics",
+          "PH (41)"
+        ],
+        [
+          "Science",
+          "Chemistry",
+          "CY (42)"
+        ],
+        [
+          "Science",
+          "Biosciences",
+          "BS (43)"
+        ],
+        [
+          "Science",
+          "Geology",
+          "GE (45)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Screening Discipline",
+          "#Eligible Engineering Branches"
+        ],
+        [
+          "Mechanical Engineering",
+          "Mechanical Engineering"
+        ],
+        [
+          "Chemical Engineering",
+          "Chemical Engineering, Electro-chemical Engineering"
+        ],
+        [
+          "Metallurgical Engineering",
+          "Metallurgy, Metallurgical Engineering, Materials Engineering, Metallurgy and Materials Engineering, Metallurgical and Materials Engineering, Materials Science and Engineering and other specifically listed Metallurgy/Materials qualifications"
+        ],
+        [
+          "Electrical Engineering",
+          "Electrical Engineering, Electrical and Electronics Engineering"
+        ],
+        [
+          "Electronics Engineering",
+          "Electronics Engineering, Electrical Engineering, Electronics and Communication Engineering, Electronics and Telecommunication Engineering, Electronics and Controls Engineering, Electrical and Electronics Engineering, Electronic System Engineering"
+        ],
+        [
+          "Computer Science Engineering",
+          "Computer Science, Computer Engineering, Computer Science and Engineering"
+        ],
+        [
+          "Instrumentation Engineering",
+          "Instrumentation Engineering, Instrumentation and Controls Engineering, Applied Electronics and Instrumentation Engineering, Electronics and Instrumentation Engineering"
+        ],
+        [
+          "Civil Engineering",
+          "Civil Engineering"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (barc.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "BARC OCES DGFS 2027 Apply Online",
+          "url": "https://www.barcocesexam.in/",
+          "style": "primary"
+        },
+        {
+          "label": "BARC Scientific Officer Career Information",
+          "url": "https://www.barc.gov.in/careers/officers.html",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.barc.gov.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "Employment News Official Website",
+          "url": "https://www.employmentnews.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for BARC OCES DGFS?",
+      "a": "The last date to apply online is **12/01/2027**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General and OBC Male Candidates: **₹500**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [barc.gov.in](https://barc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-07T11:20:15.612Z"
+}
