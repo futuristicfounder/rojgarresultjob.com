@@ -1,0 +1,119 @@
+{
+  "title": "ESIC IMO Medical Officer Offline Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Employees’ State Insurance Corporation (ESIC)** has invited online applications for **ESIC IMO Medical Officer**. Interested candidates can apply till ==01/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Employees’ State Insurance Corporation (ESIC)",
+  "vacancy": "",
+  "keyDate": "2027-02-01",
+  "expiryDate": "2027-02-01",
+  "publishDate": "2026-12-03",
+  "updateDate": "2026-12-03",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Employees’ State Insurance Corporation (ESIC)** has invited online applications for **ESIC IMO Medical Officer**. Interested candidates can apply till ==01/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!01/02/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "All Categories",
+          "0/-"
+        ],
+        [
+          "Unreserved (UR)",
+          "438"
+        ],
+        [
+          "Other Backward Classes (OBC)",
+          "143"
+        ],
+        [
+          "Economically Weaker Section (EWS)",
+          "74"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "18 Years"
+        ],
+        [
+          "Maximum Age",
+          "35 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Official Notification",
+          "url": "https://esic.gov.in/attachments/recruitmentfile/Advertisement_for_Recruitment_of_Insurance_Medical_Officers_Grade_II_IMO_Gr_II_in_ESI_Corporation_quot_and_quot_Details_of_candidates_of_Combined_Medical_Services_Examination_2025_on_the_PRATIBHA_Setu_portal_of_UPSC_1796709134.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official ESIC Website",
+          "url": "https://www.esic.gov.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ESIC IMO Medical Officer?",
+      "a": "The last date to apply online is **01/02/2027**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "Unreserved (UR): **438**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **18 Years**, maximum **35 Years**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-12-08T11:25:13.839Z"
+}
