@@ -1,0 +1,111 @@
+{
+  "title": "RCB Project-SRF Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**RCB** has invited online applications for **RCB Project-SRF**. Interested candidates can apply till ==23/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "RCB",
+  "vacancy": "",
+  "keyDate": "2026-12-23",
+  "expiryDate": "2026-12-23",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**RCB** has invited online applications for **RCB Project-SRF**. Interested candidates can apply till ==23/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!23-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "23 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "28 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "M.Sc. in Biotechnology / Life Sciences with at least 70% marks"
+        ],
+        [
+          "National Level exam",
+          "The candidate must have qualified a National Level JRF fellowship such as CSIR/UGC/DBT JRF"
+        ],
+        [
+          "Experience",
+          "Two years' experience in cell and molecular biology, as evident from his/her publications"
+        ],
+        [
+          "Age limit",
+          "Up to 28 years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RCB Project SRF Application Form",
+          "url": "https://rcb.res.in",
+          "style": "primary"
+        },
+        {
+          "label": "RCB Project SRF Official Notification PDF",
+          "url": "https://rcb.res.in/files/advertisement-files/advt._no.49_project_2026_hr.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RCB Project-SRF?",
+      "a": "The last date to apply online is **23/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-08T15:30:14.717Z"
+}
