@@ -1,0 +1,116 @@
+{
+  "title": "BRIC-NIPGR Recruitment 2026 for 3 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **BRIC-NIPGR** — **3 Posts** in total. Interested candidates can apply till ==18/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "3 Posts",
+  "keyDate": "2027-01-18",
+  "expiryDate": "2027-01-18",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://nipgr.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **BRIC-NIPGR** — **3 Posts** in total. Interested candidates can apply till ==18/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!18-01-2027!!"
+        ],
+        [
+          "Interview Date",
+          "18 January 2027 (Monday)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Research Associate-I (RA-I)",
+          "1",
+          "Ph.D. degree in any branch of Biological/Life Sciences, fulfilling the DST OM norms given below",
+          "₹58,000/- + 27% HRA"
+        ],
+        [
+          "Project Scientist-III",
+          "1",
+          "Ph.D. degree in any branch of Biological/Life Sciences, with the DST OM norms and project experience given below",
+          "₹78,000/- + 27% HRA"
+        ],
+        [
+          "Research Associate-III (RA-III)",
+          "1",
+          "Ph.D. degree in any branch of Biological/Life Sciences, fulfilling the DST OM norms given below",
+          "₹67,000/- + 27% HRA"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (nipgr.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "BRIC NIPGR walk in notification PDF",
+          "url": "https://nipgr.ac.in/nipgrv4/wp-content/uploads/2026/12/Advt_AISRF_and_DBT_projects-_Dr.-Alok-Krishna-Sinha_07-12-2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "BRIC NIPGR official website",
+          "url": "https://nipgr.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for BRIC-NIPGR?",
+      "a": "The last date to apply online is **18/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in BRIC-NIPGR?",
+      "a": "There are **3 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nipgr.ac.in](https://nipgr.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-08T09:25:15.029Z"
+}

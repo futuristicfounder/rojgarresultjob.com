@@ -1,0 +1,123 @@
+{
+  "title": "CEA Member Recruitment 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**Central Electricity Authority (CEA)** has invited online applications for **CEA Member**. Interested candidates can apply till ==22/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Central Electricity Authority (CEA)",
+  "vacancy": "",
+  "keyDate": "2027-01-22",
+  "expiryDate": "2027-01-22",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Central Electricity Authority (CEA)** has invited online applications for **CEA Member**. Interested candidates can apply till ==22/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Central Electricity Authority (CEA), Ministry of Power, New Delhi, Delhi"
+        ],
+        [
+          "Post Name",
+          "Member (Power System)"
+        ],
+        [
+          "Advt. No.",
+          "A-35018/05/2026-Adm.I"
+        ],
+        [
+          "Application Mode",
+          "Offline"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Ministry of Power vacancy circular dated",
+          "27 November 2026"
+        ],
+        [
+          "KSEB notice dated",
+          "5 December 2026"
+        ],
+        [
+          "Date of vacancy (cut-off for age and eligibility)",
+          "1 November 2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "Officers of the Central Government or State Government or Union Territories or autonomous or statutory organization or Public Sector Undertakings or University or Recognized Research Institution; A. (i) holding analogous post on regular basis; or (ii) holding post in Level-14 with five years of regular service in the grade; and; B. possessing three years' field experience in the relevant field as provided in sub section (5) of Section 70 of the Electricity Act, 2003"
+        ],
+        [
+          "Experience",
+          "Three years' field experience in the relevant field as provided in sub section (5) of Section 70 of the Electricity Act, 2003"
+        ],
+        [
+          "Age limit",
+          "Maximum 58 years (as on 1 November 2027)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://kseb.in/uploads/Downloadtemsuppy/document-343-1796712000692365517.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Application Form",
+          "url": "https://www.powermin.gov.in/offerings/vacancies",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CEA Member?",
+      "a": "The last date to apply online is **22/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-08T09:25:15.025Z"
+}
