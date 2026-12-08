@@ -1,0 +1,117 @@
+{
+  "title": "IAT Exam Date 2027 Announced",
+  "category": "admit-card",
+  "shortDesc": "**IAT** has issued the admit card / exam details for **IAT**. Exam date: ==07/06/2027==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "IAT",
+  "vacancy": "",
+  "keyDate": "2027-06-07",
+  "expiryDate": "2027-06-07",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**IAT** has issued the admit card / exam details for **IAT**. Exam date: ==07/06/2027==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "IISER Aptitude Test (IAT) 2027"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "iiseradmission.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Official IISER Admissions 2027 Portal",
+          "Launched"
+        ],
+        [
+          "Exam Date",
+          "7 June 2027 (Currently Listed)"
+        ],
+        [
+          "Application Begin",
+          "9:00 AM"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (iiseradmission.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IAT Exam Date 2027 and Admission Process",
+          "url": "https://www.iiseradmission.in/admissions",
+          "style": "primary"
+        },
+        {
+          "label": "IISER Admission 2027 Notices",
+          "url": "https://www.iiseradmission.in/notices",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.iiseradmission.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the IAT exam?",
+      "a": "The exam is scheduled on **07/06/2027**."
+    },
+    {
+      "q": "How can I download the IAT admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iiseradmission.in](https://iiseradmission.in)."
+    }
+  ],
+  "liveAt": "2026-12-08T12:05:12.863Z"
+}
