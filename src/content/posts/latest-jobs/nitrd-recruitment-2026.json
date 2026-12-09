@@ -1,0 +1,121 @@
+{
+  "title": "NITRD Recruitment 2026 for 4 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**NITRD** has invited online applications — **4 Posts** in total. Interested candidates can apply till ==22/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "NITRD",
+  "vacancy": "4 Posts",
+  "keyDate": "2026-12-22",
+  "expiryDate": "2026-12-22",
+  "publishDate": "2026-12-09",
+  "updateDate": "2026-12-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**NITRD** has invited online applications — **4 Posts** in total. Interested candidates can apply till ==22/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "11.12.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!22/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Project Technical Support – II (Staff Nurse)",
+          "Upper age limit: 28 years"
+        ],
+        [
+          "Project Technical Support – II (Field Investigator)",
+          "Upper age limit: 30 years"
+        ],
+        [
+          "Project Technical Support – II (Data Entry Operator)",
+          "Upper age limit: 30 years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Project Technical Support – II (Staff Nurse)",
+          "1",
+          "Three Year General Nursing & Midwife (GNM) course",
+          "₹20,000 per month plus + HRA, as admissible"
+        ],
+        [
+          "Project Technical Support – II (Field Investigator) and Project Technical Support – II (Data Entry Operator)",
+          "2 (Field Investigator); 1 (Data Entry Operator)",
+          "Three Years Graduate degree in relevant subject field + Two years post qualification experience in the field OR 12th in science + Diploma (MLT/DMLT/ Engineering or equivalent) + Five year experience in relevant subject/ field",
+          "₹20,000 plus + HRA as admissible"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Application Form and Bio data Format",
+          "url": "https://nitrd.mohfw.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://nitrd.mohfw.gov.in/wp-content/uploads/2026/12/4M-KIDS-RECRUITMENT-NOTICE-11.12.2026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NITRD?",
+      "a": "The last date to apply online is **22/12/2026**."
+    },
+    {
+      "q": "How many vacancies are there in NITRD?",
+      "a": "There are **4 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-12-09T17:40:13.853Z"
+}
