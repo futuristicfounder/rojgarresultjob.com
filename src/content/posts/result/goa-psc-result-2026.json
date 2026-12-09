@@ -1,0 +1,116 @@
+{
+  "title": "Goa PSC Result 2026",
+  "category": "result",
+  "shortDesc": "**Goa Public Service Commission (GPSC)** has declared the **Goa PSC** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Goa Public Service Commission (GPSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-09",
+  "updateDate": "2026-12-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Goa Public Service Commission (GPSC)** has declared the **Goa PSC** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Goa Public Service Commission (GPSC)"
+        ],
+        [
+          "Official Website",
+          "gpsc.goa.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          "01-12-2026"
+        ],
+        [
+          "Final Marks Statement Uploaded",
+          "09-12-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gpsc.goa.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Open the Results page",
+          "url": "https://gpsc.goa.gov.in/results/",
+          "style": "primary"
+        },
+        {
+          "label": "Homeopathic Physician Final Marks Statement",
+          "url": "https://gpsc.goa.gov.in/wp-content/uploads/2026/12/3_FINMARKSTATEMENT011126_HP.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Dy. Town Planner Final Marks Statement",
+          "url": "https://gpsc.goa.gov.in/wp-content/uploads/2026/12/2_FINMARKSTATEMENT011126_DTP.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Clinical Psychologist Final Marks Statement",
+          "url": "https://gpsc.goa.gov.in/wp-content/uploads/2026/12/1_FINMARKSTATEMENT011126_CP.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Junior Scientific Officer (Food) Final Marks Statement",
+          "url": "https://gpsc.goa.gov.in/wp-content/uploads/2026/12/4_FINMARKSTATEMENT011126_JSFOOD.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Legal Officer Final Marks Statement",
+          "url": "https://gpsc.goa.gov.in/wp-content/uploads/2026/12/5_FINMARKSTATEMENT011126_LO.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gpsc.goa.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Goa PSC result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gpsc.goa.gov.in](https://gpsc.goa.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-09T12:20:18.435Z"
+}
