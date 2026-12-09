@@ -1,0 +1,107 @@
+{
+  "title": "CCI Temporary Driver Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**CCI** has invited online applications for **CCI Temporary Driver**. Interested candidates can apply till ==30/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "CCI",
+  "vacancy": "",
+  "keyDate": "2026-12-30",
+  "expiryDate": "2026-12-30",
+  "publishDate": "2026-12-09",
+  "updateDate": "2026-12-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**CCI** has invited online applications for **CCI Temporary Driver**. Interested candidates can apply till ==30/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!30-12-2026!!"
+        ],
+        [
+          "Interview Date",
+          "30 Dec 2026"
+        ],
+        [
+          "Notice Date",
+          "8 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "AGE LIMIT",
+          "35 Years (Max)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "SC/ST",
+          "5 years"
+        ],
+        [
+          "OBC (excluding Creamy Layer)",
+          "3 years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "You can get the application form from the CCI Branch Office, Mahabubnagar, durin",
+          "url": "https://www.cotcorp.org.in",
+          "style": "primary"
+        },
+        {
+          "label": "CCI Temporary Driver official notification PDF",
+          "url": "https://cotcorp.org.in/storage/recruitments-documents/recruitment_6b1809fe9f1511796737534.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CCI Temporary Driver?",
+      "a": "The last date to apply online is **30/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-09T06:10:09.863Z"
+}
