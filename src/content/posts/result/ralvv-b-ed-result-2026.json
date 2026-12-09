@@ -1,0 +1,92 @@
+{
+  "title": "RALVV B.Ed Result 2026",
+  "category": "result",
+  "shortDesc": "**Examination** has declared the **RALVV B.Ed** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Examination",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-09",
+  "updateDate": "2026-12-09",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Examination** has declared the **RALVV B.Ed** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Examination"
+        ],
+        [
+          "Official Website",
+          "ralvv.mp.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "9 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ralvv.mp.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official page",
+          "url": "https://www.ralvv.mp.gov.in/notification/notifications",
+          "style": "primary"
+        },
+        {
+          "label": "Direct Link to RALVV B.Ed Result 2026",
+          "url": "https://www.ralvv.mp.gov.in/download/file/notification/ppoo.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "RALVV Official Website",
+          "url": "https://www.ralvv.mp.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RALVV B.Ed result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ralvv.mp.gov.in](https://ralvv.mp.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-09T11:00:13.864Z"
+}
