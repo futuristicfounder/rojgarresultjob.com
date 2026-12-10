@@ -1,0 +1,103 @@
+{
+  "title": "SNAP Test 2 Hall Ticket 2026",
+  "category": "admit-card",
+  "shortDesc": "**SNAP** has issued the admit card / exam details for **SNAP Test 2 Hall Ticket 2026**. Exam date: ==19/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "SNAP",
+  "vacancy": "",
+  "keyDate": "2026-12-19",
+  "expiryDate": "2026-12-19",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**SNAP** has issued the admit card / exam details for **SNAP Test 2 Hall Ticket 2026**. Exam date: ==19/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "snaptest.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "11 December 2026"
+        ],
+        [
+          "Exam Date",
+          "19 December 2026 (Saturday)"
+        ],
+        [
+          "Result Declared",
+          "12 January 2027"
+        ],
+        [
+          "SNAP Result 2026",
+          "12 January 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (snaptest.org) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "SNAP 2026 Test 2 Hall Ticket",
+          "url": "https://www.snaptest.org/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the SNAP Test 2 Hall Ticket 2026 exam?",
+      "a": "The exam is scheduled on **19/12/2026**."
+    },
+    {
+      "q": "How can I download the SNAP Test 2 Hall Ticket 2026 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [snaptest.org](https://snaptest.org)."
+    }
+  ],
+  "liveAt": "2026-12-10T11:15:13.043Z"
+}

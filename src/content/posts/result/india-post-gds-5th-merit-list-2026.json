@@ -1,0 +1,98 @@
+{
+  "title": "India Post GDS 5th Merit List 2026",
+  "category": "result",
+  "shortDesc": "**India Post GDS** has declared the **India Post GDS 5th Merit List 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "India Post GDS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**India Post GDS** has declared the **India Post GDS 5th Merit List 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "31 January 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "14 February 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16 February 2026"
+        ],
+        [
+          "Application Submission Last Date",
+          "16 February 2026"
+        ],
+        [
+          "Correction Window",
+          "18 – 19 February 2026"
+        ],
+        [
+          "4th Merit List",
+          "08 June 2026 Available Now"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (indiapostgdsonline.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check 4th Merit List",
+          "url": "https://indiapost.gov.in/gdsonlineengagement",
+          "style": "primary"
+        },
+        {
+          "label": "Check Official Notification",
+          "url": "https://indiapost.gov.in/gdsonlineengagement/pdf/descriptive-notification.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "India Post GDS Official Website",
+          "url": "https://indiapostgdsonline.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the India Post GDS 5th Merit List 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [indiapostgdsonline.gov.in](https://indiapostgdsonline.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-10T11:15:13.042Z"
+}
