@@ -1,0 +1,106 @@
+{
+  "title": "CTET Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **CTET**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ctet"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **CTET**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "CTET Dec-2026"
+        ],
+        [
+          "Official Website",
+          "ctet.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Event",
+          "Date / Status"
+        ],
+        [
+          "CTET Exam Session",
+          "Dec-2026"
+        ],
+        [
+          "Admit Card Available",
+          "Released"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (ctet.nic.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download CTET Dec-2026 Admit Card (link2)",
+          "url": "https://cnr.nic.in/emsadmitcard/downloadadmitcard/LoginCTET.aspx?enc=Ei4cajBkK1gZSfgr53ImFfEytN2I3LFrLvNrMJcZJNmO%2FXE3+xNuu3rFt9agQvt0",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ctet.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the CTET admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ctet.nic.in](https://ctet.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-10T06:20:15.356Z"
+}
