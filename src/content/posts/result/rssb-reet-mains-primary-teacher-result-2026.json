@@ -1,0 +1,117 @@
+{
+  "title": "RSSB REET Mains Primary Teacher Result 2026",
+  "category": "result",
+  "shortDesc": "**RSSB** has declared the **RSSB REET Mains Primary Teacher** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "RSSB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "teacher"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**RSSB** has declared the **RSSB REET Mains Primary Teacher** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Short Notice Date",
+          "17 July 2025"
+        ],
+        [
+          "Application Begin",
+          "07 November 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "06 December 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "06 December 2025"
+        ],
+        [
+          "Exam Date",
+          "17 – 20 January 2026"
+        ],
+        [
+          "Admit Card Available",
+          "12 January 2026"
+        ],
+        [
+          "Answer Key",
+          "27 February 2026"
+        ],
+        [
+          "Result Declared",
+          "27 May 2026"
+        ],
+        [
+          "Final Answer Key",
+          "03 June 2026 Available Now"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rssb.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result Updated (Level-II)",
+          "url": "https://rssb.rajasthan.gov.in/results",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Answer Key",
+          "url": "https://rssb.rajasthan.gov.in/answerkeys",
+          "style": "primary"
+        },
+        {
+          "label": "Check Short Notice",
+          "url": "https://rssb.rajasthan.gov.in/storage/advertisement_item/1752762498.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "RSSB Official Website",
+          "url": "https://rssb.rajasthan.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RSSB REET Mains Primary Teacher result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rssb.rajasthan.gov.in](https://rssb.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-10T07:10:17.161Z"
+}
