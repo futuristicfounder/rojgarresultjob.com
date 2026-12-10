@@ -1,0 +1,82 @@
+{
+  "title": "JBU Office Assistant Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**JBU** has invited online applications for **JBU Office Assistant**. Interested candidates can apply till ==15/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "JBU",
+  "vacancy": "",
+  "keyDate": "2026-12-15",
+  "expiryDate": "2026-12-15",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://jbu.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**JBU** has invited online applications for **JBU Office Assistant**. Interested candidates can apply till ==15/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "15 December 2026 (Tuesday)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!15/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (jbu.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "JBU Office Assistant Walk in Notice PDF",
+          "url": "https://jbu.ac.in/images/e-notice/JBU_OP_2026_1112_110_355_Interview.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Jagannath Barooah University Official Website",
+          "url": "https://jbu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for JBU Office Assistant?",
+      "a": "The last date to apply online is **15/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jbu.ac.in](https://jbu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-10T20:55:10.023Z"
+}
