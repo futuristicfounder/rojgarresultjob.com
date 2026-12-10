@@ -1,0 +1,144 @@
+{
+  "title": "ICGEB Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**ICGEB, New Delhi** has invited online applications. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "ICGEB, New Delhi",
+  "vacancy": "",
+  "keyDate": "2026-12-25",
+  "expiryDate": "2026-12-25",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://icgeb.org"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**ICGEB, New Delhi** has invited online applications. Interested candidates can apply till ==25/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "ICGEB, New Delhi"
+        ],
+        [
+          "Post Name",
+          "Research Associate (RA-I) in three groups: Metabolic Engineering Group, Systems Biology for Biofuel, Omics of Algae Group"
+        ],
+        [
+          "Job Location",
+          "ICGEB New Delhi"
+        ],
+        [
+          "Application Mode",
+          "Email, separately to each group"
+        ],
+        [
+          "Official Website",
+          "icgeb.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of notice (New Delhi)",
+          "09/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!25 Dec 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Sl. No",
+          "#Post",
+          "#Group",
+          "#Vacancies"
+        ],
+        [
+          "1",
+          "Research Associate (RA-I)",
+          "Metabolic Engineering Group",
+          "1"
+        ],
+        [
+          "2",
+          "Research Associate (RA-I)",
+          "Systems Biology for Biofuel",
+          "1"
+        ],
+        [
+          "3",
+          "Research Associate (RA-I)",
+          "Omics of Algae Group",
+          "1"
+        ],
+        [
+          "Total",
+          "3",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (icgeb.org) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "ICGEB Vacancy Notice PDF",
+          "url": "https://www.icgeb.org/wp-content/uploads/2026/12/RA-1-3-positons_PJ_SS-1.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "ICGEB Official Website",
+          "url": "https://icgeb.org/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ICGEB?",
+      "a": "The last date to apply online is **25/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [icgeb.org](https://icgeb.org)."
+    }
+  ],
+  "liveAt": "2026-12-10T13:55:12.624Z"
+}
