@@ -1,0 +1,77 @@
+{
+  "title": "HPSEB Final Result 2026",
+  "category": "result",
+  "shortDesc": "**HPSEB** has declared the **HPSEB Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "HPSEB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**HPSEB** has declared the **HPSEB Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "HPSEB"
+        ],
+        [
+          "Official Website",
+          "hpseb.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (hpseb.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download HPSEB Junior T/Mate and Junior Helper Final Result 2026 PDF",
+          "url": "https://webdocuploader.hpseb.in/uploader/download2.php?link=/portal/appointment/Press%20Note%20Final_Result%20Jr.%20TMate_Jr%20Helper.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.hpseb.in/irj/go/km/docs/internet/New_Website/Pages/vacancies.html",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the HPSEB Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [hpseb.in](https://hpseb.in)."
+    }
+  ],
+  "liveAt": "2026-12-11T06:50:18.063Z"
+}
