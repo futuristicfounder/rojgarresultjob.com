@@ -1,0 +1,102 @@
+{
+  "title": "AKNU Teaching Faculty Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**AKNU** has invited online applications for **AKNU Teaching Faculty**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "AKNU",
+  "vacancy": "",
+  "keyDate": "2026-12-21",
+  "expiryDate": "2026-12-21",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**AKNU** has invited online applications for **AKNU Teaching Faculty**. Interested candidates can apply till ==21/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": []
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "15-12-2026"
+        ],
+        [
+          "Candidates attend at 11",
+          "00 AM on 15-12-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!21/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Computer Science(MCA)",
+          "2",
+          "As per UGC norms",
+          "Per subject/paper as per university norms"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Application Form",
+          "url": "https://aknu.edu.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://api.aknu.edu.in/api/notifications/file/6b1b8756352caab1ff5c0123",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for AKNU Teaching Faculty?",
+      "a": "The last date to apply online is **21/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-11T12:45:17.539Z"
+}
