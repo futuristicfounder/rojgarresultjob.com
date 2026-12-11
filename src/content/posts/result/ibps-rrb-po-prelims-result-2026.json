@@ -1,0 +1,104 @@
+{
+  "title": "IBPS RRB PO Prelims Result 2026",
+  "category": "result",
+  "shortDesc": "**IBPS** has declared the **IBPS RRB PO Prelims** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rrb",
+    "ibps",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IBPS** has declared the **IBPS RRB PO Prelims** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Officer Scale I (Probationary Officer)"
+        ],
+        [
+          "Official Website",
+          "ibps.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "IBPS RRB PO Prelims Examination",
+          "21 and 22 November 2026"
+        ],
+        [
+          "Result Declared",
+          "11 December 2026"
+        ],
+        [
+          "IBPS RRB PO Mains Examination",
+          "20 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ibps.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IBPS RRB PO Prelims Result 2026",
+          "url": "https://ibpsreg.ibps.in/rrbxvaug26/resopcla_dec26/login.php?appid=6755cebf3df3eeb9aeb3ee39c0173a02",
+          "style": "primary"
+        },
+        {
+          "label": "IBPS CRP RRBs-XV Official Page",
+          "url": "https://www.ibps.in/index.php/rural-bank-xv/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.ibps.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IBPS RRB PO Prelims result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-12-11T13:25:22.521Z"
+}
