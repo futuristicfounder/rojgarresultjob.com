@@ -1,0 +1,127 @@
+{
+  "title": "SLAT 1 Admit Card 2027",
+  "category": "admit-card",
+  "shortDesc": "**SLAT** has issued the admit card / exam details for **SLAT 1**. Exam date: ==19/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "SLAT",
+  "vacancy": "",
+  "keyDate": "2026-12-19",
+  "expiryDate": "2026-12-19",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**SLAT** has issued the admit card / exam details for **SLAT 1**. Exam date: ==19/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "slat-test.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "11 December 2026"
+        ],
+        [
+          "Exam Date",
+          "19 December 2026 (Saturday)"
+        ],
+        [
+          "SLAT Test 2 Exam Date",
+          "26 December 2026 (Saturday)"
+        ],
+        [
+          "Result Declared",
+          "12 January 2027"
+        ],
+        [
+          "Registration and Payment Last Date",
+          "4 December 2026"
+        ],
+        [
+          "SLAT Test 1 Admit Card Release",
+          "11 December 2026"
+        ],
+        [
+          "SLAT Test 2 Admit Card Release",
+          "18 December 2026"
+        ],
+        [
+          "SLAT Test 1 Examination",
+          "19 December 2026"
+        ],
+        [
+          "SLAT Test 2 Examination",
+          "26 December 2026"
+        ],
+        [
+          "SLAT 2027 Result Declaration",
+          "12 January 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (slat-test.org) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "SLAT 1 Admit Card 2027",
+          "url": "https://www.slat-test.org/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the SLAT 1 exam?",
+      "a": "The exam is scheduled on **19/12/2026**."
+    },
+    {
+      "q": "How can I download the SLAT 1 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [slat-test.org](https://slat-test.org)."
+    }
+  ],
+  "liveAt": "2026-12-11T06:00:12.265Z"
+}

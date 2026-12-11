@@ -1,0 +1,124 @@
+{
+  "title": "NID DAT Admit Card 2027",
+  "category": "admit-card",
+  "shortDesc": "**NID** has issued the admit card / exam details for **NID DAT**. Exam date: ==20/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "NID",
+  "vacancy": "",
+  "keyDate": "2026-12-20",
+  "expiryDate": "2026-12-20",
+  "publishDate": "2026-12-11",
+  "updateDate": "2026-12-11",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**NID** has issued the admit card / exam details for **NID DAT**. Exam date: ==20/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "admissions.nid.edu"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "10 December 2026 (4:00 PM)"
+        ],
+        [
+          "NID DAT Prelims Examination",
+          "20 December 2026"
+        ],
+        [
+          "Result Declared",
+          "16 February 2027"
+        ],
+        [
+          "B.Des DAT Prelims Result",
+          "16 March 2027"
+        ],
+        [
+          "Admit Card Release Date",
+          "10 December 2026"
+        ],
+        [
+          "Exam Date",
+          "20 December 2026 (Sunday)"
+        ],
+        [
+          "M.Des DAT Prelims Result Date",
+          "16 February 2027"
+        ],
+        [
+          "B.Des DAT Prelims Result Date",
+          "16 March 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (admissions.nid.edu) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "NID DAT Admit Card 2027",
+          "url": "https://admissions.nid.edu/NIDA2027/Login_AdmitCard.aspx",
+          "style": "primary"
+        },
+        {
+          "label": "Official Admission Portal",
+          "url": "https://admissions.nid.edu/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the NID DAT exam?",
+      "a": "The exam is scheduled on **20/12/2026**."
+    },
+    {
+      "q": "How can I download the NID DAT admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [admissions.nid.edu](https://admissions.nid.edu)."
+    }
+  ],
+  "liveAt": "2026-12-11T06:00:12.264Z"
+}
