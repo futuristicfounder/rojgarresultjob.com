@@ -1,0 +1,259 @@
+{
+  "title": "AFCAT 01/2027 Batch Online Form – Date Extend",
+  "category": "latest-jobs",
+  "shortDesc": "**AFCAT** has invited online applications for **AFCAT 01/2027 Batch**. Interested candidates can apply till ==18/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "AFCAT",
+  "vacancy": "",
+  "keyDate": "2026-12-18",
+  "expiryDate": "2026-12-18",
+  "publishDate": "2026-11-12",
+  "updateDate": "2026-11-12",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://afcat.cdac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**AFCAT** has invited online applications for **AFCAT 01/2027 Batch**. Interested candidates can apply till ==18/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "12 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!18 December 2026 Extended!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "18 December 2026"
+        ],
+        [
+          "Exam Date",
+          "Notify Later"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "All Candidates",
+          "₹550/-"
+        ],
+        [
+          "NCC Special Entry",
+          "₹00/-"
+        ],
+        [
+          "Meteorology Entry",
+          "₹00/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "01 January 2028"
+        ],
+        [
+          "Minimum Age",
+          "20 Years"
+        ],
+        [
+          "Maximum Age",
+          "26 Years"
+        ],
+        [
+          "Flying Batch",
+          "20-24 Years"
+        ],
+        [
+          "Ground Duty (Technical/ Non-Technical)",
+          "20-26 Years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Entry Type",
+          "#Post Code",
+          "#Male",
+          "#Female"
+        ],
+        [
+          "AFCAT",
+          "Flying",
+          "28",
+          "08"
+        ],
+        [
+          "AFCAT (Ground Duty Technical)",
+          "AE (L) Men- (SSC)",
+          "54",
+          "2"
+        ],
+        [
+          "AE (M) Men- (SSC)",
+          "18",
+          "08",
+          ""
+        ],
+        [
+          "AFCAT (Ground Duty Technical)",
+          "AE (L) Men- (PC)",
+          "05",
+          "02"
+        ],
+        [
+          "AE (M) Men- (PC)",
+          "08",
+          "02",
+          ""
+        ],
+        [
+          "AFCAT (Ground Duty Non Technical)",
+          "Admin",
+          "35",
+          "18"
+        ],
+        [
+          "LGS",
+          "07",
+          "04",
+          ""
+        ],
+        [
+          "Accounts",
+          "04",
+          "04",
+          ""
+        ],
+        [
+          "Education",
+          "02",
+          "02",
+          ""
+        ],
+        [
+          "WS Branch",
+          "25",
+          "05",
+          ""
+        ],
+        [
+          "Meteorology",
+          "01",
+          "01",
+          ""
+        ],
+        [
+          "GATE Score Entry",
+          "AE (L) PC",
+          "01",
+          "01"
+        ],
+        [
+          "AE (M) PC",
+          "01",
+          "01",
+          ""
+        ],
+        [
+          "AE (L) SSC",
+          "06",
+          "03",
+          ""
+        ],
+        [
+          "AE (M) SSC",
+          "02",
+          "01",
+          ""
+        ],
+        [
+          "NCC Special Entry",
+          "Flying",
+          "10% of the seats from CDSE vacancies are reserved for Permanent Commission (PC), and 10% of the seats from AFCAT vacancies are reserved for Short Service Commission (SSC)",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (afcat.cdac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online Link",
+          "url": "https://cdn.digialm.com/EForms/configuredHtml/33192/103253/NGfDzQxPB76GkSLNkx/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "AFCAT 01/2027 Official Website",
+          "url": "https://afcat.cdac.in/AFCAT/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for AFCAT 01/2027 Batch?",
+      "a": "The last date to apply online is **18/12/2026**."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **20 Years**, maximum **26 Years** as on 01 January 2028. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [afcat.cdac.in](https://afcat.cdac.in)."
+    }
+  ],
+  "liveAt": "2026-12-11T17:05:10.496Z"
+}
