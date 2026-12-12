@@ -1,0 +1,137 @@
+{
+  "title": "NIMS System Administrator Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Nizam's Institute of Medical Sciences (NIMS), Hyderabad, Telangana** has invited online applications for **NIMS System Administrator**. Interested candidates can apply till ==27/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Nizam's Institute of Medical Sciences (NIMS), Hyderabad, Telangana",
+  "vacancy": "",
+  "keyDate": "2026-12-27",
+  "expiryDate": "2026-12-27",
+  "publishDate": "2026-12-10",
+  "updateDate": "2026-12-10",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Nizam's Institute of Medical Sciences (NIMS), Hyderabad, Telangana** has invited online applications for **NIMS System Administrator**. Interested candidates can apply till ==27/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Nizam's Institute of Medical Sciences (NIMS), Hyderabad, Telangana"
+        ],
+        [
+          "Post Name",
+          "System Administrator (GPU Computing and Infrastructure)"
+        ],
+        [
+          "Advt. No.",
+          "HR5/2026/15/AI Lab/ System Administrator"
+        ],
+        [
+          "Application Mode",
+          "Offline"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of Employment Notification",
+          "10 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!27 December 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "Category",
+          "Application Fee"
+        ],
+        [
+          "All candidates",
+          "₹500"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "B.E./B.Tech. in Computer Science, IT, Electronics or a related discipline (or MCA/M.Sc. in Computer Science); at least 3 years of experience administering Linux (Ubuntu/RHEL) servers or workstations, including multi-user environments"
+        ],
+        [
+          "Experience",
+          "At least 3 years of experience administering Linux (Ubuntu/RHEL) servers or workstations, including multi-user environments; hands-on experience with NVIDIA GPU systems (drivers, CUDA, deep-learning frameworks); working knowledge of networking (VLANs, 10GbE, firewalls), storage (NAS/RAID) and backup; scripting skills in Bash and Python; experience with HPC schedulers (SLURM, PBS) or container tools (Docker, Singularity)"
+        ],
+        [
+          "Age limit",
+          "Maximum 35 years (as on closing date)"
+        ],
+        [
+          "Hands-on experience with NVIDIA GPU systems",
+          "drivers, CUDA and deep-learning frameworks"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://nims.edu.in/NIMSWP/upload/recruitment_uploads/2026-12-12/NotificationforpostofSystemAdministrator.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Application Form",
+          "url": "https://www.nims.edu.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for NIMS System Administrator?",
+      "a": "The last date to apply online is **27/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-12T12:20:15.786Z"
+}
