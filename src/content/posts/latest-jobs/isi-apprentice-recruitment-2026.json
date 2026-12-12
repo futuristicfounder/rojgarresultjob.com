@@ -1,0 +1,93 @@
+{
+  "title": "ISI Apprentice Recruitment 2026 for 52 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**ISI** has invited online applications for **ISI Apprentice** — **52 Posts** in total. Interested candidates can apply till ==21/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "ISI",
+  "vacancy": "52 Posts",
+  "keyDate": "2027-01-21",
+  "expiryDate": "2027-01-21",
+  "publishDate": "2026-12-08",
+  "updateDate": "2026-12-08",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**ISI** has invited online applications for **ISI Apprentice** — **52 Posts** in total. Interested candidates can apply till ==21/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Advertisement dated",
+          "08-12-2026"
+        ],
+        [
+          "Hard copy to be sent on or before (How to Apply)",
+          "17-01-2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!21-01-2027!!"
+        ],
+        [
+          "Completed application form must reach the respective Centre on or before",
+          "28-01-2027"
+        ],
+        [
+          "Document verification",
+          "To be published later"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply At",
+          "url": "https://forms.gle/DPwrUNHgfgiQT5Db8",
+          "style": "primary"
+        },
+        {
+          "label": "Open the prescribed Google Form at https",
+          "url": "https://www.isical.ac.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ISI Apprentice?",
+      "a": "The last date to apply online is **21/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in ISI Apprentice?",
+      "a": "There are **52 Posts** in total."
+    }
+  ],
+  "liveAt": "2026-12-12T07:40:13.043Z"
+}
