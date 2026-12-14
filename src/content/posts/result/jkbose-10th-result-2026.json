@@ -1,0 +1,111 @@
+{
+  "title": "JKBOSE 10th Result 2026",
+  "category": "result",
+  "shortDesc": "**JKBOSE** has declared the **JKBOSE 10th** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "JKBOSE",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-14",
+  "updateDate": "2026-12-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**JKBOSE** has declared the **JKBOSE 10th** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "jkbose.jk.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "19 October 2026"
+        ],
+        [
+          "Class 10 Winter Zone Exam Last Date",
+          "18 November 2026"
+        ],
+        [
+          "Result Declared",
+          "12 December 2026"
+        ],
+        [
+          "Expected Result Date Announcement",
+          "14 December 2026"
+        ],
+        [
+          "Class 10 Result Declaration",
+          "Awaited"
+        ],
+        [
+          "Online Marksheet Availability",
+          "After Result Declaration"
+        ],
+        [
+          "Original Marksheet Distribution",
+          "To Be Announced"
+        ],
+        [
+          "Revaluation Application Dates",
+          "To Be Announced"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (jkbose.jk.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "JKBOSE Official Result Portal",
+          "url": "https://jkresults.nic.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://jkbose.jk.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the JKBOSE 10th result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jkbose.jk.gov.in](https://jkbose.jk.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-14T06:55:17.388Z"
+}
