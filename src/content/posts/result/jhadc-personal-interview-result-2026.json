@@ -1,0 +1,82 @@
+{
+  "title": "JHADC Personal Interview Result 2026",
+  "category": "result",
+  "shortDesc": "**JHADC** has declared the **JHADC Personal Interview** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "JHADC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-14",
+  "updateDate": "2026-12-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**JHADC** has declared the **JHADC Personal Interview** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "JHADC"
+        ],
+        [
+          "Official Website",
+          "jhadc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (jhadc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download JHADC Notice Result of the Personal Interview 11/12/2026",
+          "url": "https://jhadc.nic.in/api/v1/download/bm90aWZpY2F0aW9ucy9uZXctZG9jLTEyLTExLTIwMjYtMTUzMS0xNzk2OTg0MDk0LnBkZg==",
+          "style": "pdf"
+        },
+        {
+          "label": "Download JHADC Result of the Personal Interview 11/12/2026",
+          "url": "https://jhadc.nic.in/api/v1/download/bm90aWZpY2F0aW9ucy9uZXctZG9jLTEyLTExLTIwMjYtMTU0MC0xNzk2OTgzOTQ1LnBkZg==",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://jhadc.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the JHADC Personal Interview result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [jhadc.nic.in](https://jhadc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-14T12:15:11.626Z"
+}
