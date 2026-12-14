@@ -1,0 +1,91 @@
+{
+  "title": "AIIMS Raipur Result 2026",
+  "category": "result",
+  "shortDesc": "**AIIMS** has declared the **AIIMS Raipur** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AIIMS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-14",
+  "updateDate": "2026-12-14",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "aiims"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AIIMS** has declared the **AIIMS Raipur** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Faculty Rolling Advertisement (RC/F-R/1/2026)",
+          "13.04.2026"
+        ],
+        [
+          "Notice for Vacancies (Phase-II)",
+          "22.09.2026"
+        ],
+        [
+          "Interview Date",
+          "02.12.2026"
+        ],
+        [
+          "VRDL-IRDL Advertisement Published on Website",
+          "01st December 2026"
+        ],
+        [
+          "VRDL-IRDL Written Screening Test / Interview",
+          "17th December 2026 (Thursday)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (aiimsraipur.edu.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Faculty Interview Result (interviews held on 02.12.2026)",
+          "url": "https://www.aiimsraipur.edu.in/user/vacancies-desc.php?descscr=873&desctype=Advrt",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.aiimsraipur.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AIIMS Raipur result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [aiimsraipur.edu.in](https://aiimsraipur.edu.in)."
+    }
+  ],
+  "liveAt": "2026-12-14T08:30:18.554Z"
+}
