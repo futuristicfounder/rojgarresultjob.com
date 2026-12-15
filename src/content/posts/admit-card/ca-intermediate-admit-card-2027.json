@@ -1,0 +1,136 @@
+{
+  "title": "CA Intermediate Admit Card 2027",
+  "category": "admit-card",
+  "shortDesc": "The board has issued the admit card / exam details for **CA Intermediate**. Exam date: ==04/01/2027 to 06/01/2027==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2027-01-04",
+  "expiryDate": "2027-01-06",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "The board has issued the admit card / exam details for **CA Intermediate**. Exam date: ==04/01/2027 to 06/01/2027==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "icai.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Examination Schedule Announcement",
+          "23 September 2026"
+        ],
+        [
+          "Application Begin",
+          "3 November 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "19 November 2026"
+        ],
+        [
+          "Correction Window",
+          "20 to 22 November 2026"
+        ],
+        [
+          "Admit Card Available",
+          "Around 19 December 2026 (Expected)"
+        ],
+        [
+          "Group 1 Examination Dates",
+          "2, 4 and 6 January 2027"
+        ],
+        [
+          "Group 2 Examination Dates",
+          "8, 10 and 12 January 2027"
+        ],
+        [
+          "Result Declared",
+          "Not Announced Yet"
+        ],
+        [
+          "Exam Date",
+          "2, 4 and 6 January 2027"
+        ],
+        [
+          "Group 2 Exam Dates",
+          "8, 10 and 12 January 2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (icai.org) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Download Portal",
+          "url": "https://eservices.icai.org/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.icai.org/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the CA Intermediate exam?",
+      "a": "The exam is scheduled from **04/01/2027** to **06/01/2027**."
+    },
+    {
+      "q": "How can I download the CA Intermediate admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [icai.org](https://icai.org)."
+    }
+  ],
+  "liveAt": "2026-12-15T11:20:11.639Z"
+}

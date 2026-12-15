@@ -1,0 +1,97 @@
+{
+  "title": "UoC Assistant professor Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**University of Calicut** has invited online applications for **UoC Assistant professor**. Interested candidates can apply till ==26/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "University of Calicut",
+  "vacancy": "",
+  "keyDate": "2026-12-26",
+  "expiryDate": "2026-12-26",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://uoc.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**University of Calicut** has invited online applications for **UoC Assistant professor**. Interested candidates can apply till ==26/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "University of Calicut"
+        ],
+        [
+          "Application Mode",
+          "Online (bio-data through www.uoc.ac.in)"
+        ],
+        [
+          "Official Website",
+          "uoc.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Department",
+          "#Post",
+          "#Existing Vacancy"
+        ],
+        [
+          "Centre for Physical Education",
+          "Assistant professor (on contract)",
+          "3"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (uoc.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "University of Calicut Official Website",
+          "url": "https://www.uoc.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UoC Assistant professor?",
+      "a": "The last date to apply online is **26/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [uoc.ac.in](https://uoc.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-15T11:20:11.641Z"
+}
