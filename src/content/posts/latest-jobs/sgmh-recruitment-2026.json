@@ -1,0 +1,169 @@
+{
+  "title": "SGMH Recruitment 2026 for 25 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**SGMH** has invited online applications — **25 Posts** in total. Interested candidates can apply till ==05/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "SGMH",
+  "vacancy": "25 Posts",
+  "keyDate": "2027-01-05",
+  "expiryDate": "2027-01-05",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://health.delhigovt.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**SGMH** has invited online applications — **25 Posts** in total. Interested candidates can apply till ==05/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Date of notice",
+          "15.12.2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!05.01.2027 up to 04.00 P.M!!"
+        ],
+        [
+          "Interview Date",
+          "18.01.2027"
+        ],
+        [
+          "Interview – Cardiology, Nephrology",
+          "20.01.2027"
+        ],
+        [
+          "Interview – Cardiothoracic Surgery, Uro Surgery",
+          "22.01.2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Category",
+          "Relaxation"
+        ],
+        [
+          "SC/ST",
+          "5 years"
+        ],
+        [
+          "OBC",
+          "3 years"
+        ],
+        [
+          "Persons with Disability",
+          "5 years extra"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Interview Date"
+        ],
+        [
+          "Senior Resident (Neurosurgery)",
+          "6 (UR-5, OBC-1)",
+          "M.Ch. Neurosurgery / DNB 3-year Super-Specialty Course (after MS/DNB) or DNB 6-year Super-Specialty Course (after MBBS)",
+          "18.01.2027"
+        ],
+        [
+          "Senior Resident (Burn and Plastic Surgery)",
+          "4 (UR-3, OBC-1)",
+          "M.Ch. (Plastic & Reconstructive Surgery) / DNB 3-year Super-Specialty Course (after MS/DNB) or DNB 6-year Super-Specialty Course (after MBBS)",
+          "18.01.2027"
+        ],
+        [
+          "Senior Resident (Cardiology)",
+          "5 (UR-4, OBC-1)",
+          "DM/DNB in Cardiology",
+          "20.01.2027"
+        ],
+        [
+          "Senior Resident (Nephrology)",
+          "2 (UR-2)",
+          "DM/DNB in Nephrology",
+          "20.01.2027"
+        ],
+        [
+          "Senior Resident (Cardiothoracic Surgery)",
+          "6 (UR-5, OBC-1)",
+          "M.Ch. (Cardiothoracic Surgery) / DNB 3-year Super-Specialty Course (after MS/DNB) or DNB 6-year Super-Specialty Course (after MBBS)",
+          "22.01.2027"
+        ],
+        [
+          "Senior Resident (Uro Surgery)",
+          "2 (UR-2)",
+          "M.Ch. Urology / DNB / DrNB (Urology)",
+          "22.01.2027"
+        ],
+        [
+          "Total",
+          "25 (UR-21, OBC-4)",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (health.delhigovt.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://www.health.delhigovt.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for SGMH?",
+      "a": "The last date to apply online is **05/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in SGMH?",
+      "a": "There are **25 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [health.delhigovt.nic.in](https://health.delhigovt.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-15T15:20:13.191Z"
+}
