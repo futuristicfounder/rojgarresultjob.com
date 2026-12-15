@@ -1,0 +1,89 @@
+{
+  "title": "PCU Web Developer Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Pimpri Chinchwad University** has invited online applications for **PCU Web Developer**. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Pimpri Chinchwad University",
+  "vacancy": "",
+  "keyDate": "2027-01-15",
+  "expiryDate": "2027-01-15",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Pimpri Chinchwad University** has invited online applications for **PCU Web Developer**. Interested candidates can apply till ==15/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Pimpri Chinchwad University"
+        ],
+        [
+          "Post Name",
+          "Web Developer"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!15 January 2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Now for Web Developer",
+          "url": "https://pcu.edu.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF",
+          "url": "https://pcu.edu.in/career/web-developer",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for PCU Web Developer?",
+      "a": "The last date to apply online is **15/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-15T13:20:20.200Z"
+}

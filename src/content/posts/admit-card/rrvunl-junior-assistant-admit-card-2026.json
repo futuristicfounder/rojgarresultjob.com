@@ -1,0 +1,116 @@
+{
+  "title": "RRVUNL Junior Assistant Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**RRVUNL** has issued the admit card / exam details for **RRVUNL Junior Assistant**. Exam date: ==20/12/2026 to 22/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "RRVUNL",
+  "vacancy": "",
+  "keyDate": "2026-12-20",
+  "expiryDate": "2026-12-22",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**RRVUNL** has issued the admit card / exam details for **RRVUNL Junior Assistant**. Exam date: ==20/12/2026 to 22/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "05 August 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "31 August 2026 (Extended)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "31 August 2026"
+        ],
+        [
+          "Exam Date",
+          "19 – 20 & 22 December 2026"
+        ],
+        [
+          "Admit Card Available",
+          "15 December 2026 Available Now"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (energy.rajasthan.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Admit Card",
+          "url": "https://ibpsreg.ibps.in/rrvunljun26/joecla_nov26/login.php?appid=a71bd986aac4e5fd76e48fcd32480228",
+          "style": "primary"
+        },
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://jankalyanfile.rajasthan.gov.in/WebMyWayFiles/DepartmentMaster/183/2026/Oct/30409/183c9350bd1-0990-44ea-b75f-f5ab6dc473c0.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://energy.rajasthan.gov.in/rrvun/#/pages/sm/department-page/375572/3407",
+          "style": "pdf"
+        },
+        {
+          "label": "RRVUNL Official Website",
+          "url": "https://energy.rajasthan.gov.in/rrvun/#/pages/sm/department-page/373376/2700",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the RRVUNL Junior Assistant exam?",
+      "a": "The exam is scheduled from **20/12/2026** to **22/12/2026**."
+    },
+    {
+      "q": "How can I download the RRVUNL Junior Assistant admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [energy.rajasthan.gov.in](https://energy.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-15T13:20:20.202Z"
+}
