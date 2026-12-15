@@ -1,0 +1,109 @@
+{
+  "title": "Indian Coast Guard Ac 01 2027 Batch Result",
+  "category": "result",
+  "shortDesc": "The board has declared the **Indian Coast Guard Ac 01 2027 Batch** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-15",
+  "updateDate": "2026-12-15",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **Indian Coast Guard Ac 01 2027 Batch** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Date",
+          "08 July 2025"
+        ],
+        [
+          "Application Begin",
+          "08 July 2025"
+        ],
+        [
+          "Last Date for Apply Online",
+          "27 July 2025"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "27 July 2025"
+        ],
+        [
+          "Correction Window",
+          "04-05 August 2025"
+        ],
+        [
+          "Exam Date",
+          "18 September 2025"
+        ],
+        [
+          "Exam City Slip",
+          "05 September 2025"
+        ],
+        [
+          "Admit Card Available",
+          "48-72 Hr Before Exam"
+        ],
+        [
+          "Result Declared",
+          "28 October 2025"
+        ],
+        [
+          "Final Result Available",
+          "15 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (joinindiancoastguard.cdac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://joinindiancoastguard.cdac.in/cgcatreg/candidate/login",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://joinindiancoastguard.cdac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Indian Coast Guard Ac 01 2027 Batch result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [joinindiancoastguard.cdac.in](https://joinindiancoastguard.cdac.in)."
+    }
+  ],
+  "liveAt": "2026-12-15T12:40:14.594Z"
+}
