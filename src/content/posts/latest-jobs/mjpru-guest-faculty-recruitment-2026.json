@@ -1,0 +1,105 @@
+{
+  "title": "MJPRU Guest Faculty Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**MJPRU** has invited online applications for **MJPRU Guest Faculty**. Interested candidates can apply till ==30/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "MJPRU",
+  "vacancy": "",
+  "keyDate": "2026-12-30",
+  "expiryDate": "2026-12-30",
+  "publishDate": "2026-12-16",
+  "updateDate": "2026-12-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**MJPRU** has invited online applications for **MJPRU Guest Faculty**. Interested candidates can apply till ==30/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "06-01-2027"
+        ],
+        [
+          "Notice Date",
+          "15-12-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!30/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "As per State Govt. / UGC / NCTE norms. The notice does not list a specific degree"
+        ],
+        [
+          "Retired teachers",
+          "As per UGC norms, superannuated teachers below the age 70 are eligible to be considered for inclusion in the panels of the Guest Faculty for the session 2027-28"
+        ],
+        [
+          "Reservation",
+          "As per State Govt. rules"
+        ],
+        [
+          "Honorarium",
+          "As per university norms. The notice prints no amount, and no separate rule for the pay of retired teachers"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "The application form is available on the university website www.mjpru.ac.in",
+          "url": "https://www.mjpru.ac.in",
+          "style": "primary"
+        },
+        {
+          "label": "MJPRU Guest Faculty Walk in Notice PDF",
+          "url": "https://mjpru.ac.in/NoticeBoard/Vacancy/2026/InterviewPhysicalEducation15122026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for MJPRU Guest Faculty?",
+      "a": "The last date to apply online is **30/12/2026**."
+    }
+  ],
+  "liveAt": "2026-12-16T08:00:15.017Z"
+}

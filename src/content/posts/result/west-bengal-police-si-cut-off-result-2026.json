@@ -1,0 +1,127 @@
+{
+  "title": "West Bengal Police SI Cut Off Result 2026",
+  "category": "result",
+  "shortDesc": "**West Bengal Police Recruitment Board (WBPRB)** has declared the **West Bengal Police SI Cut Off** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "West Bengal Police Recruitment Board (WBPRB)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-16",
+  "updateDate": "2026-12-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**West Bengal Police Recruitment Board (WBPRB)** has declared the **West Bengal Police SI Cut Off** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "West Bengal Police Recruitment Board (WBPRB)"
+        ],
+        [
+          "Post Name",
+          "Sub-Inspector (Unarmed Branch and Armed Branch)"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Cut-off Marks",
+      "rows": [
+        [
+          "#Category",
+          "#SI (UB) Male",
+          "#SI (AB) Male",
+          "#SI (UB) Female"
+        ],
+        [
+          "UR",
+          "141.80",
+          "131.20",
+          "130.80"
+        ],
+        [
+          "EWS",
+          "133.80",
+          "125.00",
+          "116.90"
+        ],
+        [
+          "SC",
+          "131.60",
+          "124.40",
+          "116.75"
+        ],
+        [
+          "ST",
+          "113.70",
+          "114.00",
+          "106.00"
+        ],
+        [
+          "OBC",
+          "138.60",
+          "124.40",
+          "127.30"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "WBP SI Final Cut Off and Merit List 2026 PDF",
+          "url": "https://prb.wb.gov.in/recruitments/9b380303ea68fda3",
+          "style": "pdf"
+        },
+        {
+          "label": "West Bengal Police Recruitment Notices",
+          "url": "https://www.wbpolice.gov.in/wbp/common/WBP_RecruitmentNew.aspx",
+          "style": "pdf"
+        },
+        {
+          "label": "WBPRB Official Website",
+          "url": "https://prb.wb.gov.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "Official Websites",
+          "url": "https://wbpolice.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the West Bengal Police SI Cut Off result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-12-16T08:00:15.013Z"
+}
