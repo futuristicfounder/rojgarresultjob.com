@@ -1,0 +1,114 @@
+{
+  "title": "Railway RRB Station Master Exam Date 2026",
+  "category": "admit-card",
+  "shortDesc": "**RRB** has issued the admit card / exam details for **Railway RRB Station Master**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "RRB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-16",
+  "updateDate": "2026-12-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rrb",
+    "railway"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**RRB** has issued the admit card / exam details for **Railway RRB Station Master**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "27 October 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "25 November 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "27 November 2026"
+        ],
+        [
+          "Correction Window",
+          "28 November – 07 December 2026"
+        ],
+        [
+          "Exam Date",
+          "1st Week Of February 2027"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (rrb.indianrailways.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://rrb.indianrailways.gov.in/-/image/1797427557397Indicative_Notice_Regarding_Tentative_Schedule_of_CBT_for_the_Post_of_Station_Master.-1-2_organized.pdf/examsDocuments",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Official Notification",
+          "url": "https://rrb.indianrailways.gov.in/-/image/1793016771817CEN_08_2026_StationMaster.pdf/examsDocuments",
+          "style": "pdf"
+        },
+        {
+          "label": "RRB Official Website",
+          "url": "https://rrb.indianrailways.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Railway RRB Station Master admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rrb.indianrailways.gov.in](https://rrb.indianrailways.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-16T14:55:11.495Z"
+}
