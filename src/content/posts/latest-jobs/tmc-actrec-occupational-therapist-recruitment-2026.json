@@ -1,0 +1,82 @@
+{
+  "title": "TMC-ACTREC Occupational Therapist Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **TMC-ACTREC Occupational Therapist**. Interested candidates can apply till ==24/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2026-12-24",
+  "expiryDate": "2026-12-24",
+  "publishDate": "2026-12-16",
+  "updateDate": "2026-12-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://actrec.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **TMC-ACTREC Occupational Therapist**. Interested candidates can apply till ==24/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "Monday, 28 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!24/12/2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (actrec.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "TMC ACTREC Occupational Therapist notification PDF",
+          "url": "https://actrec.gov.in/sites/default/files/2026-12/Walk%20in%20Occupational%20Therapist%2028-12-2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "TMC ACTREC official website",
+          "url": "https://actrec.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for TMC-ACTREC Occupational Therapist?",
+      "a": "The last date to apply online is **24/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [actrec.gov.in](https://actrec.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-16T11:55:27.333Z"
+}
