@@ -1,0 +1,97 @@
+{
+  "title": "UPSC EPFO Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Employees' Provident Fund Organisation (EPFO)** has declared the **UPSC EPFO Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Employees' Provident Fund Organisation (EPFO)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-16",
+  "updateDate": "2026-12-16",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "upsc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Employees' Provident Fund Organisation (EPFO)** has declared the **UPSC EPFO Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Employees' Provident Fund Organisation (EPFO)"
+        ],
+        [
+          "Post Name",
+          "Assistant Provident Fund Commissioner (APFC)"
+        ],
+        [
+          "Advt. No.",
+          "52/2025"
+        ],
+        [
+          "Official Website",
+          "upsc.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (upsc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "UPSC EPFO APFC Final Result 2026",
+          "url": "https://upsc.gov.in/uploads/2026/06/RT-FR-74-APFC-EPFO-Engl-151226.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "UPSC EPFO APFC Interview Schedule Notice",
+          "url": "https://upsc.gov.in/uploads/2026/06/RT-Intv-74-APFC-EPFO-Engl-301026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://upsc.gov.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "EPFO Official Website",
+          "url": "https://www.epfindia.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the UPSC EPFO Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [upsc.gov.in](https://upsc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-16T05:20:19.254Z"
+}
