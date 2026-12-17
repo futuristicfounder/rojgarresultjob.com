@@ -1,0 +1,107 @@
+{
+  "title": "AILET 2027 Result",
+  "category": "result",
+  "shortDesc": "**AILET** has declared the **AILET 2027** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "AILET",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-17",
+  "updateDate": "2026-12-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**AILET** has declared the **AILET 2027** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "All India Law Entrance Test (AILET) 2027"
+        ],
+        [
+          "Official Website",
+          "nationallawuniversitydelhi.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "13 November 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "24 November 2026"
+        ],
+        [
+          "Exam Date",
+          "13 December 2026"
+        ],
+        [
+          "Result Declared",
+          "17 December 2026"
+        ],
+        [
+          "Answer Key",
+          "Released"
+        ],
+        [
+          "Online Counselling Schedule",
+          "To be announced separately"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nationallawuniversitydelhi.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "AILET 2027 Final Answer Key – Download PDF",
+          "url": "https://nationallawuniversitydelhi.in/notification/Final%20Answer%20Keys%20%E2%80%93%20All%20India%20Law%20Entrance%20Test%20%28AILET%29%202027.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nationallawuniversitydelhi.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AILET 2027 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nationallawuniversitydelhi.in](https://nationallawuniversitydelhi.in)."
+    }
+  ],
+  "liveAt": "2026-12-17T13:25:30.086Z"
+}
