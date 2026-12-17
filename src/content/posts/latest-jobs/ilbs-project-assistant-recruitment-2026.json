@@ -1,0 +1,86 @@
+{
+  "title": "ILBS Project Assistant Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**ILBS** has invited online applications for **ILBS Project Assistant**. Interested candidates can apply till ==06/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "ILBS",
+  "vacancy": "",
+  "keyDate": "2027-02-06",
+  "expiryDate": "2027-02-06",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://ilbs.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**ILBS** has invited online applications for **ILBS Project Assistant**. Interested candidates can apply till ==06/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "24 December 2026 (Thursday)"
+        ],
+        [
+          "Candidates must report on or before 11",
+          "00 AM on 24 December 2026, after which no candidate will be permitted to appear for the walk-in interview"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!06/02/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (ilbs.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "ILBS Project Assistant application form",
+          "url": "https://www.ilbs.in//images/media/Advertisement%20Walk%20in%20Interview%20RM%20(3).pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "ILBS official website",
+          "url": "https://www.ilbs.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for ILBS Project Assistant?",
+      "a": "The last date to apply online is **06/02/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ilbs.in](https://ilbs.in)."
+    }
+  ],
+  "liveAt": "2026-12-17T21:30:16.151Z"
+}
