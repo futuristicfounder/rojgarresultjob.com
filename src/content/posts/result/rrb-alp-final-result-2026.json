@@ -1,0 +1,83 @@
+{
+  "title": "RRB ALP Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Railway Recruitment Boards (RRBs)** has declared the **RRB ALP Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Railway Recruitment Boards (RRBs)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-17",
+  "updateDate": "2026-12-17",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rrb"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Railway Recruitment Boards (RRBs)** has declared the **RRB ALP Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Railway Recruitment Boards (RRBs)"
+        ],
+        [
+          "Post Name",
+          "Assistant Loco Pilot (ALP)"
+        ],
+        [
+          "Official Website",
+          "rrb.indianrailways.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rrb.indianrailways.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "CBAT Scorecard 2026",
+          "url": "https://rrb.digialm.com/EForms/loginAction.do?formId=97789&orgId=33128&subAction=ViewLoginPage",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://rrb.indianrailways.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RRB ALP Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rrb.indianrailways.gov.in](https://rrb.indianrailways.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-17T04:25:10.786Z"
+}
