@@ -1,0 +1,111 @@
+{
+  "title": "CLAT Admission 2027 Result",
+  "category": "result",
+  "shortDesc": "**CLAT** has declared the **CLAT Admission 2027** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "CLAT",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**CLAT** has declared the **CLAT Admission 2027** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03/08/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "31/10/2026"
+        ],
+        [
+          "Last Date Pay",
+          "31/10/2026"
+        ],
+        [
+          "Exam City Slip",
+          "As Per Schedule"
+        ],
+        [
+          "Admit Card Available",
+          "21/11/2026"
+        ],
+        [
+          "Exam Date",
+          "06/12/2026"
+        ],
+        [
+          "Answer Key",
+          "10/12/2026"
+        ],
+        [
+          "Result Declared",
+          "18/12/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (consortiumofnlus.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result",
+          "url": "https://consortiumofnlus.ac.in/clat-2027/",
+          "style": "primary"
+        },
+        {
+          "label": "Download Result Notice",
+          "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_1b93d243121a4e66bb9ea48c4837613f_99823.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Objection Notice",
+          "url": "https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_ece157d66e1043359e4da18427034d7e_44876.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://consortiumofnlus.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the CLAT Admission 2027 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [consortiumofnlus.ac.in](https://consortiumofnlus.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-18T10:35:15.043Z"
+}
