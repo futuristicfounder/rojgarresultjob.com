@@ -1,0 +1,81 @@
+{
+  "title": "IBPS RRB PO Score Card 2026",
+  "category": "result",
+  "shortDesc": "**IBPS** has declared the **IBPS RRB PO Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IBPS",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rrb",
+    "ibps",
+    "po"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IBPS** has declared the **IBPS RRB PO Score Card 2026** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "IBPS RRB PO 2026"
+        ],
+        [
+          "Official Website",
+          "ibps.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ibps.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IBPS RRB PO Prelims Score Card 2026",
+          "url": "https://ibpsreg.ibps.in/rrbxvaug26/scyda_dec26/login.php?appid=33ca7b5e851aabe33f1814964cc1d5de",
+          "style": "primary"
+        },
+        {
+          "label": "IBPS Official Website",
+          "url": "https://www.ibps.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IBPS RRB PO Score Card 2026 result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ibps.in](https://ibps.in)."
+    }
+  ],
+  "liveAt": "2026-12-18T14:35:29.519Z"
+}
