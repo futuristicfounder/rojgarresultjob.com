@@ -1,0 +1,103 @@
+{
+  "title": "OAVS Admit Card 2026",
+  "category": "admit-card",
+  "shortDesc": "**Odisha Adarsha Vidyalaya Sangathan (OAVS)** has issued the admit card / exam details for **OAVS**. Exam date: ==29/12/2026 to 30/12/2026==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Odisha Adarsha Vidyalaya Sangathan (OAVS)",
+  "vacancy": "",
+  "keyDate": "2026-12-29",
+  "expiryDate": "2026-12-30",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Odisha Adarsha Vidyalaya Sangathan (OAVS)** has issued the admit card / exam details for **OAVS**. Exam date: ==29/12/2026 to 30/12/2026==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Odisha Adarsha Vidyalaya Sangathan (OAVS)"
+        ],
+        [
+          "Advt. No.",
+          "01/2026"
+        ],
+        [
+          "Official Website",
+          "oav.edu.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Admit Card Available",
+          "Reported available as of 18 December 2026"
+        ],
+        [
+          "Exam Date",
+          "21–24 and 29–30 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (oav.edu.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official website",
+          "url": "https://oav.edu.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the OAVS exam?",
+      "a": "The exam is scheduled from **29/12/2026** to **30/12/2026**."
+    },
+    {
+      "q": "How can I download the OAVS admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [oav.edu.in](https://oav.edu.in)."
+    }
+  ],
+  "liveAt": "2026-12-18T07:55:10.350Z"
+}

@@ -1,0 +1,93 @@
+{
+  "title": "PU Research Intern Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **PU Research Intern**. Interested candidates can apply till ==02/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2027-01-02",
+  "expiryDate": "2027-01-02",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **PU Research Intern**. Interested candidates can apply till ==02/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "24 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!02/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Research Intern",
+          "1",
+          "Ph.D. in Environment Science/ Environment Engineering/ Chemistry/ Chemical Engineering and allied Science. Candidates who have submitted their Ph.D. thesis in these subjects are also eligible to apply",
+          "₹42000/- per month (fixed) + HRA (As per University rules)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "PU Research Intern Application Form",
+          "url": "https://puchd.ac.in/",
+          "style": "primary"
+        },
+        {
+          "label": "PU Research Intern Official Notification PDF",
+          "url": "https://jobs.puchd.ac.in/includes/jobs/2026/20261218113548-Adv_Interns.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for PU Research Intern?",
+      "a": "The last date to apply online is **02/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-18T07:55:10.356Z"
+}
