@@ -1,0 +1,167 @@
+{
+  "title": "UP RTE Online Form 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**UP RTE** has invited online applications. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "UP RTE",
+  "vacancy": "",
+  "keyDate": "2027-01-12",
+  "expiryDate": "2027-01-12",
+  "publishDate": "2026-12-18",
+  "updateDate": "2026-12-18",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "up"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://rte25.upsdc.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**UP RTE** has invited online applications. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01 January 2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!12 January 2027!!"
+        ],
+        [
+          "Lottery Declarer Date",
+          "24 January 2027"
+        ],
+        [
+          "Application Start Date",
+          "01 February 2027"
+        ],
+        [
+          "Online Apply Last Date",
+          "12 February 2027"
+        ],
+        [
+          "Lottery Declarer Date",
+          "24 February 2027"
+        ],
+        [
+          "Application Start Date",
+          "01 March 2027"
+        ],
+        [
+          "Online Apply Last Date",
+          "12 March 2027"
+        ],
+        [
+          "Lottery Declarer Date",
+          "24 March 2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age as on",
+          "01 April 2027"
+        ],
+        [
+          "Nursery",
+          "3 years or more but less than 4 years"
+        ],
+        [
+          "LKG",
+          "4 years or more but less than 5 years"
+        ],
+        [
+          "UKG",
+          "5 years or more but less than 6 years"
+        ],
+        [
+          "Class 1",
+          "6 years or more but less than 7 years"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Disadvantaged Group",
+          "Caste Certificate issued by the Tehsildar"
+        ],
+        [
+          "Residence Proof",
+          "Residence Certificate issued at Tehsil level, Voter ID Card, Ration Card, Rural Area Job Card, Passport, Driving License, Electricity Bill, and Water Bill"
+        ],
+        [
+          "Weaker Section (EWS)",
+          "Income Certificate (annual) issued by the Tehsil level or card issued for Below Poverty Line (Antyodaya) by the Food & Civil Supplies Department"
+        ],
+        [
+          "Child of Parent/Guardian suffering from AIDS, HIV, or Cancer",
+          "Medical Certificate issued by the Chief Medical Officer"
+        ],
+        [
+          "Orphan Child",
+          "Certificate issued by the Competent Authority"
+        ],
+        [
+          "Child of Disabled / Elderly / Widow Pension Beneficiary Parent or Guardian",
+          "Certificate issued by the Department of Empowerment of Persons with Disabilities / Health Department / Social Welfare Department"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (rte25.upsdc.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "UP RTE Official Website",
+          "url": "https://rte25.upsdc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for UP RTE?",
+      "a": "The last date to apply online is **12/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rte25.upsdc.gov.in](https://rte25.upsdc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-18T13:15:08.463Z"
+}
