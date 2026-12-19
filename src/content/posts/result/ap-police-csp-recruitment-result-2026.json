@@ -1,0 +1,79 @@
+{
+  "title": "AP Police CSP Recruitment Result 2026",
+  "category": "result",
+  "shortDesc": "**Andhra Pradesh Police (AP Police)** has declared the **AP Police CSP** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Andhra Pradesh Police (AP Police)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-19",
+  "updateDate": "2026-12-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "police"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Andhra Pradesh Police (AP Police)** has declared the **AP Police CSP** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Andhra Pradesh Police (AP Police)"
+        ],
+        [
+          "Official Website",
+          "citizen.appolice.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (citizen.appolice.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download AP Police CSP Recruitment Examination 2026 Results",
+          "url": "https://citizen.appolice.gov.in/public/home/announcement-pdf/6e28ff18-148a-4c7d-96c0-d4cacb33d63d",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://citizen.appolice.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the AP Police CSP result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [citizen.appolice.gov.in](https://citizen.appolice.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-19T07:35:16.038Z"
+}
