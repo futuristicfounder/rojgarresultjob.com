@@ -1,0 +1,80 @@
+{
+  "title": "RSSB Lab Assistant Final Result 2026",
+  "category": "result",
+  "shortDesc": "**RSSB** has declared the **RSSB Lab Assistant Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "RSSB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-19",
+  "updateDate": "2026-12-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**RSSB** has declared the **RSSB Lab Assistant Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "RSSB Lab Assistant Recruitment 2026"
+        ],
+        [
+          "Advt. No.",
+          "05/2026"
+        ],
+        [
+          "Job Location",
+          "Rajasthan"
+        ],
+        [
+          "Official Website",
+          "rssb.rajasthan.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (rssb.rajasthan.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "RSSB Official Website",
+          "url": "https://rssb.rajasthan.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the RSSB Lab Assistant Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rssb.rajasthan.gov.in](https://rssb.rajasthan.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-19T06:15:06.523Z"
+}
