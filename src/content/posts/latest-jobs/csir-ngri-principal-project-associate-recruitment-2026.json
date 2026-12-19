@@ -1,0 +1,93 @@
+{
+  "title": "CSIR-NGRI Principal Project Associate Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **CSIR-NGRI Principal Project Associate**. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2027-01-06",
+  "expiryDate": "2027-01-06",
+  "publishDate": "2026-12-19",
+  "updateDate": "2026-12-19",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **CSIR-NGRI Principal Project Associate**. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "28 December 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!06/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Category",
+          "Age Relaxation"
+        ],
+        [
+          "SC/ST/PwBD/Women",
+          "Up to 5 years"
+        ],
+        [
+          "OBC",
+          "Up to 3 years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "CSIR NGRI Notification PP 12/2026 PDF",
+          "url": "https://www.ngri.res.in/upload/uploadfiles/files/pp122026-17122026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "CSIR NGRI Application Form",
+          "url": "https://www.ngri.res.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CSIR-NGRI Principal Project Associate?",
+      "a": "The last date to apply online is **06/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-19T10:15:14.105Z"
+}
