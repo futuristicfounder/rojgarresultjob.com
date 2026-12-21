@@ -1,0 +1,104 @@
+{
+  "title": "IIT Ropar Project Staff Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Indian Institute of Technology Ropar** has invited online applications for **IIT Ropar Project Staff**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Indian Institute of Technology Ropar",
+  "vacancy": "",
+  "keyDate": "2027-02-04",
+  "expiryDate": "2027-02-04",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://iitrpr.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Indian Institute of Technology Ropar** has invited online applications for **IIT Ropar Project Staff**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Indian Institute of Technology Ropar"
+        ],
+        [
+          "Post Name",
+          "Project Staff"
+        ],
+        [
+          "Job Location",
+          "IIT Ropar, Rupnagar, Punjab"
+        ],
+        [
+          "Application Mode",
+          "Email"
+        ],
+        [
+          "Official Website",
+          "iitrpr.ac.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!04/02/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (iitrpr.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "IIT Ropar Project Staff Official Notification PDF",
+          "url": "https://www.iitrpr.ac.in/api/v2/files/download/249",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.iitrpr.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for IIT Ropar Project Staff?",
+      "a": "The last date to apply online is **04/02/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iitrpr.ac.in](https://iitrpr.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-21T11:45:15.628Z"
+}
