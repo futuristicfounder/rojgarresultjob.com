@@ -1,0 +1,100 @@
+{
+  "title": "National Testing Agency SHRESHTA NETS Exam Date 2027",
+  "category": "admit-card",
+  "shortDesc": "**National Testing Agency** has issued the admit card / exam details for **National Testing Agency SHRESHTA NETS**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "National Testing Agency",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**National Testing Agency** has issued the admit card / exam details for **National Testing Agency SHRESHTA NETS**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam City Slip",
+          "20 December 2026"
+        ],
+        [
+          "Admit Card Available",
+          "3 January 2027"
+        ],
+        [
+          "SHRESHTA (NETS) 2027 examination",
+          "10 January 2027 (Sunday)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (nta.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check exam city intimation slip",
+          "url": "https://exams.nta.nic.in/shreshta/",
+          "style": "primary"
+        },
+        {
+          "label": "Public notice (PDF)",
+          "url": "https://nta.ac.in/Download/Notice/Notice_20261220115912.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Notice listing page",
+          "url": "https://nta.ac.in/NoticeBoardArchive",
+          "style": "pdf"
+        },
+        {
+          "label": "Official website",
+          "url": "https://nta.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the National Testing Agency SHRESHTA NETS admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nta.ac.in](https://nta.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-21T11:05:16.453Z"
+}
