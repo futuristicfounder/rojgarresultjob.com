@@ -1,0 +1,136 @@
+{
+  "title": "NTA NIFTEE Admission Exam City 2027",
+  "category": "admit-card",
+  "shortDesc": "**NTA** has issued the admit card / exam details for **NTA NIFTEE Admission**. Exam date: ==10/01/2027==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2027-01-10",
+  "expiryDate": "2027-01-10",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**NTA** has issued the admit card / exam details for **NTA NIFTEE Admission**. Exam date: ==10/01/2027==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "16/10/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "24/11/2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "24/11/2026"
+        ],
+        [
+          "With Late Fee Last Date",
+          "29/11/2026"
+        ],
+        [
+          "Correction Window",
+          "30/11/2026 to 02/12/2026"
+        ],
+        [
+          "Exam Date",
+          "10/01/2027"
+        ],
+        [
+          "Exam City Slip",
+          "21/12/2026"
+        ],
+        [
+          "Admit Card Available",
+          "04/01/2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (exams.nta.nic.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam City Details UG/PG",
+          "url": "https://cnr.nic.in/ExamDocumentsPortal/login?moduleId=60&appFormId=Reo9rMbmaHUPRSSyWGwi3A%3D%3D&examAttempt=01",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam City Details NLEA UG",
+          "url": "https://cnr.nic.in/ExamDocumentsPortal/login?moduleId=60&appFormId=tsQM4JSTS5pUIWhAyGdNIw%3D%3D&examAttempt=01",
+          "style": "primary"
+        },
+        {
+          "label": "Download Exam City Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/12/202612211000987241.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Date Extended Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/20261114479976305.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Notification",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/10/202610161124929715.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://exams.nta.nic.in/niftee/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the NTA NIFTEE Admission exam?",
+      "a": "The exam is scheduled on **10/01/2027**."
+    },
+    {
+      "q": "How can I download the NTA NIFTEE Admission admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [exams.nta.nic.in](https://exams.nta.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-21T18:25:08.032Z"
+}
