@@ -1,0 +1,96 @@
+{
+  "title": "KVS PRT Final Result 2026",
+  "category": "result",
+  "shortDesc": "**Kendriya Vidyalaya Sangathan (KVS)** has declared the **KVS PRT Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Kendriya Vidyalaya Sangathan (KVS)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Kendriya Vidyalaya Sangathan (KVS)** has declared the **KVS PRT Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Kendriya Vidyalaya Sangathan (KVS)"
+        ],
+        [
+          "Post Name",
+          "Primary Teacher (PRT)"
+        ],
+        [
+          "Official Website",
+          "kvs.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (kvs.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KVS School Preference Submission Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s32d2ca7eedf739ef4c3800713ec482e1a/uploads/2026/12/2026121857.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "CBSE Tier 2 Result and Marksheet Notice",
+          "url": "https://www.cbse.gov.in/CBSENew/documents/Press_Note_12_KVS_NVS_2025_14092026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "KVS Official Results Page",
+          "url": "https://kvs.gov.in/en/results-misc-answer-keys/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://kvs.gov.in/",
+          "style": "secondary"
+        },
+        {
+          "label": "CBSE Official Website",
+          "url": "https://www.cbse.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the KVS PRT Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kvs.gov.in](https://kvs.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-21T15:00:22.889Z"
+}
