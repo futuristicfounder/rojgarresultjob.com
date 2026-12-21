@@ -1,0 +1,113 @@
+{
+  "title": "RRB DV & Medical Exam Schedule 2026",
+  "category": "admit-card",
+  "shortDesc": "**RRB** has issued the admit card / exam details for **RRB DV & Medical Exam Schedule 2026**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "RRB",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "rrb"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**RRB** has issued the admit card / exam details for **RRB DV & Medical Exam Schedule 2026**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "rrb.indianrailways.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "CEN 02/2025 Additional DV-I and Medical Examination schedule (listed date)",
+          "17-12-2026"
+        ],
+        [
+          "Result Declared",
+          "17-12-2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (rrb.indianrailways.gov.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "CEN 02/2025 Additional DV-I and Medical Examination Schedule",
+          "url": "https://rrb.indianrailways.gov.in/getdata?loc=secunderabad",
+          "style": "primary"
+        },
+        {
+          "label": "CEN 1/2025 CBAT Result and DV Notice",
+          "url": "https://rrb.indianrailways.gov.in/-/image/1797582149823Result012024.pdf/examsDocuments",
+          "style": "pdf"
+        },
+        {
+          "label": "CEN 02/2025 Additional DV-I and Medical Examination Schedule PDF",
+          "url": "https://rrb.indianrailways.gov.in/-/image/1797587482447CEN_02-2025_Add_DV-I_Notice_Hindi.pdf/examsDocuments",
+          "style": "pdf"
+        },
+        {
+          "label": "RRB Jammu Notices Page",
+          "url": "https://rrb.indianrailways.gov.in/getdata?loc=jammu",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://rrb.indianrailways.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the RRB DV & Medical Exam Schedule 2026 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [rrb.indianrailways.gov.in](https://rrb.indianrailways.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-21T13:00:35.524Z"
+}

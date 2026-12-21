@@ -1,0 +1,93 @@
+{
+  "title": "CWC Member Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Child Welfare Committee (CWC), Tiruppur** has invited online applications for **CWC Member**. Interested candidates can apply till ==19/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Child Welfare Committee (CWC), Tiruppur",
+  "vacancy": "",
+  "keyDate": "2027-01-19",
+  "expiryDate": "2027-01-19",
+  "publishDate": "2026-12-21",
+  "updateDate": "2026-12-21",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Child Welfare Committee (CWC), Tiruppur** has invited online applications for **CWC Member**. Interested candidates can apply till ==19/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Child Welfare Committee (CWC), Tiruppur"
+        ],
+        [
+          "Job Location",
+          "Tiruppur district, Tamil Nadu"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#District",
+          "#Post",
+          "#Vacancies",
+          "#Honorarium"
+        ],
+        [
+          "Tiruppur",
+          "Member",
+          "1",
+          "As admissible under the Mission Vatsalya Scheme or any other scheme/orders prescribed by the Government from time to time"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Get the prescribed application format from the Tamil Nadu Government website htt",
+          "url": "https://www.tn.gov.in/announcements.php",
+          "style": "primary"
+        },
+        {
+          "label": "Alternatively, obtain the format from the Department's website https",
+          "url": "https://dsdcpimms.tn.gov.in/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CWC Member?",
+      "a": "The last date to apply online is **19/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-21T13:00:35.534Z"
+}
