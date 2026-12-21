@@ -1,0 +1,74 @@
+{
+  "title": "BOB MD & CEO Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Bank of Baroda** has invited online applications for **BOB MD & CEO**. Interested candidates can apply till ==11/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Bank of Baroda",
+  "vacancy": "",
+  "keyDate": "2027-01-11",
+  "expiryDate": "2027-01-11",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Bank of Baroda** has invited online applications for **BOB MD & CEO**. Interested candidates can apply till ==11/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Bank of Baroda"
+        ],
+        [
+          "Advt. No.",
+          "BOB/HRM/REC/ADVT/2026/23"
+        ],
+        [
+          "Job Location",
+          "Mumbai (tentative), with transfer liability anywhere in India"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "How to Apply",
+          "url": "https://www.bankofbaroda.bank.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for BOB MD & CEO?",
+      "a": "The last date to apply online is **11/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-21T22:55:09.626Z"
+}
