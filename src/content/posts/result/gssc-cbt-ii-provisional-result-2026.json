@@ -1,0 +1,115 @@
+{
+  "title": "GSSC CBT-II Provisional Result 2026",
+  "category": "result",
+  "shortDesc": "**Goa Staff Selection Commission (GSSC)** has declared the **GSSC CBT-II Provisional** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Goa Staff Selection Commission (GSSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Goa Staff Selection Commission (GSSC)** has declared the **GSSC CBT-II Provisional** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Goa Staff Selection Commission (GSSC)"
+        ],
+        [
+          "Post Name",
+          "Police Constable (Male/ Female), Round Forester, Forest Guard, Platoon Commander (Male), Police Constable (Armed Police), Assistant Superintendent (Male), Warden (Male), Matron (Female), Lascar (Male), Escort (Female)"
+        ],
+        [
+          "Official Website",
+          "gssc.goa.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Exam Date",
+          "20.12.2026"
+        ],
+        [
+          "Result Declared",
+          "21.12.2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (gssc.goa.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Police Constable Result PDF (Male Candidates)",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-ii-20-12-2026-police-constable-male-female-male-candidates.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Police Constable Result PDF (Female Candidates)",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-ii-20-12-2026-police-constable-male-female-female-candidates.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Round Forester, Forest Guard Result PDF",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-ii-20-12-2026-round-forester-forest-guard.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Platoon Commander and Other Posts Result PDF",
+          "url": "https://gssc.goa.gov.in/docs/recruitment/candidates/results/provisional-result-cbt-ii-20-12-2026-platoon-commander-male-police-constable-armed-police-asst-superintendent-male-warden-male-matron-female-lascar.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "GSSC Results Page",
+          "url": "https://gssc.goa.gov.in/recruitment/candidates/results/",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://gssc.goa.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the GSSC CBT-II Provisional result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [gssc.goa.gov.in](https://gssc.goa.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-22T10:45:15.051Z"
+}

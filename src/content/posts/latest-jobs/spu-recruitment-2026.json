@@ -1,0 +1,125 @@
+{
+  "title": "SPU Recruitment 2026 for 3 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**SPU** has invited online applications — **3 Posts** in total. Interested candidates can apply till ==21/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "SPU",
+  "vacancy": "3 Posts",
+  "keyDate": "2027-01-21",
+  "expiryDate": "2027-01-21",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://spuvvn.edu"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**SPU** has invited online applications — **3 Posts** in total. Interested candidates can apply till ==21/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Official Website",
+          "spuvvn.edu"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "30/12/2026 (Wednesday)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!21/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Section",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Science Communicator",
+          "C.C. Patel Community Science Centre",
+          "01",
+          "M.Sc. in any subject under the faculty of Science",
+          "₹14,209/- per month (fixed)"
+        ],
+        [
+          "IP Officer",
+          "C.C. Patel Community Science Centre",
+          "01",
+          "Bachelor of Engineering or Master of Science in any subject",
+          "₹16,500/- per month (fixed)"
+        ],
+        [
+          "Course Coordinator",
+          "Swami Vivekanand IAS Study Centre (Run by KCG, Ahmedabad)",
+          "01",
+          "Post Graduate degree in any discipline from a recognized university, with the UPSC or GPSC Civil Services Preliminary Examination qualified within the last five years",
+          "₹50,000/- per month (fixed)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (spuvvn.edu) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Website",
+          "url": "https://www.spuvvn.edu/careers/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for SPU?",
+      "a": "The last date to apply online is **21/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in SPU?",
+      "a": "There are **3 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [spuvvn.edu](https://spuvvn.edu)."
+    }
+  ],
+  "liveAt": "2026-12-22T10:45:15.053Z"
+}
