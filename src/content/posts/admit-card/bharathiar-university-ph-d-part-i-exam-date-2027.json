@@ -1,0 +1,72 @@
+{
+  "title": "Bharathiar University Ph.D. Part-I Exam Date 2027",
+  "category": "admit-card",
+  "shortDesc": "**Bharathiar University** has issued the admit card / exam details for **Bharathiar University Ph.D. Part-I**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Bharathiar University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Bharathiar University** has issued the admit card / exam details for **Bharathiar University Ph.D. Part-I**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (b-u.ac.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Notification Page",
+          "url": "https://b-u.ac.in/notification-phd-part-i-examinations-february-2027",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://b-u.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the Bharathiar University Ph.D. Part-I admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [b-u.ac.in](https://b-u.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-22T15:50:08.504Z"
+}
