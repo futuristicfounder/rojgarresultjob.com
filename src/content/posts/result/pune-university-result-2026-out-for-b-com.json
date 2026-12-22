@@ -1,0 +1,64 @@
+{
+  "title": "Pune University Result 2026 Out for B.Com",
+  "category": "result",
+  "shortDesc": "**Pune University** has declared the **Pune University** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Pune University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Pune University** has declared the **Pune University** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Result Portal",
+          "url": "https://onlineresults.unipune.ac.in/Result/Dashboard/Default",
+          "style": "primary"
+        },
+        {
+          "label": "Official University Website",
+          "url": "https://www.unipune.ac.in/",
+          "style": "primary"
+        },
+        {
+          "label": "SPPU Examination Results and Revaluation Portal",
+          "url": "https://exam.unipune.ac.in/Pages/results.html",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Pune University result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-12-22T12:35:18.130Z"
+}
