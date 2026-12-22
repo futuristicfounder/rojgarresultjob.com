@@ -1,0 +1,127 @@
+{
+  "title": "GSHEC Programmer Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Goa State Higher Education Council (GSHEC), Porvorim** has invited online applications for **GSHEC Programmer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Goa State Higher Education Council (GSHEC), Porvorim",
+  "vacancy": "",
+  "keyDate": "2026-12-31",
+  "expiryDate": "2026-12-31",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://dhe.goa.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Goa State Higher Education Council (GSHEC), Porvorim** has invited online applications for **GSHEC Programmer**. Interested candidates can apply till ==31/12/2026==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Goa State Higher Education Council (GSHEC), Porvorim"
+        ],
+        [
+          "Post Name",
+          "Programmer"
+        ],
+        [
+          "Advt. No.",
+          "GS-SEGPU/Recruitment/1/2025/"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "dhe.goa.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Last Date for Apply Online",
+          "!!31 December 2026!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Qualification",
+          "Bachelor’s Degree in Computer Engineering/Information Technology /Electronics and Telecommunications from a recognized University or Master in Computer Applications/Computer Science from a recognized University.; Knowledge of Konkani"
+        ],
+        [
+          "Experience",
+          "Two years of relevant experience in software development. Hands on experience in debugging, testing and optimizing code"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (dhe.goa.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Notification PDF",
+          "url": "https://dhe.goa.gov.in/resource/getDocument/pdf%20%200%201674/",
+          "style": "pdf"
+        },
+        {
+          "label": "Apply Online",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMg4QetPdzzBHauKJ3_mLlSioOSqdyXxfXX6F2LKQcbe5E1Q/viewform",
+          "style": "primary"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://www.dhe.goa.gov.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for GSHEC Programmer?",
+      "a": "The last date to apply online is **31/12/2026**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dhe.goa.gov.in](https://dhe.goa.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-22T08:45:10.749Z"
+}
