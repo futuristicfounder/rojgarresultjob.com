@@ -1,0 +1,122 @@
+{
+  "title": "NTA ACC CEE January 2027 Exam City Details",
+  "category": "admit-card",
+  "shortDesc": "**NTA** has issued the admit card / exam details for **NTA ACC CEE January 2027**. Exam date: ==04/01/2027==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "NTA",
+  "vacancy": "",
+  "keyDate": "2027-01-04",
+  "expiryDate": "2027-01-04",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "nta"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**NTA** has issued the admit card / exam details for **NTA ACC CEE January 2027**. Exam date: ==04/01/2027==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "06/11/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "04/12/2026 (Extended)"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "04/12/2026"
+        ],
+        [
+          "Last Date with Late Fees",
+          "05-07 December 2026"
+        ],
+        [
+          "Correction Window",
+          "08-09 December 2026"
+        ],
+        [
+          "Exam Date",
+          "04/01/2027"
+        ],
+        [
+          "Exam City Slip",
+          "21/12/2026"
+        ],
+        [
+          "Admit Card Available",
+          "28/12/2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam City Details",
+          "url": "https://cnr.nic.in/ExamDocumentsPortal/login?moduleId=60&appFormId=VgqT8fTBgr1pQUk%2BJPihFQ%3D%3D&examAttempt=01",
+          "style": "primary"
+        },
+        {
+          "label": "Date Extend Notice",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/12/202612022037761754.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Official Information Bulletin",
+          "url": "https://cdnbbsr.s3waas.gov.in/s388a839f2f6f1427879fc33ee4acf4f66/uploads/2026/11/2026110611596802.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official NTA ACC CEE Portal",
+          "url": "https://exams.nta.nic.in/acccee",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the NTA ACC CEE January 2027 exam?",
+      "a": "The exam is scheduled on **04/01/2027**."
+    },
+    {
+      "q": "How can I download the NTA ACC CEE January 2027 admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ],
+  "liveAt": "2026-12-22T05:30:10.225Z"
+}
