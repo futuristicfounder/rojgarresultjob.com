@@ -1,0 +1,86 @@
+{
+  "title": "CSPDCL Various Post Exam Date 2026-27",
+  "category": "admit-card",
+  "shortDesc": "**CSPDCL** has issued the admit card / exam details for **CSPDCL Various Post**. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "CSPDCL",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**CSPDCL** has issued the admit card / exam details for **CSPDCL Various Post**. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Assistant Engineer, Junior Engineer, Programmer, Assistant Staff Nurse, Attendant and Other Posts"
+        ],
+        [
+          "Official Website",
+          "cspc.co.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website (cspc.co.in) or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Official Recruitment Portal",
+          "url": "https://web.cspdcl.co.in/#/FrmViewRecruitment",
+          "style": "primary"
+        },
+        {
+          "label": "Chhattisgarh State Power Company Official Website",
+          "url": "https://www.cspc.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I download the CSPDCL Various Post admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [cspc.co.in](https://cspc.co.in)."
+    }
+  ],
+  "liveAt": "2026-12-22T07:10:23.917Z"
+}

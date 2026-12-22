@@ -1,0 +1,90 @@
+{
+  "title": "CPRI Various Post Exam Date Notice 2026",
+  "category": "admit-card",
+  "shortDesc": "**Central Power Research Institute (CPRI)** has issued the admit card / exam details for **CPRI Various Post**. Exam date: ==09/01/2027 to 10/01/2027==. Download it from the official link below and carry a valid photo ID to the centre.",
+  "org": "Central Power Research Institute (CPRI)",
+  "vacancy": "",
+  "keyDate": "2027-01-09",
+  "expiryDate": "2027-01-10",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Admit Card Status",
+      "body": "**Central Power Research Institute (CPRI)** has issued the admit card / exam details for **CPRI Various Post**. Exam date: ==09/01/2027 to 10/01/2027==. Download it from the official link below and carry a valid photo ID to the centre."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "19/09/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "12/10/2026"
+        ],
+        [
+          "Exam Date",
+          "09.01.2027 & 10.01.2027"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Download Admit Card",
+      "items": [
+        "Open the official website or the Download Admit Card button below.",
+        "Enter your Registration / Roll Number and Date of Birth or password.",
+        "Check your name, photo, exam centre and timing carefully.",
+        "Download and take a clear colour printout."
+      ]
+    },
+    {
+      "type": "list",
+      "title": "Documents to Carry",
+      "items": [
+        "Printed admit card (colour print preferred)",
+        "Original photo ID — Aadhaar, PAN, Voter ID or Driving Licence",
+        "Two recent passport-size photographs (same as uploaded)"
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Exam Date Notice",
+          "url": "https://cpri.res.in/sites/default/files/Tentative%20Date%20for%20CBT%20-%20Notification.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official CPRI Website",
+          "url": "https://cpri.res.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "When is the CPRI Various Post exam?",
+      "a": "The exam is scheduled from **09/01/2027** to **10/01/2027**."
+    },
+    {
+      "q": "How can I download the CPRI Various Post admit card?",
+      "a": "Use the Download Admit Card link on this page and log in with your registration number and date of birth."
+    }
+  ],
+  "liveAt": "2026-12-22T07:10:23.927Z"
+}
