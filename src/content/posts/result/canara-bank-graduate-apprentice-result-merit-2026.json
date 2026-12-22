@@ -1,0 +1,57 @@
+{
+  "title": "Canara Bank Graduate Apprentice Result / Merit 2026",
+  "category": "result",
+  "shortDesc": "**Canara Bank** has declared the **Canara Bank Graduate Apprentice** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Canara Bank",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-22",
+  "updateDate": "2026-12-22",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "bank",
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Canara Bank** has declared the **Canara Bank Graduate Apprentice** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Official Notification",
+          "url": "https://canarabank.com",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the Canara Bank Graduate Apprentice result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    }
+  ],
+  "liveAt": "2026-12-22T11:15:13.769Z"
+}
