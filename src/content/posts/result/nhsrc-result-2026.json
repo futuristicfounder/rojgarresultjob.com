@@ -1,0 +1,100 @@
+{
+  "title": "NHSRC Result 2026",
+  "category": "result",
+  "shortDesc": "**NHSRC** has declared the **NHSRC** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "NHSRC",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**NHSRC** has declared the **NHSRC** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "Finance Controller, Finance Data Analyst"
+        ],
+        [
+          "Official Website",
+          "nhsrcindia.org"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Finance Controller Written Test",
+          "14 December 2026"
+        ],
+        [
+          "Finance Data Analyst Written Test",
+          "14 December 2026"
+        ],
+        [
+          "Interview Date",
+          "Not given in the notices"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nhsrcindia.org) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Finance Controller Result (Interview List) PDF",
+          "url": "https://nhsrcindia.org/sites/default/files/2026-12/Written%20test%20Result%20for%20Finance%20Controller%2C%20conducted%20on%2014th%20Dec.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Finance Data Analyst Result (Interview List) PDF",
+          "url": "https://nhsrcindia.org/sites/default/files/2026-12/Written%20test%20Result%20for%20Finance%20Data%20Analyst%2C%20conducted%20on%2014th%20Dec.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://nhsrcindia.org",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the NHSRC result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nhsrcindia.org](https://nhsrcindia.org)."
+    }
+  ],
+  "liveAt": "2026-12-23T11:25:19.209Z"
+}

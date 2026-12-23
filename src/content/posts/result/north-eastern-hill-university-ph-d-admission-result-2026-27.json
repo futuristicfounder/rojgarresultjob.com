@@ -1,0 +1,63 @@
+{
+  "title": "North-Eastern Hill University Ph.D Admission Result 2026-27 Provisional Selection List",
+  "category": "result",
+  "shortDesc": "**North-Eastern Hill University** has declared the **North-Eastern Hill University Ph.D Admission** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "North-Eastern Hill University",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**North-Eastern Hill University** has declared the **North-Eastern Hill University Ph.D Admission** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (nehu.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Journalism and Mass Communication Ph.D notice",
+          "url": "https://nehu.ac.in/public/assets/files/announcements/20261222100800_43-PhD-Notification-for-JMC-NEHU.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official website",
+          "url": "https://nehu.ac.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the North-Eastern Hill University Ph.D Admission result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [nehu.ac.in](https://nehu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T11:25:19.206Z"
+}
