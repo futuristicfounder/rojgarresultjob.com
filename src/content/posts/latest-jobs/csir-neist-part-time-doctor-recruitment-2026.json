@@ -1,0 +1,75 @@
+{
+  "title": "CSIR-NEIST Part-time Doctor Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "The board has invited online applications for **CSIR-NEIST Part-time Doctor**. Interested candidates can apply till ==11/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "2027-01-11",
+  "expiryDate": "2027-01-11",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "The board has invited online applications for **CSIR-NEIST Part-time Doctor**. Interested candidates can apply till ==11/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "18-01-2027 (tentative; may be modified and notified on www.neist.res.in )"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!11/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Application Form (Annexure I)",
+          "url": "https://www.neist.res.in",
+          "style": "primary"
+        },
+        {
+          "label": "Official Notification PDF (Advt. No. 12/2026 REC)",
+          "url": "https://www.neist.res.in/public/storage/documents/1798003598_PTD_Advertisement_English.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for CSIR-NEIST Part-time Doctor?",
+      "a": "The last date to apply online is **11/01/2027**."
+    }
+  ],
+  "liveAt": "2026-12-23T07:20:20.287Z"
+}
