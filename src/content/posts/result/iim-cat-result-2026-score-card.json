@@ -1,0 +1,107 @@
+{
+  "title": "IIM CAT Result 2026 Score Card",
+  "category": "result",
+  "shortDesc": "**IIM** has declared the **IIM CAT** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "IIM",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**IIM** has declared the **IIM CAT** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "03/08/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "22/09/2026 (Extended)"
+        ],
+        [
+          "Last Date Pay",
+          "22/09/2026"
+        ],
+        [
+          "Admit Card Available",
+          "04/11/2026"
+        ],
+        [
+          "Exam Date",
+          "29/11/2026"
+        ],
+        [
+          "Answer Key",
+          "03/12/2026"
+        ],
+        [
+          "Result Declared",
+          "January 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (iimcat.ac.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Result / Score Card",
+          "url": "https://cdn.digialm.com/EForms/configuredHtml/32842/101262/login.html",
+          "style": "primary"
+        },
+        {
+          "label": "Download Final Answer Key Notice",
+          "url": "https://cdn.digialm.com/per/g06/pub/32842/EForms/image/CAT2026/Media_Release_Final_Answer_Key_17-12-2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Date Extended Notice",
+          "url": "https://g03.tcsion.com//per/g03/pub/726/EForms/image/ImageDocUpload/71161/7/2002639871.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://iimcat.ac.in/per/g06/pub/32842/ASM/WebPortal/1/index.html?32842@@1@@1",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the IIM CAT result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [iimcat.ac.in](https://iimcat.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T10:25:12.972Z"
+}
