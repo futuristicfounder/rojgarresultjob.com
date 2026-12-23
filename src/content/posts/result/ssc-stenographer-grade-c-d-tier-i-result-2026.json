@@ -1,0 +1,132 @@
+{
+  "title": "SSC Stenographer Grade C & D Tier-I Result 2026",
+  "category": "result",
+  "shortDesc": "**Staff Selection Commission (SSC)** has declared the **SSC Stenographer Grade C & D Tier-I** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Staff Selection Commission (SSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ssc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Staff Selection Commission (SSC)** has declared the **SSC Stenographer Grade C & D Tier-I** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24 April 2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "15 May 2026"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "16 May 2026"
+        ],
+        [
+          "Correction Window",
+          "20-21 May 2026"
+        ],
+        [
+          "Exam Date",
+          "09 to 15 September 2026 Revised"
+        ],
+        [
+          "Exam City Slip",
+          "31 August 2026"
+        ],
+        [
+          "Admit Card Available",
+          "06 September 2026"
+        ],
+        [
+          "Answer Key",
+          "06 September 2026"
+        ],
+        [
+          "Result Declared",
+          "23 December 2026"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ssc.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Download Tier-I Result",
+          "url": "https://ssc.gov.in/home/candidate-result",
+          "style": "primary"
+        },
+        {
+          "label": "Download Tier-I Cutoff",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_steno_2026_23122026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Tier-I Answer Key Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Approved_WriteUp_23092026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Exam City Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_31082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Check Exam Date Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_12082026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Vacancy Details Notice",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/tentative_vacancy_04062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://ssc.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SSC Stenographer Grade C & D Tier-I result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ssc.gov.in](https://ssc.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T12:05:07.031Z"
+}
