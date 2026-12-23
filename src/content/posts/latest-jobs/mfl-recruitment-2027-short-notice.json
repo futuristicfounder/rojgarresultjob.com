@@ -1,0 +1,184 @@
+{
+  "title": "MFL Recruitment 2027 Short Notice",
+  "category": "latest-jobs",
+  "shortDesc": "**MFL** has invited online applications. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "MFL",
+  "vacancy": "",
+  "keyDate": "2027-01-12",
+  "expiryDate": "2027-01-12",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://madrasfert.co.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**MFL** has invited online applications. Interested candidates can apply till ==12/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Advt. No.",
+          "MFL/P&A/003/2026"
+        ],
+        [
+          "Post Name",
+          "DGM, Chief Manager, Manager, Additional Manager, Deputy Manager, Assistant Manager, Senior Engineer and Senior Officer"
+        ],
+        [
+          "Job Location",
+          "Manali, Chennai, Tamil Nadu"
+        ],
+        [
+          "Application Mode",
+          "Online"
+        ],
+        [
+          "Official Website",
+          "madrasfert.co.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Notification Release Date",
+          "23-12-2026"
+        ],
+        [
+          "Application Begin",
+          "23-12-2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!12-01-2027!!"
+        ],
+        [
+          "Interview Date",
+          "Not Announced Yet"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "As per detailed advertisement"
+        ],
+        [
+          "Maximum Age",
+          "Post-wise, as prescribed by MFL"
+        ],
+        [
+          "Age Relaxation",
+          "As specified in the detailed recruitment notification"
+        ],
+        [
+          "Age Calculation Date",
+          "To be confirmed from the detailed advertisement"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post Name",
+          "#Eligibility"
+        ],
+        [
+          "Deputy General Manager (DGM)",
+          "Personnel & Administration (P&A)"
+        ],
+        [
+          "Chief Manager",
+          "Production, Maintenance, Technical Services (Process), Personnel, Legal & Administration"
+        ],
+        [
+          "Manager",
+          "Production, Mechanical, Instrumentation, Materials Management"
+        ],
+        [
+          "Additional Manager",
+          "Inspection, Technical Services (Process)"
+        ],
+        [
+          "Deputy Manager",
+          "Production, Mechanical, Electrical, Management Information System (MIS)"
+        ],
+        [
+          "Assistant Manager",
+          "Instrumentation, Technical Services (Engineering), Materials Management, Finance & Accounts, Welfare"
+        ],
+        [
+          "Senior Engineer",
+          "Senior Production Engineer, Senior Inspection Engineer"
+        ],
+        [
+          "Senior Officer",
+          "Finance & Accounts, Company Secretariat, Hindi"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (madrasfert.co.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Detailed Notification PDF",
+          "url": "https://madrasfert.co.in/resources/recruitment/",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://madrasfert.co.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for MFL?",
+      "a": "The last date to apply online is **12/01/2027**."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **As per detailed advertisement**, maximum **Post-wise, as prescribed by MFL**. Age relaxation applies as per rules."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [madrasfert.co.in](https://madrasfert.co.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T05:40:15.695Z"
+}
