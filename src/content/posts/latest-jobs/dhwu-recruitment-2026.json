@@ -1,0 +1,124 @@
+{
+  "title": "DHWU Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**DHWU** has invited online applications. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "DHWU",
+  "vacancy": "",
+  "keyDate": "2027-01-06",
+  "expiryDate": "2027-01-06",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://dhwu.ac.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**DHWU** has invited online applications. Interested candidates can apply till ==06/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "04 January 2027 (Monday)"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!06/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Qualification",
+          "#Pay"
+        ],
+        [
+          "Head of ITEP",
+          "1",
+          "As per NCTE Gazette Notification",
+          "₹50000/- per month (consolidated)"
+        ],
+        [
+          "Part-time teacher for Health & Physical Education",
+          "1",
+          "As per NCTE Gazette Notification",
+          "₹500/- per class (maximum 20 classes in a month)"
+        ],
+        [
+          "Part-time teacher for Art Education",
+          "1",
+          "As per NCTE Gazette Notification",
+          "₹500/- per class (maximum 20 classes in a month)"
+        ],
+        [
+          "Part-time teacher for Career Guidance and Counselling",
+          "1",
+          "As per NCTE Gazette Notification",
+          "₹500/- per class (maximum 20 classes in a month)"
+        ],
+        [
+          "Assistant Professor in Liberal Discipline and Pedagogy (MIL, Botany, Zoology, Mathematics, Chemistry, Educational Studies, Political Science)",
+          "1",
+          "As per NCTE Gazette Notification",
+          "₹500/- per class (maximum 20 classes in a month)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (dhwu.ac.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "DHWU Walk in Notice PDF",
+          "url": "https://www.dhwu.ac.in/pdf/emp/1798025916_Doc.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Diamond Harbour Women's University official website",
+          "url": "https://dhwu.ac.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for DHWU?",
+      "a": "The last date to apply online is **06/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dhwu.ac.in](https://dhwu.ac.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T16:15:29.620Z"
+}

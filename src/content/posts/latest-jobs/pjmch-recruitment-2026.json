@@ -1,0 +1,157 @@
+{
+  "title": "PJMCH Recruitment 2026 for 11 Posts",
+  "category": "latest-jobs",
+  "shortDesc": "**PJMCH** has invited online applications — **11 Posts** in total. Interested candidates can apply till ==20/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "PJMCH",
+  "vacancy": "11 Posts",
+  "keyDate": "2027-01-20",
+  "expiryDate": "2027-01-20",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://dumka.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**PJMCH** has invited online applications — **11 Posts** in total. Interested candidates can apply till ==20/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Interview Date",
+          "05.01.2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!20/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "EWS (Economically Weaker Section)",
+          "03"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Age Limit",
+          "Maximum 40 (forty) years for all categories"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Category-wise Vacancy",
+      "rows": [
+        [
+          "#Sl. No",
+          "#Department",
+          "#Vacancies"
+        ],
+        [
+          "1",
+          "Medicine",
+          "03"
+        ],
+        [
+          "2",
+          "Psychiatry",
+          "01"
+        ],
+        [
+          "3",
+          "Surgery",
+          "02"
+        ],
+        [
+          "4",
+          "Obs & Gynae",
+          "01"
+        ],
+        [
+          "5",
+          "Skin & VD",
+          "02"
+        ],
+        [
+          "6",
+          "Dentistry",
+          "01"
+        ],
+        [
+          "7",
+          "Orthopaedics",
+          "01"
+        ],
+        [
+          "Total",
+          "11",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (dumka.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "PJMCH Dumka Junior Resident Notification PDF",
+          "url": "https://cdn.s3waas.gov.in/s363538fe6ef330c13a05a3ed7e599d5f7/uploads/2026/12/17980246031073.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://dumka.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for PJMCH?",
+      "a": "The last date to apply online is **20/01/2027**."
+    },
+    {
+      "q": "How many vacancies are there in PJMCH?",
+      "a": "There are **11 Posts** in total."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [dumka.nic.in](https://dumka.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T16:15:29.634Z"
+}
