@@ -1,0 +1,101 @@
+{
+  "title": "APSC CCE Mains Result 2026",
+  "category": "result",
+  "shortDesc": "**Assam Public Service Commission (APSC)** has declared the **APSC CCE Mains** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Assam Public Service Commission (APSC)",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Assam Public Service Commission (APSC)** has declared the **APSC CCE Mains** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Assam Public Service Commission (APSC)"
+        ],
+        [
+          "Advt. No.",
+          "03/2026, 35/2025, 31/2025"
+        ],
+        [
+          "Official Website",
+          "apsc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (apsc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "CCE (Main) 2025 Result PDF",
+          "url": "https://apsc.nic.in/misc_2026/CCE(Main)_2025_01_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "JE Electrical Screening Test Result PDF (Advt. 03/2026)",
+          "url": "https://apsc.nic.in/misc_2026/JE_Elec_PWD_Screening_Test_Result_03_2026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "AFS Junior Grade II Result PDF (Advt. 35/2025)",
+          "url": "https://apsc.nic.in/misc_2026/AFS_Result_35_2025.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Assistant Engineer PHED Result PDF (Advt. 31/2025)",
+          "url": "https://apsc.nic.in/misc_2026/AE_PHE_Result_31_2025.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "APSC Latest Notices",
+          "url": "https://apsc.nic.in/latest_page.php",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://apsc.nic.in",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the APSC CCE Mains result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [apsc.nic.in](https://apsc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T14:05:15.081Z"
+}
