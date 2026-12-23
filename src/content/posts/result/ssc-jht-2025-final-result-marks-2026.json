@@ -1,0 +1,103 @@
+{
+  "title": "SSC JHT 2025 Final Result Marks 2026",
+  "category": "result",
+  "shortDesc": "**Staff Selection Commission** has declared the **SSC JHT 2025 Final** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "Staff Selection Commission",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ssc"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "**Staff Selection Commission** has declared the **SSC JHT 2025 Final** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Staff Selection Commission"
+        ],
+        [
+          "Job Location",
+          "All India Vacancy Result"
+        ],
+        [
+          "Official Website",
+          "ssc.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (ssc.nic.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Junior Hindi Translator Result",
+          "url": "https://ssc.gov.in/login",
+          "style": "primary"
+        },
+        {
+          "label": "Junior Hindi Translator Result",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE_2025_23122026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Junior Hindi Translator Result",
+          "url": "https://ssc.gov.in/",
+          "style": "primary"
+        },
+        {
+          "label": "Junior Hindi Translator Result 2025",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/ROLL_04062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Junior Hindi Translator Result 2025",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/writeup_04062026.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Junior Hindi Translator Result 2025",
+          "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_04062026.pdf",
+          "style": "pdf"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the SSC JHT 2025 Final result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [ssc.nic.in](https://ssc.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T14:45:15.896Z"
+}

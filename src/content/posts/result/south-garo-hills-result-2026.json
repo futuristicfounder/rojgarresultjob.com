@@ -1,0 +1,96 @@
+{
+  "title": "South Garo Hills Result 2026",
+  "category": "result",
+  "shortDesc": "The board has declared the **South Garo Hills** result. Candidates can check it with their roll number / registration details using the official link below.",
+  "org": "",
+  "vacancy": "",
+  "keyDate": "",
+  "expiryDate": "",
+  "publishDate": "2026-12-23",
+  "updateDate": "2026-12-23",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Result Status",
+      "body": "The board has declared the **South Garo Hills** result. Candidates can check it with their roll number / registration details using the official link below."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Post Name",
+          "District Programme Assistant (DPA) and Block Programme Assistant (BPA)"
+        ],
+        [
+          "Official Website",
+          "southgarohills.gov.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Result Declared",
+          "22 December 2026"
+        ],
+        [
+          "Interview Date",
+          "Not Announced"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Check Result",
+      "items": [
+        "Open the official website (southgarohills.gov.in) or the Check Result button below.",
+        "Enter your Roll Number / Registration Number and Date of Birth.",
+        "Submit and check your status, marks and qualifying details.",
+        "Download the result / score card and keep it for document verification."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "DPA and BPA Written Test Result PDF",
+          "url": "https://cdn.s3waas.gov.in/s3a67f096809415ca1c9f112d96d27689b/uploads/2026/12/17980117557927.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Recruitment Notices Page",
+          "url": "https://southgarohills.gov.in/notice_category/recruitment/",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://southgarohills.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I check the South Garo Hills result?",
+      "a": "Use the Check Result link on this page and enter your roll number / registration details."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [southgarohills.gov.in](https://southgarohills.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-23T14:45:15.898Z"
+}
