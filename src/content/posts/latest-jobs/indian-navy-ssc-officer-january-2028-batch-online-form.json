@@ -1,0 +1,101 @@
+{
+  "title": "Indian Navy SSC Officer January 2028 Batch Online Form",
+  "category": "latest-jobs",
+  "shortDesc": "**Indian Navy** has invited online applications for **Indian Navy SSC Officer January 2028 Batch**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Indian Navy",
+  "vacancy": "",
+  "keyDate": "2027-02-04",
+  "expiryDate": "2027-02-04",
+  "publishDate": "2026-12-24",
+  "updateDate": "2026-12-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ssc",
+    "navy"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://joinindiannavy.gov.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Indian Navy** has invited online applications for **Indian Navy SSC Officer January 2028 Batch**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01 January 2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!04 February 2027!!"
+        ],
+        [
+          "Last Date Pay Exam Fee",
+          "04 February 2027"
+        ],
+        [
+          "Exam Date",
+          "Notify Soon"
+        ],
+        [
+          "Admit Card Available",
+          "Before Exam"
+        ],
+        [
+          "Result Declared",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (joinindiannavy.gov.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Check Official Notification",
+          "url": "https://www.joinindiannavy.gov.in/files/SSC_Jan_28_Notification.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Indian Navy Official Website",
+          "url": "https://www.joinindiannavy.gov.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for Indian Navy SSC Officer January 2028 Batch?",
+      "a": "The last date to apply online is **04/02/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [joinindiannavy.gov.in](https://joinindiannavy.gov.in)."
+    }
+  ],
+  "liveAt": "2026-12-24T17:50:13.541Z"
+}
