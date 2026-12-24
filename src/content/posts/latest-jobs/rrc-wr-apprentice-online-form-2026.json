@@ -1,0 +1,123 @@
+{
+  "title": "RRC WR Apprentice Online Form 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Railway Recruitment Cell, Western Railway (RRC-WR)** has invited online applications for **RRC WR Apprentice**. Interested candidates can apply till ==23/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Railway Recruitment Cell, Western Railway (RRC-WR)",
+  "vacancy": "",
+  "keyDate": "2027-01-23",
+  "expiryDate": "2027-01-23",
+  "publishDate": "2026-12-24",
+  "updateDate": "2026-12-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "apprentice"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Railway Recruitment Cell, Western Railway (RRC-WR)** has invited online applications for **RRC WR Apprentice**. Interested candidates can apply till ==23/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "24/12/2026"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!23/01/2027!!"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "100/-"
+        ],
+        [
+          "SC / ST / PwBD / Women",
+          "0/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Minimum Age",
+          "15 Years"
+        ],
+        [
+          "Maximum Age",
+          "24 Years"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://rrc-wr.com/TradeApp/Login/Index",
+          "style": "primary"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://www.rrc-wr.com/rrwc/Files/a7479ce6-d489-4555-9a96-a82f5c99870f.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Download Official Notification",
+          "url": "https://www.rrc-wr.com/rrwc/Files/60928f4f-87b3-45ae-b9de-21b00af013b4.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official RRC WR Website",
+          "url": "https://www.rrc-wr.com/",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for RRC WR Apprentice?",
+      "a": "The last date to apply online is **23/01/2027**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **100/-**. See the fee table above for other categories."
+    },
+    {
+      "q": "What is the age limit?",
+      "a": "Minimum **15 Years**, maximum **24 Years**. Age relaxation applies as per rules."
+    }
+  ],
+  "liveAt": "2026-12-24T05:30:14.433Z"
+}
