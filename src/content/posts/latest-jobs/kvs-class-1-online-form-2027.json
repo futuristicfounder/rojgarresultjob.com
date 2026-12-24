@@ -1,0 +1,85 @@
+{
+  "title": "KVS Class 1 Online Form 2027",
+  "category": "latest-jobs",
+  "shortDesc": "**KVS** has invited online applications for **KVS Class 1**. Interested candidates can apply till ==23/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "KVS",
+  "vacancy": "",
+  "keyDate": "2027-01-23",
+  "expiryDate": "2027-01-23",
+  "publishDate": "2026-12-24",
+  "updateDate": "2026-12-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://kvsangathan.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**KVS** has invited online applications for **KVS Class 1**. Interested candidates can apply till ==23/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "04 January 2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!23 January 2027!!"
+        ],
+        [
+          "Complete Form Last Date",
+          "23 January 2027"
+        ],
+        [
+          "1st Provisional List",
+          "Will Be Updated Here Soon"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (kvsangathan.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "KVS Official Website",
+          "url": "https://kvsangathan.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for KVS Class 1?",
+      "a": "The last date to apply online is **23/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [kvsangathan.nic.in](https://kvsangathan.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-24T17:10:09.743Z"
+}
