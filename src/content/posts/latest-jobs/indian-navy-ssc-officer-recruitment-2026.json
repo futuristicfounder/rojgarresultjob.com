@@ -1,0 +1,122 @@
+{
+  "title": "Indian Navy SSC Officer Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Indian Navy (Nausena Bharti)** has invited online applications for **Indian Navy SSC Officer**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Indian Navy (Nausena Bharti)",
+  "vacancy": "",
+  "keyDate": "2027-02-04",
+  "expiryDate": "2027-02-04",
+  "publishDate": "2026-12-24",
+  "updateDate": "2026-12-24",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [
+    "ssc",
+    "navy"
+  ],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Indian Navy (Nausena Bharti)** has invited online applications for **Indian Navy SSC Officer**. Interested candidates can apply till ==04/02/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Important Dates",
+      "rows": [
+        [
+          "Application Begin",
+          "01/01/2027"
+        ],
+        [
+          "Last Date for Apply Online",
+          "!!04/02/2027!!"
+        ],
+        [
+          "Last Date to Complete the Form",
+          "04/02/2027"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Application Fee",
+      "rows": [
+        [
+          "General / OBC / EWS",
+          "0/-"
+        ],
+        [
+          "SC / ST",
+          "0/-"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Age Limit",
+      "rows": [
+        [
+          "Education",
+          "born between 02/01/2003 and 01/01/2007"
+        ],
+        [
+          "Pilot and Naval Air Operations Officer (Observer)",
+          "born between 02/01/2004 and 01/01/2009"
+        ],
+        [
+          "Air Traffic Controller (ATC)",
+          "born between 02/01/2004 and 01/01/2007"
+        ],
+        [
+          "Law",
+          "born between 01/01/2001 and 01/01/2006"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Apply Online",
+          "url": "https://www.joinindiannavy.gov.in/en/account/account/state",
+          "style": "primary"
+        },
+        {
+          "label": "Official Join Indian Navy Website",
+          "url": "https://www.joinindiannavy.gov.in",
+          "style": "primary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for Indian Navy SSC Officer?",
+      "a": "The last date to apply online is **04/02/2027**."
+    },
+    {
+      "q": "What is the application fee?",
+      "a": "General / OBC / EWS: **0/-**. See the fee table above for other categories."
+    }
+  ],
+  "liveAt": "2026-12-24T15:50:16.711Z"
+}
