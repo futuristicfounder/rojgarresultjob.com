@@ -1,0 +1,128 @@
+{
+  "title": "DFO Latehar Recruitment 2026",
+  "category": "latest-jobs",
+  "shortDesc": "**Office of the Divisional Forest Officer, Latehar Forest Division** has invited online applications for **DFO Latehar**. Interested candidates can apply till ==04/01/2027==. Check eligibility, fee and age limit below before filling the form.",
+  "org": "Office of the Divisional Forest Officer, Latehar Forest Division",
+  "vacancy": "",
+  "keyDate": "2027-01-04",
+  "expiryDate": "2027-01-04",
+  "publishDate": "2026-12-26",
+  "updateDate": "2026-12-26",
+  "status": "published",
+  "featured": false,
+  "ticker": true,
+  "tags": [],
+  "banner": "",
+  "seoTitle": "",
+  "seoDesc": "",
+  "job": {
+    "orgUrl": "https://latehar.nic.in"
+  },
+  "hinglish": "",
+  "blocks": [
+    {
+      "type": "notice",
+      "title": "Short Information",
+      "body": "**Office of the Divisional Forest Officer, Latehar Forest Division** has invited online applications for **DFO Latehar**. Interested candidates can apply till ==04/01/2027==. Check eligibility, fee and age limit below before filling the form."
+    },
+    {
+      "type": "table",
+      "title": "Overview",
+      "rows": [
+        [
+          "Organization",
+          "Office of the Divisional Forest Officer, Latehar Forest Division"
+        ],
+        [
+          "Job Location",
+          "Latehar Forest Division, District Latehar, Jharkhand"
+        ],
+        [
+          "Official Website",
+          "latehar.nic.in"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Vacancy Details & Eligibility",
+      "rows": [
+        [
+          "#Post",
+          "#Vacancies",
+          "#Essential Qualification",
+          "#Consolidated Monthly Remuneration"
+        ],
+        [
+          "Team Leader",
+          "1",
+          "Postgraduate degree in Forestry, Ecology, Statistics, Wildlife Biology or an allied discipline, with a minimum of two years' research experience, or pursuing a Ph.D. in a relevant discipline",
+          "₹30,000/-"
+        ],
+        [
+          "RS-GIS Expert",
+          "1",
+          "Postgraduate degree or equivalent qualification in Remote Sensing and GIS",
+          "₹30,000/-"
+        ],
+        [
+          "Statistics Expert",
+          "1",
+          "Postgraduate degree or equivalent in Statistics or Computer Science, with proficiency in statistical analysis using relevant software",
+          "₹30,000/-"
+        ],
+        [
+          "Field Data Collector",
+          "2",
+          "Graduate degree or equivalent in Forestry, Ecology, Statistics, Wildlife Biology or an allied discipline",
+          "₹30,000/-"
+        ],
+        [
+          "Total",
+          "5",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to Apply",
+      "items": [
+        "Read the full notification and confirm you meet the age and qualification rules.",
+        "Open the official website (latehar.nic.in) or use the Apply Online button below.",
+        "Register with your mobile number and email, then fill in the application form.",
+        "Upload photo, signature and documents in the required size.",
+        "Pay the application fee (if any) and submit the form.",
+        "Download and keep a printout of the final submitted form."
+      ]
+    },
+    {
+      "type": "links",
+      "title": "Important Links",
+      "items": [
+        {
+          "label": "Application Form",
+          "url": "https://cdn.s3waas.gov.in/s3ba2fd310dcaa8781a9a652a31baf3c68/uploads/2026/12/17982713178777.pdf",
+          "style": "pdf"
+        },
+        {
+          "label": "Official Website",
+          "url": "https://latehar.nic.in/",
+          "style": "secondary"
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the last date to apply for DFO Latehar?",
+      "a": "The last date to apply online is **04/01/2027**."
+    },
+    {
+      "q": "What is the official website?",
+      "a": "The official website is [latehar.nic.in](https://latehar.nic.in)."
+    }
+  ],
+  "liveAt": "2026-12-26T14:45:13.868Z"
+}
